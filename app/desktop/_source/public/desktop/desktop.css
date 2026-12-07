@@ -1,0 +1,208 @@
+/* The look shared by the sign-in and account pages: the system's font, the
+   system's light or dark setting, and Offlane's own colour for the one thing
+   on each view that matters most. */
+:root {
+  --brand: #e5432a;
+  --brand-pressed: #c93a24;
+  --page: #f5f5f7;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --muted: #6b6b70;
+  --line: #d2d2d7;
+  --field: #ffffff;
+  --danger: #c0271a;
+  --apple: #000000;
+  --on-apple: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111113;
+    --card: #1c1c1e;
+    --text: #f2f2f7;
+    --muted: #a1a1a8;
+    --line: #3a3a3f;
+    --field: #2a2a2e;
+    --danger: #ff6b5e;
+    --apple: #ffffff;
+    --on-apple: #000000;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+/* A view or a line that is hidden stays hidden, whatever its layout. */
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--page);
+  color: var(--text);
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    sans-serif;
+}
+main {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.brand {
+  margin: 0 0 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.brand::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-bottom: 14px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 1.25;
+  outline: none;
+}
+p {
+  margin: 0 0 16px;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 14px;
+}
+form {
+  margin: 0;
+}
+label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary,
+.secondary {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.primary {
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+}
+.primary:hover:not(:disabled),
+.primary:active:not(:disabled) {
+  border-color: var(--brand-pressed);
+  background: var(--brand-pressed);
+}
+.secondary {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  text-decoration: underline;
+}
+.danger {
+  color: var(--danger);
+}
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+/* The sign-in buttons: one for each provider, its own mark beside its name. */
+.providers {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--text);
+  font-weight: 600;
+}
+.provider:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+.mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+/* Apple asks for its button in black and white only: black where the page is
+   light, white where it is dark. */
+.provider.apple {
+  border-color: var(--apple);
+  background: var(--apple);
+  color: var(--on-apple);
+}
+.message {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--page);
+  font-size: 14px;
+}
+.value {
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
