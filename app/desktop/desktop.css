@@ -1,0 +1,22 @@
+/* The sign-in and account pages follow the system's light or dark setting.
+   The rest of the site is light only, so the dark values of the theme's
+   colours are given here, and only where one of these pages is shown. */
+:root:has(.desktop-pages) {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(.desktop-pages) {
+    --color-canvas: #161512;
+    --color-card: #22211d;
+    --color-well: #2c2b26;
+    --color-field: #2c2b26;
+    --color-line: #4a4943;
+    --color-hairline: #34332e;
+    --color-ink: #f2f1ed;
+    --color-ink-soft: #b0afa7;
+    --color-ink-faint: #77766f;
+    --color-brand-soft: #4a211a;
+    --shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.4);
+  }
+}
