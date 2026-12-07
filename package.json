@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "secrets": "gitleaks dir . --redact --no-banner --verbose",
+    "secrets:history": "gitleaks git . --redact --no-banner --verbose",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
     "next": "16.5.0",
