@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
-import { knownProject, PRODUCTION_PROJECT } from '../config';
-import { isFramed, Shell, styles } from '../shell';
-import { handleXCallback } from '../x';
+import { knownProject, PRODUCTION_PROJECT } from '../../config';
+import { isFramed, Shell, styles } from '../../shell';
+import { handleXCallback } from '../../x';
 
 // The page X sends its window back to. It hands X's answer to the page that
 // opened the window, on this site only, and closes. The code is taken out of

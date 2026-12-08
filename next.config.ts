@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
-import { DESKTOP_HEADERS, desktopRewrites } from "./app/desktop/routing";
+import { DESKTOP_HEADERS, desktopRewrites } from "./app/(desktop)/routing";
 
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // The only two paths answered by another server; see app/desktop/routing.ts.
+  // The only two paths answered by another server; see app/(desktop)/routing.ts.
   rewrites: async () =>
     desktopRewrites({
       BACKEND_ORIGIN: process.env.BACKEND_ORIGIN,

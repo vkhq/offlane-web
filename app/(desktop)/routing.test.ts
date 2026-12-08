@@ -1,6 +1,8 @@
 // What the website passes through to another server, and what it sends with
 // the pages: two paths and three headers, and nothing else.
 import assert from 'node:assert/strict';
+import { readdir } from 'node:fs/promises';
+import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match';
 import { afterEach, test } from 'vitest';
 import nextConfig from '../../next.config';
 import { DESKTOP_HEADERS, desktopRewrites, originFrom } from './routing';
@@ -92,17 +94,41 @@ test('every destination is on another origin, so it is passed through, not redir
   }
 });
 
+const THREE = [
+  { key: 'Referrer-Policy', value: 'no-referrer' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Robots-Tag', value: 'noindex' },
+];
+
 test('the pages are sent with three headers', () => {
   assert.deepEqual(DESKTOP_HEADERS, [
-    {
-      source: '/desktop/:path*',
-      headers: [
-        { key: 'Referrer-Policy', value: 'no-referrer' },
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'X-Robots-Tag', value: 'noindex' },
-      ],
-    },
+    { source: '/sign-in', headers: THREE },
+    { source: '/sign-in/:path*', headers: THREE },
+    { source: '/account', headers: THREE },
   ]);
+});
+
+/** Whether any header rule matches a path, by Next's own matching. */
+const headed = (path: string): boolean =>
+  DESKTOP_HEADERS.some(({ source }) => getPathMatch(source)(path) !== false);
+
+test('the headers go on the three pages, and on no other page of the site', () => {
+  for (const path of ['/sign-in', '/sign-in/x', '/account']) assert.ok(headed(path), path);
+  for (const path of ['/', '/privacy', '/terms', '/sign-inx', '/accounts', '/api/x', '/__/auth/handler']) {
+    assert.equal(headed(path), false, path);
+  }
+});
+
+test('the pages are served at their new addresses, and none under /desktop', async () => {
+  const app = new URL('../', import.meta.url);
+  const pages = (await readdir(app, { recursive: true }))
+    .map((name) => name.replaceAll('\\', '/'))
+    .filter((name) => /(?:^|\/)page\.tsx?$/.test(name));
+  // A folder in parentheses is a group, and not part of the address.
+  const addresses = pages
+    .map((name) => `/${name.split('/').slice(0, -1).filter((part) => !/^\(.*\)$/.test(part)).join('/')}`)
+    .sort();
+  assert.deepEqual(addresses, ['/', '/account', '/privacy', '/sign-in', '/sign-in/x', '/terms']);
 });
 
 const before = { ...process.env };

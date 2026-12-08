@@ -58,17 +58,19 @@ export function desktopRewrites(environment: RoutingEnvironment): Rewrite[] {
   return rewrites;
 }
 
-/**
- * Sent with every page under /desktop: the address of the sign-in page is
- * told to no other site, and the pages are kept out of search engines.
- */
-export const DESKTOP_HEADERS = [
-  {
-    source: '/desktop/:path*',
-    headers: [
-      { key: 'Referrer-Policy', value: 'no-referrer' },
-      { key: 'X-Content-Type-Options', value: 'nosniff' },
-      { key: 'X-Robots-Tag', value: 'noindex' },
-    ],
-  },
+const HEADERS = [
+  { key: 'Referrer-Policy', value: 'no-referrer' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Robots-Tag', value: 'noindex' },
 ];
+
+/**
+ * Sent with the sign-in page, the page X comes back to and the account page:
+ * the address of the sign-in page is told to no other site, and the pages are
+ * kept out of search engines. The rest of the site is left alone.
+ */
+export const DESKTOP_HEADERS = ['/sign-in', '/sign-in/:path*', '/account'].map((source) => ({
+  source,
+  headers: HEADERS,
+}));
+

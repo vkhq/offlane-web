@@ -11,7 +11,7 @@ import DesktopLayout, { metadata } from './layout';
 import { buttonWords, providersFor } from './providers';
 import { ContinueView, DoneView, FailedView, WorkingView } from './sign-in/views';
 import { ErrorView, LoadingView, Shell, SignInView } from './views';
-import { XCallback } from './x-callback/XCallback';
+import { XCallback } from './sign-in/x/XCallback';
 
 const nothing = (): void => undefined;
 const email = 'person@example.com';
@@ -59,7 +59,7 @@ const pages: Record<string, ReactElement[]> = {
     <DeleteView key="delete" message="A message." busy={false} onConfirm={nothing} onCancel={nothing} />,
     <DeletedView key="deleted" />,
   ],
-  'x-callback': [<XCallback key="x-callback" />],
+  'sign-in/x': [<XCallback key="sign-in-x" />],
 };
 
 const drawn = (view: ReactElement): string =>
@@ -166,8 +166,8 @@ test('the page X comes back to loads nothing of Firebase', async () => {
       await follow(match);
     }
   };
-  await follow('x-callback/XCallback.tsx');
-  assert.deepEqual([...seen].sort(), ['config.ts', 'messages.ts', 'shell.tsx', 'x-callback/XCallback.tsx', 'x.ts']);
+  await follow('sign-in/x/XCallback.tsx');
+  assert.deepEqual([...seen].sort(), ['config.ts', 'messages.ts', 'shell.tsx', 'sign-in/x/XCallback.tsx', 'x.ts']);
 });
 
 test('the site reads X\'s client id by its full name, and lists it for setting up', async () => {

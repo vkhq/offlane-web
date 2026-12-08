@@ -39,7 +39,7 @@ test('X is sent exactly seven things, encoded, with this site to come back to', 
     [
       ['response_type', 'code'],
       ['client_id', 'a-client_id.1~'],
-      ['redirect_uri', 'https://www.offlane.app/desktop/x-callback'],
+      ['redirect_uri', 'https://www.offlane.app/sign-in/x'],
       ['scope', 'users.read tweet.read users.email'],
       ['state', state],
       ['code_challenge', challenge],
@@ -48,16 +48,16 @@ test('X is sent exactly seven things, encoded, with this site to come back to', 
   );
   // Spaces as %20 and the callback address as a single encoded value.
   assert.match(address, /&scope=users\.read%20tweet\.read%20users\.email&/);
-  assert.match(address, /&redirect_uri=https%3A%2F%2Fwww\.offlane\.app%2Fdesktop%2Fx-callback&/);
+  assert.match(address, /&redirect_uri=https%3A%2F%2Fwww\.offlane\.app%2Fsign-in%2Fx&/);
   assert.doesNotMatch(address, /[ +#]/);
 });
 
 test('the callback address is on the page’s own origin', () => {
-  assert.equal(xCallbackAddress('http://localhost:3000'), 'http://localhost:3000/desktop/x-callback');
-  const url = new URL(
-    authorizeAddress({ clientId: 'id', origin: 'https://staging.offlane.app', state, challenge }),
-  );
-  assert.equal(url.searchParams.get('redirect_uri'), 'https://staging.offlane.app/desktop/x-callback');
+  assert.equal(xCallbackAddress('http://localhost:3000'), 'http://localhost:3000/sign-in/x');
+  for (const site of ['https://www.offlane.app', 'https://staging.offlane.app', 'http://localhost:3000']) {
+    const url = new URL(authorizeAddress({ clientId: 'id', origin: site, state, challenge }));
+    assert.equal(url.searchParams.get('redirect_uri'), `${site}/sign-in/x`, site);
+  }
 });
 
 test('the window is named offlane-x and is 500 by 700', () => {
@@ -176,7 +176,7 @@ function callbackWindow(search: string, withOpener: boolean) {
   const addresses: string[] = [];
   let closed = false;
   const window: CallbackWindow = {
-    location: { search, origin, pathname: '/desktop/x-callback' },
+    location: { search, origin, pathname: '/sign-in/x' },
     history: { replaceState: (_data, _unused, url) => void addresses.push(url) },
     opener: withOpener ? { postMessage: (data, target) => void posted.push([data, target]) } : null,
     close: () => {
@@ -192,7 +192,7 @@ test('the callback page posts to its own origin only, clears its address and clo
   assert.deepEqual(page.posted, [
     [{ kind: 'offlane-x', code: 'a-code', state, error: null }, 'https://www.offlane.app'],
   ]);
-  assert.deepEqual(page.addresses, ['/desktop/x-callback']);
+  assert.deepEqual(page.addresses, ['/sign-in/x']);
   assert.equal(page.closed(), true);
 
   const cancelled = callbackWindow(`?error=access_denied&state=${state}`, true);
@@ -209,7 +209,7 @@ test('with no opener the callback page posts nothing, and still clears its addre
   const page = callbackWindow(`?state=${state}&code=a-code`, false);
   assert.equal(handleXCallback(page.window), false);
   assert.deepEqual(page.posted, []);
-  assert.deepEqual(page.addresses, ['/desktop/x-callback']);
+  assert.deepEqual(page.addresses, ['/sign-in/x']);
   assert.equal(page.closed(), false);
 });
 

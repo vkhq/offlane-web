@@ -21,7 +21,7 @@ export const X_WINDOW = { name: 'offlane-x', features: 'popup,width=500,height=7
 export const X_MESSAGE_KIND = 'offlane-x';
 
 /** The path of the page X sends its window back to. */
-export const X_CALLBACK_PATH = '/desktop/x-callback';
+export const X_CALLBACK_PATH = '/sign-in/x';
 
 /** How often the page looks to see whether X's window was closed. */
 export const X_WINDOW_CHECK_MS = 500;
