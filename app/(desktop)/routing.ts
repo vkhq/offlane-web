@@ -1,8 +1,8 @@
 import { knownProject } from './config';
 
-// What the website passes through for these pages, and the headers it sends
-// with them. `next.config.ts` takes both from here, so that a test can hold
-// them to exactly this and nothing more.
+// What the website passes through for these pages, the headers it sends with
+// them, and where their old addresses go. `next.config.ts` takes all three
+// from here, so that a test can hold them to exactly this and nothing more.
 
 export interface Rewrite {
   readonly source: string;
@@ -68,9 +68,29 @@ const HEADERS = [
  * Sent with the sign-in page, the page X comes back to and the account page:
  * the address of the sign-in page is told to no other site, and the pages are
  * kept out of search engines. The rest of the site is left alone.
+ *
+ * The old addresses under /desktop are given them too, for their redirects
+ * below. `next start` sends a redirect without them, whatever the rule; a
+ * host that applies headers before redirects sends them with it.
  */
-export const DESKTOP_HEADERS = ['/sign-in', '/sign-in/:path*', '/account'].map((source) => ({
-  source,
-  headers: HEADERS,
-}));
+export const DESKTOP_HEADERS = ['/sign-in', '/sign-in/:path*', '/account', '/desktop/:path*'].map(
+  (source) => ({ source, headers: HEADERS }),
+);
 
+export interface Redirect {
+  readonly source: string;
+  readonly destination: string;
+  readonly permanent: true;
+}
+
+/**
+ * The addresses the pages had before, each sent on for good to the one it has
+ * now. A link made by an older app, or a window X was asked to send back to
+ * the old page, still arrives: the query is passed on as it came, since the
+ * destination has none of its own.
+ */
+export const DESKTOP_REDIRECTS: Redirect[] = [
+  { source: '/desktop/sign-in', destination: '/sign-in', permanent: true },
+  { source: '/desktop/account', destination: '/account', permanent: true },
+  { source: '/desktop/x-callback', destination: '/sign-in/x', permanent: true },
+];

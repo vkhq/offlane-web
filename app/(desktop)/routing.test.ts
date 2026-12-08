@@ -1,11 +1,13 @@
-// What the website passes through to another server, and what it sends with
-// the pages: two paths and three headers, and nothing else.
+// What the website passes through to another server, what it sends with the
+// pages, and where their old addresses go: two paths, three headers and three
+// redirects, and nothing else.
 import assert from 'node:assert/strict';
 import { readdir } from 'node:fs/promises';
 import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match';
+import { prepareDestination } from 'next/dist/shared/lib/router/utils/prepare-destination';
 import { afterEach, test } from 'vitest';
 import nextConfig from '../../next.config';
-import { DESKTOP_HEADERS, desktopRewrites, originFrom } from './routing';
+import { DESKTOP_HEADERS, DESKTOP_REDIRECTS, desktopRewrites, originFrom } from './routing';
 
 const production = {
   BACKEND_ORIGIN: 'https://offlane-73431.web.app',
@@ -105,6 +107,7 @@ test('the pages are sent with three headers', () => {
     { source: '/sign-in', headers: THREE },
     { source: '/sign-in/:path*', headers: THREE },
     { source: '/account', headers: THREE },
+    { source: '/desktop/:path*', headers: THREE },
   ]);
 });
 
@@ -116,6 +119,50 @@ test('the headers go on the three pages, and on no other page of the site', () =
   for (const path of ['/sign-in', '/sign-in/x', '/account']) assert.ok(headed(path), path);
   for (const path of ['/', '/privacy', '/terms', '/sign-inx', '/accounts', '/api/x', '/__/auth/handler']) {
     assert.equal(headed(path), false, path);
+  }
+  // The old addresses are given them too, for their redirects.
+  for (const path of ['/desktop/sign-in', '/desktop/account', '/desktop/x-callback']) {
+    assert.ok(headed(path), path);
+  }
+});
+
+test('each old address is sent on for good to its new one', () => {
+  assert.deepEqual(DESKTOP_REDIRECTS, [
+    { source: '/desktop/sign-in', destination: '/sign-in', permanent: true },
+    { source: '/desktop/account', destination: '/account', permanent: true },
+    { source: '/desktop/x-callback', destination: '/sign-in/x', permanent: true },
+  ]);
+});
+
+test('a redirect keeps the query as it came, and lands on its new path', () => {
+  const landing = (path: string, query: Record<string, string>): string | null => {
+    for (const { source, destination } of DESKTOP_REDIRECTS) {
+      const params = getPathMatch(source)(path);
+      if (params === false) continue;
+      // As Next does it for a redirect: the request's query goes along.
+      const { parsedDestination } = prepareDestination({
+        appendParamsToQuery: false,
+        destination,
+        params,
+        query,
+      });
+      const search = new URLSearchParams(parsedDestination.query as Record<string, string>);
+      return `${parsedDestination.pathname}?${search}`;
+    }
+    return null;
+  };
+  const query = { state: 'a', challenge: 'b', v: '2' };
+  assert.equal(landing('/desktop/sign-in', query), '/sign-in?state=a&challenge=b&v=2');
+  assert.equal(landing('/desktop/account', { v: '2' }), '/account?v=2');
+  assert.equal(landing('/desktop/x-callback', { state: 'a', code: 'c' }), '/sign-in/x?state=a&code=c');
+  // Nothing else is redirected, the new addresses least of all.
+  for (const path of ['/', '/sign-in', '/account', '/sign-in/x', '/desktop', '/desktop/other']) {
+    assert.equal(landing(path, query), null, path);
+  }
+  // No redirect asks for anything more than its path, or adds to the query.
+  for (const redirect of DESKTOP_REDIRECTS) {
+    assert.deepEqual(Object.keys(redirect).sort(), ['destination', 'permanent', 'source']);
+    assert.doesNotMatch(redirect.destination, /[?#:]/);
   }
 });
 
@@ -136,11 +183,11 @@ afterEach(() => {
   process.env = { ...before };
 });
 
-test('the site itself uses exactly these, and redirects nothing', async () => {
+test('the site itself uses exactly these, and redirects only the old addresses', async () => {
   Object.assign(process.env, production);
   assert.deepEqual(await nextConfig.rewrites?.(), desktopRewrites(production));
   assert.deepEqual(await nextConfig.headers?.(), DESKTOP_HEADERS);
-  assert.equal(nextConfig.redirects, undefined);
+  assert.deepEqual(await nextConfig.redirects?.(), DESKTOP_REDIRECTS);
 
   process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = 'some-other-project';
   assert.deepEqual(await nextConfig.rewrites?.(), [
