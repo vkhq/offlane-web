@@ -60,6 +60,14 @@ export default function Privacy() {
       </section>
 
       <p className="leading-7 text-ink-soft">
+        Using Offlane is also covered by our{" "}
+        <a className={link} href="/terms">
+          terms
+        </a>
+        .
+      </p>
+
+      <p className="leading-7 text-ink-soft">
         Questions:{" "}
         <a className={link} href="mailto:offlaneapp@gmail.com">
           offlaneapp@gmail.com
