@@ -8,15 +8,25 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { test } from 'vitest';
 import { AccountView, DeletedView, DeleteView } from './account/views';
 import DesktopLayout, { metadata } from './layout';
-import { buttonWords, PROVIDERS } from './providers';
+import { buttonWords, providersFor } from './providers';
 import { ContinueView, DoneView, FailedView, WorkingView } from './sign-in/views';
 import { ErrorView, LoadingView, Shell, SignInView } from './views';
+import { XCallback } from './x-callback/XCallback';
 
 const nothing = (): void => undefined;
 const email = 'person@example.com';
 
-const signInForm = (heading: string): ReactElement => (
-  <SignInView heading={heading} message="A message." busy={false} onPress={nothing} />
+// The buttons as the site has them when built with X's client id.
+const PROVIDERS = providersFor('an-x-client-id');
+
+const signInForm = (heading: string, providers = PROVIDERS): ReactElement => (
+  <SignInView
+    heading={heading}
+    providers={providers}
+    message="A message."
+    busy={false}
+    onPress={nothing}
+  />
 );
 
 /** Every view of each page, with everything it can show switched on. */
@@ -49,6 +59,7 @@ const pages: Record<string, ReactElement[]> = {
     <DeleteView key="delete" message="A message." busy={false} onConfirm={nothing} onCancel={nothing} />,
     <DeletedView key="deleted" />,
   ],
+  'x-callback': [<XCallback key="x-callback" />],
 };
 
 const drawn = (view: ReactElement): string =>
@@ -114,6 +125,59 @@ test('both pages sign people in with the same four buttons, in order', () => {
   // Without its heading, which says what the page is for, the two are the same.
   const [first, second] = forms.map((form) => form.replace(/<h1\b[\s\S]*?<\/h1>/, ''));
   assert.equal(first, second);
+});
+
+test("without X's client id there are three buttons, and with it four, in order", () => {
+  const ids = (providers: ReturnType<typeof providersFor>): string[] =>
+    [...renderToStaticMarkup(signInForm('Sign In to Offlane', providers)).matchAll(
+      /data-provider="([^"]*)"/g,
+    )].map((match) => match[1] ?? '');
+  assert.deepEqual(ids(providersFor(null)), ['google.com', 'apple.com', 'github.com']);
+  assert.deepEqual(ids(providersFor('an-x-client-id')), ['google.com', 'apple.com', 'github.com', 'x']);
+  const words = renderToStaticMarkup(signInForm('Sign In to Offlane', providersFor(null)));
+  assert.doesNotMatch(words, /Continue with X/);
+});
+
+test('the page X comes back to says only that the window can be closed', () => {
+  // It draws its own card; outside staging there is no mark.
+  const html = renderToStaticMarkup(<XCallback />);
+  const words = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.equal(
+    words,
+    'Offlane This page needs JavaScript. Turn it on, then reload the page. You can close this window.',
+  );
+  assert.doesNotMatch(html, /code|state/i);
+});
+
+test('the page X comes back to loads nothing of Firebase', async () => {
+  // It and everything it imports, followed to the end.
+  const seen = new Set<string>();
+  const follow = async (name: string): Promise<void> => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const source = await readFile(new URL(name, folder), 'utf8');
+    assert.doesNotMatch(source, /from '(?:firebase|@firebase)/, name);
+    for (const [, path] of source.matchAll(/from '(\.{1,2}\/[^']+)'/g)) {
+      const resolved = new URL(path!, new URL(name, folder)).pathname.slice(folder.pathname.length);
+      const file = ['.ts', '.tsx'].map((ending) => resolved + ending);
+      const found = (await readdir(new URL('./', new URL(file[0]!, folder)))).map(String);
+      const match = file.find((candidate) => found.includes(candidate.split('/').pop()!));
+      assert.ok(match, `${name} imports ${path}`);
+      await follow(match);
+    }
+  };
+  await follow('x-callback/XCallback.tsx');
+  assert.deepEqual([...seen].sort(), ['config.ts', 'messages.ts', 'shell.tsx', 'x-callback/XCallback.tsx', 'x.ts']);
+});
+
+test('the site reads X\'s client id by its full name, and lists it for setting up', async () => {
+  const source = await readFile(new URL('providers.ts', folder), 'utf8');
+  assert.match(source, /process\.env\.NEXT_PUBLIC_X_CLIENT_ID/);
+  const example = await readFile(new URL('../../.env.example', folder), 'utf8');
+  assert.match(
+    example,
+    /# The X app's OAuth 2\.0 client id; without it there is no X button\.\nNEXT_PUBLIC_X_CLIENT_ID=\n/,
+  );
 });
 
 test("Apple's button is black with white where the page is light, and white with black where it is dark", () => {
@@ -212,10 +276,15 @@ test('the source has nothing that signs in with a password or sends an email', a
 });
 
 test('a refused sign-in is kept in memory only, never in storage or the address', async () => {
+  // The one change to an address: the page X comes back to takes X's answer
+  // out of its own, at once, and puts nothing in its place.
+  const clearing = "window.history.replaceState(null, '', window.location.pathname);";
   for (const [name, source] of await sources()) {
     assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB|document\.cookie/, name);
+    const rest = name === 'x.ts' ? source.replace(clearing, '') : source;
+    if (name === 'x.ts') assert.notEqual(rest, source, name);
     assert.doesNotMatch(
-      source,
+      rest,
       /history\.(?:pushState|replaceState)|location\.(?:hash|search)\s*=|useRouter|useSearchParams/,
       name,
     );
@@ -242,8 +311,12 @@ test('the source never writes markup or its own colours, and never imports Analy
     if (name.endsWith('.tsx')) assert.doesNotMatch(source, /\bstyle=/, name);
     // No address of another site is written here. The one place that names
     // a server is the emulators' own, on this computer.
+    // X's own sign-in address is the other, named once, in x.ts.
     if (name !== 'routing.ts') {
-      assert.doesNotMatch(source.replaceAll('http://${EMULATORS.host}', ''), /https?:\/\//, name);
+      const rest = source
+        .replaceAll('http://${EMULATORS.host}', '')
+        .replace(name === 'x.ts' ? "'https://x.com/i/oauth2/authorize'" : '', '');
+      assert.doesNotMatch(rest, /https?:\/\//, name);
     }
   }
 });

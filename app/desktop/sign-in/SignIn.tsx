@@ -3,7 +3,7 @@
 import { httpsCallable } from 'firebase/functions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NOT_SET_UP } from '../config';
-import type { SignInProvider } from '../providers';
+import { PROVIDERS, type SignInProvider } from '../providers';
 import { codeStillGood, handBackLink, signInRequestFrom, type SignInRequest } from '../request';
 import { NotSetUp, readConfig, startServices, type Services } from '../services';
 import { useSignIn } from '../useSignIn';
@@ -138,7 +138,7 @@ export function SignIn() {
     if (started.current === null) return;
     setBusy(true);
     void signIn
-      .press(started.current.services.auth, provider)
+      .press(started.current.services, provider)
       .then((user) => (user === null ? undefined : handBack()))
       .finally(() => setBusy(false));
   };
@@ -168,6 +168,7 @@ export function SignIn() {
       {view.kind === 'form' && (
         <SignInView
           heading="Sign In to Offlane"
+          providers={PROVIDERS}
           message={signIn.message}
           busy={busy}
           onPress={press}

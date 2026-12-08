@@ -1,9 +1,11 @@
 'use client';
 
 import {
+  getIdTokenResult,
   OAuthProvider,
   reauthenticateWithPopup,
   revokeAccessToken,
+  signInWithCustomToken,
   updateProfile,
   type Auth,
   type User,
@@ -16,6 +18,7 @@ import { NOT_SET_UP } from '../config';
 import { messageFor, SOMETHING_WENT_WRONG } from '../messages';
 import {
   providerObject,
+  PROVIDERS,
   providerToConfirmWith,
   signInMethodsLine,
   type SignInProvider,
@@ -24,6 +27,7 @@ import { nameFrom } from '../request';
 import { NotSetUp, readConfig, startServices, type Services } from '../services';
 import { useSignIn } from '../useSignIn';
 import { ErrorView, FRAMED, isFramed, LoadingView, NOT_LOADED, Shell, SignInView } from '../views';
+import { sameAccount, signsInWithX, WRONG_X_ACCOUNT } from '../x';
 import { accountDatabase } from './database';
 import { AccountView, DeletedView, DeleteView } from './views';
 
@@ -41,22 +45,35 @@ interface Shown {
   readonly name: string;
   readonly email: string;
   readonly methods: string | null;
+  /** True for an account made with X, which is always one of its own. */
+  readonly x: boolean;
   readonly nameMessage: string | null;
   readonly deleteMessage: string | null;
 }
 
-const NOBODY: Shown = { name: '', email: '', methods: null, nameMessage: null, deleteMessage: null };
+const NOBODY: Shown = {
+  name: '',
+  email: '',
+  methods: null,
+  x: false,
+  nameMessage: null,
+  deleteMessage: null,
+};
 
 /** The ids of the ways an account can be signed in to. */
 const providersOf = (user: User): string[] =>
   user.providerData.map((provider) => provider.providerId);
 
-const detailsOf = (user: User): Shown => ({
-  ...NOBODY,
-  name: user.displayName ?? '',
-  email: user.email ?? 'No email address',
-  methods: signInMethodsLine(providersOf(user)),
-});
+async function detailsOf(user: User): Promise<Shown> {
+  const x = signsInWithX((await getIdTokenResult(user)).claims);
+  return {
+    ...NOBODY,
+    name: user.displayName ?? '',
+    email: user.email ?? 'No email address',
+    methods: signInMethodsLine(providersOf(user), x),
+    x,
+  };
+}
 
 /**
  * Tells Apple that Offlane no longer has this person's sign-in, which Apple
@@ -87,7 +104,9 @@ export function Account() {
       const started = await startServices();
       services.current = started;
       const user = started.auth.currentUser;
-      return user === null ? [{ kind: 'form' }, NOBODY] : [{ kind: 'account' }, detailsOf(user)];
+      return user === null
+        ? [{ kind: 'form' }, NOBODY]
+        : [{ kind: 'account' }, await detailsOf(user)];
     };
     begin()
       .catch((error: unknown): [View, Shown] => [
@@ -113,9 +132,9 @@ export function Account() {
   const press = (provider: SignInProvider): void => {
     if (services.current === null) return;
     whileBusy(
-      signIn.press(services.current.auth, provider).then((user) => {
+      signIn.press(services.current, provider).then(async (user) => {
         if (user === null) return;
-        setShown(detailsOf(user));
+        setShown(await detailsOf(user));
         setView({ kind: 'account' });
       }),
     );
@@ -175,7 +194,42 @@ export function Account() {
     );
   };
 
-  const confirmDelete = async (started: Services, user: User): Promise<void> => {
+  /**
+   * Signs in with X afresh, for an X account. Answers false, having said why,
+   * when it must stop. A fresh sign-in to another account deletes nothing:
+   * the tab is signed out of it rather than left signed in to it.
+   */
+  const confirmWithX = async (
+    started: Services,
+    user: User,
+    provider: SignInProvider | null,
+    say: (message: string | null) => void,
+  ): Promise<boolean> => {
+    // Without X's button on this site there is no window to open.
+    if (provider === null || provider.kind !== 'own') {
+      say(SOMETHING_WENT_WRONG);
+      return false;
+    }
+    const answer = await signIn.xToken(started, provider);
+    if (answer.kind === 'said') {
+      say(answer.message);
+      return false;
+    }
+    let fresh: User;
+    try {
+      fresh = (await signInWithCustomToken(started.auth, answer.token)).user;
+    } catch (error) {
+      say(messageFor(error));
+      return false;
+    }
+    if (sameAccount(user.uid, fresh.uid)) return true;
+    await signIn.signOutOfTab(started.auth, WRONG_X_ACCOUNT).catch(() => undefined);
+    setShown(NOBODY);
+    setView({ kind: 'form' });
+    return false;
+  };
+
+  const confirmDelete = async (started: Services, user: User, x: boolean): Promise<void> => {
     const say = (deleteMessage: string | null): void =>
       setShown((details) => ({ ...details, deleteMessage }));
     say(null);
@@ -183,17 +237,21 @@ export function Account() {
     // once more here, whenever they first opened the page. The window must
     // be opened before anything is awaited, while the click still counts as
     // theirs.
-    const provider = providerToConfirmWith(signIn.usedInTab(), providersOf(user));
-    try {
-      // An account with none of the four buttons has no window to open. It
-      // is still let through to the server, which decides for itself
-      // whether the sign-in is recent enough.
-      if (provider !== null) {
-        const confirmed = await reauthenticateWithPopup(user, providerObject(provider));
-        if (provider.id === 'apple.com') await revokeAppleSignIn(started.auth, confirmed);
+    const provider = providerToConfirmWith(signIn.usedInTab(), providersOf(user), x);
+    if (x) {
+      if (!(await confirmWithX(started, user, provider, say))) return;
+    } else {
+      try {
+        // An account with none of the buttons has no window to open. It
+        // is still let through to the server, which decides for itself
+        // whether the sign-in is recent enough.
+        if (provider !== null && provider.kind === 'firebase') {
+          const confirmed = await reauthenticateWithPopup(user, providerObject(provider));
+          if (provider.id === 'apple.com') await revokeAppleSignIn(started.auth, confirmed);
+        }
+      } catch (error) {
+        return say(messageFor(error));
       }
-    } catch (error) {
-      return say(messageFor(error));
     }
     try {
       await httpsCallable(started.functions, 'deleteAccount')();
@@ -210,7 +268,7 @@ export function Account() {
   const onConfirmDelete = (): void => {
     const current = signedIn();
     if (current === null) return;
-    whileBusy(confirmDelete(current.started, current.user));
+    whileBusy(confirmDelete(current.started, current.user, shown.x));
   };
 
   return (
@@ -220,6 +278,7 @@ export function Account() {
       {view.kind === 'form' && (
         <SignInView
           heading="Sign In to Manage Your Account"
+          providers={PROVIDERS}
           message={signIn.message}
           busy={busy}
           onPress={press}

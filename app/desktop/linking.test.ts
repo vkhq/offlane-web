@@ -33,11 +33,11 @@ test('a refused sign-in is kept, and added to nothing yet', () => {
 
 test('after the next sign-in to that address it is added, and no longer kept', () => {
   const kept = refused();
-  const step = linkStep(kept, { kind: 'signedIn', email, at: NOW + 1000 });
+  const step = linkStep(kept, { kind: 'signedIn', provider: 'google.com', email, at: NOW + 1000 });
   assert.equal(step.toLink, kept);
   assert.equal(step.kept, null);
   // It was used once: the sign-in after that adds nothing.
-  assert.deepEqual(linkStep(step.kept, { kind: 'signedIn', email, at: NOW + 1000 }), {
+  assert.deepEqual(linkStep(step.kept, { kind: 'signedIn', provider: 'google.com', email, at: NOW + 1000 }), {
     kept: null,
     toLink: null,
   });
@@ -52,14 +52,14 @@ test('the address is the same however it is written', () => {
     at: NOW,
   });
   assert.equal(
-    linkStep(kept, { kind: 'signedIn', email: 'PERSON@example.com', at: NOW }).toLink,
+    linkStep(kept, { kind: 'signedIn', provider: 'google.com', email: 'PERSON@example.com', at: NOW }).toLink,
     kept,
   );
 });
 
 test('it is never added to an account with another address, or with none', () => {
   for (const other of ['person+other@example.com', 'person@example.com.example', '', null]) {
-    const step = linkStep(refused(), { kind: 'signedIn', email: other, at: NOW });
+    const step = linkStep(refused(), { kind: 'signedIn', provider: 'google.com', email: other, at: NOW });
     assert.equal(step.toLink, null, String(other));
     // It is dropped all the same, so it can't wait for a later sign-in.
     assert.equal(step.kept, null, String(other));
@@ -69,12 +69,12 @@ test('it is never added to an account with another address, or with none', () =>
 test('it waits ten minutes to be added, and no longer', () => {
   assert.equal(KEPT_FOR_MS, 600_000);
   const kept = refused();
-  assert.equal(linkStep(kept, { kind: 'signedIn', email, at: NOW }).toLink, kept);
-  assert.equal(linkStep(kept, { kind: 'signedIn', email, at: NOW + KEPT_FOR_MS - 1 }).toLink, kept);
+  assert.equal(linkStep(kept, { kind: 'signedIn', provider: 'google.com', email, at: NOW }).toLink, kept);
+  assert.equal(linkStep(kept, { kind: 'signedIn', provider: 'google.com', email, at: NOW + KEPT_FOR_MS - 1 }).toLink, kept);
   for (const at of [NOW + KEPT_FOR_MS, NOW + 24 * 60 * 60 * 1000, NOW - 1, NaN]) {
     // Someone who signs in to a tab left open long after a refusal gets
     // nobody else's button added to their account.
-    const step = linkStep(kept, { kind: 'signedIn', email, at });
+    const step = linkStep(kept, { kind: 'signedIn', provider: 'google.com', email, at });
     assert.deepEqual(step, { kept: null, toLink: null }, String(at));
   }
 });
@@ -82,7 +82,7 @@ test('it waits ten minutes to be added, and no longer', () => {
 test('it is dropped when the person signs out, chooses another account or leaves', () => {
   const step = linkStep(refused(), { kind: 'forgotten' });
   assert.deepEqual(step, { kept: null, toLink: null });
-  assert.deepEqual(linkStep(step.kept, { kind: 'signedIn', email, at: NOW + 1000 }), {
+  assert.deepEqual(linkStep(step.kept, { kind: 'signedIn', provider: 'google.com', email, at: NOW + 1000 }), {
     kept: null,
     toLink: null,
   });
@@ -92,18 +92,18 @@ test('a new refusal takes the place of the one before', () => {
   const second = { from: 'x' };
   const step = linkStep<{ from: string }>(refused(), {
     kind: 'refused',
-    provider: 'twitter.com',
+    provider: 'apple.com',
     credential: second,
     email: 'person+other@example.com',
     at: NOW + 5,
   });
   assert.deepEqual(step.kept, {
     credential: second,
-    provider: 'twitter.com',
+    provider: 'apple.com',
     email: 'person+other@example.com',
     keptAt: NOW + 5,
   });
-  assert.equal(linkStep(step.kept, { kind: 'signedIn', email, at: NOW + 1000 }).toLink, null);
+  assert.equal(linkStep(step.kept, { kind: 'signedIn', provider: 'google.com', email, at: NOW + 1000 }).toLink, null);
 });
 
 test('a refusal with no proof or no address keeps nothing, and clears what was kept', () => {
@@ -155,4 +155,10 @@ test('with nothing kept, nothing is added', async () => {
     false,
   );
   assert.equal(called, false);
+});
+
+test('a sign-in with X never adds a kept sign-in, and drops it', () => {
+  // An X account is always one of its own, even with the very same address.
+  const step = linkStep(refused(), { kind: 'signedIn', provider: 'x', email, at: NOW + 1000 });
+  assert.deepEqual(step, { kept: null, toLink: null });
 });

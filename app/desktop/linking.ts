@@ -27,8 +27,8 @@ export interface Kept<C> {
 export type LinkEvent<C> =
   /** A button's address already has an account made with another button. */
   | { kind: 'refused'; provider: ProviderId; credential: C | null; email: unknown; at: number }
-  /** Someone has now signed in on the page. */
-  | { kind: 'signedIn'; email: string | null; at: number }
+  /** Someone has now signed in on the page, with this button. */
+  | { kind: 'signedIn'; provider: ProviderId; email: string | null; at: number }
   /** The person signed out, chose another account, or the page is going away. */
   | { kind: 'forgotten' };
 
@@ -56,6 +56,9 @@ export function stillKept(keptAt: number, nowMs: number): boolean {
  * and only for ten minutes. A person who is refused for one address and then
  * signs in to an account with another has two accounts, and the refused
  * button belongs to neither more than the other, so it is dropped.
+ *
+ * An X account is always an account of its own, so a sign-in with X drops
+ * what was kept and adds nothing to it, whatever its address.
  */
 export function linkStep<C>(kept: Kept<C> | null, event: LinkEvent<C>): LinkStep<C> {
   switch (event.kind) {
@@ -75,7 +78,10 @@ export function linkStep<C>(kept: Kept<C> | null, event: LinkEvent<C>): LinkStep
       return {
         kept: null,
         toLink:
-          kept !== null && sameAddress(kept.email, event.email) && stillKept(kept.keptAt, event.at)
+          kept !== null &&
+          event.provider !== 'x' &&
+          sameAddress(kept.email, event.email) &&
+          stillKept(kept.keptAt, event.at)
             ? kept
             : null,
       };
