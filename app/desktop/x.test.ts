@@ -39,14 +39,14 @@ test('X is sent exactly seven things, encoded, with this site to come back to', 
       ['response_type', 'code'],
       ['client_id', 'a-client_id.1~'],
       ['redirect_uri', 'https://www.offlane.app/desktop/x-callback'],
-      ['scope', 'users.read tweet.read users.email'],
+      ['scope', 'users.read tweet.read'],
       ['state', state],
       ['code_challenge', challenge],
       ['code_challenge_method', 'S256'],
     ],
   );
   // Spaces as %20 and the callback address as a single encoded value.
-  assert.match(address, /&scope=users\.read%20tweet\.read%20users\.email&/);
+  assert.match(address, /&scope=users\.read%20tweet\.read&/);
   assert.match(address, /&redirect_uri=https%3A%2F%2Fwww\.offlane\.app%2Fdesktop%2Fx-callback&/);
   assert.doesNotMatch(address, /[ +#]/);
 });

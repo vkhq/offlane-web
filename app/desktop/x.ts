@@ -8,8 +8,8 @@ import { messageFor, SOMETHING_WENT_WRONG } from './messages';
 /** X's own sign-in address. */
 export const X_AUTHORIZE = 'https://x.com/i/oauth2/authorize';
 
-/** What X is asked for: the person, and their email address. */
-export const X_SCOPES = 'users.read tweet.read users.email';
+/** What X is asked for: who the person is, and nothing more. Their email address is never kept, so it is not asked for. */
+export const X_SCOPES = 'users.read tweet.read';
 
 /** The name and size of X's window. */
 export const X_WINDOW = { name: 'offlane-x', features: 'popup,width=500,height=700' } as const;
