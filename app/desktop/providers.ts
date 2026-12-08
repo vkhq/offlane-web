@@ -12,7 +12,8 @@ import { xClientIdFrom } from './x';
 // and words come from, what each provider is asked for, and how the account
 // page names them. The function that hands out codes keeps the same four,
 // so a change to one list is a change to the other. It knows X's by the
-// claim `signInWith: 'x'` that the function `signInWithX` puts on its sign-in.
+// claim `signInWith: 'x'` that the function `signInWithX` puts on its sign-in,
+// and an account made with X by its id, which starts `x:`.
 
 /** The three that Firebase signs people in with, by Firebase's own ids. */
 export type FirebaseProviderId = 'google.com' | 'apple.com' | 'github.com';
@@ -105,7 +106,7 @@ function withScopes<T extends OAuthProvider | GoogleAuthProvider | GithubAuthPro
 /**
  * Reads, from a refused sign-in, the proof the provider gave that the person
  * is who they say. Null when the refusal carries none, and always for X,
- * whose accounts are never joined to another.
+ * whose sign-in Firebase never refuses: the function makes it.
  */
 export function refusedCredential(provider: SignInProvider, error: unknown): AuthCredential | null {
   try {
@@ -129,8 +130,8 @@ export function refusedCredential(provider: SignInProvider, error: unknown): Aut
  * The account page's line about how a person signs in, such as "You sign in
  * with Google and GitHub". `ids` are the account's own providers, from which
  * the three of Firebase are named; X is named only when `withX` says so (it
- * comes from the account's sign-in, not its providers). The names come in the
- * buttons' order. An id we don't know is left out, and with none that we
+ * comes from the account's sign-in or its id, never its providers). The
+ * names come in the buttons' order. An id we don't know is left out, and with none that we
  * know there is no line.
  */
 export function signInMethodsLine(ids: readonly unknown[], withX = false): string | null {
@@ -142,21 +143,37 @@ export function signInMethodsLine(ids: readonly unknown[], withX = false): strin
   return `You sign in with ${names.length === 0 ? last : `${names.join(', ')} and ${last}`}.`;
 }
 
+/** What the account page knows of an account when it must be proved. */
+export interface AccountToConfirm {
+  /** The account's own providers. */
+  readonly ids: readonly unknown[];
+  /** True when the account can be signed in to with X. */
+  readonly withX: boolean;
+  /** True for an account made with X: its id starts `x:`. */
+  readonly madeWithX: boolean;
+}
+
 /**
  * Which provider's window to open when a person must prove once more that an
- * account is theirs. An X account proves it with X and nothing else. Any
- * other takes the button they used in this tab, or else the first of the
- * three that the account has. Null when there is none to open.
+ * account is theirs: the button they used in this tab, when it is on the
+ * account; else X, for an account made with X that has none of the three of
+ * Firebase; else the first of the three that the account has. Null when
+ * there is none to open. A button that is not on the account is never used,
+ * or signing in to some other account would count as proof.
  */
 export function providerToConfirmWith(
   usedInTab: unknown,
-  ids: readonly unknown[],
-  withX = false,
+  account: AccountToConfirm,
   providers: readonly SignInProvider[] = PROVIDERS,
 ): SignInProvider | null {
-  if (withX) return providers.find((provider) => provider.id === 'x') ?? null;
+  const x = providers.find((provider) => provider.id === 'x') ?? null;
+  const xOnAccount = account.withX || account.madeWithX;
   const onAccount = providers.filter(
-    (provider) => provider.kind === 'firebase' && ids.includes(provider.id),
+    (provider) => provider.kind === 'firebase' && account.ids.includes(provider.id),
   );
-  return onAccount.find((provider) => provider.id === usedInTab) ?? onAccount[0] ?? null;
+  if (usedInTab === 'x' && xOnAccount) return x;
+  const used = onAccount.find((provider) => provider.id === usedInTab);
+  if (used !== undefined) return used;
+  if (account.madeWithX && onAccount.length === 0) return x;
+  return onAccount[0] ?? null;
 }

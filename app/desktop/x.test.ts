@@ -11,6 +11,7 @@ import {
   challengeFor,
   handleXCallback,
   makeSecrets,
+  madeWithX,
   sameAccount,
   signsInWithX,
   WRONG_X_ACCOUNT,
@@ -39,14 +40,14 @@ test('X is sent exactly seven things, encoded, with this site to come back to', 
       ['response_type', 'code'],
       ['client_id', 'a-client_id.1~'],
       ['redirect_uri', 'https://www.offlane.app/desktop/x-callback'],
-      ['scope', 'users.read tweet.read'],
+      ['scope', 'users.read tweet.read users.email'],
       ['state', state],
       ['code_challenge', challenge],
       ['code_challenge_method', 'S256'],
     ],
   );
   // Spaces as %20 and the callback address as a single encoded value.
-  assert.match(address, /&scope=users\.read%20tweet\.read&/);
+  assert.match(address, /&scope=users\.read%20tweet\.read%20users\.email&/);
   assert.match(address, /&redirect_uri=https%3A%2F%2Fwww\.offlane\.app%2Fdesktop%2Fx-callback&/);
   assert.doesNotMatch(address, /[ +#]/);
 });
@@ -235,10 +236,21 @@ test('an account is named as an X account only from its claim', () => {
   }
 });
 
+test('an account made with X is known by its id, which starts x:', () => {
+  assert.equal(madeWithX('x:1234567890'), true);
+  for (const id of ['', 'x:', 'X:123', 'x123', 'ax:123', ' x:123', 'abcDEF123', null, undefined, 42]) {
+    assert.equal(madeWithX(id), false, String(id));
+  }
+});
+
 test('the account page checks the fresh X sign-in before it deletes anything', async () => {
   const source = await readFile(new URL('account/Account.tsx', import.meta.url), 'utf8');
   // The line names X from the claim of the ID token.
   assert.match(source, /signsInWithX\(\(await getIdTokenResult\(user\)\)\.claims\)/);
+  // Or from its id, when this tab signed in to it with another button.
+  assert.match(source, /signsInWithX\(\(await getIdTokenResult\(user\)\)\.claims\) \|\| madeWithX\(user\.uid\)/);
+  // X's window is opened only when X is the button to confirm with.
+  assert.match(source, /if \(provider === null \? x : provider\.kind === 'own'\) \{\n\s*if \(!\(await confirmWithX\(/);
   const check = source.indexOf('if (sameAccount(user.uid, fresh.uid)) return true;');
   const signOut = source.indexOf('signIn.signOutOfTab(started.auth, WRONG_X_ACCOUNT)');
   const del = source.indexOf("'deleteAccount'");

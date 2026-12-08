@@ -27,7 +27,7 @@ import { nameFrom } from '../request';
 import { NotSetUp, readConfig, startServices, type Services } from '../services';
 import { useSignIn } from '../useSignIn';
 import { ErrorView, FRAMED, isFramed, LoadingView, NOT_LOADED, Shell, SignInView } from '../views';
-import { sameAccount, signsInWithX, WRONG_X_ACCOUNT } from '../x';
+import { madeWithX, sameAccount, signsInWithX, WRONG_X_ACCOUNT } from '../x';
 import { accountDatabase } from './database';
 import { AccountView, DeletedView, DeleteView } from './views';
 
@@ -45,7 +45,10 @@ interface Shown {
   readonly name: string;
   readonly email: string;
   readonly methods: string | null;
-  /** True for an account made with X, which is always one of its own. */
+  /**
+   * True when the account can be signed in to with X: its sign-in was made
+   * with X, or it was made with X and later joined by another button.
+   */
   readonly x: boolean;
   readonly nameMessage: string | null;
   readonly deleteMessage: string | null;
@@ -65,7 +68,7 @@ const providersOf = (user: User): string[] =>
   user.providerData.map((provider) => provider.providerId);
 
 async function detailsOf(user: User): Promise<Shown> {
-  const x = signsInWithX((await getIdTokenResult(user)).claims);
+  const x = signsInWithX((await getIdTokenResult(user)).claims) || madeWithX(user.uid);
   return {
     ...NOBODY,
     name: user.displayName ?? '',
@@ -195,8 +198,8 @@ export function Account() {
   };
 
   /**
-   * Signs in with X afresh, for an X account. Answers false, having said why,
-   * when it must stop. A fresh sign-in to another account deletes nothing:
+   * Signs in with X afresh, for an account that X is on. Answers false,
+   * having said why, when it must stop. A fresh sign-in to another account deletes nothing:
    * the tab is signed out of it rather than left signed in to it.
    */
   const confirmWithX = async (
@@ -237,8 +240,14 @@ export function Account() {
     // once more here, whenever they first opened the page. The window must
     // be opened before anything is awaited, while the click still counts as
     // theirs.
-    const provider = providerToConfirmWith(signIn.usedInTab(), providersOf(user), x);
-    if (x) {
+    const provider = providerToConfirmWith(signIn.usedInTab(), {
+      ids: providersOf(user),
+      withX: x,
+      madeWithX: madeWithX(user.uid),
+    });
+    // An X account with none of the three on it, on a site without X's
+    // button, is stopped there: it has no window to open.
+    if (provider === null ? x : provider.kind === 'own') {
       if (!(await confirmWithX(started, user, provider, say))) return;
     } else {
       try {

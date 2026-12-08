@@ -264,7 +264,6 @@ export function useSignIn(): SignIn {
         }
       }
       used.current = provider.id;
-      // A sign-in with X spends what was kept and adds none of it.
       const step = linkStep(kept.current, {
         kind: 'signedIn',
         provider: provider.id,

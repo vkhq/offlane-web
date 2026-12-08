@@ -8,8 +8,11 @@ import { messageFor, SOMETHING_WENT_WRONG } from './messages';
 /** X's own sign-in address. */
 export const X_AUTHORIZE = 'https://x.com/i/oauth2/authorize';
 
-/** What X is asked for: who the person is, and nothing more. Their email address is never kept, so it is not asked for. */
-export const X_SCOPES = 'users.read tweet.read';
+/**
+ * What X is asked for: who the person is, and their email address. The
+ * address is kept on the account so that Offlane can write to the person.
+ */
+export const X_SCOPES = 'users.read tweet.read users.email';
 
 /** The name and size of X's window. */
 export const X_WINDOW = { name: 'offlane-x', features: 'popup,width=500,height=700' } as const;
@@ -221,6 +224,15 @@ export function handleXCallback(window: CallbackWindow): boolean {
  */
 export function signsInWithX(claims: unknown): boolean {
   return record(claims)?.signInWith === 'x';
+}
+
+/**
+ * True for an account made with X, whose id is always `x:` and X's own id.
+ * Such an account can be signed in to with X even when this tab used another
+ * button, since Firebase joins a later sign-in with its address to it.
+ */
+export function madeWithX(accountId: unknown): boolean {
+  return typeof accountId === 'string' && accountId.startsWith('x:') && accountId.length > 2;
 }
 
 /** Whether a fresh X sign-in made while deleting may go on to delete. */
