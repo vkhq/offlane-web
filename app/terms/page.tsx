@@ -21,14 +21,14 @@ export default function Terms() {
           These terms apply when you use the Offlane app for Mac, this website,
           or an Offlane account. By using any of them you agree to these terms.
         </p>
-        <p className="text-sm text-ink-soft">Last updated: [date]</p>
+        <p className="text-sm text-ink-soft">In effect from 8 December 2026.</p>
       </header>
 
       <section className="flex flex-col gap-3 leading-7 text-ink">
         <h2 className="text-xl font-semibold">Who we are</h2>
         <p>
-          Offlane is made by [legal name], [country]. You can reach us at the
-          address at the bottom of this page.
+          Offlane is made by Vikash Gupta, based in Delhi NCR, India. You can
+          reach us at the address at the bottom of this page.
         </p>
       </section>
 
@@ -52,6 +52,10 @@ export default function Terms() {
 
       <section className="flex flex-col gap-3 leading-7 text-ink">
         <h2 className="text-xl font-semibold">Your account</h2>
+        <p>
+          To make an account you must be at least 13 years old, or at least 16
+          in the European Union.
+        </p>
         <p>
           You don&rsquo;t need an account to use Offlane. If you make one, you
           sign in with Google, Apple, GitHub or X; Offlane has no password of
@@ -79,10 +83,15 @@ export default function Terms() {
         <h2 className="text-xl font-semibold">Free and paid plans</h2>
         <p>
           Some features may have daily limits on the free plan, and a paid
-          plan may lift them. The price, what it includes, how it renews and
-          how to cancel are shown before you pay, and form part of these
-          terms. Your rights under consumer law where you live are not
-          affected.
+          plan may lift them. Payments are handled by Stripe; we never see or
+          keep your card details. The price, what it includes, how it renews
+          and how to cancel are shown before you pay, and form part of these
+          terms.
+        </p>
+        <p>
+          If you change your mind, ask for a refund within 14 days of a
+          payment and you&rsquo;ll get it back in full. Your rights under
+          consumer law where you live are not affected.
         </p>
       </section>
 
@@ -107,8 +116,8 @@ export default function Terms() {
         <p>
           As far as the law allows, we aren&rsquo;t liable for indirect or
           consequential loss, or for lost data, profits or business, and our
-          total liability to you is limited to the amount you paid us in the
-          twelve months before the claim. Nothing here limits liability that
+          total liability to you is limited to the greater of the amount you
+          paid us in the twelve months before the claim and US$50. Nothing here limits liability that
           the law doesn&rsquo;t allow to be limited.
         </p>
       </section>
@@ -126,8 +135,8 @@ export default function Terms() {
       <section className="flex flex-col gap-3 leading-7 text-ink">
         <h2 className="text-xl font-semibold">Law</h2>
         <p>
-          These terms are governed by the law of [country or state], and its
-          courts deal with disputes, without taking away any protection the
+          These terms are governed by the law of India, and the courts of Delhi
+          NCR, India deal with disputes, without taking away any protection the
           law where you live gives you.
         </p>
       </section>
