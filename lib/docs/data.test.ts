@@ -14,7 +14,8 @@ const feature = {
 
 describe('features.json', () => {
   it('reads the file as it is now', () => {
-    expect(getFeature('tool:compress-video')).toBeUndefined();
+    expect(getFeature('tool:compress-video')?.kind).toBe('tool');
+    expect(getFeature('tool:make-coffee')).toBeUndefined();
   });
 
   it('reads a full file', () => {
