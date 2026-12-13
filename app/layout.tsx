@@ -13,9 +13,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // The docs' theme switch sets the page's class and colour scheme before
+    // React starts, so the docs' pages differ from the server's copy here on
+    // purpose; React is told to expect it, on this element only.
     <html
       lang="en"
       className="h-full antialiased"
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

@@ -1,14 +1,28 @@
-/* The docs' styles: Tailwind and the site's theme, then the framework's.
-   They are imported by the docs' layout alone, so that the rest of the site
-   looks exactly as it did. */
+/* The docs' styles: Tailwind and the site's theme, then the framework's,
+   which the search dialog and the code's colours still use. They are
+   imported by the docs' layout alone, so that the rest of the site looks
+   exactly as it did. */
 @import "tailwindcss";
 @import "../theme.css";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 
-/* The framework's colours, drawn from the site's own tokens so the docs look
-   like the rest of Offlane. Each follows its token, so the dark values below
-   need only be given once. */
+/* The theme switch puts `dark` on the page; `dark:` follows it, rather than
+   the system's setting, so that the switch wins. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The docs' red, for text and buttons. The brand's own red (--color-brand)
+   is too light to read as text on the canvas, or under white text, at the
+   4.5:1 the docs keep to, so these are a step deeper in the light and a
+   step lighter in the dark; the brand's red is kept for marks that aren't
+   text, such as the bar beside the current page. */
+@theme {
+  --color-brand-strong: #c7351d;
+}
+
+/* The framework's colours, drawn from the site's own tokens so the search
+   dialog looks like the rest of the docs. Each follows its token, so the
+   dark values below need only be given once. */
 :root {
   --color-fd-background: var(--color-canvas);
   --color-fd-foreground: var(--color-ink);
@@ -23,14 +37,15 @@
   --color-fd-secondary-foreground: var(--color-ink);
   --color-fd-accent: var(--color-well);
   --color-fd-accent-foreground: var(--color-ink);
-  --color-fd-primary: var(--color-brand);
+  --color-fd-primary: var(--color-brand-strong);
   --color-fd-primary-foreground: var(--color-accent-ink);
   --color-fd-ring: var(--color-ink-faint);
 }
 
-/* The docs can be read light or dark; the toggle puts `dark` on the page.
-   These are the same dark values the sign-in pages use (desktop.css). */
-.dark {
+/* The dark values, the same as the sign-in pages' (desktop.css). They apply
+   only while a docs page is showing: the theme switch's `dark` stays on the
+   page after a move to the rest of the site, which is light only. */
+:root.dark:has([data-docs]) {
   color-scheme: dark;
   --color-canvas: #161512;
   --color-card: #22211d;
@@ -42,12 +57,350 @@
   --color-ink-soft: #b0afa7;
   --color-ink-faint: #77766f;
   --color-brand-soft: #4a211a;
+  --color-brand-strong: #f0654c;
+  --shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.4);
+  --shadow-lift: 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 10px 28px rgb(0 0 0 / 0.45);
 }
 
-/* The sidebar's own darker greys, from the framework's neutral theme, are
-   brought back to the site's. */
-.dark #nd-sidebar {
-  --color-fd-muted: var(--color-card);
-  --color-fd-secondary: var(--color-well);
-  --color-fd-muted-foreground: var(--color-ink-soft);
+/* A section reached by its address stops below the sticky header. */
+:root:has([data-docs]) {
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:has([data-docs]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Movement is kept to small fades and turns, and none at all for a reader
+   who has asked for less. */
+@media (prefers-reduced-motion: reduce) {
+  [data-docs] *,
+  [data-docs] *::before,
+  [data-docs] *::after,
+  .docs-zoom,
+  .docs-menu {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Every control shows where the keyboard is. */
+[data-docs] :focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* The page's own text: Noto Sans at a size and measure that is easy to read
+     for long, serif headings in clear steps, and quiet lists and code. */
+  .docs-prose {
+    @apply text-[1.0625rem] leading-[1.75] text-ink;
+
+    & > :where(:first-child) {
+      @apply mt-0;
+    }
+
+    & :where(p, ul, ol) {
+      @apply my-5;
+    }
+
+    & :where(h2) {
+      @apply mt-14 mb-4 font-serif text-[1.625rem] leading-tight font-semibold tracking-tight text-ink;
+    }
+
+    & :where(h3) {
+      @apply mt-10 mb-3 text-lg leading-snug font-semibold text-ink;
+    }
+
+    & :where(h4) {
+      @apply mt-8 mb-2 text-base font-semibold text-ink;
+    }
+
+    & :where(h2 + h3) {
+      @apply mt-6;
+    }
+
+    & :where(a:not([class])) {
+      @apply font-medium text-ink underline decoration-line decoration-1 underline-offset-[3px] transition-colors;
+
+      &:hover {
+        @apply text-brand-strong decoration-current;
+      }
+    }
+
+    & :where(strong) {
+      @apply font-semibold text-ink;
+    }
+
+    & :where(ul) {
+      @apply list-disc pl-6;
+    }
+
+    & :where(ol:not([class])) {
+      @apply list-decimal pl-6;
+    }
+
+    & :where(ul, ol:not([class])) > :where(li) {
+      @apply my-2 pl-1;
+
+      &::marker {
+        @apply text-ink-soft;
+      }
+
+      & > :where(p) {
+        @apply my-2;
+      }
+    }
+
+    & :where(:not(pre) > code) {
+      @apply rounded-md bg-well px-[0.35em] py-[0.1em] font-mono text-[0.875em];
+    }
+
+    & :where(hr) {
+      @apply my-12 border-hairline;
+    }
+
+    & :where(blockquote) {
+      @apply my-6 border-l-2 border-line pl-4 text-ink-soft;
+    }
+
+    & :where(img:not([class])) {
+      @apply my-6 h-auto max-w-full rounded-lg;
+    }
+  }
+
+  /* The link that lets a keyboard skip the header and the sidebar. */
+  .docs-skip {
+    @apply sr-only rounded-md bg-ink px-3 py-2 text-sm font-medium text-canvas;
+
+    &:focus {
+      @apply not-sr-only fixed top-2 left-2 z-50;
+    }
+  }
+
+  .docs-icon-button {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-ink-soft transition-colors;
+
+    &:hover {
+      @apply bg-well text-ink;
+    }
+  }
+
+  /* A page in the sidebar. The current one is in ink, on the card's grey,
+     with the brand's red as a short bar at its edge. */
+  .docs-nav-link {
+    @apply relative flex w-full items-center gap-2 rounded-md px-3 py-[0.3125rem] leading-5 text-ink-soft transition-colors;
+
+    &:hover {
+      @apply bg-well text-ink;
+    }
+
+    &[aria-current='page'] {
+      @apply bg-card font-medium text-ink;
+
+      &::before {
+        content: '';
+        @apply absolute inset-y-1.5 left-0 w-[2px] rounded-full bg-brand;
+      }
+    }
+  }
+
+  /* A section in the page's contents; the one being read is in ink, with
+     the column's line in ink beside it. */
+  .docs-toc-link {
+    @apply -ml-px block border-l border-transparent py-1 pr-2 leading-5 text-ink-soft transition-colors;
+
+    &:hover {
+      @apply text-ink;
+    }
+
+    &[aria-current] {
+      @apply border-ink font-medium text-ink;
+    }
+  }
+
+  .docs-button {
+    @apply inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-card px-4 text-[0.9375rem] font-medium text-ink no-underline transition-colors;
+
+    &:hover {
+      @apply border-ink-faint;
+    }
+  }
+
+  /* The page's one red button. */
+  .docs-button-primary {
+    @apply border-brand-strong bg-brand-strong text-white;
+
+    &:hover {
+      @apply border-brand-strong bg-brand-strong opacity-90;
+    }
+  }
+
+  :root.dark:has([data-docs]) .docs-button-primary {
+    @apply text-canvas;
+  }
+
+  /* Keys pressed together, each a small keycap. */
+  .docs-keys {
+    @apply font-sans whitespace-nowrap;
+  }
+
+  .docs-keycap {
+    @apply inline-flex h-[1.5em] min-w-[1.5em] items-center justify-center rounded-[0.3em] border border-line bg-card px-[0.35em] text-[0.8125em] leading-none font-medium text-ink shadow-[0_1px_0_0_var(--color-line)];
+  }
+
+  .docs-callout {
+    @apply my-6 rounded-r-xl border-l-2 bg-card px-5 py-4;
+  }
+
+  .docs-callout-note {
+    @apply border-line;
+  }
+
+  .docs-callout-warning {
+    @apply border-ink;
+  }
+
+  .docs-callout-label {
+    @apply mt-0 mb-1 text-sm font-semibold text-ink;
+  }
+
+  .docs-callout-body > :first-child {
+    @apply mt-0;
+  }
+
+  .docs-callout-body > :last-child {
+    @apply mb-0;
+  }
+
+  /* Numbered steps, joined by a thin line down their numbers. */
+  .docs-steps {
+    counter-reset: docs-step;
+    @apply my-8 flex list-none flex-col pl-0;
+  }
+
+  .docs-step {
+    counter-increment: docs-step;
+    @apply relative my-0 pb-6 pl-11;
+
+    &::before {
+      content: counter(docs-step);
+      @apply absolute top-0 left-0 flex size-7 items-center justify-center rounded-full border border-line bg-canvas text-sm font-medium text-ink tabular-nums;
+    }
+
+    &:not(:last-child)::after {
+      content: '';
+      @apply absolute top-8 bottom-1 left-[0.8125rem] w-px bg-hairline;
+    }
+
+    & > p {
+      @apply my-1.5;
+    }
+
+    & > :first-child {
+      @apply mt-0.5;
+    }
+
+    & > :last-child {
+      @apply mb-0;
+    }
+  }
+
+  .docs-step-title {
+    @apply font-semibold text-ink;
+  }
+
+  /* A table, scrolling inside the column when it is too wide for it. */
+  .docs-table {
+    @apply my-7 overflow-x-auto rounded-xl border border-hairline;
+
+    & table {
+      @apply w-full border-collapse text-left text-[0.875rem] leading-6;
+    }
+
+    & thead th:first-child {
+      @apply w-[28%];
+    }
+
+    & thead th {
+      @apply border-b border-hairline bg-card px-4 py-2.5 text-xs font-medium text-ink-soft;
+    }
+
+    & tbody th,
+    & td {
+      @apply border-b border-hairline px-4 py-3 align-top;
+    }
+
+    & tbody th {
+      @apply font-medium whitespace-nowrap text-ink;
+    }
+
+    & tbody tr:last-child > * {
+      @apply border-b-0;
+    }
+  }
+
+  .docs-option-note {
+    @apply mt-1 text-ink-soft;
+
+    & > p {
+      @apply my-0;
+    }
+  }
+
+  /* A block of code, and the button that copies it. */
+  .docs-code {
+    @apply relative my-6;
+  }
+
+  .docs-code-pre {
+    @apply overflow-x-auto rounded-xl border border-hairline bg-card! py-3.5 pr-20 text-[0.8125rem] leading-6;
+
+    & code {
+      @apply bg-transparent p-0 text-[1em];
+    }
+  }
+
+  .docs-copy {
+    @apply absolute top-2 right-2 inline-flex h-7 items-center gap-1.5 rounded-md border border-hairline bg-canvas px-2 text-xs text-ink-soft transition-colors;
+
+    &:hover {
+      @apply border-line text-ink;
+    }
+  }
+
+  /* The link beside a section's heading. */
+  .docs-anchor {
+    @apply ml-2 font-sans font-normal text-ink-soft no-underline opacity-0 transition-opacity;
+
+    .group\/heading:hover &,
+    &:focus-visible {
+      @apply opacity-100;
+    }
+  }
+
+  /* The menu on a narrow screen: a panel down the left, over the page. */
+  .docs-menu {
+    @apply fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-[min(20rem,calc(100vw-3rem))] border-r border-hairline bg-canvas p-0 text-ink;
+
+    &::backdrop {
+      @apply bg-black/40;
+    }
+  }
+
+  /* A screenshot opened larger, in the middle of the window. */
+  .docs-zoom {
+    @apply m-auto max-h-none max-w-none overflow-visible bg-transparent p-0;
+
+    &::backdrop {
+      @apply bg-black/70;
+    }
+  }
+
+  .docs-zoom[open],
+  .docs-menu[open] {
+    @apply animate-fade-in;
+  }
 }

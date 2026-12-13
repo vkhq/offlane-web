@@ -1,13 +1,23 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { findNeighbour } from 'fumadocs-core/page-tree';
+import { CopyPageSlot } from '@/components/docs/CopyPageSlot';
+import { PageFoot } from '@/components/docs/PageFoot';
+import { Toc, TocFolded, type TocEntry } from '@/components/docs/Toc';
 import { appVersion } from '@/lib/docs/features';
 import { getMDXComponents } from '@/lib/docs/mdx';
 import { isNew } from '@/lib/docs/labels';
 import { source } from '@/lib/docs/source';
 import { Label } from '@/lib/docs/label';
 
-// One page of the manual, from its file in content/docs.
+// One page of the manual, from its file in content/docs: its title and
+// description, the page itself, and its foot, with its sections listed in
+// a column on the right where there is room.
+
+// Every page is built ahead of time, whole, so a move to another page waits
+// for that page and shows it at once, rather than showing an empty frame of
+// it first. See the Next.js guide to instant navigation.
+export const instant = false;
 
 export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
   const { slug } = await params;
@@ -18,22 +28,39 @@ export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
 
   const { body: Body, toc } = await page.data.load();
   const { title, description, draft, since, checked } = page.data;
+  const sections: TocEntry[] = toc.filter(({ depth }) => depth <= 3);
+  const { previous, next } = findNeighbour(source.getPageTree(), page.url);
 
   return (
-    <DocsPage toc={toc}>
-      <DocsTitle className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        {title}
-        {draft && <Label>Draft</Label>}
-        {isNew(since, appVersion()) && <Label>New</Label>}
-      </DocsTitle>
-      <DocsDescription>{description}</DocsDescription>
-      <DocsBody>
-        <Body components={getMDXComponents()} />
-      </DocsBody>
-      {checked && (
-        <p className="text-sm text-fd-muted-foreground">Last checked with Offlane {checked}.</p>
+    <div className="flex justify-center gap-12 px-5 sm:px-8 lg:px-12 xl:justify-start">
+      <article id="content" tabIndex={-1} className="w-full max-w-[36rem] min-w-0 pt-10 pb-8 outline-none sm:pt-14">
+        <header className="mb-10">
+          <div className="flex items-start justify-between gap-4">
+            <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-[2rem] leading-tight font-semibold tracking-tight text-ink sm:text-[2.375rem]">
+              {title}
+              {draft && <Label>Draft</Label>}
+              {isNew(since, appVersion()) && <Label>New</Label>}
+            </h1>
+            <CopyPageSlot title={title} markdownUrl={`${page.url}.md`} />
+          </div>
+          <p className="mt-3 text-lg leading-7 text-ink-soft">{description}</p>
+        </header>
+
+        {sections.length > 1 && <TocFolded entries={sections} />}
+
+        <div className="docs-prose">
+          <Body components={getMDXComponents()} />
+        </div>
+
+        <PageFoot title={title} url={page.url} checked={checked} previous={previous} next={next} />
+      </article>
+
+      {sections.length > 0 && (
+        <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-52 shrink-0 overflow-y-auto pt-14 pb-10 xl:block">
+          <Toc entries={sections} />
+        </aside>
       )}
-    </DocsPage>
+    </div>
   );
 }
 
