@@ -4,6 +4,7 @@ import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
 import { describe, expect, it } from 'vitest';
 import { frontmatterSchema } from './frontmatter';
 import { GROUPS, TOOL_KINDS } from './groups';
+import { TAKEN_NAMES } from './known';
 import { checkLinks, readDocFile, urlOf } from './links';
 
 // The checks on the pages themselves, in content/docs. `npm run docs:check`
@@ -47,7 +48,7 @@ describe('the pages in content/docs', () => {
   });
 
   it('take no address that something else under /docs answers', () => {
-    const taken = ['/docs/search', '/docs/go', '/docs/not-found'];
+    const taken = TAKEN_NAMES.map((name) => `/docs/${name}`);
     expect(paths.map(urlOf).filter((url) => taken.includes(url))).toEqual([]);
   });
 

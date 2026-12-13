@@ -352,11 +352,11 @@
 
   /* A block of code, and the button that copies it. */
   .docs-code {
-    @apply relative my-6;
+    @apply relative my-6 flex items-start rounded-xl border border-hairline bg-card;
   }
 
   .docs-code-pre {
-    @apply overflow-x-auto rounded-xl border border-hairline bg-card! py-3.5 pr-20 text-[0.8125rem] leading-6;
+    @apply min-w-0 flex-1 overflow-x-auto bg-transparent! py-3.5 text-[0.8125rem] leading-6;
 
     & code {
       @apply bg-transparent p-0 text-[1em];
@@ -364,7 +364,7 @@
   }
 
   .docs-copy {
-    @apply absolute top-2 right-2 inline-flex h-7 items-center gap-1.5 rounded-md border border-hairline bg-canvas px-2 text-xs text-ink-soft transition-colors;
+    @apply m-2 inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-hairline bg-canvas px-2 text-xs text-ink-soft transition-colors;
 
     &:hover {
       @apply border-line text-ink;

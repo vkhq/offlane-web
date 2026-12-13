@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
   headers: async () => DESKTOP_HEADERS,
   // The pages' old addresses under /desktop, sent on to their new ones.
   redirects: async () => DESKTOP_REDIRECTS,
+  // The docs' Markdown, search, share pictures and feature links are made
+  // from these files as the site is built; should the host ever make one
+  // again, the files must be beside it.
+  outputFileTracingIncludes: {
+    "/docs/**": ["./content/docs/**/*", "./lib/docs/fonts/*", "./app/theme.css"],
+  },
   turbopack: {
     rules: {
       "*.css": {

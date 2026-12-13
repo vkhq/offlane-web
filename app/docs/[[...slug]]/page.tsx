@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { findNeighbour } from 'fumadocs-core/page-tree';
-import { CopyPageSlot } from '@/components/docs/CopyPageSlot';
+import { CopyPage } from '@/components/docs/CopyPage';
 import { PageFoot } from '@/components/docs/PageFoot';
 import { Toc, TocFolded, type TocEntry } from '@/components/docs/Toc';
 import { appVersion } from '@/lib/docs/features';
+import { markdownPath } from '@/lib/docs/known';
 import { getMDXComponents } from '@/lib/docs/mdx';
 import { isNew } from '@/lib/docs/labels';
 import { source } from '@/lib/docs/source';
 import { Label } from '@/lib/docs/label';
+import { shareMetadata } from '@/lib/docs/share';
 
 // One page of the manual, from its file in content/docs: its title and
 // description, the page itself, and its foot, with its sections listed in
@@ -41,7 +43,7 @@ export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
               {draft && <Label>Draft</Label>}
               {isNew(since, appVersion()) && <Label>New</Label>}
             </h1>
-            <CopyPageSlot title={title} markdownUrl={`${page.url}.md`} />
+            <CopyPage markdown={markdownPath(page.url)} />
           </div>
           <p className="mt-3 text-lg leading-7 text-ink-soft">{description}</p>
         </header>
@@ -79,5 +81,6 @@ export async function generateMetadata({
     description: page.data.description,
     // A draft can be read on staging, but is never to be listed.
     robots: page.data.draft ? { index: false } : undefined,
+    ...shareMetadata(page),
   };
 }
