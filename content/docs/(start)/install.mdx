@@ -1,0 +1,52 @@
+---
+title: Install
+description: Install Offlane with Homebrew, a script or the disk image, and remove it again.
+covers: []
+checked: 1.9.0
+---
+
+Offlane needs a Mac with Apple silicon and macOS 13 or later. Choose one of three ways to install it.
+
+## Homebrew
+
+```sh
+brew tap vkhq/tap
+brew trust --cask vkhq/tap/offlane
+brew install --cask offlane
+```
+
+Homebrew asks you to trust a cask that comes from a tap other than its own, which is what `brew trust` does.
+
+## Script
+
+```sh
+curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh
+```
+
+Before it installs anything, the script checks the download's SHA-256 checksum, its signature and Apple's notarization. Options go after `sh -s --`; for example, to install a given version:
+
+```sh
+curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh -s -- --version 1.0.1
+```
+
+## Disk image
+
+[Download the disk image](https://github.com/vkhq/offlane-app/releases/latest/download/Offlane-mac-arm64.dmg), open it and drag Offlane onto Applications. The disk image is signed and notarized, as the app inside it is. Each release on the [Releases page](https://github.com/vkhq/offlane-app/releases) also has a zip, and a `.sha256` file beside each download to check it with.
+
+## Uninstall
+
+If you installed with Homebrew:
+
+```sh
+brew uninstall --cask offlane
+```
+
+Add `--zap` to delete Offlane's data and settings too.
+
+Otherwise, use the script:
+
+```sh
+curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh -s -- --uninstall
+```
+
+Add `--zap --yes` to delete Offlane's data and settings too.

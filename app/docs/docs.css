@@ -1,0 +1,53 @@
+/* The docs' styles: Tailwind and the site's theme, then the framework's.
+   They are imported by the docs' layout alone, so that the rest of the site
+   looks exactly as it did. */
+@import "tailwindcss";
+@import "../theme.css";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+/* The framework's colours, drawn from the site's own tokens so the docs look
+   like the rest of Offlane. Each follows its token, so the dark values below
+   need only be given once. */
+:root {
+  --color-fd-background: var(--color-canvas);
+  --color-fd-foreground: var(--color-ink);
+  --color-fd-muted: var(--color-card);
+  --color-fd-muted-foreground: var(--color-ink-soft);
+  --color-fd-popover: var(--color-card);
+  --color-fd-popover-foreground: var(--color-ink);
+  --color-fd-card: var(--color-card);
+  --color-fd-card-foreground: var(--color-ink);
+  --color-fd-border: var(--color-line);
+  --color-fd-secondary: var(--color-well);
+  --color-fd-secondary-foreground: var(--color-ink);
+  --color-fd-accent: var(--color-well);
+  --color-fd-accent-foreground: var(--color-ink);
+  --color-fd-primary: var(--color-brand);
+  --color-fd-primary-foreground: var(--color-accent-ink);
+  --color-fd-ring: var(--color-ink-faint);
+}
+
+/* The docs can be read light or dark; the toggle puts `dark` on the page.
+   These are the same dark values the sign-in pages use (desktop.css). */
+.dark {
+  color-scheme: dark;
+  --color-canvas: #161512;
+  --color-card: #22211d;
+  --color-well: #2c2b26;
+  --color-field: #2c2b26;
+  --color-line: #4a4943;
+  --color-hairline: #34332e;
+  --color-ink: #f2f1ed;
+  --color-ink-soft: #b0afa7;
+  --color-ink-faint: #77766f;
+  --color-brand-soft: #4a211a;
+}
+
+/* The sidebar's own darker greys, from the framework's neutral theme, are
+   brought back to the site's. */
+.dark #nd-sidebar {
+  --color-fd-muted: var(--color-card);
+  --color-fd-secondary: var(--color-well);
+  --color-fd-muted-foreground: var(--color-ink-soft);
+}

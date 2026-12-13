@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { createMDX } from "fumadocs-mdx/next";
 import { DESKTOP_HEADERS, DESKTOP_REDIRECTS, desktopRewrites } from "./app/(desktop)/routing";
 
 const nextConfig: NextConfig = {
@@ -24,4 +25,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// The docs' pages are compiled from content/docs by the collection that
+// lib/docs/source.ts defines. The plugin compiles only the modules that
+// import its macro, so it needs no list of them.
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);
