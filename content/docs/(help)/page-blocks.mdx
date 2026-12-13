@@ -1,0 +1,108 @@
+---
+title: Page Blocks
+description: Every block a page of this manual can use, as a reader sees it.
+covers: []
+draft: true
+---
+
+This page is for the people writing the manual. It uses each block once or more, so that their look can be checked in one place, light and dark, on a wide screen and a phone. It is a draft, so it is never part of the published manual.
+
+## Text
+
+A paragraph of the manual reads at about sixty-eight characters a line, which is comfortable for long reading on a wide screen and wraps sensibly on a narrow one. A [link to the install page](/docs/install) is in ink and underlined, and turns red under the pointer. **Bold** marks the name of a button or a setting, such as **Keep Clipboard History**, and `code` marks something to type, such as `brew install --cask offlane`.
+
+- A list of a few things, each short.
+- Another, with a second line that runs on long enough to wrap onto the next line on most screens, to show how it lines up.
+- A third.
+
+1. A numbered list, for things in order that need no more than a line each.
+2. The second of them.
+
+### A smaller heading
+
+A part of a section has a smaller heading, in the text’s own typeface, so the steps between headings are clear.
+
+> A quotation, such as a message the app shows, set apart from the text.
+
+## Keys
+
+Press <Keys>⌥Space</Keys> to open the launcher, <Keys>⌘K</Keys> to list more actions, <Keys>⌘⇧P</Keys> to pin a copy, and <Keys>⌃X</Keys> to delete one. A screen reader says each as words, such as “Command Shift P”. Keys can also be written apart, as in <Keys>⌘ ↵</Keys>, or alone, as in <Keys>Esc</Keys>.
+
+## What a feature needs
+
+<Needs macos="15" toolkit="media" permission="accessibility, input-monitoring" />
+
+<Needs toolkit="media" />
+
+## Open in Offlane
+
+Shown on a Mac only, and nowhere else; the page doesn’t move when it appears.
+
+<OpenInOffline id="tool:compress-video" />
+
+<OpenInOffline id="command:clipboard-history" />
+
+## Steps
+
+<Steps>
+  <Step title="Choose the files">
+    Drag one or more videos onto Compress Video.
+  </Step>
+  <Step title="Pick a size">
+    Choose a size in **Fit Under**, such as 25 MB, to keep each file under it.
+  </Step>
+  <Step>
+    Run the tool. A step needs no title of its own when it is short.
+  </Step>
+</Steps>
+
+## Notes and warnings
+
+<Note>
+  A note is something worth knowing, but not needed to go on.
+</Note>
+
+<Warning>
+  A warning is something to know before going on, such as an action that can’t be undone.
+</Warning>
+
+## Screenshots
+
+A screenshot that hasn’t been taken yet shows as a placeholder here, and as nothing in the published manual.
+
+<Shot id="tool:compress-video" alt="Compress Video with three videos chosen, and Fit Under set to 25 MB." caption="Compress Video, ready to run." />
+
+## Options
+
+The table is made from the app’s own list of the tool’s options, so it always agrees with the app. A sentence can be added to any option.
+
+<Options tool="compress-video">
+  <Option name="quality">Lower is smaller, and softer.</Option>
+</Options>
+
+<Options tool="add-backdrop" />
+
+<Options tool="merge-videos" />
+
+## A table
+
+| Shortcut | What it does |
+| --- | --- |
+| <Keys>↵</Keys> | Pastes the copy into the app you are in. |
+| <Keys>⌘↵</Keys> | Copies it again instead. |
+| <Keys>⌘P</Keys> | Shows one kind of copy only. |
+
+## Code
+
+```sh
+brew tap vkhq/tap
+brew install --cask offlane
+```
+
+<Feature id="tool:trim-video">
+
+## A feature’s section
+
+This section is wrapped in a Feature block, which gives it an id that an address can lead to, and draws nothing of its own.
+
+</Feature>
