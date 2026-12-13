@@ -1,5 +1,6 @@
 # The checks every push must pass, on any branch: lint, types, tests, the
-# docs' links, a production build, and no secret anywhere in the history.
+# docs against the features they describe, a production build, and no secret
+# anywhere in the history.
 # Actions from other repositories are pinned to a commit, since a tag can be
 # moved to point at other code; the tag is in the comment beside each.
 name: Checks
@@ -48,7 +49,7 @@ jobs:
       - name: Tests
         run: npm test
 
-      - name: Docs links
+      - name: Docs
         run: npm run docs:check
 
       - name: Build

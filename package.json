@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "docs:check": "vitest run lib/docs/content.test.ts",
+    "docs:check": "node scripts/docs/check.mjs",
+    "docs:sync": "node scripts/docs/sync.mjs",
+    "docs:reviewed": "node scripts/docs/reviewed.mjs",
     "secrets": "gitleaks dir . --redact --no-banner --verbose",
     "secrets:history": "gitleaks git . --redact --no-banner --verbose",
     "prepare": "git config core.hooksPath .githooks || exit 0"
@@ -23,6 +25,8 @@
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "remark": "15.0.1",
+    "remark-mdx": "3.1.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
