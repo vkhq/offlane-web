@@ -11,7 +11,7 @@ export default {
   async steps({ page, openHome, press, waitFor, pause }) {
     await openHome();
     await press('Recipes', { exact: true });
-    await waitFor('Start From');
+    await waitFor('New Recipe');
     await press('Pictures for the Web');
     await press('Save Recipe');
     await waitFor('Done');

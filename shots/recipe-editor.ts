@@ -9,7 +9,7 @@ export default {
   async steps({ openHome, press, waitFor, pause }) {
     await openHome();
     await press('Recipes', { exact: true });
-    await waitFor('Start From');
+    await waitFor('New Recipe');
     await press('Pictures for the Web');
     await waitFor('Save Recipe');
     await pause(1500);
