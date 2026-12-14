@@ -59,6 +59,12 @@
     "height": 475,
     "app": "1.11.0"
   },
+  "folder-rules": {
+    "file": "folder-rules.8f8ce167d4.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
   "history": {
     "file": "history.fde52da827.webp",
     "width": 1024,
@@ -105,6 +111,12 @@
     "file": "quicklinks.1374d20a7d.webp",
     "width": 750,
     "height": 475,
+    "app": "1.11.0"
+  },
+  "recipe-editor": {
+    "file": "recipe-editor.bf93b61006.webp",
+    "width": 1024,
+    "height": 680,
     "app": "1.11.0"
   },
   "recipes": {
