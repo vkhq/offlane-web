@@ -6,7 +6,7 @@
     "app": "1.11.0"
   },
   "characters": {
-    "file": "characters.43aa316c0e.webp",
+    "file": "characters.fc6244c0f8.webp",
     "width": 750,
     "height": 475,
     "app": "1.11.0"
@@ -30,9 +30,9 @@
     "app": "1.11.0"
   },
   "history": {
-    "file": "history.626f4f89ae.webp",
+    "file": "history.4c64ac3382.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "launcher": {
@@ -54,9 +54,9 @@
     "app": "1.11.0"
   },
   "main-window": {
-    "file": "main-window.febb977cc9.webp",
+    "file": "main-window.cc26abd1a5.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "quicklinks": {
@@ -66,27 +66,39 @@
     "app": "1.11.0"
   },
   "settings": {
-    "file": "settings.7cccaeee0f.webp",
+    "file": "settings.b8443d64c8.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "settings-keys-and-names": {
-    "file": "settings-keys-and-names.9ce1c32e18.webp",
+    "file": "settings-keys-and-names.348932dc08.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
+    "app": "1.11.0"
+  },
+  "settings-storage": {
+    "file": "settings-storage.b027ca05a4.webp",
+    "width": 1024,
+    "height": 674,
     "app": "1.11.0"
   },
   "settings-support": {
-    "file": "settings-support.5d0ee6d426.webp",
+    "file": "settings-support.0413af2373.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "settings-toolkits": {
-    "file": "settings-toolkits.3fa5059bf2.webp",
+    "file": "settings-toolkits.ab591c6a53.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
+    "app": "1.11.0"
+  },
+  "snippets": {
+    "file": "snippets.4e23f92942.webp",
+    "width": 750,
+    "height": 475,
     "app": "1.11.0"
   },
   "timers": {
@@ -96,105 +108,105 @@
     "app": "1.11.0"
   },
   "tool:add-backdrop": {
-    "file": "tool-add-backdrop.0892c453f1.webp",
+    "file": "tool-add-backdrop.467db68d97.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:add-page-numbers": {
-    "file": "tool-add-page-numbers.2ea32f7c1f.webp",
+    "file": "tool-add-page-numbers.20018ce223.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:add-password": {
-    "file": "tool-add-password.04c61d4a4d.webp",
+    "file": "tool-add-password.eb0dfe4215.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:add-watermark": {
-    "file": "tool-add-watermark.073118c9c7.webp",
+    "file": "tool-add-watermark.71d14d1727.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:batch-rename": {
-    "file": "tool-batch-rename.ed2a36d5dd.webp",
+    "file": "tool-batch-rename.1f69e3abe8.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:compress-images": {
-    "file": "tool-compress-images.9ebbabe8f0.webp",
+    "file": "tool-compress-images.b78a57d29a.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:compress-images-result": {
-    "file": "tool-compress-images-result.f6954c8fb2.webp",
+    "file": "tool-compress-images-result.db99edb86b.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:compress-pdf": {
-    "file": "tool-compress-pdf.56c6172c72.webp",
+    "file": "tool-compress-pdf.1b4b4526bc.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:convert-images": {
-    "file": "tool-convert-images.c616344e71.webp",
+    "file": "tool-convert-images.da58e4da3d.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:crop-pdf": {
-    "file": "tool-crop-pdf.0ebd0ba4ac.webp",
+    "file": "tool-crop-pdf.ac2a0cea17.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:delete-pages": {
-    "file": "tool-delete-pages.d3760ad23a.webp",
+    "file": "tool-delete-pages.a273741f7e.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:extract-pages": {
-    "file": "tool-extract-pages.85a11f337c.webp",
+    "file": "tool-extract-pages.efaf1c6586.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:extract-text": {
-    "file": "tool-extract-text.d4d0a6734b.webp",
+    "file": "tool-extract-text.0dd929845b.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:mark-up-image": {
-    "file": "tool-mark-up-image.d459758b8d.webp",
+    "file": "tool-mark-up-image.f81460310a.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:merge-pdfs": {
-    "file": "tool-merge-pdfs.80f30fb53c.webp",
+    "file": "tool-merge-pdfs.9241eedda3.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:organize-pdf": {
-    "file": "tool-organize-pdf.0cfd140c49.webp",
+    "file": "tool-organize-pdf.0d14e7c0b2.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:pdf-to-images": {
-    "file": "tool-pdf-to-images.eb6922b5ea.webp",
+    "file": "tool-pdf-to-images.02bdf56ea5.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:record-audio": {
@@ -204,57 +216,57 @@
     "app": "1.11.0"
   },
   "tool:redact-pdf": {
-    "file": "tool-redact-pdf.a889d34746.webp",
+    "file": "tool-redact-pdf.33864b1f45.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:remove-background": {
-    "file": "tool-remove-background.c8e08548f8.webp",
+    "file": "tool-remove-background.08afc803a3.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:remove-metadata": {
-    "file": "tool-remove-metadata.89d3c14db4.webp",
+    "file": "tool-remove-metadata.30eefca268.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:remove-password": {
-    "file": "tool-remove-password.dbdd9142ff.webp",
+    "file": "tool-remove-password.5e77da3e33.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:remove-pdf-metadata": {
-    "file": "tool-remove-pdf-metadata.7ff2f2f1b8.webp",
+    "file": "tool-remove-pdf-metadata.6134d431f6.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:resize-images": {
-    "file": "tool-resize-images.7ea1110265.webp",
+    "file": "tool-resize-images.174510e0ab.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:rotate-images": {
-    "file": "tool-rotate-images.242c6a5b4d.webp",
+    "file": "tool-rotate-images.a7526c1dde.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:sign-pdf": {
-    "file": "tool-sign-pdf.1131605a7b.webp",
+    "file": "tool-sign-pdf.7a50608f04.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   },
   "tool:split-pdf": {
-    "file": "tool-split-pdf.06f306d491.webp",
+    "file": "tool-split-pdf.f928a1c76a.webp",
     "width": 1024,
-    "height": 679,
+    "height": 674,
     "app": "1.11.0"
   }
 }
