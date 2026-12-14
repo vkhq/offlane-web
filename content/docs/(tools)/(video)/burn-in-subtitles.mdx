@@ -1,16 +1,16 @@
 ---
 title: Burn In Subtitles
-description: Put subtitles onto a video's picture for good, from a subtitle file or from what is said in it.
+description: Put subtitles onto a video’s picture for good, from a subtitle file or from what is said in it.
 covers: [tool:burn-in-subtitles]
 ---
 
-Burn In Subtitles draws subtitles onto the picture of a video, so they show in every player and can't be turned off. The words come from a subtitle file you have, or Offlane can hear them from the video's own speech.
+Burn In Subtitles draws subtitles onto the picture of a video, so they show in every player and can’t be turned off. The words come from a subtitle file you have, or Offlane can hear them from the video’s own speech.
 
 <OpenInOffline id="tool:burn-in-subtitles" />
 
 <Shot id="tool:burn-in-subtitles" alt="Burn In Subtitles with a video added, the options bar showing Engine, Subtitles From File, Subtitle File talk.srt, Text Size Medium and Style Outline, and the Subtitles Preview showing a frame with a white subtitle near the foot." />
 
-Open it and add your videos as with any tool{/* link: /docs/using-a-tool */}. You can add several: each gets the same subtitles.
+Open it and add your videos as with [any tool](/docs/using-a-tool). You can add several: each gets the same subtitles.
 
 ## Burn in a subtitle file
 
@@ -29,29 +29,29 @@ Open it and add your videos as with any tool{/* link: /docs/using-a-tool */}. Yo
   </Step>
 </Steps>
 
-If you made the subtitle file with Transcribe{/* link: /docs/transcribe */} or Translate{/* link: /docs/translate */}, choose **Burn In Subtitles** under **What’s next?** on its result. The tool opens with that file chosen, and with its video where Offlane knows it.
+If you made the subtitle file with [Transcribe](/docs/transcribe) or [Translate](/docs/translate), choose **Burn In Subtitles** under **What’s next?** on its result. The tool opens with that file chosen, and with its video where Offlane knows it.
 
-## Make subtitles from the video's speech
+## Make subtitles from the video’s speech
 
 Choose **Transcribe** in **Subtitles**, then the language spoken in **Language**. When you click **Burn In**, Offlane first listens to the video and writes subtitles of what is said, then draws them on. The preview shows a sample line until then, to check the size and style.
 
-The speech is heard on your Mac, as Transcribe{/* link: /docs/transcribe */} hears it. If your Mac can't transcribe, or needs the language first, the page says so in place of the button.
+The speech is heard on your Mac, as [Transcribe](/docs/transcribe) hears it. If your Mac can’t transcribe, or needs the language first, the page says so in place of the button.
 
 ## Options
 
 <Options tool="burn-in-subtitles" />
 
-**Engine** is what draws the subtitles. **macOS** is built into your Mac and needs nothing downloaded, but it reads only MP4, MOV and M4V videos and SRT and VTT subtitle files, and draws the letters with a dark edge only. **FFmpeg** reads nearly any video, takes ASS files too, and needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}. Until you choose one, Offlane uses **macOS** where it can read your files, and **FFmpeg** where it can't.
+**Engine** is what draws the subtitles. **macOS** is built into your Mac and needs nothing downloaded, but it reads only MP4, MOV and M4V videos and SRT and VTT subtitle files, and draws the letters with a dark edge only. **FFmpeg** reads nearly any video, takes ASS files too, and needs [the Media toolkit](/docs/toolkits): the programs Offlane uses for video and audio, downloaded once for every tool that uses them. Until you choose one, Offlane uses **macOS** where it can read your files, and **FFmpeg** where it can’t.
 
 **Text Size** and **Style** are for SRT and VTT files. **Outline** draws white letters with a dark edge; **Box** draws them on a dark box, and needs **FFmpeg**. An ASS file keeps its own look.
 
 ## Good to know
 
-- Your original video is never changed. The new video has the original's name with `-subtitled` on the end, such as `talk-subtitled.mp4`, and goes in your save folder. See Results{/* link: /docs/results */}.
+- Your original video is never changed. The new video has the original’s name with `-subtitled` on the end, such as `talk-subtitled.mp4`, and goes in your save folder. See [Results](/docs/results).
 - The new file is always an MP4, with the video and its first sound track.
-- Burnt-in subtitles are part of the picture: they can't be turned off, edited or translated afterwards. Keep your subtitle file.
+- Burnt-in subtitles are part of the picture: they can’t be turned off, edited or translated afterwards. Keep your subtitle file.
 - A subtitle file can be up to 5 MB.
-- Up to 8 hours of a video's speech can be transcribed at a time.
+- Up to 8 hours of a video’s speech can be transcribed at a time.
 
 ## If something goes wrong
 
@@ -65,7 +65,7 @@ Every subtitle in the file comes after the video has finished, so none would sho
 
 ### No speech was heard in this video. Choose a subtitle file under Subtitles instead.
 
-Offlane didn't hear anyone speaking. Check the **Language**, or use a subtitle file.
+Offlane didn’t hear anyone speaking. Check the **Language**, or use a subtitle file.
 
 ### This video has no sound to transcribe. Choose a subtitle file under Subtitles instead.
 
@@ -73,14 +73,14 @@ There is no sound to hear words from. Use a subtitle file.
 
 ### macOS can’t read ASS: use FFmpeg.
 
-The **macOS** engine can't draw an ASS file. Choose **FFmpeg** under **Engine**.
+The **macOS** engine can’t draw an ASS file. Choose **FFmpeg** under **Engine**.
 
 ### This video is in HEVC (H.265), which Offlane can’t convert yet.
 
-**FFmpeg** can't make a new picture from a video stored this way, so nothing is made.
+**FFmpeg** can’t make a new picture from a video stored this way, so nothing is made.
 
 ## See also
 
-- Transcribe{/* link: /docs/transcribe */}
+- [Transcribe](/docs/transcribe)
 - [Replace Audio](/docs/replace-audio)
-- Using a Tool{/* link: /docs/using-a-tool */}
+- [Using a Tool](/docs/using-a-tool)

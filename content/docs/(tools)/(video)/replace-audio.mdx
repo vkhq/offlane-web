@@ -1,6 +1,6 @@
 ---
 title: Replace Audio
-description: Put music or another sound file in place of a video's own sound, or under it.
+description: Put music or another sound file in place of a video’s own sound, or under it.
 covers: [tool:replace-audio]
 ---
 
@@ -10,7 +10,7 @@ Replace Audio takes the sound out of a video and puts the sound of an audio file
 
 <Shot id="tool:replace-audio" alt="Replace Audio with a video added, the options bar showing Engine macOS, Audio music.m4a, Loop to Fill off, Volume Same and Keep Original Sound off, and the Lengths line Video 3:05 · Audio 2:10 · silence for the last 0:55 above the Replace Audio button." />
 
-Open it and add your videos as with any tool{/* link: /docs/using-a-tool */}. You can add several: each gets the same new sound.
+Open it and add your videos as with [any tool](/docs/using-a-tool). You can add several: each gets the same new sound.
 
 ## Put new sound on a video
 
@@ -31,24 +31,24 @@ Open it and add your videos as with any tool{/* link: /docs/using-a-tool */}. Yo
 
 The new video always lasts as long as the original. Audio that is longer is cut off where the video ends. Audio that is shorter is followed by silence, or, with **Loop to Fill** on, starts again from the beginning until the video ends.
 
-## Keep the video's own sound too
+## Keep the video’s own sound too
 
-Turn on **Keep Original Sound** to put the new audio under the video's own sound rather than in place of it, such as music under someone speaking. The video's sound stays as it was, and the new audio plays more quietly beneath it.
+Turn on **Keep Original Sound** to put the new audio under the video’s own sound rather than in place of it, such as music under someone speaking. The video’s sound stays as it was, and the new audio plays more quietly beneath it.
 
 ## Options
 
 <Options tool="replace-audio" />
 
-**Engine** is what makes the new video. **macOS** is built into your Mac and needs nothing downloaded, but it reads only MP4, MOV and M4V videos, and M4A, MP3, WAV, AIFF, AAC, CAF and FLAC sound files. **FFmpeg** reads nearly any video or sound file, and needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}. Until you choose one, Offlane uses **macOS** where it can read your files, and **FFmpeg** where it can't.
+**Engine** is what makes the new video. **macOS** is built into your Mac and needs nothing downloaded, but it reads only MP4, MOV and M4V videos, and M4A, MP3, WAV, AIFF, AAC, CAF and FLAC sound files. **FFmpeg** reads nearly any video or sound file, and needs [the Media toolkit](/docs/toolkits): the programs Offlane uses for video and audio, downloaded once for every tool that uses them. Until you choose one, Offlane uses **macOS** where it can read your files, and **FFmpeg** where it can’t.
 
 **Volume** makes the new audio **Louder** or **Quieter** than it is. **Louder** can only be used with **FFmpeg**.
 
 ## Good to know
 
-- Your original video and sound file are never changed. The new video has the original's name with `-new-audio` on the end, such as `holiday-new-audio.mov`, and goes in your save folder. See Results{/* link: /docs/results */}.
+- Your original video and sound file are never changed. The new video has the original’s name with `-new-audio` on the end, such as `holiday-new-audio.mov`, and goes in your save folder. See [Results](/docs/results).
 - MP4, MOV and M4V videos stay the same kind of file. Any other video is saved as an MP4, and its card says so, such as **Saved as MP4 (the video was MKV).**
-- The new video has one sound track: the new sound, or both mixed together with **Keep Original Sound**. Subtitles aren't kept.
-- The launcher opens this tool for a video, so that you can choose the audio{/* link: /docs/tools-from-the-launcher */}.
+- The new video has one sound track: the new sound, or both mixed together with **Keep Original Sound**. Subtitles aren’t kept.
+- The launcher opens this tool for a video, so that you can [choose the audio](/docs/tools-from-the-launcher).
 
 ## If something goes wrong
 
@@ -66,7 +66,7 @@ The file you chose holds no sound that Offlane can read. Choose another sound fi
 
 ### macOS can’t read MKV: use FFmpeg.
 
-The **macOS** engine can't open this kind of file. Choose **FFmpeg** under **Engine**.
+The **macOS** engine can’t open this kind of file. Choose **FFmpeg** under **Engine**.
 
 ### This video had no sound of its own to keep.
 
@@ -76,4 +76,4 @@ The **macOS** engine can't open this kind of file. Choose **FFmpeg** under **Eng
 
 - [Mute Video](/docs/mute-video), to take the sound out and put nothing in.
 - [Burn In Subtitles](/docs/burn-in-subtitles)
-- Using a Tool{/* link: /docs/using-a-tool */}
+- [Using a Tool](/docs/using-a-tool)

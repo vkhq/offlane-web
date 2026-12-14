@@ -4,16 +4,16 @@ description: Save text you type often, with blanks that fill themselves in, and 
 covers: [command:create-snippet, command:search-snippets, command:import-snippets, command:export-snippets]
 ---
 
-A snippet is a piece of text you save once and paste whenever you need it: a signature, an address, a reply you send often. It can have placeholders, blanks that are filled in as it is pasted, such as today's date or the text you copied. Snippets live in the [launcher](/docs/launcher).
+A snippet is a piece of text you save once and paste whenever you need it: a signature, an address, a reply you send often. It can have placeholders, blanks that are filled in as it is pasted, such as today’s date or the text you copied. Snippets live in the [launcher](/docs/launcher).
 
 <OpenInOffline id="command:search-snippets" />
 
-<Shot id="snippets" alt="Search Snippets in the launcher: a list of saved snippets on the left, and on the right the start of the selected one's text, with its keyword, tags, how often it was used and when it was changed." />
+<Shot id="snippets" alt="Search Snippets in the launcher: a list of saved snippets on the left, and on the right the start of the selected one’s text, with its keyword, tags, how often it was used and when it was changed." />
 
 ## Open it
 
-- In the launcher, type part of a snippet's name, keyword or tags. Snippets are listed with the rest of the results, marked **Snippet**.
-- In the launcher, run **Search Snippets** to see all of them, with the start of each one's text beside it.
+- In the launcher, type part of a snippet’s name, keyword or tags. Snippets are listed with the rest of the results, marked **Snippet**.
+- In the launcher, run **Search Snippets** to see all of them, with the start of each one’s text beside it.
 - To make one, run **Create Snippet**.
 
 ## Make a snippet
@@ -52,7 +52,7 @@ Click the **Insert Placeholder** button in the corner of the **Text** box, or cl
 | **Date**, **Time**, **Date and Time** | Now, written as your Mac writes dates. |
 | **Unique ID** | A new random ID each time. |
 
-A snippet can ask for up to three arguments. Add `default="…"` to give one a starting value, or `options="a,b,c"` to choose it from a list. A date can be written your own way and moved, as in `{date format="yyyy-MM-dd" offset="+3d"}`. `{calculator}` puts in the calculator's last answer. Anything else in braces, such as code, is left as it is.
+A snippet can ask for up to three arguments. Add `default="…"` to give one a starting value, or `options="a,b,c"` to choose it from a list. A date can be written your own way and moved, as in `{date format="yyyy-MM-dd" offset="+3d"}`. `{calculator}` puts in the calculator’s last answer. Anything else in braces, such as code, is left as it is.
 
 ## Paste a snippet
 
@@ -62,16 +62,16 @@ Pasting for you needs Accessibility, which you allow in Settings › Launcher. W
 
 ## Change or delete a snippet
 
-Press <Keys>⌘K</Keys> on a snippet and choose **Edit Snippet** or **Delete Snippet**. Delete asks you to press <Keys>↵</Keys> a second time to be sure, and can't be undone.
+Press <Keys>⌘K</Keys> on a snippet and choose **Edit Snippet** or **Delete Snippet**. Delete asks you to press <Keys>↵</Keys> a second time to be sure, and can’t be undone.
 
 ## Bring snippets in, or save them to a file
 
-**Import Snippets** adds snippets from a file you choose. The file is a list, with a `name` and a `text` for each, and a `keyword` if it has one. Snippets with the same name and text as one you have already aren't added twice. When it is done, the launcher lists how many were **Added**, **Already there** and **Left out**, with why each was left out.
+**Import Snippets** adds snippets from a file you choose. The file is a list, with a `name` and a `text` for each, and a `keyword` if it has one. Snippets with the same name and text as one you have already aren’t added twice. When it is done, the launcher lists how many were **Added**, **Already there** and **Left out**, with why each was left out.
 
-**Export Snippets** saves every snippet to a file named like `Snippets 2026-12-14.json`, in the folder where Offlane saves its results, and shows it in Finder. It holds each snippet's name, text and keyword, but not its tags or format.
+**Export Snippets** saves every snippet to a file named like `Snippets 2026-12-14.json`, in the folder where Offlane saves its results, and shows it in Finder. It holds each snippet’s name, text and keyword, but not its tags or format.
 
 <Warning>
-  The exported file isn't encrypted. Anyone who can open it can read your snippets. To save them with a password, use [Export Everything](/docs/backups).
+  The exported file isn’t encrypted. Anyone who can open it can read your snippets. To save them with a password, use [Export Everything](/docs/backups).
 </Warning>
 
 ## Keys
@@ -87,7 +87,7 @@ Press <Keys>⌘K</Keys> on a snippet and choose **Edit Snippet** or **Delete Sni
 - Snippets are kept on this Mac only, encrypted with a key kept in your Keychain.
 - You can have up to 2,000 snippets. A name can be up to 80 letters, a text up to 100,000 characters, and a snippet up to 10 tags of 30 letters each.
 - A keyword can belong to one snippet only, and not to something that already has it as an alias.
-- With the Typed Expansions tweak on, typing a snippet's keyword in any app replaces it with the snippet. A tweak is a small change to how your Mac behaves, turned on in Settings › Tweaks.
+- With the Typed Expansions tweak on, typing a snippet’s keyword in any app replaces it with the snippet. A tweak is a small change to how your Mac behaves, turned on in Settings › Tweaks.
 - Import reads files up to 5 MB, and up to 10,000 entries in one file.
 
 ## If something goes wrong
@@ -98,15 +98,15 @@ Offlane needs Accessibility to read what you selected. Allow it in Settings › 
 
 ### It couldn’t be pasted there. Press ⌘V.
 
-The snippet is on the clipboard, but the app you were in didn't take it. Press <Keys>⌘V</Keys> to paste it yourself.
+The snippet is on the clipboard, but the app you were in didn’t take it. Press <Keys>⌘V</Keys> to paste it yourself.
 
 ### Allow Offlane to control …
 
-The snippet uses the browser tab, and macOS hasn't let Offlane ask your browser for it. The launcher shows this as a row: press <Keys>↵</Keys> on it to open System Settings, and allow it there.
+The snippet uses the browser tab, and macOS hasn’t let Offlane ask your browser for it. The launcher shows this as a row: press <Keys>↵</Keys> on it to open System Settings, and allow it there.
 
 ### No browser is in front
 
-The snippet uses the browser tab, but the app you were in isn't a browser.
+The snippet uses the browser tab, but the app you were in isn’t a browser.
 
 ### That file isn’t a list of snippets
 
@@ -117,7 +117,7 @@ Import Snippets reads a list of snippets, each with a name and a text, such as o
 This can happen after the key in your Keychain was deleted or replaced. If Settings › Launcher shows an **Encrypted Data** section, click **Reset** there to start afresh.
 
 <Warning>
-  **Reset** deletes all your snippets and your clipboard history, and can't be undone.
+  **Reset** deletes all your snippets and your clipboard history, and can’t be undone.
 </Warning>
 
 ## See also

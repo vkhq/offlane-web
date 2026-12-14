@@ -23,9 +23,9 @@ Homebrew asks you to trust a cask that comes from a tap other than its own, whic
 curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh
 ```
 
-Before it installs anything, the script checks the download's SHA-256 checksum, its signature and Apple's notarization. On a Mac without Apple silicon, or with a macOS older than 13, it stops before it downloads anything.
+Before it installs anything, the script checks the download’s SHA-256 checksum, its signature and Apple’s notarization. On a Mac without Apple silicon, or with a macOS older than 13, it stops before it downloads anything.
 
-If Offlane is already installed, the script quits it and puts the new version in its place. If that copy is in an Applications folder your account can't change, the script stops and asks you to run it again with `--system`. If Offlane isn't installed yet, the script installs it in your Applications folder, or in the Applications folder in your home folder if your account can't write to the first. It opens Offlane when it has finished.
+If Offlane is already installed, the script quits it and puts the new version in its place. If that copy is in an Applications folder your account can’t change, the script stops and asks you to run it again with `--system`. If Offlane isn’t installed yet, the script installs it in your Applications folder, or in the Applications folder in your home folder if your account can’t write to the first. It opens Offlane when it has finished.
 
 Options go after `sh -s --`; for example, to install a given version:
 
@@ -37,9 +37,9 @@ curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.
 | --- | --- |
 | `--version <x.y.z>` | Installs that version instead of the newest. |
 | `--dir <folder>` | Installs into that folder. |
-| `--system` | Installs into Applications, asking for an administrator's password if your account can't write there. |
-| `--no-open` | Doesn't open Offlane afterwards. |
-| `--yes` | Doesn't ask before going ahead. |
+| `--system` | Installs into Applications, asking for an administrator’s password if your account can’t write there. |
+| `--no-open` | Doesn’t open Offlane afterwards. |
+| `--yes` | Doesn’t ask before going ahead. |
 | `--help` | Lists the options. |
 
 ## Disk image
@@ -63,7 +63,7 @@ If you installed with Homebrew:
 brew uninstall --cask offlane
 ```
 
-Add `--zap` to delete Offlane's data and settings too.
+Add `--zap` to delete Offlane’s data and settings too.
 
 Otherwise, use the script:
 
@@ -71,4 +71,4 @@ Otherwise, use the script:
 curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh -s -- --uninstall
 ```
 
-The script quits Offlane and removes it, and keeps its data and settings. Add `--zap --yes` to delete Offlane's data and settings too.
+The script quits Offlane and removes it, and keeps its data and settings. Add `--zap --yes` to delete Offlane’s data and settings too.

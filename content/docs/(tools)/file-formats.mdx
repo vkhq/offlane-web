@@ -4,13 +4,13 @@ description: Which files each tool opens, and what kind of file it makes.
 covers: []
 ---
 
-This page lists, for every tool, the files it takes and the files it makes. A tool's page says more about its options and how its new files are named.
+This page lists, for every tool, the files it takes and the files it makes. A tool’s page says more about its options and how its new files are named.
 
 Your original files are never changed, except by Batch Rename, which renames them. Every other tool makes new files.
 
 ## Kinds of file
 
-Offlane sorts files into kinds by the ending of their name. A tool turns away a file of a kind it doesn't work on, saying which tools take it instead. A file whose kind Offlane doesn't know is let through, and the tool says if it can't use it.
+Offlane sorts files into kinds by the ending of their name. A tool turns away a file of a kind it doesn’t work on, saying which tools take it instead. A file whose kind Offlane doesn’t know is let through, and the tool says if it can’t use it.
 
 | Kind | Endings |
 | --- | --- |
@@ -21,12 +21,12 @@ Offlane sorts files into kinds by the ending of their name. A tool turns away a 
 
 ## Pictures
 
-The picture tools look at what a file really is, not only its name, so a PNG named `.jpg` is treated as a PNG. They open JPEG, PNG, WebP, GIF, TIFF, AVIF, HEIC, BMP and camera RAW files. They don't open SVG drawings.
+The picture tools look at what a file really is, not only its name, so a PNG named `.jpg` is treated as a PNG. They open JPEG, PNG, WebP, GIF, TIFF, AVIF, HEIC, BMP and camera RAW files. They don’t open SVG drawings.
 
 | Tool | Makes |
 | --- | --- |
 | [Add Backdrop](/docs/add-backdrop) | The same format as the picture. |
-| [Compress Images](/docs/compress-images) | The same format as the picture. Can't make a BMP smaller: convert it first. |
+| [Compress Images](/docs/compress-images) | The same format as the picture. Can’t make a BMP smaller: convert it first. |
 | [Convert Images](/docs/convert-images) | JPEG, PNG, WebP, HEIC, AVIF or TIFF, as you choose. |
 | [Mark Up Image](/docs/mark-up-image) | The same format as the picture. |
 | [Remove Background](/docs/remove-background) | PNG, WebP or JPEG, as you choose. PNG to start with. |
@@ -34,23 +34,23 @@ The picture tools look at what a file really is, not only its name, so a PNG nam
 | [Resize Images](/docs/resize-images) | The same format as the picture. |
 | [Rotate Images](/docs/rotate-images) | The same format as the picture. |
 
-Offlane can't make BMP files, so a tool that keeps the format saves a BMP as a PNG.
+Offlane can’t make BMP files, so a tool that keeps the format saves a BMP as a PNG.
 
 A picture can be up to 1 GB, and up to 268 million pixels (about 16,000 by 16,000). A moving picture can have up to 1,000 frames. GIF and WebP keep moving; any other format keeps only the first frame, and the card says so.
 
 ## Camera RAW
 
-A camera RAW file is the photo as the camera's sensor took it, saved before the camera made a JPEG. Offlane opens the RAW files of most cameras: those ending `.3fr`, `.arw`, `.cr2`, `.cr3`, `.crw`, `.dcr`, `.dng`, `.erf`, `.fff`, `.gpr`, `.iiq`, `.kdc`, `.mef`, `.mos`, `.mrw`, `.nef`, `.nrw`, `.orf`, `.pef`, `.raf`, `.rw2`, `.rwl`, `.sr2`, `.srf`, `.srw` and `.x3f`.
+A camera RAW file is the photo as the camera’s sensor took it, saved before the camera made a JPEG. Offlane opens the RAW files of most cameras: those ending `.3fr`, `.arw`, `.cr2`, `.cr3`, `.crw`, `.dcr`, `.dng`, `.erf`, `.fff`, `.gpr`, `.iiq`, `.kdc`, `.mef`, `.mos`, `.mrw`, `.nef`, `.nrw`, `.orf`, `.pef`, `.raf`, `.rw2`, `.rwl`, `.sr2`, `.srf`, `.srw` and `.x3f`.
 
-- **How it is opened.** macOS makes the picture from the RAW file, at its full size and turned the right way up. If macOS can't yet open a newer camera's files, and the Media toolkit{/* link: /docs/toolkits */} is installed, Offlane uses the toolkit's own camera RAW reader instead, and the card says so. Without the toolkit, Offlane says it can install it.
-- **What is made.** A RAW file is only ever read. Tools that keep a picture's format save a RAW file as a JPEG, with its details, and the card says so. [Convert Images](/docs/convert-images) saves it in the format you choose, and can take the camera's own preview instead of making the full picture.
+- **How it is opened.** macOS makes the picture from the RAW file, at its full size and turned the right way up. If macOS can’t yet open a newer camera’s files, and [the Media toolkit](/docs/toolkits) is installed, Offlane uses the toolkit’s own camera RAW reader instead, and the card says so. Without the toolkit, Offlane says it can install it.
+- **What is made.** A RAW file is only ever read. Tools that keep a picture’s format save a RAW file as a JPEG, with its details, and the card says so. [Convert Images](/docs/convert-images) saves it in the format you choose, and can take the camera’s own preview instead of making the full picture.
 - **In the file list.** A RAW file shows its icon, not a picture of it, until it has been made into one.
 
-Extract Text, Images to PDF, and Add Watermark's picture take camera RAW files too.
+Extract Text, Images to PDF, and Add Watermark’s picture take camera RAW files too.
 
 ## Video
 
-The video tools use the Media toolkit. Burn In Subtitles and Replace Audio can also work without it, on macOS's own engine, for some formats. Most can't work on video stored as HEVC (H.265); Convert Video can still put one into an MP4, MOV or MKV file as it is.
+The video tools use the Media toolkit. Burn In Subtitles and Replace Audio can also work without it, on macOS’s own engine, for some formats. Most can’t work on video stored as HEVC (H.265); Convert Video can still put one into an MP4, MOV or MKV file as it is.
 
 | Tool | Opens | Makes |
 | --- | --- | --- |
@@ -71,15 +71,15 @@ The video tools use the Media toolkit. Burn In Subtitles and Replace Audio can a
 
 ## Sound
 
-The sound tools use the Media toolkit too. Record Audio can also record without it, on macOS's own engine, to M4A or WAV.
+The sound tools use the Media toolkit too. Record Audio can also record without it, on macOS’s own engine, to M4A or WAV.
 
 | Tool | Opens | Makes |
 | --- | --- | --- |
-| Clean Up Audio | Sound files | The same format; WMA and other formats it can't write become M4A |
+| Clean Up Audio | Sound files | The same format; WMA and other formats it can’t write become M4A |
 | Convert Audio | Sound files | MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or ALAC, as you choose |
 | Extract Audio | One video | One sound file for each track you pick: its own format, or MP3, M4A, WAV, FLAC or OGG |
-| Record Audio | Your microphone, the Mac's sound, or both | M4A, MP3 or WAV, as you choose |
-| Trim Audio | One sound file | The same format; WMA and other formats it can't write become M4A |
+| Record Audio | Your microphone, the Mac’s sound, or both | M4A, MP3 or WAV, as you choose |
+| Trim Audio | One sound file | The same format; WMA and other formats it can’t write become M4A |
 
 ## PDF
 
@@ -125,4 +125,4 @@ The PDF tools open PDFs of up to 1.5 GB or 20,000 pages, and Compress PDF takes 
 
 - [Using a Tool](/docs/using-a-tool)
 - [Results](/docs/results)
-- Toolkits{/* link: /docs/toolkits */}
+- [Toolkits](/docs/toolkits)

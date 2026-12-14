@@ -1,6 +1,6 @@
 ---
 title: Backups
-description: Save your launcher's quicklinks, snippets, settings and more to a file sealed with a password, and bring them back on this Mac or another.
+description: Save your launcher’s quicklinks, snippets, settings and more to a file sealed with a password, and bring them back on this Mac or another.
 covers: [command:export-everything, command:import-backup, command:restore-backup, command:automatic-backups]
 ---
 
@@ -37,7 +37,7 @@ All four are commands in the [launcher](/docs/launcher):
 </Steps>
 
 <Warning>
-  The backup can't be opened without its password, and the password can't be recovered. Keep it somewhere safe.
+  The backup can’t be opened without its password, and the password can’t be recovered. Keep it somewhere safe.
 </Warning>
 
 The file is named for the day, such as `Offlane Backup 2026-12-14.offlanebackup`. A backup made earlier the same day is never replaced: the new one is numbered instead.
@@ -57,14 +57,14 @@ Use this to restore a backup on this Mac, or to move your set-up to another Mac.
     Offlane lists what is in the backup, with how many of each, all ticked. Untick any you want to leave as they are now. Nothing has changed yet.
   </Step>
   <Step title="Choose what happens where both have something">
-    **If One Is Already Here** decides what happens when a quicklink, snippet, alias or hotkey in the backup differs from one you have. **Keep What Is Here** keeps yours. **Use the Backup’s** puts the backup's in its place. The note under it says how many differ.
+    **If One Is Already Here** decides what happens when a quicklink, snippet, alias or hotkey in the backup differs from one you have. **Keep What Is Here** keeps yours. **Use the Backup’s** puts the backup’s in its place. The note under it says how many differ.
   </Step>
   <Step title="Click Restore">
     **Backup Restored** lists what was done, such as **Snippets: 12 added, 3 already here**.
   </Step>
 </Steps>
 
-Restoring adds to what you have. It doesn't delete anything that isn't in the backup. With **Keep What Is Here**, a setting is only restored if you haven't changed it on this Mac.
+Restoring adds to what you have. It doesn’t delete anything that isn’t in the backup. With **Keep What Is Here**, a setting is only restored if you haven’t changed it on this Mac.
 
 A backup never changes **Enable Launcher**, **Use Finder Selection**, or the folder scripts are run from: those stay as they are on this Mac. Copies are only restored into clipboard history that is on.
 
@@ -85,12 +85,12 @@ A backup never changes **Enable Launcher**, **Use Finder Selection**, or the fol
   </Step>
 </Steps>
 
-The last 5 automatic backups are kept, and older ones are deleted. They don't hold clipboard history.
+The last 5 automatic backups are kept, and older ones are deleted. They don’t hold clipboard history.
 
 To change the password, type a new one; leave **Password** empty to keep the one you have. Backups made before the change keep the old password. To turn automatic backups off, set **Back Up** to **Off**: Offlane then forgets the password.
 
 <Warning>
-  **Delete the Backups Made So Far**, when ticked, deletes every automatic backup as you click **Save**. This can't be undone.
+  **Delete the Backups Made So Far**, when ticked, deletes every automatic backup as you click **Save**. This can’t be undone.
 </Warning>
 
 ## Restore an automatic backup
@@ -100,7 +100,7 @@ Run **Restore Backup**. Choose one from **Backup**, listed by when it was made, 
 ## Good to know
 
 - Copied pictures are never in a backup.
-- A backup file larger than 256 MB isn't opened.
+- A backup file larger than 256 MB isn’t opened.
 - Snippets and quicklinks can also be saved on their own, as a plain file without a password: see [Snippets](/docs/snippets) and [Quicklinks](/docs/quicklinks).
 
 ## If something goes wrong
@@ -111,7 +111,7 @@ Type the password again. It is the one the backup was made with, not one you set
 
 ### That file isn’t an Offlane backup
 
-The file chosen wasn't made by **Export Everything** or by automatic backups.
+The file chosen wasn’t made by **Export Everything** or by automatic backups.
 
 ### That backup was made by a newer version of Offlane
 
@@ -127,7 +127,7 @@ The file has been changed or cut short since it was made. Try another backup.
 
 ### Automatic Backup Failed
 
-Offlane couldn't make a backup, for example because the disk is full. It tries again each hour.
+Offlane couldn’t make a backup, for example because the disk is full. It tries again each hour.
 
 ## See also
 
