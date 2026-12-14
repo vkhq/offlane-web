@@ -1,0 +1,82 @@
+---
+title: Remove PDF Metadata
+description: See what a PDF says about itself beside its pages, such as who wrote it and when, and save a copy without it.
+covers: [tool:remove-pdf-metadata]
+---
+
+Remove PDF Metadata shows what a PDF holds beside its pages, such as who wrote it, the software that made it and when, and saves a copy without what you tick. Your original PDF is never changed.
+
+<OpenInOffline id="tool:remove-pdf-metadata" />
+
+<Shot id="tool:remove-pdf-metadata" alt="Remove PDF Metadata with a PDF open: the What’s in This PDF card lists Author, Software, Dates and Earlier Versions, each ticked with what was found, above the Remove 4 Details button." />
+
+Open the tool and add one PDF or several, as with any tool{/* link: /docs/using-a-tool */}. If a PDF has a password, type it and click **Unlock** first.
+
+## See what a PDF holds
+
+The card **What’s in This PDF** lists each kind of metadata the PDF holds, with what was found, such as the author's name or the dates. A kind it doesn't hold isn't listed. With several PDFs, the card is **What’s in These PDFs**, and each line says how many hold it, such as **In 2 of 3 PDFs**.
+
+If there is nothing, the card says **Offlane found no metadata in this PDF.**
+
+## Remove it
+
+<Steps>
+  <Step title="Untick anything to keep">
+    Every kind starts ticked. Untick one to leave it in the copy.
+  </Step>
+  <Step title="Click Remove">
+    The button counts what goes, such as **Remove 4 Details**, or with several PDFs, the PDFs it changes, such as **Remove from 2 PDFs**.
+  </Step>
+</Steps>
+
+The copy is opened again and checked: nothing ticked may be found in it, and everything kept must still be there. Its result says **Checked: none of what was removed is in the new PDF.**
+
+## What each kind takes out
+
+- **Author**: the author's name, and the names of the people who made the comments you keep.
+- **Title and Subject**: the title, subject and keywords kept in the PDF's details. The words on its pages don't change.
+- **Software**: the names of the apps that made the PDF, and private data an app kept in it.
+- **Dates**: when it was made and last changed, and the dates on the comments you keep.
+- **Other Details**: anything else its details hold, such as a company's name, its edit history, document IDs, where it came from, and photo or camera details.
+- **Attachments**: files attached to the PDF or to its pages.
+- **Comments**: notes, highlights, drawings and stamps added on its pages.
+- **Earlier Versions**: older versions of the PDF kept inside the file. These always go, and can't be unticked: **Always removed: the copy is written afresh.**
+
+## What stays
+
+- The pages themselves: their words, pictures and drawings.
+- Links, form fields and bookmarks.
+- A password: a locked PDF gives a copy with the same password.
+
+## Options
+
+<Options tool="remove-pdf-metadata" />
+
+Each switch is one of the kinds above: on to remove it. **Password** is a PDF's own password, used only to open it.
+
+## Good to know
+
+- The copy is named after the original with `-clean` on the end, such as `report-clean.pdf`. With one PDF you can type another name in **Save As**; several keep their own names.
+- It is saved in your save folder, or beside the original if you chose that in Settings › Launcher › **Save Results**. A file already there is never replaced. See Results{/* link: /docs/results */}.
+- With several PDFs, only those that hold something ticked are saved again.
+- If a PDF has been digitally signed, Offlane first says that saving a changed copy makes the signature invalid. Click **Save Anyway** to go on.
+
+## If something goes wrong
+
+### Some metadata couldn’t be removed, so the new PDF wasn’t kept.
+
+The check found something you ticked still in the copy, so Offlane deleted it. Your original is unchanged.
+
+### report.pdf couldn’t be read. Try again, or remove it.
+
+Offlane couldn't read that PDF's metadata. Click **Try Again** beside its name, or remove the PDF.
+
+### Tick what to remove.
+
+Nothing is ticked, and the PDF keeps no earlier versions, so there is nothing to remove. Tick a kind to remove it.
+
+## See also
+
+- [Redact PDF](/docs/redact-pdf)
+- [Remove Password](/docs/remove-password)
+- Using a Tool{/* link: /docs/using-a-tool */}
