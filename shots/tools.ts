@@ -21,6 +21,8 @@ interface Recipe {
   prepare?: (helpers: Helpers) => Promise<void>;
   /** Why the finished tool can't be shown on the runner, if it can't. */
   noResult?: string;
+  /** Why the tool's page can't be shown on the runner, if it can't; then neither shot is taken. */
+  noPage?: string;
 }
 
 const PHOTOS = ['Hills at dusk.jpg', 'Harbour.jpg', 'Desk.jpg'];
@@ -48,18 +50,19 @@ const RECIPES: Record<string, Recipe> = {
   'convert-audio': { files: ['Evening tune.m4a'] },
   'convert-images': { files: PHOTOS },
   'convert-video': { files: VIDEO },
-  'create-archive': { files: [...PHOTOS, 'Meeting notes.txt'] },
+  'create-archive': { files: [...PHOTOS, 'Meeting notes.txt'], noPage: 'a link can’t open it with files, which are added from Finder' },
   'crop-pdf': { files: ['Invoice 1042.pdf'] },
   'crop-video': { files: VIDEO },
   'cut-by-words': { files: ['Voice memo.m4a'] },
   'cut-silences': { files: ['Voice memo.m4a'] },
   'delete-pages': { files: ['Lease 2026.pdf'], noResult: 'a page has to be marked first, which is clearer shown by hand' },
   'easier-to-follow': { files: VIDEO },
-  'extract-archive': { files: ['Holiday photos.zip'] },
+  'extract-archive': { files: ['Holiday photos.zip'], noPage: 'a link can’t open it with files, which are added from Finder' },
   'extract-audio': { files: VIDEO },
   'extract-pages': { files: ['Lease 2026.pdf'], noResult: 'a page has to be marked first, which is clearer shown by hand' },
   'extract-text': { files: ['Recipe card.jpg'] },
-  'images-to-pdf': { files: PHOTOS },
+  // Its pages are drawn a while after the window has otherwise settled.
+  'images-to-pdf': { files: PHOTOS, prepare: (h) => h.wait(8000) },
   'mark-up-image': { files: ['Desk.jpg'] },
   'merge-pdfs': { files: ['Invoice 1042.pdf', 'Quarterly report.pdf'] },
   'merge-videos': { files: [...VIDEO, 'Hills at dusk.mp4'] },
@@ -67,7 +70,7 @@ const RECIPES: Record<string, Recipe> = {
   'organize-pdf': { files: ['Quarterly report.pdf'], noResult: 'a page has to be moved or turned first, which is clearer shown by hand' },
   'pdf-to-images': { files: ['Quarterly report.pdf'] },
   'record-audio': { files: [], noResult: 'the runner has no microphone to record from' },
-  'record-screen': { files: [], noResult: 'a recording needs Screen Recording to be allowed, which the runner can’t do' },
+  'record-screen': { files: [], noPage: 'it runs from the launcher, and a recording needs Screen Recording to be allowed, which the runner can’t do' },
   'redact-pdf': { files: ['Invoice 1042.pdf'] },
   'remove-background': { files: ['Fern.jpg'] },
   'remove-metadata': { files: ['Hills at dusk.jpg'] },
@@ -80,9 +83,9 @@ const RECIPES: Record<string, Recipe> = {
   'rotate-video': { files: VIDEO },
   'sign-pdf': { files: ['Lease 2026.pdf'] },
   'split-pdf': { files: ['Lease 2026.pdf'] },
-  summarize: { files: ['Meeting notes.txt'] },
-  transcribe: { files: ['Voice memo.m4a'] },
-  translate: { files: ['Meeting notes.txt'] },
+  summarize: { files: ['Quarterly report.pdf'], noPage: 'it needs Apple Intelligence, which the runner hasn’t got' },
+  transcribe: { files: ['Voice memo.m4a'], noPage: 'its macOS engine needs a newer macOS than the runner’s' },
+  translate: { files: ['Harbour walk.srt'], noPage: 'its languages have to be downloaded in System Settings first' },
   'trim-audio': { files: ['Evening tune.m4a'] },
   'trim-video': { files: VIDEO },
   'video-to-gif': { files: VIDEO },
@@ -140,13 +143,13 @@ const shots: Shot[] = features
       await helpers.openTool(tool, recipe.files);
       await recipe.prepare?.(helpers);
     };
-    const page: Shot = { id: feature.id, window: 'main', files: recipe.files, needs, steps: open };
+    const page: Shot = { id: feature.id, window: 'main', files: recipe.files, needs, skip: recipe.noPage, steps: open };
     const result: Shot = {
       id: `${feature.id}-result`,
       window: 'main',
       files: recipe.files,
       needs,
-      skip: recipe.noResult,
+      skip: recipe.noPage ?? recipe.noResult,
       steps: async (helpers) => {
         await open(helpers);
         await finish(helpers, feature.name);

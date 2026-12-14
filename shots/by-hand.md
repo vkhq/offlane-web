@@ -88,3 +88,24 @@ A picture with arrows drawn over it.
 1. Take the page of Compress Images with three photos in it from the runner (`tool:compress-images`), or open `offlane://compress-images?file=…` with `Harbour.jpg`, `Hills at dusk.jpg` and `Desk.jpg` and take the window.
 2. Draw arrows from three short labels (Files, Options, Run) to Add Files, the options bar and the Compress 3 Images button, in the accent colour, two points wide.
 3. Add it as `using-a-tool`, without `--frame` if the window's frame is already in the picture.
+
+## choose-your-toolkits
+
+The runner is offered no toolkit, so its dialog shows Media unticked and not offered.
+
+1. On a Mac that has never run Offlane (or a new user account), install Offlane and open it.
+2. With the Media toolkit ticked in Choose Your Toolkits, take the window: `choose-your-toolkits`, with `--frame main`.
+
+## colour-schemes and colour-schemes-editor
+
+On the runner, the launcher's preview in Settings shows Couldn’t Finish.
+
+1. Open `offlane://settings/launcher` and scroll to Colour Schemes, with Appearance set to Dark. Take `colour-schemes`, with `--frame main`.
+2. Press Duplicate and Edit on the Offlane scheme, and scroll to Set to Edit. Take `colour-schemes-editor`, with `--frame main`.
+
+## tool:create-archive and tool:extract-archive
+
+A link can't open these tools with files, so they are opened from Finder.
+
+1. Select `Hills at dusk.jpg`, `Harbour.jpg`, `Desk.jpg` and `Meeting notes.txt` in Finder, and drop them on Create Archive in Offlane's sidebar. Take `tool:create-archive`, with `--frame main`.
+2. Drop `Holiday photos.zip` on Extract Archive. Take `tool:extract-archive`, with `--frame main`.

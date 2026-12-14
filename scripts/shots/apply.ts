@@ -7,7 +7,7 @@
 //
 //   node scripts/shots/apply.ts <report folder>
 
-import { copyFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { format, type Changes, type Entries } from './store.ts';
 
@@ -25,6 +25,8 @@ const safe = (file: string) => {
   return file;
 };
 
+// The folder isn't there on a branch that has no pictures yet.
+mkdirSync(join(ROOT, 'public/shots'), { recursive: true });
 for (const file of changes.remove) rmSync(join(ROOT, 'public/shots', safe(file)), { force: true });
 for (const id of changes.drop) delete entries[id];
 for (const [id, entry] of Object.entries(changes.set)) {

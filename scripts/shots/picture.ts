@@ -7,8 +7,12 @@ import type { Page } from './cdp.ts';
 
 const SCALE = 2;
 
-/** The launcher's background, opaque, which gives the colour the screen shows. */
+/**
+ * What is behind the launcher's page, opaque, which gives the colour the
+ * screen shows through its see-through layers.
+ */
 const LAUNCHER_BACKGROUND = { r: 0x25, g: 0x25, b: 0x25, a: 1 };
+const LAUNCHER_BACKGROUND_HEX = '#252525';
 
 /** Round corners: the main window's and the launcher's, in points. */
 const MAIN_RADIUS = 16;
@@ -93,7 +97,11 @@ export async function frame(png: Buffer, window: 'main' | 'launcher'): Promise<B
     layers.push({ input: edge(width, height, radius, 'rgba(255,255,255,0.16)') });
   }
   layers.push({ input: roundedMask(width, height, radius), blend: 'dest-in' });
-  return sharp(png).ensureAlpha().composite(layers).png().toBuffer();
+  // The launcher's page paints its own see-through layer over whatever
+  // background the picture is taken with, so it is laid on that background
+  // here, before its corners are cut.
+  const base = window === 'launcher' ? await sharp(png).flatten({ background: LAUNCHER_BACKGROUND_HEX }).png().toBuffer() : png;
+  return sharp(base).ensureAlpha().composite(layers).png().toBuffer();
 }
 
 /**

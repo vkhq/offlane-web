@@ -192,23 +192,25 @@ const installed = new Set<string>();
 /** Installs a toolkit, once, through a tool that needs it. */
 async function install(toolkit: string, helpers: Helpers): Promise<void> {
   if (installed.has(toolkit)) return;
-  const tool = features.features.find((feature) => feature.kind === 'tool' && feature.needs?.includes(toolkit));
-  if (!tool) throw new Error(`no tool needs the ${toolkit} toolkit`);
   log(`installing the ${toolkit} toolkit`);
-  // openTool waits for the tool's page, so a page that hasn't loaded isn't
-  // taken for one that needs nothing installed.
-  await helpers.openTool(tool.id.slice('tool:'.length));
-  await sleep(2000);
-  if (await helpers.shows(NEEDS_INSTALL)) {
-    if (!(await helpers.shows('Download and Install'))) await helpers.press(/^Install\b/);
-    await helpers.press('Download and Install');
-    await helpers.waitGone(NEEDS_INSTALL, { timeout: 10 * 60_000 });
+  // Settings › Toolkits lists each toolkit with an Install button while it
+  // isn't there. A tool's page is no guide, as some tools that use a
+  // toolkit open without it and only say so once run.
+  const notThere = /^Install$/m;
+  await helpers.openSettings('toolkits');
+  await helpers.waitFor(/Toolkits are the programs/);
+  if (await helpers.shows(notThere)) {
+    await helpers.press(/^Install$/);
+    await sleep(1500);
+    if (await helpers.shows('Download and Install')) await helpers.press('Download and Install');
+    await helpers.waitGone(notThere, { timeout: 10 * 60_000 });
   }
-  // The tool's page again, which no longer asks for it once it is there.
+  // Settings afresh, to see that it says so once loaded again.
   await reset();
-  await helpers.openTool(tool.id.slice('tool:'.length));
-  await sleep(2000);
-  if (await helpers.shows(NEEDS_INSTALL)) throw new Error(`the ${toolkit} toolkit didn't install`);
+  await helpers.openSettings('toolkits');
+  await helpers.waitFor(/Toolkits are the programs/);
+  await sleep(1500);
+  if (await helpers.shows(notThere)) throw new Error(`the ${toolkit} toolkit didn't install`);
   installed.add(toolkit);
   // The shot itself starts from Home, as every shot does.
   await reset();
@@ -272,6 +274,15 @@ function helpersFor(shot: Shot): Helpers {
       await sleep(2500);
     },
     async openLauncher() {
+      // Shown already, it is hidden first, so that it opens at its start
+      // rather than in whatever view it was left.
+      const shown = await (await app.page('launcher')).evaluate(() => document.visibilityState === 'visible', null).catch(() => false);
+      if (shown) {
+        await app.keys('launcher', 'Escape');
+        await sleep(400);
+        await app.keys('launcher', 'Escape');
+        await sleep(600);
+      }
       await app.openLauncher();
       current = 'launcher';
       await sleep(1500);
@@ -552,6 +563,10 @@ async function main(): Promise<void> {
   // Shots of the first screens are taken as the app first starts.
   await startApp(async () => {
     for (const shot of chosen.filter((each) => each.start)) {
+      if (shot.skip) {
+        results.push({ id: shot.id, status: 'skipped', reason: shot.skip, seconds: 0 });
+        continue;
+      }
       await sleep(3000);
       record(await within(take(shot, store, hidden, shown), 3 * 60_000, shot.id).catch((error: Error): Result => ({ id: shot.id, status: 'failed', reason: error.message, seconds: 180 })));
     }

@@ -5,6 +5,7 @@ import type { Shot } from '../scripts/shots/types.ts';
 const shot: Shot = {
   id: 'colour-schemes-editor',
   window: 'main',
+  skip: 'its preview of the launcher shows Couldn’t Finish on the runner',
   steps: async (h) => {
     await h.openSettings('launcher');
     await h.scrollTo('Colour Schemes');
