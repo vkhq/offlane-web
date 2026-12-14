@@ -1,0 +1,148 @@
+# Takes the docs' screenshots from the released app, on one of GitHub's
+# Macs, with scripts/shots/run.ts. It runs by hand (Actions › Shots › Run
+# workflow), and on a push to a claude/ branch that changes a shot, the
+# samples or the runner. A push takes again only the shots whose files it
+# changed, or all of them when it changed anything they share.
+#
+# The Mac that runs the app can only read the repository. What it took is
+# handed, as an artifact, to a second job, which alone may write: it puts
+# the changed pictures and content/shots.json on the same branch, as
+# github-actions[bot], with the commit hook (and so gitleaks) on. A commit
+# made with the workflow's own token starts no workflow, so this can't
+# loop. Actions from other repositories are pinned to a commit, since a tag
+# can be moved to point at other code; the tag is in the comment beside each.
+name: Shots
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The app version to take them from, such as 1.11.0 (blank for the one content/features.json is made from)
+        required: false
+        default: ''
+      ids:
+        description: The shots to take, by id, separated by commas; * matches anything (blank for all)
+        required: false
+        default: ''
+      branch:
+        description: The branch to take them for and commit them to (blank for the one chosen above)
+        required: false
+        default: ''
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'shots/**'
+      - 'scripts/shots/**'
+      - '.github/workflows/shots.yml'
+
+permissions: {}
+
+# One run at a time for each branch, so that two never commit at once; a
+# newer run waits rather than stopping one that is taking pictures.
+concurrency:
+  group: shots-${{ inputs.branch || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  shoot:
+    runs-on: macos-latest
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    outputs:
+      branch: ${{ steps.choose.outputs.branch }}
+    steps:
+      # The branch as it is now rather than the commit that started the run,
+      # so that pictures committed by an earlier run are compared with.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.branch || github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Choose
+        id: choose
+        env:
+          BRANCH: ${{ inputs.branch || github.ref_name }}
+          VERSION: ${{ inputs.version }}
+          IDS: ${{ inputs.ids }}
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -z "$VERSION" ]; then
+            VERSION=$(node -p "require('./content/features.json').app")
+          fi
+          if [ "$EVENT" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            IDS=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- shots scripts/shots .github/workflows/shots.yml | node scripts/shots/pick.ts)
+          fi
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::$VERSION isn't a version such as 1.11.0"
+            exit 1
+          fi
+          {
+            echo "branch=$BRANCH"
+            echo "version=$VERSION"
+            echo "ids=$IDS"
+          } >> "$GITHUB_OUTPUT"
+          echo "Offlane $VERSION, shots: ${IDS:-all}"
+
+      - name: Install Offlane
+        if: steps.choose.outputs.ids != '-'
+        env:
+          VERSION: ${{ steps.choose.outputs.version }}
+        run: |
+          curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh -s -- --version "$VERSION" --no-open --yes
+          # Scroll bars only while scrolling, as most people have them.
+          defaults write -g AppleShowScrollBars -string WhenScrolling
+
+      - name: Take the shots
+        if: steps.choose.outputs.ids != '-'
+        timeout-minutes: 130
+        env:
+          VERSION: ${{ steps.choose.outputs.version }}
+          IDS: ${{ steps.choose.outputs.ids }}
+        run: node scripts/shots/run.ts --app "$VERSION" --ids "$IDS" --report "$RUNNER_TEMP/report" --debug
+
+      # The new pictures go with the report, for the commit job to put on
+      # the branch.
+      - name: Gather
+        if: always() && steps.choose.outputs.ids != '-'
+        run: |
+          mkdir -p "$RUNNER_TEMP/report/files"
+          node -e "
+            const fs = require('fs');
+            const report = process.env.RUNNER_TEMP + '/report';
+            if (!fs.existsSync(report + '/changes.json')) process.exit(0);
+            const { set } = JSON.parse(fs.readFileSync(report + '/changes.json', 'utf8'));
+            for (const { file } of Object.values(set)) fs.copyFileSync('public/shots/' + file, report + '/files/' + file);
+          "
+          if [ -f "$RUNNER_TEMP/report/failures.md" ]; then
+            cat "$RUNNER_TEMP/report/failures.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && steps.choose.outputs.ids != '-'
+        with:
+          name: shots-report
+          path: ${{ runner.temp }}/report
+          retention-days: 14
+
+  report:
+    needs: shoot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: shots-report
+          path: report
+      - run: ls -la report

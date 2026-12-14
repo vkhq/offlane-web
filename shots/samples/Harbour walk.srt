@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:03,200
+A slow walk along the harbour.
+
+2
+00:00:03,600 --> 00:00:06,600
+The boats come in before the evening tide.
+
+3
+00:00:07,000 --> 00:00:09,800
+Tea at the café by the lighthouse next.

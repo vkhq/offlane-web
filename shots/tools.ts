@@ -1,0 +1,136 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import type { Helpers, Shot } from '../scripts/shots/types.ts';
+
+// Two shots for every tool in content/features.json: tool:<id>, the tool's
+// page with a sample file in it, and tool:<id>-result, the same page once
+// the tool has finished. Most tools take the same recipe; what differs is
+// in RECIPES below. A tool with a shot file of its own (shots/<tool id>.ts)
+// is left out here, so that file decides how it is taken.
+
+interface Feature {
+  id: string;
+  kind: string;
+  name: string;
+  needs?: string[];
+}
+
+interface Recipe {
+  /** Sample files to open the tool with, from shots/samples. */
+  files: string[];
+  /** What to set before the tool can run, such as a password. */
+  prepare?: (helpers: Helpers) => Promise<void>;
+  /** Why the finished tool can't be shown on the runner, if it can't. */
+  noResult?: string;
+}
+
+const PHOTOS = ['Hills at dusk.jpg', 'Harbour.jpg', 'Desk.jpg'];
+const VIDEO = ['Harbour walk.mp4'];
+
+const RECIPES: Record<string, Recipe> = {
+  'add-backdrop': { files: ['Harbour.jpg'] },
+  'add-page-numbers': { files: ['Quarterly report.pdf'] },
+  'add-password': { files: ['Invoice 1042.pdf'], prepare: (h) => h.type('harbour', /^Password/i) },
+  'add-watermark': { files: ['Lease 2026.pdf'] },
+  'batch-rename': { files: PHOTOS },
+  'burn-in-subtitles': { files: [...VIDEO, 'Harbour walk.srt'] },
+  'change-aspect-ratio': { files: VIDEO },
+  'change-speed': { files: VIDEO },
+  'clean-up-audio': { files: ['Voice memo.m4a'] },
+  'compress-images': { files: PHOTOS },
+  'compress-pdf': { files: ['Quarterly report.pdf'] },
+  'compress-video': { files: VIDEO },
+  'convert-audio': { files: ['Evening tune.m4a'] },
+  'convert-images': { files: PHOTOS },
+  'convert-video': { files: VIDEO },
+  'create-archive': { files: [...PHOTOS, 'Meeting notes.txt'] },
+  'crop-pdf': { files: ['Invoice 1042.pdf'] },
+  'crop-video': { files: VIDEO },
+  'cut-by-words': { files: ['Voice memo.m4a'] },
+  'cut-silences': { files: ['Voice memo.m4a'] },
+  'delete-pages': { files: ['Lease 2026.pdf'] },
+  'easier-to-follow': { files: VIDEO },
+  'extract-archive': { files: ['Holiday photos.zip'] },
+  'extract-audio': { files: VIDEO },
+  'extract-pages': { files: ['Lease 2026.pdf'] },
+  'extract-text': { files: ['Recipe card.jpg'] },
+  'images-to-pdf': { files: PHOTOS },
+  'mark-up-image': { files: ['Desk.jpg'] },
+  'merge-pdfs': { files: ['Invoice 1042.pdf', 'Quarterly report.pdf'] },
+  'merge-videos': { files: [...VIDEO, 'Hills at dusk.mp4'] },
+  'mute-video': { files: VIDEO },
+  'organize-pdf': { files: ['Quarterly report.pdf'] },
+  'pdf-to-images': { files: ['Quarterly report.pdf'] },
+  'record-audio': { files: [], noResult: 'the runner has no microphone to record from' },
+  'record-screen': { files: [], noResult: 'a recording needs Screen Recording to be allowed, which the runner can’t do' },
+  'redact-pdf': { files: ['Invoice 1042.pdf'] },
+  'remove-background': { files: ['Fern.jpg'] },
+  'remove-metadata': { files: ['Hills at dusk.jpg'] },
+  'remove-password': { files: ['Lease 2026 (locked).pdf'], prepare: (h) => h.type('harbour', /password/i) },
+  'remove-pdf-metadata': { files: ['Quarterly report.pdf'] },
+  'replace-audio': { files: [...VIDEO, 'Evening tune.m4a'] },
+  'resize-images': { files: PHOTOS },
+  'resize-video': { files: VIDEO },
+  'rotate-images': { files: PHOTOS },
+  'rotate-video': { files: VIDEO },
+  'sign-pdf': { files: ['Lease 2026.pdf'] },
+  'split-pdf': { files: ['Lease 2026.pdf'] },
+  summarize: { files: ['Meeting notes.txt'] },
+  transcribe: { files: ['Voice memo.m4a'] },
+  translate: { files: ['Meeting notes.txt'] },
+  'trim-audio': { files: ['Evening tune.m4a'] },
+  'trim-video': { files: VIDEO },
+  'video-to-gif': { files: VIDEO },
+};
+
+/** Presses the first of several buttons that is there, trying each briefly. */
+async function pressFirst(helpers: Helpers, choices: (string | RegExp)[]): Promise<void> {
+  for (const choice of choices) {
+    try {
+      await helpers.press(choice, { timeout: 1500 });
+      return;
+    } catch {
+      // Not this one; try the next.
+    }
+  }
+  throw new Error(`there was no button to run the tool (tried ${choices.join(', ')})`);
+}
+
+/** Runs the tool on its page and waits for it to finish. */
+async function finish(helpers: Helpers, name: string): Promise<void> {
+  const verb = name.split(' ')[0];
+  await pressFirst(helpers, [name, verb, 'Start', 'Run', 'Save']);
+  await helpers.waitFor(/Show in Finder|Reveal in Finder|Open File|Saved|Done/i, { timeout: 5 * 60_000 });
+}
+
+const features = (JSON.parse(readFileSync(new URL('../content/features.json', import.meta.url), 'utf8')) as { features: Feature[] }).features;
+const ownFiles = new Set(readdirSync(new URL('.', import.meta.url)).map((file) => file.replace(/\.ts$/, '')));
+
+const shots: Shot[] = features
+  .filter((feature) => feature.kind === 'tool')
+  .flatMap((feature) => {
+    const tool = feature.id.slice('tool:'.length);
+    if (ownFiles.has(tool)) return [];
+    const recipe = RECIPES[tool] ?? { files: [] };
+    // Only the Media toolkit can be installed on the runner; the others
+    // are parts of macOS it has or hasn't.
+    const needs = feature.needs?.includes('media') ? ['media'] : [];
+    const open = async (helpers: Helpers) => {
+      await helpers.openTool(tool, recipe.files);
+      await recipe.prepare?.(helpers);
+    };
+    const page: Shot = { id: feature.id, window: 'main', files: recipe.files, needs, steps: open };
+    const result: Shot = {
+      id: `${feature.id}-result`,
+      window: 'main',
+      files: recipe.files,
+      needs,
+      skip: recipe.noResult,
+      steps: async (helpers) => {
+        await open(helpers);
+        await finish(helpers, feature.name);
+      },
+    };
+    return [page, result];
+  });
+
+export default shots;
