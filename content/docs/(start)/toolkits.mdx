@@ -1,0 +1,109 @@
+---
+title: Toolkits and Engines
+description: What toolkits and engines are, which tools need them, and how to install, change and remove them.
+covers: [topic:toolkits, topic:media-toolkit, topic:engines]
+---
+
+Most of Offlane's tools work as soon as it is installed. Some need more: a toolkit, or an engine. Both are downloaded once, checked against a known fingerprint before they are used, and kept on your Mac for every tool that uses them. Nothing you work on is sent anywhere to download them.
+
+- A **toolkit** is a set of programs that some tools run on, such as the ones for video and audio. Toolkits aren't part of the app, so it stays small.
+- An **engine** is what does the work behind speech, translation, reading text in pictures, removing backgrounds and summaries. Your Mac has engines of its own for these. Offlane uses them where it can, and offers another you can download where it can't.
+
+## The Media toolkit
+
+The Media toolkit converts, compresses, trims and plays video and audio. It is the only toolkit you can install in this version of Offlane. **PDF**, **Text Recognition** and **AI** are listed too, marked **Coming in a future update.**: the tools they name work without them.
+
+These tools need the Media toolkit:
+
+- **Video:** Burn In Subtitles, Change Aspect Ratio, Change Speed, Compress Video, Convert Video, Crop Video, Make Easier to Follow, Merge Videos, Mute Video, Replace Audio, Resize Video, Rotate Video, Trim Video and Video to GIF.
+- **Audio:** Clean Up Audio, Convert Audio, Extract Audio, Record Audio and Trim Audio.
+- **Text:** Transcribe.
+
+Record Audio, Burn In Subtitles and Replace Audio need it only when their **Engine** option is set to the downloaded one, not to macOS. Transcribe on macOS's own speech engine needs it only for files macOS can't take the sound out of, such as MKV; the page says so when that happens.
+
+Until the Media toolkit is installed, these tools have a small download mark beside them on Home and in the sidebar, and their page says **Install First**.
+
+## Install the Media toolkit
+
+<Steps>
+  <Step title="Open a tool that needs it, or Settings › Toolkits">
+    The **Media Toolkit** row says how big the download is and where it comes from, such as **All Codecs build · About 43.6 MB**.
+  </Step>
+  <Step title="Click Install">
+    Offlane shows the licence of the build it offers: the **All Codecs** build is licensed under the GNU GPL and isn't part of the app.
+  </Step>
+  <Step title="Click Download and Install">
+    Or **Not Now** to leave it. The row shows how much has downloaded, then **Checking the download…**, **Unpacking…** and **Making sure it runs…**.
+  </Step>
+</Steps>
+
+<Shot id="settings-toolkits" alt="Settings › Toolkits: the Media Toolkit row with its size and an Install button, and the PDF, Text Recognition and AI toolkits marked Coming in a future update." />
+
+You can carry on while it downloads: leaving the page doesn't stop it. Click **Cancel** to stop the download. If Offlane quits part way, the install starts again the next time you open it.
+
+## The first start
+
+The first time you open Offlane, it shows **Choose Your Toolkits**, a list of every toolkit with its size. A toolkit that is offered for your Mac starts ticked. In this version the Media toolkit is marked **Not offered here yet** there, so there is nothing to tick: click **Continue**, and install it later from a tool or Settings › Toolkits as above.
+
+## Update or remove the Media toolkit
+
+Open Settings › Toolkits.
+
+- **Update** shows beside the toolkit when there is an update to it, with what it adds and its size.
+- **Remove** deletes the toolkit from your Mac. It doesn't ask first. The tools that need it ask you to install it again the next time you use them.
+
+The versions you have are also listed in Settings › Updates, under **Versions**.
+
+## Engines
+
+Each of these tools has an **Engine** option, which chooses what does the work:
+
+| Work | Tools | macOS's own engine needs | Download instead |
+| --- | --- | --- | --- |
+| Reading text in pictures | Extract Text | macOS 12 | 6 MB, with English. Other languages are added one by one. |
+| Removing backgrounds | Remove Background | macOS 14 | 220 MB |
+| Speech to text | Transcribe | macOS 26 | Three to choose from: 143 MB, 467 MB or 549 MB. |
+| Translation | Translate | macOS 26.4 | 2 MB, and each language you add. |
+| Summaries | Summarize | macOS 26, with Apple Intelligence on | 2.6 GB, on a Mac with 8 GB of memory or more. |
+| Video and sound | Record Audio, Burn In Subtitles, Replace Audio | | The Media toolkit. |
+
+With no engine chosen, a tool uses macOS's own when your Mac can run it, and otherwise one you have downloaded. A tool your Mac can't run on any engine, even one it could download, is dimmed on Home, with the reason, such as **Needs macOS 26**.
+
+### Choose an engine
+
+Open the tool's **Engine** option. Each engine is listed with where it stands: **On this Mac · no download**, **Downloaded** with its size, or **Download** with its size. Choose one to use it.
+
+Choosing one you haven't downloaded opens a sheet that lists the files it downloads, their total size and where they come from. Click **Download**, or **Cancel**. The sheet also says how much free memory the engine needs to run, where it needs more than usual. For **Record Audio**, **Burn In Subtitles** and **Replace Audio**, choosing the downloaded engine before the Media toolkit is installed opens Settings › Toolkits instead.
+
+**Manage Engines…**, at the foot of the list, opens Settings › Engines.
+
+### Manage engines
+
+Settings › Engines lists macOS's engines, with whether they are ready on this Mac, and each engine you can download, with the tools it is for. For each, you can:
+
+- **Download…** it, or add a language with **Add Language…**.
+- **Update** it, when there is an update, with what changes and its size.
+- **Remove** it. Offlane asks first. Tools that used it go back to another engine they can run on.
+
+**Total on disk** at the foot says how much space your engines take.
+
+## If something goes wrong
+
+### Install First
+
+The tool needs the Media toolkit, which isn't installed. Click **Install** on the page.
+
+### There isn’t enough space on this Mac
+
+An engine's download sheet says this when your Mac hasn't room for the files. Free some space, then try again.
+
+### In use by 1 job: Compress Video (holiday.mov). Try again once it ends.
+
+You tried to update or remove the toolkit while a tool is using it. Wait for the job to end, then try again.
+
+## See also
+
+- [The Main Window](/docs/main-window)
+- Permissions{/* link: /docs/permissions */}
+- [Compress Video](/docs/compress-video), a tool that needs the Media toolkit.
+- Storage{/* link: /docs/storage-and-privacy */}, for the space Offlane uses.
