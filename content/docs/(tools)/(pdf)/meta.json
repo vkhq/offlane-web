@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "add-page-numbers",
+    "add-password",
+    "add-watermark",
+    "compress-pdf",
+    "crop-pdf",
+    "delete-pages",
+    "extract-pages",
+    "images-to-pdf",
+    "merge-pdfs",
+    "organize-pdf",
+    "pdf-to-images",
+    "redact-pdf",
+    "remove-password",
+    "remove-pdf-metadata",
+    "sign-pdf",
+    "split-pdf",
+    "..."
+  ]
+}
