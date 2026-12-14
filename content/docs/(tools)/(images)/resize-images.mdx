@@ -1,0 +1,59 @@
+---
+title: Resize Images
+description: Make pictures narrower, to a width you choose, keeping their shape.
+covers: [tool:resize-images]
+---
+
+Resize Images makes a copy of each picture at the width you choose. The height follows, so nothing is stretched or cut off.
+
+<OpenInOffline id="tool:resize-images" />
+
+<Shot id="tool:resize-images" alt="Resize Images with two photos added, and the options bar showing Width 1920 px and Height Keeps proportions above the Resize 2 Images button." />
+
+Open it and add your pictures as with [any tool](/docs/using-a-tool).
+
+## Resize pictures
+
+<Steps>
+  <Step title="Add the pictures">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose a width">
+    In **Width**, choose **3840 px**, **2560 px**, **1920 px**, **1280 px** or **640 px**. It starts at **1920 px** each time.
+  </Step>
+  <Step title="Click Resize">
+    Or press <Keys>⌘↵</Keys>. With several pictures, the button says how many, such as **Resize 2 Images**.
+  </Step>
+</Steps>
+
+The width is the picture's width as you see it, so a portrait photo becomes that wide and taller than it is wide.
+
+## Options
+
+<Options tool="resize-images" />
+
+**Height** isn't a choice: it is always worked out from the width, keeping the picture's shape.
+
+## Good to know
+
+- Pictures are only ever made smaller. One that is already as narrow as the width you chose, or narrower, is copied as it is, and the card says so, such as **Already 1,280 px wide, so it was kept as it is, not enlarged.**
+- Your original pictures are never changed. Each new file has the original's name with `-resized` on the end, such as `beach-resized.jpg`, and is saved in the same format. See [Results](/docs/results) for where it goes.
+- The picture keeps its colours and the details stored in it, such as the date it was taken and where.
+- A moving GIF or WebP keeps all its frames.
+- A BMP file is saved as a PNG, and a camera RAW file as a JPEG, as Offlane can't make those formats. The card says so.
+
+## If something goes wrong
+
+### This file isn’t an image Offlane can read.
+
+The file isn't a picture, or is in a format Offlane doesn't open. See [File Formats](/docs/file-formats) for the ones it does.
+
+### This image is too large to open: over 268 million pixels.
+
+Offlane opens pictures up to about 16,000 by 16,000 pixels.
+
+## See also
+
+- [Compress Images](/docs/compress-images)
+- [Rotate Images](/docs/rotate-images)
+- [Using a Tool](/docs/using-a-tool)

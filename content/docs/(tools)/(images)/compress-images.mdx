@@ -1,0 +1,74 @@
+---
+title: Compress Images
+description: Make photos and pictures smaller to send or upload, by choosing a quality or a size to fit under.
+covers: [tool:compress-images]
+---
+
+Compress Images makes a smaller copy of each picture you give it, in the format it came in. Choose how good it should look, or a size it has to fit under.
+
+<OpenInOffline id="tool:compress-images" />
+
+<Shot id="tool:compress-images" alt="Compress Images with three photos added, and the options bar showing Format Same as original, Quality 80% and Fit Under None above the Compress 3 Images button." />
+
+Open it and add your pictures as with [any tool](/docs/using-a-tool). It needs no toolkit, so it works straight away.
+
+## Make pictures smaller
+
+<Steps>
+  <Step title="Add the pictures">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose a quality">
+    Leave **Quality** at 80%, or choose lower for a smaller file that shows more loss.
+  </Step>
+  <Step title="Click Compress">
+    Or press <Keys>⌘↵</Keys>. With several pictures, the button says how many, such as **Compress 3 Images**.
+  </Step>
+</Steps>
+
+Each picture's card says how much smaller the new file is, such as **42% smaller**.
+
+## Fit a picture under a size
+
+To send a picture somewhere that only takes files up to a certain size, choose that size in **Fit Under**: **8 MB**, **25 MB** or **100 MB**. For another size, choose **Other Size** and type it in **Size**, such as `2 MB` or `800 KB`. A number on its own is taken as megabytes.
+
+Offlane lowers the quality first. If that isn't enough, it makes the picture smaller too, but never under 640 pixels along its longer side. When it had to, the card says **The picture was made smaller to fit.**
+
+## Options
+
+<Options tool="compress-images" />
+
+**Format** isn't a choice: a JPEG stays a JPEG, a PNG a PNG. **Quality** is used only while **Fit Under** is **None**. **Size** shows only when **Fit Under** is **Other Size**, and takes anything from 10 KB to 50 GB.
+
+Offlane remembers the **Quality** you last used, and starts there next time.
+
+## Good to know
+
+- Your original pictures are never changed. Each new file has the original's name with `-compressed` on the end, such as `beach-compressed.jpg`.
+- New files go in your save folder, or beside the originals if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- A copy has to be at least 1% smaller to be kept. If it isn't, nothing is saved and the card says **Already as small as it gets.**
+- A picture already under the size in **Fit Under** is left as it is, and no new file is made.
+- The picture keeps its colours and the details stored in it, such as the date it was taken and where. To take those out, use [Remove Metadata](/docs/remove-metadata).
+- A moving GIF or WebP keeps all its frames.
+- A camera RAW file is saved as a JPEG, and the card says so. A BMP file can't be made smaller: convert it first.
+- TIFF files are saved without loss, so **Quality** makes no difference to them.
+
+## If something goes wrong
+
+### BMP files can’t be made smaller. Convert Images can turn this into a PNG or JPEG.
+
+Use [Convert Images](/docs/convert-images) to make a PNG or JPEG, then compress that.
+
+### Offlane can’t fit it under 8 MB. The smallest it could be is about 9.4 MB.
+
+Even at its smallest, the picture would be over the size you chose, so nothing was saved. Choose a size over the one the message gives.
+
+### Type a size such as “20 MB” or “800 KB”.
+
+The size in **Size** can't be read. Type a number, then KB, MB or GB.
+
+## See also
+
+- [Convert Images](/docs/convert-images)
+- [Resize Images](/docs/resize-images)
+- [Using a Tool](/docs/using-a-tool)
