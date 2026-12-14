@@ -82,7 +82,12 @@ jobs:
           if [ -z "$VERSION" ]; then
             VERSION=$(node -p "require('./content/features.json').app")
           fi
-          if [ "$EVENT" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+          # A push that doesn't say what came before it, as a new branch's
+          # first push doesn't, is compared with its commit's parent.
+          if [ "$EVENT" = push ] && ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE=$(git rev-parse --verify --quiet "$GITHUB_SHA^" || true)
+          fi
+          if [ "$EVENT" = push ] && [ -n "$BEFORE" ]; then
             IDS=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- shots scripts/shots .github/workflows/shots.yml | node scripts/shots/pick.ts)
           fi
           if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
