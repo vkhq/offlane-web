@@ -4,18 +4,18 @@ description: Tidy and empty the clipboard, expand snippets and type characters b
 covers: [tweak:tidy-links, tweak:clipboard-expiry, tweak:play-key-guard, tweak:typed-expansions, tweak:character-names, tweak:hold-to-quit, tweak:combo-key, tweak:key-chatter-filter]
 ---
 
-These tweaks change what the clipboard keeps and what your keys do. A tweak is a small change to how your Mac behaves, turned on in Settings › Tweaks; see [Tweaks](/docs/tweaks) for how to turn one on and off. They are listed under **Clipboard** and **Keyboard**.
+A tweak is a small change to how your Mac behaves, turned on in Settings › Tweaks; see [Tweaks](/docs/tweaks). These are listed under **Clipboard** and **Keyboard**.
 
-The two clipboard tweaks need no permission, but work only while [Clipboard History](/docs/clipboard-history) is on: the launcher on, and **Keep Clipboard History** on in Settings › Launcher. The keyboard tweaks each need Input Monitoring, to notice the keys you press, and Accessibility, to press keys for you or keep a key from an app.
+The two clipboard tweaks need no permission, but work only while [Clipboard History](/docs/clipboard-history) is on: the launcher on, and **Keep Clipboard History** on in Settings › Launcher. The keyboard tweaks need Input Monitoring and Accessibility.
 
 <Feature id="tweak:tidy-links">
 
 ## Tidy Copied Links
 
-As you copy a link, Offlane takes out the parts that only track where it was shared, and puts the tidied link on the clipboard in place of what you copied.
+As you copy a link, Offlane takes out the parts that only track where it was shared.
 
-- It acts when what you copied is one web address, starting with `http` or `https`, and nothing else.
-- It takes out parameters such as `utm_source`, `fbclid` and `gclid` on any site, and a few more that some well-known sites add when you share a link. The rest of the link stays as it was, in the same order.
+- It acts when the copy is one web address, starting with `http` or `https`, and nothing else.
+- It takes out parameters such as `utm_source`, `fbclid` and `gclid` on any site, and a few more that some well-known sites add when you share a link.
 - The tidied link is put on the clipboard as plain text, and Clipboard History keeps only that. The link as you copied it isn’t kept anywhere.
 - Copies from apps in Clipboard History’s **Excluded Apps**, and copies a password manager marks as secret, are left alone.
 
@@ -27,7 +27,7 @@ Turn it off to copy links as they are. Links it has already tidied stay tidied.
 
 ## Empty the Clipboard
 
-Empties the clipboard a while after your last copy, so what you copied doesn’t stay there to be pasted by mistake.
+Empties the clipboard a while after your last copy, so it isn’t pasted by mistake.
 
 <Warning>
   Emptying the clipboard deletes what is on it. Clipboard History keeps its own copies, but a copy it never keeps, such as one a password manager marks as secret, is gone for good.
@@ -38,22 +38,20 @@ Turned on, it empties the clipboard 5 minutes after your last copy. Its settings
 - **Empty After**: **Never**, **1 minute**, **5 minutes**, **15 minutes** or **60 minutes**. Each new copy starts the wait again, and the wait stands still while the Mac sleeps.
 - **Empty as the Mac sleeps or locks**: also empties it as your Mac goes to sleep or the screen locks. It is off to begin with.
 
-Choosing **Never** with **Empty as the Mac sleeps or locks** off would leave it nothing to do, so Offlane says **Choose when the clipboard is emptied.** Turn the tweak off instead.
-
 </Feature>
 
 <Feature id="tweak:typed-expansions">
 
 ## Typed Expansions
 
-Type a [snippet’s](/docs/snippets) keyword in any app, and it is replaced by the snippet. You give a snippet its keyword in the **Keyword** field of **Create Snippet** in the launcher. It works while the launcher is on.
+Type a [snippet’s](/docs/snippets) keyword in any app, and it is replaced by the snippet. A snippet’s keyword is set in its **Keyword** field. It works while the launcher is on.
 
 <Shot id="settings-tweaks-typed-expansions" alt="Typed Expansions in Settings › Tweaks, under Keyboard: its switch and what it needs, then its settings Expand, Capitals, Off In with an Add App… button, and Expand in Terminal apps." />
 
 Offlane deletes the keyword, pastes the snippet, then puts back what was on the clipboard. Its settings:
 
 - **Expand**: **After a space, tab or return** (to begin with), **After a space**, or **As soon as it’s typed**.
-- **Capitals**: **Follow the keyword’s capitals** (to begin with) expands `sig`, `Sig` and `SIG`, and gives the snippet a capital first or all capitals to match. **Keep the snippet’s own** expands them all but leaves the snippet as written. **Type the keyword exactly** expands only the keyword as you saved it.
+- **Capitals**: **Follow the keyword’s capitals** (to begin with): `sig`, `Sig` and `SIG` all expand, and the snippet follows their capitals. **Keep the snippet’s own** expands them all, leaving the snippet as written. **Type the keyword exactly** expands only the keyword as saved.
 - **Off In**: apps where keywords are kept as you type them. Click **Add App…** to add one, and choose one from **Remove** to take it off. Up to 58 apps.
 - **Expand in Terminal apps**: Terminal and other terminal apps are left out unless you turn this on.
 
@@ -65,7 +63,7 @@ Nothing is expanded in a password field. A snippet that asks for something to be
 
 ## Characters by Name
 
-Type <Keys>:</Keys> and two letters of a name, such as `:he`, in any app, and a list of up to 8 matching emoji and symbols shows by the text you are typing. It finds them as [Characters](/docs/characters) does, and works while the launcher is on.
+Type <Keys>:</Keys> and two letters of a name, such as `:he`, in any app, and a list of up to 8 matching emoji and symbols shows by the text you are typing. It works while the launcher is on.
 
 Press <Keys>↑</Keys> and <Keys>↓</Keys> to choose, and <Keys>↵</Keys> or <Keys>Tab</Keys> to put the character in place of what you typed. <Keys>Esc</Keys>, a space, or a click elsewhere closes the list. The list doesn’t open after a letter or a digit, as in a time like 10:30, or in a web address.
 
@@ -77,7 +75,7 @@ Press <Keys>↑</Keys> and <Keys>↓</Keys> to choose, and <Keys>↵</Keys> or <
 
 ## Hold to Quit
 
-Quits an app only once you hold <Keys>⌘Q</Keys> for a moment, under a second. While you hold it, a note in the middle of the screen says “Hold ⌘Q to Quit” and the app’s name, and fills up. Let go early, and nothing quits. The app is then asked to quit as <Keys>⌘Q</Keys> asks it, so it can still ask about unsaved work.
+Quits an app only once you hold <Keys>⌘Q</Keys> for a moment, under a second. While you hold it, a note in the middle of the screen says “Hold ⌘Q to Quit” and the app’s name, and fills up; let go early, and nothing quits. Once it is full, the app is asked to quit as <Keys>⌘Q</Keys> asks it, so it can still ask about unsaved work.
 
 Finder always gets <Keys>⌘Q</Keys> at once. To have other apps quit at the first press, type their names, with commas between, in **Apps ⌘Q Goes Straight To**. If Offlane doesn’t know an app you named yet, the first press is held and the note says **Press ⌘Q Again**; from then on <Keys>⌘Q</Keys> goes straight to it.
 
@@ -87,7 +85,7 @@ Finder always gets <Keys>⌘Q</Keys> at once. To have other apps quit at the fir
 
 ## Combo Key
 
-Makes one key act as <Keys>⌃⌥⌘</Keys> held together while you hold it, so a hotkey that uses all three takes one finger. While it is on, the launcher shows such hotkeys with ✦, as in ✦L. Its settings:
+Makes one key act as <Keys>⌃⌥⌘</Keys> held together, while you hold it. While it is on, the launcher shows such hotkeys with ✦, as in ✦L. Its settings:
 
 - **Key**: **Caps Lock** (to begin with), **Right ⌘**, **Right ⌥**, **Right ⌃**, **Right ⇧**, or one of **F13** to **F20**.
 - **Add ⇧ as well**: the key acts as <Keys>⌃⌥⇧⌘</Keys> instead. Off to begin with.
@@ -107,7 +105,7 @@ Turn it off, and the key does what it did before.
 
 ## Key Chatter Filter
 
-A worn key can bounce, so that one press types its letter twice. This tweak ignores a press that comes too soon after the same key was let go of. Set the time with **Ignore a Press Within**: **30 ms**, **50 ms** (to begin with), **80 ms**, **100 ms** or **150 ms**. A key you hold down still repeats, and modifier keys and Caps Lock are never filtered.
+A worn key can bounce, typing its letter twice. This tweak ignores a press that comes too soon after the same key was let go of. Set the time with **Ignore a Press Within**: **30 ms**, **50 ms** (to begin with), **80 ms**, **100 ms** or **150 ms**. A key you hold down still repeats, and modifier keys and Caps Lock are never filtered.
 
 </Feature>
 
@@ -115,7 +113,7 @@ A worn key can bounce, so that one press types its letter twice. This tweak igno
 
 ## Play Key Guard
 
-Stops the play key opening Music when you press it with nothing to play. The key is kept from macOS only while nothing has played any sound in the last 10 minutes and none of Music, TV, Podcasts and QuickTime Player is open. Otherwise it works as usual.
+Stops the play key opening Music when there is nothing to play: while nothing has played any sound for 10 minutes, and none of Music, TV, Podcasts and QuickTime Player is open, the key is kept from macOS.
 
 Add your own media apps to **Other Media Apps**, by name, with commas between: while one of them is open, the play key reaches macOS. On macOS 13, Offlane can’t tell what is playing, so the play key always reaches macOS.
 
@@ -129,15 +127,11 @@ You chose **Never** for **Empty After** with **Empty as the Mac sleeps or locks*
 
 ### It couldn’t be expanded there.
 
-A notification from Typed Expansions: Offlane couldn’t paste the snippet in that app. Paste it from the launcher instead.
-
-### “Signature” asks for something to be filled in, so it can only be pasted from the launcher.
-
-The snippet asks you for something, or uses the selected text, so it can’t be typed in place. Paste it from the launcher.
+Typed Expansions couldn’t paste the snippet in that app. Paste it from the launcher instead.
 
 ### A keyword or a link is left as it is
 
-Check that the launcher is on, and for the clipboard tweaks, that **Keep Clipboard History** is on in Settings › Launcher. The Tweaks row doesn’t say when either is off.
+Check that the launcher is on, and for Tidy Copied Links, that **Keep Clipboard History** is on in Settings › Launcher. The tweak’s row doesn’t say when either is off.
 
 ## See also
 
