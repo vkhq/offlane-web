@@ -1,0 +1,106 @@
+---
+title: Batch Rename
+description: Rename many files or folders at once, seeing every new name before anything changes.
+covers: [tool:batch-rename]
+---
+
+Batch Rename gives many files or folders new names in one go: replace some text in their names, add text to them, or number them. Every new name is shown beside the old one before anything happens.
+
+<OpenInOffline id="tool:batch-rename" />
+
+<Shot id="tool:batch-rename" alt="Batch Rename with six photos added: Format chosen, Name and Index with Custom Format Holiday, and a list of old names beside new ones, from Holiday1.jpg to Holiday6.jpg, with 6 of 6 will change and the Rename 6 Files button at the foot." />
+
+Open it and add files or folders as with any tool{/* link: /docs/using-a-tool */}. It takes any file or folder, up to 1,000 at once. A folder is renamed itself; what is in it is left alone.
+
+<Warning>
+  Batch Rename renames your own files where they are. It doesn't make copies. You can undo it once, from its result.
+</Warning>
+
+## Rename files
+
+<Steps>
+  <Step title="Add the files">
+    Drag them onto the page, or click **Browse**. They are listed with each one's new name beside it. To add more, click **Add Files…** at the foot of the list.
+  </Step>
+  <Step title="Choose how to rename">
+    Choose **Replace Text**, **Add Text** or **Format** at the top, and fill in its fields, as below. The new names change as you type.
+  </Step>
+  <Step title="Check the list">
+    The foot of the list says how many will change, such as **4 of 6 will change · 1 problem**. A row with a problem says why, and is left as it is.
+  </Step>
+  <Step title="Click Rename">
+    It says how many, such as **Rename 6 Files**. Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+## Replace text in names
+
+Choose **Replace Text**. Type what to find in **Find** and what to put in its place in **Replace With**. Every place it is found in a name is replaced. Leave **Replace With** empty to take the text out. Turn on **Match Case** to find only the same capitals.
+
+## Add text to names
+
+Choose **Add Text**, type the text in **Add**, and choose **After Name** or **Before Name** in **Where**.
+
+## Number or date names
+
+Choose **Format**, type a name in **Custom Format**, and choose what goes with it in **Format**:
+
+- **Name and Index** numbers them: `File1`, `File2`. With ten or more, numbers are padded so they sort in order: `File01` to `File12`.
+- **Name and Counter** numbers them with at least five digits: `File00001`.
+- **Name and Date** adds the date and time each file was made, in your own date format.
+- **Name and Date Taken** adds when a photo was taken, by the camera's clock. A file with no date taken uses its own date, and its row says so.
+- **Name and Camera** and **Name and Lens** add the camera or lens that took the photo, and a number.
+
+**Where** puts it after or before the name. No space is put between them: type one at the end of **Custom Format** if you want one. **Start Numbers At** is the first number.
+
+## Change the order or case
+
+**Sort** sets the order files are numbered in: **As Added**, **Name**, **Date Created**, **Date Modified** or **Date Taken**. In **As Added**, drag a row to move it, or select it and press <Keys>⌥↑</Keys> or <Keys>⌥↓</Keys>.
+
+**Case** changes the capitals of every new name: **lowercase**, **UPPERCASE** or **Title Case**. **Include Extension** lets the rename change the extension too; off, it is kept exactly as it was.
+
+## Undo a rename
+
+When it is done, the result says how many were renamed, with an **Undo** button. Click it to give every file its old name back, as far as it can; the result then says what it did, such as **Renamed back 12 files.** Undo works once.
+
+## Options
+
+<Options tool="batch-rename" />
+
+All of these are set above the list, not in the options bar.
+
+## Keys
+
+In the list:
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>↑</Keys> <Keys>↓</Keys> | Move between rows. |
+| <Keys>⌥↑</Keys> <Keys>⌥↓</Keys> | Move a row, in **As Added**. |
+| <Keys>⌫</Keys> | Takes a row out of the list. The file isn't touched. |
+
+## Good to know
+
+- Files are renamed all together or not at all.
+- A file that was moved or changed after you added it is left as it was, and its row says **Moved or changed since it was added**.
+- A name can't be empty, start with a dot, or contain `/` or `:`. Two rows can't end up with the same name, and a name can't be one already in the folder. Each such row says why, and is left as it is.
+
+## If something goes wrong
+
+### Nothing would change yet: type or choose how to rename.
+
+The settings leave every name as it is. Type in the fields for the mode you chose.
+
+### None of these names can be changed: see each row.
+
+Every row has a problem. Read the reason on each row and change the settings.
+
+### Batch Rename takes up to 1,000 files at once.
+
+Remove some from the list, then rename the rest in another go.
+
+## See also
+
+- Using a Tool{/* link: /docs/using-a-tool */}
+- [Create Archive](/docs/create-archive)
+- Results{/* link: /docs/results */}

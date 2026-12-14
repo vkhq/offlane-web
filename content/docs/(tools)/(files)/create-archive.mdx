@@ -1,0 +1,68 @@
+---
+title: Create Archive
+description: Pack files and folders into one ZIP, 7z or tar archive, with a password if you want one.
+covers: [tool:create-archive]
+---
+
+Create Archive packs the files and folders you give it into one archive file, which is easier to send or keep. A ZIP can be locked with a password.
+
+<OpenInOffline id="tool:create-archive" />
+
+<Shot id="tool:create-archive" alt="Create Archive with a folder and two files added, and the options bar showing Format ZIP, Password and Save As, above the Create Archive button." />
+
+Open it and add files or folders as with any tool{/* link: /docs/using-a-tool */}. It takes any file or folder. A folder goes in with everything in it.
+
+## Make an archive
+
+<Steps>
+  <Step title="Add what to pack">
+    Drag files and folders onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose a format">
+    Leave **Format** at **ZIP**, or choose **7z** or one of the tar formats.
+  </Step>
+  <Step title="Name it, if you like">
+    Type a name in **Save As**, without the extension.
+  </Step>
+  <Step title="Click Create Archive">
+    Or press <Keys>⌘↵</Keys>. Everything you added goes into one archive.
+  </Step>
+</Steps>
+
+## Lock a ZIP with a password
+
+With **ZIP** chosen, type a password in **Password** before you click **Create Archive**. The archive is locked with AES-256 encryption. Keep the password somewhere safe.
+
+**Password** shows only for **ZIP**. The other formats can't be locked.
+
+## Options
+
+<Options tool="create-archive" />
+
+**TAR.GZ**, **TAR.XZ** and **TAR.ZST** are tar archives packed in three different ways. **Save As** left blank names the archive after the one thing in it, such as `Photos.zip` for a folder called Photos, or `Archive.zip` for several.
+
+## Good to know
+
+- What you added is never changed or moved. Each item is at the top of the archive under its own name.
+- The archive goes in your save folder, or beside what you added if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See Results{/* link: /docs/results */}.
+- Nothing needs installing: archives are made with what macOS already has.
+
+## If something goes wrong
+
+### Two of these have the same name, so they can’t go in one archive.
+
+Two of the things you added have the same name, from different folders. Rename one first, or make two archives.
+
+### Offlane isn’t allowed to read everything chosen.
+
+Something inside a folder can't be read by Offlane. Check its permissions in Finder, or leave it out.
+
+### There isn’t enough free space to save it.
+
+Free some space on the disk where results are saved, then try again.
+
+## See also
+
+- [Extract Archive](/docs/extract-archive)
+- [Batch Rename](/docs/batch-rename)
+- Using a Tool{/* link: /docs/using-a-tool */}
