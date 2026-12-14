@@ -6,11 +6,12 @@ import { sidebarPlugin } from './tree';
 
 // The docs' pages, read from content/docs as the site is built. Every file is
 // checked against the frontmatter schema here, so one that isn't valid stops
-// the build with its name.
+// the build with its name. Only .mdx files are pages, so that README.md, the
+// house style for the people who write them, stays out of the manual.
 
 export const docs = defineDocs({
   dir: 'content/docs',
-  docs: { schema: frontmatterSchema },
+  docs: { schema: frontmatterSchema, files: ['**/*.mdx'] },
 });
 
 /** Leaves the drafts out of everything, where they aren't to be shown: the

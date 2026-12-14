@@ -13,9 +13,10 @@ import { checkLinks, readDocFile, urlOf } from './links';
 
 const CONTENT = join(process.cwd(), 'content/docs');
 
-/** Every page's path inside content/docs, such as (start)/install.mdx. */
+/** Every page's path inside content/docs, such as (start)/install.mdx. Only
+ *  .mdx files are pages, as in source.ts; README.md there is for authors. */
 const paths = readdirSync(CONTENT, { recursive: true, encoding: 'utf8' })
-  .filter((path) => /\.mdx?$/.test(path))
+  .filter((path) => /\.mdx$/.test(path))
   .map((path) => path.split('\\').join('/'))
   .sort();
 
