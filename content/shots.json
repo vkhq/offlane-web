@@ -54,7 +54,7 @@
     "app": "1.11.0"
   },
   "file-search": {
-    "file": "file-search.c7b608cff3.webp",
+    "file": "file-search.cca4a3a6a5.webp",
     "width": 750,
     "height": 475,
     "app": "1.11.0"
@@ -103,6 +103,12 @@
   },
   "quicklinks": {
     "file": "quicklinks.1374d20a7d.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "read-aloud": {
+    "file": "read-aloud.a6af6479fe.webp",
     "width": 750,
     "height": 475,
     "app": "1.11.0"
@@ -336,7 +342,7 @@
     "app": "1.11.0"
   },
   "tool:convert-images-result": {
-    "file": "tool-convert-images-result.c15af956ca.webp",
+    "file": "tool-convert-images-result.3864f2a7ae.webp",
     "width": 1024,
     "height": 680,
     "app": "1.11.0"
@@ -648,7 +654,7 @@
     "app": "1.11.0"
   },
   "tool:split-pdf": {
-    "file": "tool-split-pdf.8f3c119c10.webp",
+    "file": "tool-split-pdf.9d9c2820d6.webp",
     "width": 1360,
     "height": 680,
     "app": "1.11.0"
@@ -702,7 +708,7 @@
     "app": "1.11.0"
   },
   "tool:trim-video-result": {
-    "file": "tool-trim-video-result.0616eabcc4.webp",
+    "file": "tool-trim-video-result.9ec7bfc9c4.webp",
     "width": 1024,
     "height": 680,
     "app": "1.11.0"
