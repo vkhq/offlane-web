@@ -1,0 +1,69 @@
+---
+title: Background
+description: See what Offlane is doing while its window is closed, restart or stop it, and choose whether it starts when you log in.
+covers: [topic:settings-background]
+---
+
+Part of Offlane runs in the background. It runs the tools you start, the launcher and the menu bar icon, and keeps going after you close Offlane's window. Settings › Background shows what it is doing now, and lets you restart it, stop it, or have it start when you log in.
+
+<Shot id="settings-background" alt="Settings open at Background: rows for Running, Jobs and Connected Apps, Restart and Stop buttons under them, and the Start at Login switch turned on below." />
+
+## Open it
+
+Open Settings with <Keys>⌘,</Keys> in Offlane's window, and choose **Background** in the list on the left.
+
+## See what it is doing
+
+The **Background** section has a row for each thing it keeps track of. It is brought up to date every few seconds while you look at it.
+
+- **Running**: when it started, such as **Since 10:42** or **Since yesterday, 18:05**, how much memory it uses, and its version.
+- **Jobs**: the tools running or waiting to run, and who started them, such as **2 jobs: 2 by you**. A job started by a connected app is counted under that app's name. **None** when there are none.
+- **Toolkits and Engines**: what is being downloaded, and how far it has got. Only while something is.
+- **Connected Apps**: the apps on your Mac connected to Offlane now, or **None**.
+- **Also**: anything else it is doing, such as **Clipboard history: on** or **2 timers running**. Only when there is something.
+- **Started at Login**: shown when it was started as you logged in. It says **It opened Offlane’s launcher in the background.**
+
+A toolkit is a set of programs some tools need, downloaded separately; an engine does the work behind speech, translation and text recognition. More on both in [Toolkits and Engines](/docs/toolkits).
+
+## Restart it
+
+Click **Restart** to stop the background part and start it again.
+
+If nothing is running, it restarts at once. If tools are running, nothing happens yet: Offlane says how many will be stopped, such as **1 job will be stopped.**, and lists each, such as **Compress Video: talk.mov**.
+
+<Warning>
+  A job that is stopped doesn't finish. Click **Cancel** to let it finish first, or **Stop Jobs and Restart** to stop it now.
+</Warning>
+
+## Stop it
+
+Click **Stop** to quit all of Offlane: the background part, the launcher, the menu bar icon and the window. It is the same as **Quit Offlane** in the menu bar icon's menu. If a tool is still running, Offlane asks **Quit Offlane?** first and says what will stop. Click **Cancel** to let it finish, or **Quit**.
+
+Offlane stays stopped until you open it again, or until you next log in if **Start at Login** is on.
+
+## Start Offlane when you log in
+
+Turn on **Start at Login**, under **At Login**. Offlane then starts when you log in, with its menu bar icon and launcher ready and no window. It is on to begin with.
+
+This is the same setting as **Open at Login** in Settings › Launcher: changing one changes the other.
+
+## If something goes wrong
+
+### macOS has it turned off
+
+**Start at Login** says **macOS has it turned off. Turn Offlane on in System Settings › General › Login Items.** Click **Open Login Items**, turn on Offlane in the list, then go back to Offlane.
+
+### Not Reachable
+
+The section says **Offlane’s background part can’t be reached just now. It starts again by itself.** Wait a moment and click **Check Again**.
+
+### It couldn’t open Offlane’s launcher. Open Offlane to use it.
+
+Shown under **Started at Login** when Offlane started as you logged in but the launcher didn't open. Open Offlane to use the launcher.
+
+## See also
+
+- [The Main Window](/docs/main-window#working-with-the-window-closed)
+- [The Launcher](/docs/launcher)
+- [Toolkits and Engines](/docs/toolkits)
+- Settings{/* link: /docs/settings */}
