@@ -135,8 +135,17 @@
   "topic:toolkits": "3ba74edece68",
   "topic:walkthrough": "0a06f2c3f1f4",
   "topic:whats-next": "fd601fdb1084",
+  "tweak:bluetooth-asleep": "bee1f1db2402",
   "tweak:button-mapper": "aed7e12b4c39",
+  "tweak:character-names": "0ff72debf112",
   "tweak:click-chatter-filter": "2fd39fb27ad5",
+  "tweak:clipboard-expiry": "ccd51e3e09f1",
+  "tweak:combo-key": "7260d3ee9f17",
+  "tweak:hold-to-quit": "16cd3f81c0af",
+  "tweak:key-chatter-filter": "d01df1f8b29e",
+  "tweak:play-key-guard": "3a89ea9cfb1a",
   "tweak:scroll-shaping": "94e14e645290",
-  "tweak:split-scroll": "8240c5c60194"
+  "tweak:split-scroll": "8240c5c60194",
+  "tweak:tidy-links": "81f417573eae",
+  "tweak:typed-expansions": "94259a3f6d65"
 }

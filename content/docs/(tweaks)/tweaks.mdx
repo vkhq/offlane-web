@@ -1,7 +1,7 @@
 ---
 title: Tweaks
 description: Turn on small changes to how your Mac behaves, see what each one needs from macOS, and turn it off again.
-covers: [topic:settings-tweaks]
+covers: [topic:settings-tweaks, tweak:bluetooth-asleep]
 ---
 
 A tweak is a small change to how your Mac behaves, such as a window filling the screen when you drag it to the top, or a mouse wheel scrolling the other way to your trackpad. Each tweak is off until you turn it on, in Settings › Tweaks, and each one can be turned off again at any time.
@@ -42,7 +42,7 @@ Most tweaks need two permissions. **Input Monitoring** lets Offlane notice the k
 
 | Tweak | Needs | Page |
 | --- | --- | --- |
-| Bluetooth Off While Asleep | Bluetooth | This page |
+| Bluetooth Off While Asleep | Bluetooth | [Below](#bluetooth-off-while-asleep) |
 | Tidy Copied Links, Empty the Clipboard | Nothing, but Clipboard History on | Keyboard and Clipboard{/* link: /docs/keyboard-and-clipboard-tweaks */} |
 | Typed Expansions, Characters by Name | Input Monitoring and Accessibility, and the launcher on | Keyboard and Clipboard{/* link: /docs/keyboard-and-clipboard-tweaks */} |
 | Play Key Guard, Hold to Quit, Combo Key, Key Chatter Filter | Input Monitoring and Accessibility | Keyboard and Clipboard{/* link: /docs/keyboard-and-clipboard-tweaks */} |
@@ -52,6 +52,24 @@ Most tweaks need two permissions. **Input Monitoring** lets Offlane notice the k
 | Display Layout Keeper | Nothing | Windows and Displays{/* link: /docs/window-and-display-tweaks */} |
 | Disk Image Installer | Nothing | Finder{/* link: /docs/finder-tweaks */} |
 | Finder Keys | Input Monitoring and Accessibility | Finder{/* link: /docs/finder-tweaks */} |
+
+<Feature id="tweak:bluetooth-asleep">
+
+## Bluetooth Off While Asleep
+
+This tweak, under **Everyday**, turns Bluetooth off as your Mac goes to sleep, and back on as it wakes. It needs the Bluetooth permission, which macOS asks for when you turn the tweak on.
+
+<Needs permission="bluetooth" />
+
+- It acts when the Mac itself sleeps, not when only the display sleeps or the screen locks.
+- Bluetooth is turned off only if it is on. If it is already off as the Mac sleeps, it is left off, and it stays off when the Mac wakes.
+- As the Mac wakes, Bluetooth is turned back on only if this tweak turned it off. If you have turned it on yourself in the meantime, it is left alone.
+- While Bluetooth is off, your Bluetooth keyboard, mouse, headphones and other devices are not connected. They connect again once Bluetooth is back on.
+- If Bluetooth can’t be turned back on at once, Offlane tries again 2, 5 and 15 seconds later, then stops trying.
+
+Turning the tweak off, or quitting Offlane, turns Bluetooth back on if this tweak had turned it off. To have Bluetooth stay on while your Mac sleeps, as macOS does, turn the tweak off.
+
+</Feature>
 
 ## If something goes wrong
 
@@ -66,6 +84,14 @@ The tweak is on, but macOS doesn’t allow everything it needs, so it isn’t ru
 ### Your tweaks couldn’t be saved.
 
 Offlane couldn’t write down which tweaks are on, so nothing was changed. Try again; if it keeps happening, see [Troubleshooting](/docs/troubleshooting).
+
+### Bluetooth can’t be switched on this Mac
+
+Offlane couldn’t find the part of macOS it switches Bluetooth with, or macOS didn’t say whether Offlane may use Bluetooth, so the tweak wasn’t turned on.
+
+### Bluetooth is still off after the Mac wakes
+
+Turn it on in Control Centre. This can happen if Offlane quit, or Bluetooth didn’t answer, while the Mac was asleep.
 
 ## See also
 
