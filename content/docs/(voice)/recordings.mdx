@@ -1,0 +1,155 @@
+---
+title: Recordings
+description: Record your voice into a folder you choose, trim and split the recordings there, and find a word said in any of them from the launcher.
+covers: [topic:recordings, command:search-recordings]
+---
+
+Recordings is a page in Offlane’s window for voice recordings. You choose a folder, record from the microphone into it, and trim, cut or split what you recorded. With Search Recordings turned on, you can then type a word in the [launcher](/docs/launcher) and play a recording from the moment it was said.
+
+<OpenInOffline id="command:search-recordings" />
+
+<Needs permission="microphone" />
+
+<Shot id="recordings" alt="The Recordings page: the recorder saying Ready to Record, with Record and the microphone menu, and under it a recording opened, with its waveform and the buttons Mark Start, Mark End, Trim, Cut Out, Split at Playhead, Rename and Transcribe." />
+
+## Open it
+
+- Click **Recordings** in the sidebar of Offlane’s window.
+- Press <Keys>⌘P</Keys> in Offlane’s window, type **recordings**, and choose it.
+- In the launcher, run **Search Recordings** and choose a passage from a recording. See [Search what was said](#search-what-was-said).
+
+## Choose a folder
+
+Recordings has no folder to begin with. The page says **No folder yet**.
+
+<Steps>
+  <Step title="Click Choose Folder…">
+    A window titled **Choose a Folder for Recordings** opens. You can make a new folder in it.
+  </Step>
+  <Step title="Pick the folder and click Choose">
+    The page now says how many recordings are in it, and where it is.
+  </Step>
+</Steps>
+
+To use another folder later, click **Change Folder…**. The recordings in the old folder stay where they are.
+
+The page lists every M4A file in the folder, the newest first, whichever app made it. Files in folders inside it, and other kinds of sound file, aren’t listed. Up to 50 are shown at first: click **Show More** for the rest.
+
+## Make a recording
+
+<Steps>
+  <Step title="Choose the microphone">
+    Under **Ready to Record**, click **Microphone:** and choose one, or leave it at **System Default**.
+  </Step>
+  <Step title="Click Record">
+    The first time, macOS asks whether Offlane may use the microphone. Allow it.
+  </Step>
+  <Step title="Pause or stop">
+    Click **Pause** to stop for a moment and **Resume** to go on. Click **Stop** when you are done.
+  </Step>
+</Steps>
+
+The recording is saved in your folder at once, as an M4A file named after when it started, such as `Recording 2026-11-20 at 10.15.32.m4a`. If that name is taken, a number is added: `Recording 2026-11-20 at 10.15.32 2.m4a`.
+
+It is written to disk as you record. If Offlane closes before a recording is kept, the page asks the next time, such as **A recording from 10:42 wasn’t saved. Keep it?** Click **Keep** to keep it, or **Delete** to delete it.
+
+## Play and edit a recording
+
+Click a recording in the list to open it. Click the play button, or press <Keys>Space</Keys>, to play it. Click in the waveform to move the playhead, or press <Keys>←</Keys> and <Keys>→</Keys> to move it a second, five with <Keys>⇧</Keys>.
+
+To choose a part, move the playhead to where it starts and click **Mark Start** (or press <Keys>I</Keys>), then to where it ends and click **Mark End** (or press <Keys>O</Keys>). **Clear Selection** starts again. Then:
+
+- **Trim** keeps only the part you chose, as a new file ending in `(Trimmed)`.
+- **Cut Out** removes the part you chose, as a new file ending in `(Cut)`.
+- **Split at Playhead** makes two new files from the recording, ending in `(Part 1)` and `(Part 2)`.
+
+Editing never changes or deletes the recording you started from: each edit makes new files beside it. Editing needs the Media toolkit, the programs Offlane uses for video and audio, downloaded once. See [toolkits](/docs/toolkits).
+
+**Rename** gives the recording a new name. Type it and press <Keys>↵</Keys>, or click **Cancel**. Offlane won’t use a name another recording in the folder already has.
+
+**Transcribe** opens the recording in the [Transcribe](/docs/transcribe) tool, to write down what was said.
+
+Offlane doesn’t delete recordings. To delete one, delete its file in Finder.
+
+## Search what was said
+
+Search Recordings finds a word said in your recordings and plays it from that moment. It is off until you turn it on.
+
+<Steps>
+  <Step title="Open Settings › Launcher">
+    Find the section **Search Recordings**.
+  </Step>
+  <Step title="Turn on Search What Was Said">
+    Offlane reads the words of every recording that already has them, as described below.
+  </Step>
+  <Step title="In the launcher, run Search Recordings">
+    Type a word or two that were said. Each passage that has them is listed, with its recording and the moment, such as **Recording 2026-11-20 at 10.15.32 · 4:12**.
+  </Step>
+  <Step title="Choose a passage and press ↵">
+    **Play from Here** opens the recording and plays it from that moment.
+  </Step>
+</Steps>
+
+What is searched:
+
+- Recordings in your Recordings folder that have a transcript beside them, as a recorded [meeting](#){/* link: /docs/meetings */} does.
+- Files you transcribed with the [Transcribe](/docs/transcribe) tool, while they are in [History](/docs/results).
+- With **Also Transcribe Recordings with No Transcript** turned on as well, the other recordings in your Recordings folder. Offlane listens to them one at a time and writes down what was said, which takes time and uses power while it runs. It uses macOS’s own speech recognition on macOS 26 or later, or else a speech engine you have downloaded in Settings › Engines, and it needs the Media toolkit. Only the first 8 hours of a recording are heard.
+
+Each word you type matches the start of a word said, and accents don’t matter.
+
+### Leave a recording out
+
+To stop a recording being searched, press <Keys>⌘K</Keys> on one of its passages in the launcher and choose **Leave Out of Search**, or open it on the Recordings page and click **Leave Out of Search**. Its words are deleted from the search at once, without asking. To search it again, click **Put Back in Search** on the Recordings page, or **Put Back** beside it in Settings › Launcher.
+
+## Settings
+
+These are in Settings › Launcher, under **Search Recordings**.
+
+- **Search What Was Said** turns Search Recordings on and off. It is off to begin with.
+- **Also Transcribe Recordings with No Transcript** writes down recordings with no transcript, so they can be searched too. It is off to begin with, and can only be turned on while **Search What Was Said** is on.
+- Recordings and transcripts you left out are listed under them, each with **Put Back**.
+
+## Good to know
+
+- Recording, editing and searching all happen on your Mac. Nothing is sent anywhere.
+- The words searched are kept on this Mac only, encrypted with a key kept in your Keychain. They are never written beside your recordings.
+- Turning off **Search What Was Said** deletes all the words it kept. Turning off **Also Transcribe Recordings with No Transcript** deletes the words only it wrote down. Your recordings and their transcripts stay.
+- A recording that couldn’t be written down isn’t tried again until its file changes.
+
+## If something goes wrong
+
+### Offlane isn’t allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone, then try again.
+
+Allow Offlane in System Settings › Privacy & Security › Microphone, then click **Record** again.
+
+### The microphone is in use by another app.
+
+Quit the app using it, or choose another microphone, then try again.
+
+### The folder can’t be read
+
+Offlane can’t open the folder you chose, for example because it was moved or deleted. Click **Choose Folder…** and choose it again.
+
+### FFmpeg isn’t installed yet.
+
+Editing needs the Media toolkit. Install it in Settings › Toolkits.
+
+### Another recording already has that name.
+
+Choose another name.
+
+### Search Recordings is turned off. Turn it on in Settings › Launcher.
+
+Turn on **Search What Was Said** in Settings › Launcher.
+
+### That recording is no longer there.
+
+The recording was moved, renamed or deleted since it was searched. Run **Search Recordings** again.
+
+## See also
+
+- [Record Audio](/docs/record-audio), to record your Mac’s own sound too, in other formats.
+- [Transcribe](/docs/transcribe)
+- [Toolkits and Engines](/docs/toolkits)
+- [The Launcher](/docs/launcher)
