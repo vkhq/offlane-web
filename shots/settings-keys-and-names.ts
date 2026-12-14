@@ -4,7 +4,7 @@ import type { Shot } from '../scripts/shots/types.ts';
 const shot: Shot = {
   id: 'settings-keys-and-names',
   window: 'main',
-  steps: (h) => h.openSettings('keys'),
+  steps: (h) => h.openSettings('keys-and-names'),
 };
 
 export default shot;

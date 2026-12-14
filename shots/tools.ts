@@ -29,9 +29,15 @@ const VIDEO = ['Harbour walk.mp4'];
 const RECIPES: Record<string, Recipe> = {
   'add-backdrop': { files: ['Harbour.jpg'] },
   'add-page-numbers': { files: ['Quarterly report.pdf'] },
-  'add-password': { files: ['Invoice 1042.pdf'], prepare: (h) => h.type('harbour', /^Password/i) },
+  'add-password': {
+    files: ['Invoice 1042.pdf'],
+    prepare: async (h) => {
+      await h.type('harbour-gate-41', /^New Password/i);
+      await h.type('harbour-gate-41', /^Repeat Password/i);
+    },
+  },
   'add-watermark': { files: ['Lease 2026.pdf'] },
-  'batch-rename': { files: PHOTOS },
+  'batch-rename': { files: PHOTOS, noResult: 'it renames the sample files themselves, which the other shots open' },
   'burn-in-subtitles': { files: [...VIDEO, 'Harbour walk.srt'] },
   'change-aspect-ratio': { files: VIDEO },
   'change-speed': { files: VIDEO },
@@ -47,18 +53,18 @@ const RECIPES: Record<string, Recipe> = {
   'crop-video': { files: VIDEO },
   'cut-by-words': { files: ['Voice memo.m4a'] },
   'cut-silences': { files: ['Voice memo.m4a'] },
-  'delete-pages': { files: ['Lease 2026.pdf'] },
+  'delete-pages': { files: ['Lease 2026.pdf'], noResult: 'a page has to be marked first, which is clearer shown by hand' },
   'easier-to-follow': { files: VIDEO },
   'extract-archive': { files: ['Holiday photos.zip'] },
   'extract-audio': { files: VIDEO },
-  'extract-pages': { files: ['Lease 2026.pdf'] },
+  'extract-pages': { files: ['Lease 2026.pdf'], noResult: 'a page has to be marked first, which is clearer shown by hand' },
   'extract-text': { files: ['Recipe card.jpg'] },
   'images-to-pdf': { files: PHOTOS },
   'mark-up-image': { files: ['Desk.jpg'] },
   'merge-pdfs': { files: ['Invoice 1042.pdf', 'Quarterly report.pdf'] },
   'merge-videos': { files: [...VIDEO, 'Hills at dusk.mp4'] },
   'mute-video': { files: VIDEO },
-  'organize-pdf': { files: ['Quarterly report.pdf'] },
+  'organize-pdf': { files: ['Quarterly report.pdf'], noResult: 'a page has to be moved or turned first, which is clearer shown by hand' },
   'pdf-to-images': { files: ['Quarterly report.pdf'] },
   'record-audio': { files: [], noResult: 'the runner has no microphone to record from' },
   'record-screen': { files: [], noResult: 'a recording needs Screen Recording to be allowed, which the runner can’t do' },
@@ -95,11 +101,27 @@ async function pressFirst(helpers: Helpers, choices: (string | RegExp)[]): Promi
   throw new Error(`there was no button to run the tool (tried ${choices.join(', ')})`);
 }
 
-/** Runs the tool on its page and waits for it to finish. */
+/** Words a tool's page shows once it has finished. */
+const DONE = /Show in Finder|What[’']s next\?|Reveal in Finder|Open File|Saved\b/i;
+
+/**
+ * Runs the tool on its page and waits for it to finish. ⌘↵ runs whichever
+ * tool's page is open, whatever its button says; the button is pressed if
+ * that doesn't start it.
+ */
 async function finish(helpers: Helpers, name: string): Promise<void> {
-  const verb = name.split(' ')[0];
-  await pressFirst(helpers, [name, verb, 'Start', 'Run', 'Save']);
-  await helpers.waitFor(/Show in Finder|Reveal in Finder|Open File|Saved|Done/i, { timeout: 5 * 60_000 });
+  await helpers.keys('Meta+Enter');
+  try {
+    await helpers.waitFor(DONE, { timeout: 45_000 });
+    return;
+  } catch {
+    // Still going, or it didn't start.
+  }
+  if (!(await helpers.shows(/^(Cancel|Stop)$/))) {
+    const verb = name.split(' ')[0];
+    await pressFirst(helpers, [name, verb, 'Start', 'Run', 'Save']);
+  }
+  await helpers.waitFor(DONE, { timeout: 2 * 60_000 });
 }
 
 const features = (JSON.parse(readFileSync(new URL('../content/features.json', import.meta.url), 'utf8')) as { features: Feature[] }).features;

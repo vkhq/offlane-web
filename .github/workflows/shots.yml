@@ -111,7 +111,9 @@ jobs:
         env:
           VERSION: ${{ steps.choose.outputs.version }}
           IDS: ${{ steps.choose.outputs.ids }}
-        run: node scripts/shots/run.ts --app "$VERSION" --ids "$IDS" --report "$RUNNER_TEMP/report" --debug
+        # The runner stops starting shots well before the step's own limit,
+        # so that what it took is still written and committed.
+        run: node scripts/shots/run.ts --app "$VERSION" --ids "$IDS" --report "$RUNNER_TEMP/report" --minutes 105 --debug
 
       # The new pictures go with the report, for the commit job to put on
       # the branch.

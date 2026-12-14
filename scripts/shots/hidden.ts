@@ -55,26 +55,33 @@ export async function findHidden(coreVersion: string): Promise<Hidden> {
     if (!/\benabledBy\s*:/.test(source)) continue;
     const id = field(source, 'id');
     const name = field(source, 'name');
+    const by = field(source, 'enabledBy');
     // A manifest that can't be read is a reason to stop, not to guess.
-    if (!id || !name) throw new Error("a manifest with enabledBy couldn't be read for its id and name");
+    if (!id || !name || !by) throw new Error("a manifest with enabledBy couldn't be read for its id, name and what turns it on");
     hidden.ids.add(id);
-    hidden.names.push(name);
+    // What turns it on is left out of the docs with it.
+    hidden.names.push(name, by);
   }
   hidden.found = `the core ${coreVersion} has ${manifests.size} tools, ${hidden.ids.size} of them off until turned on`;
   return hidden;
 }
 
-/** Whether text mentions any of the hidden tools, by id or name. */
+/** Letters and digits only, in lower case, so that spaces and hyphens don't hide a match. */
+const squeeze = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/** Whether text mentions any of the hidden tools, by id or name, however it is spaced or hyphenated. */
 export function mentionsHidden(text: string, hidden: Hidden): boolean {
-  const lower = text.toLowerCase();
-  return hidden.names.some((name) => lower.includes(name.toLowerCase())) || [...hidden.ids].some((id) => lower.includes(id));
+  const squeezed = squeeze(text);
+  return [...hidden.names, ...hidden.ids].some((word) => squeezed.includes(squeeze(word)));
 }
 
 /** Text with every hidden tool's id and name blotted out, for debugging files. */
 export function redact(text: string, hidden: Hidden): string {
   let out = text;
   for (const word of [...hidden.names, ...hidden.ids]) {
-    out = out.replace(new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '▇▇▇');
+    // Each letter may be followed by spaces or hyphens, as mentionsHidden allows.
+    const loose = [...squeeze(word)].map((letter) => letter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s\\-_.]*');
+    out = out.replace(new RegExp(loose, 'giu'), '▇▇▇');
   }
   return out;
 }

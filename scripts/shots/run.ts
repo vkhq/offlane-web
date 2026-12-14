@@ -12,7 +12,7 @@
 // .github/workflows/shots.yml installs the app and runs this.
 
 import { execFile, spawn } from 'node:child_process';
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
@@ -37,6 +37,9 @@ const { values: args } = parseArgs({
     app: { type: 'string', default: '' },
     report: { type: 'string', default: join(tmpdir(), 'shots-report') },
     debug: { type: 'boolean', default: false },
+    // Minutes after which no more shots are started, so that a run with a
+    // time limit still writes what it took; 0 for none.
+    minutes: { type: 'string', default: '0' },
   },
 });
 
@@ -135,8 +138,13 @@ async function prepareSamples(): Promise<void> {
   // lists when it is allowed only the home folder; not in Documents, which
   // macOS would ask about.
   const inHome = join(homedir(), 'Examples');
-  mkdirSync(inHome, { recursive: true });
+  mkdirSync(join(inHome, 'Invoices'), { recursive: true });
   for (const name of readdirSync(folder)) copyFileSync(join(folder, name), join(inHome, name));
+  copyFileSync(join(folder, 'Invoice 1042.pdf'), join(inHome, 'Invoices', 'Invoice 1041.pdf'));
+  // On GitHub's Macs the checkout is in the home folder too, and its copy
+  // would be listed beside these, with the path it was checked out at; it
+  // is closed to reading once copied. Never on a Mac of your own.
+  if (process.env.GITHUB_ACTIONS === 'true') chmodSync(folder, 0o000);
   // A spoken clip, in macOS's own voice, which only a Mac can make.
   await run('say', [
     '-o',
@@ -149,11 +157,14 @@ async function prepareSamples(): Promise<void> {
 
 const app = new App();
 
-/** Presses through the screens shown when the app first starts. */
-async function pastFirstScreens(): Promise<void> {
+/**
+ * Presses through the screens shown when the app first starts, until none
+ * has been seen for a few looks; once it has started, one look is enough.
+ */
+async function pastFirstScreens(looks = 3): Promise<void> {
   const end = Date.now() + 40_000;
   let quiet = 0;
-  while (Date.now() < end && quiet < 3) {
+  while (Date.now() < end && quiet < looks) {
     const { text } = await app.inspect('main');
     if (/Choose Your Toolkits/i.test(text)) {
       await app.act('main', { do: 'press', words: words('Continue') });
@@ -184,6 +195,8 @@ async function install(toolkit: string, helpers: Helpers): Promise<void> {
   const tool = features.features.find((feature) => feature.kind === 'tool' && feature.needs?.includes(toolkit));
   if (!tool) throw new Error(`no tool needs the ${toolkit} toolkit`);
   log(`installing the ${toolkit} toolkit`);
+  // openTool waits for the tool's page, so a page that hasn't loaded isn't
+  // taken for one that needs nothing installed.
   await helpers.openTool(tool.id.slice('tool:'.length));
   await sleep(2000);
   if (await helpers.shows(NEEDS_INSTALL)) {
@@ -191,7 +204,14 @@ async function install(toolkit: string, helpers: Helpers): Promise<void> {
     await helpers.press('Download and Install');
     await helpers.waitGone(NEEDS_INSTALL, { timeout: 10 * 60_000 });
   }
+  // The tool's page again, which no longer asks for it once it is there.
+  await reset();
+  await helpers.openTool(tool.id.slice('tool:'.length));
+  await sleep(2000);
+  if (await helpers.shows(NEEDS_INSTALL)) throw new Error(`the ${toolkit} toolkit didn't install`);
   installed.add(toolkit);
+  // The shot itself starts from Home, as every shot does.
+  await reset();
   log(`the ${toolkit} toolkit is installed`);
 }
 
@@ -227,8 +247,18 @@ function helpersFor(shot: Shot): Helpers {
       const query = files.map((name) => `file=${encodeURIComponent(join(SAMPLES, name))}`).join('&');
       await app.open(`offlane://${tool}${query ? `?${query}` : ''}`);
       current = 'main';
+      // With files, the page shows the first one's name, which Home never
+      // does; without, its heading is the tool's name, which Home also
+      // lists among the tools, so the heading itself is looked for.
       const name = featureById.get(`tool:${tool}`)?.name ?? tool;
-      await helpers.waitFor(name, { timeout: 20_000 });
+      if (files.length > 0) await helpers.waitFor(files[0], { timeout: 20_000 });
+      else {
+        await until(
+          () => app.page('main').then((page) => page.evaluate((words) => [...document.querySelectorAll('h1, h2')].some((heading) => heading.textContent?.trim() === words), name)),
+          20_000,
+          `the page of ${name} wasn't shown`,
+        );
+      }
       await sleep(1500);
     },
     async openSettings(group) {
@@ -250,13 +280,18 @@ function helpersFor(shot: Shot): Helpers {
       if ((await app.act('launcher', { do: 'focus', words: null })) === true) await app.insertText('launcher', '');
     },
     async run(id) {
-      // A link names an item by its whole id, kind and all.
-      const tool = featureById.has(`tool:${id}`);
-      const item = id.includes(':') ? id : tool ? `tool:${id}` : `command:${id}`;
-      await app.open(`offlane://run/${item}`);
-      current = tool || item.startsWith('tool:') ? 'main' : 'launcher';
-      await sleep(2000);
-      if (current === 'launcher') await skipWalkthrough();
+      const item = id.includes(':') ? id : featureById.has(`tool:${id}`) ? `tool:${id}` : `command:${id}`;
+      if (item.startsWith('tool:')) return helpers.openTool(item.slice('tool:'.length));
+      // A command is run as a person runs it: by typing its name in the
+      // launcher and pressing Return. Links don't reach every command.
+      const name = featureById.get(item)?.name;
+      if (!name) throw new Error(`${item} isn't in content/features.json`);
+      await helpers.openLauncher();
+      await helpers.type(name);
+      await helpers.waitFor(name);
+      await helpers.keys('Enter');
+      await sleep(1500);
+      await skipWalkthrough();
     },
     async press(value, options = {}) {
       await until(async () => (await app.act(current, { do: 'press', words: words(value) })) === true, options.timeout ?? 10_000, `there was nothing to press called ${describe(value)}`);
@@ -309,7 +344,7 @@ function helpersFor(shot: Shot): Helpers {
   return helpers;
 }
 
-/** Hides the launcher and brings the main window back to Home with no tabs open. */
+/** Hides the launcher and loads the main window afresh at Home, with no tabs open. */
 async function reset(): Promise<void> {
   const launcherShown = await (await app.page('launcher')).evaluate(() => document.visibilityState === 'visible', null).catch(() => false);
   if (launcherShown) {
@@ -320,29 +355,14 @@ async function reset(): Promise<void> {
     await app.keys('launcher', 'Escape');
     await sleep(600);
   }
-  for (let i = 0; i < 40; i++) {
-    const closed = await app.act('main', { do: 'closeTab' });
-    if (closed !== true) break;
-    await sleep(500);
-    // A tab with unsaved changes asks first.
-    await app.act('main', { do: 'press', words: { pattern: '^(Don[’\']t Save|Discard|Close Anyway)$', flags: 'i' } });
-  }
-  // A dialog left open, such as a message, is closed.
-  for (let i = 0; i < 3 && (await app.inspect('main')).dialogs.length > 0; i++) {
-    await app.keys('main', 'Escape');
-    await sleep(500);
-    await app.act('main', { do: 'press', words: { pattern: '^(OK|Close|Done|Not Now|Cancel)$', flags: 'i' } });
-    await sleep(500);
-  }
-  await app.open('offlane://home');
-  await sleep(1500);
+  await app.home();
   // A page that has lost everything it showed is loaded again, so that one
   // shot going wrong doesn't spoil the rest.
-  if ((await app.inspect('main')).text.trim() === '') {
+  if ((await app.inspect('main')).empty) {
     log('the main window was empty, so it was loaded again');
     await app.reload('main');
-    await pastFirstScreens();
   }
+  await pastFirstScreens(1);
 }
 
 /** Waits for a window to stop changing, and for anything loading in it to finish. */
@@ -537,9 +557,27 @@ async function main(): Promise<void> {
     }
   });
   log('the app has started');
+  // The launcher lists the Mac's files the first time it opens, and shows
+  // that it is doing so; that is waited for once here, not in every shot.
+  try {
+    const warm = helpersFor({ id: 'launcher', window: 'launcher' });
+    await warm.openLauncher();
+    await warm.waitGone(/^Preparing Offlane/m, { timeout: 8 * 60_000 });
+    log('the launcher has listed the files');
+  } catch (error) {
+    log(`the launcher was still listing files: ${(error as Error).message}`);
+  }
 
   let left = 0;
-  for (const shot of chosen.filter((each) => !each.start)) {
+  const deadline = Number(args.minutes) > 0 ? started + Number(args.minutes) * 60_000 : Infinity;
+  // The pictures pages show come first, so that a run out of time has
+  // spent it on them.
+  const rest = chosen.filter((each) => !each.start).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || Number(!shown.has(a.id)) - Number(!shown.has(b.id)));
+  for (const shot of rest) {
+    if (Date.now() > deadline) {
+      results.push({ id: shot.id, status: 'skipped', reason: `not reached: the run stops starting shots after ${args.minutes} minutes`, seconds: 0 });
+      continue;
+    }
     if (ofHiddenTool(shot, hidden)) {
       // Left out without its id, which would name the tool.
       left++;
@@ -578,4 +616,7 @@ try {
   console.error(error);
   process.exitCode = 1;
   await app.quit();
+} finally {
+  // The checkout's samples are opened again, as they were.
+  if (process.env.GITHUB_ACTIONS === 'true') chmodSync(join(ROOT, 'shots/samples'), 0o755);
 }

@@ -38,9 +38,10 @@ export interface Helpers {
   /** Shows the launcher, empty, as it opens. */
   openLauncher(): Promise<void>;
   /**
-   * Runs a launcher command or a tool through offlane://run/<id>, by its
-   * id with or without its kind: clipboard-history is command:clipboard-history,
-   * and a tool's id is tool:<id>.
+   * Runs a launcher command by typing its name in the launcher and pressing
+   * Return, or opens a tool's page. The id may leave out its kind:
+   * clipboard-history is command:clipboard-history, and a tool's id is
+   * tool:<id>.
    */
   run(id: string): Promise<void>;
   /**

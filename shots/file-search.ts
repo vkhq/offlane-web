@@ -12,6 +12,8 @@ const shot: Shot = {
     // is enough, as the samples have a copy there.
     if (await h.shows('Home Folder Only')) await h.press('Home Folder Only');
     await h.waitFor('Invoice 1042', { timeout: 60_000 });
+    // Then it lists the home folder, saying how far it has got.
+    await h.waitGone(/so far$/m, { timeout: 5 * 60_000 });
   },
 };
 

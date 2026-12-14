@@ -120,6 +120,22 @@ export class App {
     await sleep(4000);
   }
 
+  /**
+   * Loads the main window afresh at Home, with no tabs. Closing tabs one by
+   * one can leave the window blank on the runner, and a fresh page starts
+   * every shot from the same place. The tabs it would bring back are kept
+   * for the window's session, so they are forgotten first.
+   */
+  async home(): Promise<void> {
+    const page = await this.page('main');
+    const home = await page.evaluate(() => {
+      sessionStorage.clear();
+      return new URL('/main_window/', location.href).href;
+    }, null);
+    await page.send('Page.navigate', { url: home });
+    await sleep(3000);
+  }
+
   /** Follows an offlane:// link, as clicking it elsewhere would. */
   async open(link: string): Promise<void> {
     await run('open', [link]);

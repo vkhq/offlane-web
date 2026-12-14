@@ -12,7 +12,6 @@ export type Action =
   | { do: 'shows'; words: Words }
   | { do: 'reveal'; words: Words }
   | { do: 'rect'; selector: string }
-  | { do: 'closeTab' }
   | { do: 'inspect' };
 
 /** What the page looks like now, for deciding whether to take its picture. */
@@ -181,20 +180,6 @@ export function inPage(action: Action): Answer {
       found.scrollIntoView({ block: 'start' });
       return true;
     }
-    case 'closeTab': {
-      // A tab's close button, in the tab bar along the top of the window.
-      const close = [...document.querySelectorAll('button, [role=button]')]
-        .filter(shown)
-        .filter((element) => element.getBoundingClientRect().top < 48)
-        .find(
-          (element) =>
-            /^close\b(?!.*sidebar)/i.test(element.getAttribute('aria-label') ?? element.getAttribute('title') ?? '') ||
-            /^[×✕]$/.test(collapse((element as HTMLElement).innerText)),
-        );
-      if (!close) return false;
-      click(close);
-      return true;
-    }
     case 'rect': {
       const element = document.querySelector(action.selector);
       if (!element) return null;
@@ -221,9 +206,45 @@ export function inPage(action: Action): Answer {
         const text = collapse((element as HTMLElement).innerText);
         if (text && shown(element)) errors.add(text);
       }
-      const text = document.body.innerText;
-      for (const line of text.split('\n').map(collapse)) {
+      // Only the words a person would see in the picture count: not those
+      // scrolled out of a list, cut off by what holds them, or under a
+      // dialog over the page.
+      const lines: string[] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let lastParent: Element | null = null;
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const words = collapse(node.textContent ?? '');
+        const parent = node.parentElement;
+        if (!words || !parent || !shown(parent)) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        let { left, top, right, bottom } = range.getBoundingClientRect();
+        for (let box = parent.parentElement; box; box = box.parentElement) {
+          if (getComputedStyle(box).overflow === 'visible') continue;
+          const clip = box.getBoundingClientRect();
+          left = Math.max(left, clip.left);
+          top = Math.max(top, clip.top);
+          right = Math.min(right, clip.right);
+          bottom = Math.min(bottom, clip.bottom);
+        }
+        left = Math.max(left, 0);
+        top = Math.max(top, 0);
+        right = Math.min(right, innerWidth);
+        bottom = Math.min(bottom, innerHeight);
+        if (right - left < 2 || bottom - top < 2) continue;
+        // Covered by a dialog it isn't part of, such as Settings over Home.
+        const cover = document.elementFromPoint((left + right) / 2, (top + bottom) / 2)?.closest('[role=dialog], [aria-modal=true], dialog');
+        if (cover && !cover.contains(parent)) continue;
+        if (lastParent && (lastParent.contains(parent) || parent.contains(lastParent)) && lines.length > 0) lines[lines.length - 1] += ` ${words}`;
+        else lines.push(words);
+        lastParent = parent;
+      }
+      const text = lines.join('\n');
+      for (const line of lines) {
         if (/^(error\b|something went wrong|couldn[’']t|could not|can[’']t be|failed\b|.* failed\.?$)/i.test(line)) errors.add(line);
+        // Work going on that shows itself only in words, such as the
+        // launcher listing files the first time it opens.
+        if (/^Preparing\b|\bso far$/i.test(line)) busy.add(line);
       }
       return {
         text,
@@ -234,7 +255,7 @@ export function inPage(action: Action): Answer {
         dialogs: [...document.querySelectorAll('[role=dialog], [role=alertdialog], dialog[open]')]
           .filter(shown)
           .map((element) => (element as HTMLElement).innerText),
-        empty: collapse(text).length === 0,
+        empty: collapse(document.body.innerText).length === 0,
       };
     }
   }

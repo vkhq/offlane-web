@@ -54,7 +54,7 @@ Steps are given `h`, and act on whichever window was opened last (the shot's own
 | `h.openSettings('launcher')` | Opens Settings at a group. |
 | `h.openLink('offlane://history')` | Follows an `offlane://` link. |
 | `h.openLauncher()` | Shows the launcher, empty. |
-| `h.run('clipboard-history')` | Runs a command or tool by its id, as `offlane://run/<id>` does; `clipboard-history` stands for `command:clipboard-history`, and a tool's id for `tool:<id>`. |
+| `h.run('clipboard-history')` | Runs a command by typing its name in the launcher and pressing Return, or opens a tool's page; `clipboard-history` stands for `command:clipboard-history`, and a tool's id for `tool:<id>`. |
 | `h.press('Not Now')` | Presses what has these words on it, or this label; an exact match first, then one that starts with them. A pattern works too: `h.press(/^Not Now$/)`. |
 | `h.turn('Keep Clipboard History', true)` | Turns the switch beside these words on or off. |
 | `h.type('5 km in miles')` | Types into the launcher's search field; `h.type('Tea', /^Name/)` types into the field with that label or placeholder. |
