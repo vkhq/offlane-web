@@ -155,6 +155,8 @@
     }
 
     & :where(:not(pre) > code) {
+      /* A long path breaks where it must, not past a phone's edge. */
+      overflow-wrap: anywhere;
       @apply rounded-md bg-well px-[0.35em] py-[0.1em] font-mono text-[0.875em];
     }
 

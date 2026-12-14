@@ -1,12 +1,17 @@
 import type { SortedResult } from 'fumadocs-core/search';
 import { initAdvancedSearch } from 'fumadocs-core/search/server';
+import { titlesFirst } from './order';
 import { indexesOf, isSearchRecords } from './records';
 
 // The search itself, which runs in the reader's browser: in a worker where
 // there can be one, so that building the index (a quarter of a second on a
 // fast Mac, longer on a phone) never holds up the page. It is the engine the
-// site's own index was made with, given the same records, so a search finds
-// what it did when the index came ready-made.
+// site's own index was made with, given the same records; what it finds is
+// then put in the order in order.ts.
+
+/** Lines asked of the engine: more than are listed, so that a page whose
+ *  title answers is among them even when many others mention the words. */
+const ASKED = 400;
 
 /** Something that answers searches. */
 export interface Engine {
@@ -30,5 +35,5 @@ export async function buildEngine(from: string, fetcher: typeof fetch = fetch): 
   // The index is built the first time it is asked; asking now, with
   // nothing, builds it before the reader's first search rather than during.
   await server.search('');
-  return { search: (query) => server.search(query) };
+  return { search: async (query) => titlesFirst(await server.search(query, { limit: ASKED }), query) };
 }

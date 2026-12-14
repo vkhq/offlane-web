@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { SearchStatus } from '@/components/docs/SearchDialog';
 import { engineInWorker, type WorkerLike } from './connect';
 import { buildEngine, type Engine } from './engine';
+import { MAX_RESULTS, titleRank, titlesFirst } from './order';
 import type { FromWorker, ToWorker } from './protocol';
 import { indexesOf, isSearchRecords, type SearchRecords } from './records';
 import { createSearchIndex } from './store';
@@ -190,5 +191,33 @@ describe('the line under the search box', () => {
     expect(html).toContain('The search couldn’t be loaded.');
     expect(html).toContain('The server answered 503.');
     expect(html).toMatch(/<button type="button"[^>]*>Try again<\/button>/);
+  });
+});
+
+describe('the order', () => {
+  const page = (title: string, lines = 1) => [
+    { id: title, type: 'page' as const, url: `/docs/${title}`, content: title },
+    ...Array.from({ length: lines }, (_, i) => ({ id: `${title}-${i}`, type: 'text' as const, url: `/docs/${title}`, content: `line ${i}` })),
+  ];
+  const pagesOf = (results: ReturnType<typeof titlesFirst>) => results.filter((r) => r.type === 'page').map((r) => r.content);
+
+  it('ranks a title by how much of it was typed', () => {
+    expect(titleRank('Remove Background', 'remove background')).toBe(0);
+    expect(titleRank('Compress <mark>Images</mark>', 'compress')).toBe(1);
+    expect(titleRank('Remove Password', 'pass')).toBe(2);
+    expect(titleRank('Calculator', 'compress')).toBe(3);
+    expect(titleRank('Anything', '  ')).toBe(3);
+  });
+
+  it('puts pages whose title answers first, and keeps each page’s lines with it', () => {
+    const found = titlesFirst([...page('Calculator', 2), ...page('Compress PDF'), ...page('Toolkits'), ...page('Compress')], 'compress');
+    expect(pagesOf(found)).toEqual(['Compress', 'Compress PDF', 'Calculator', 'Toolkits']);
+    expect(found.map((r) => r.url).slice(4)).toEqual(['/docs/Calculator', '/docs/Calculator', '/docs/Calculator', '/docs/Toolkits', '/docs/Toolkits']);
+  });
+
+  it('finds a title below where the list is cut', () => {
+    const found = titlesFirst([...page('Create Archive', 100), ...page('Remove Password')], 'password');
+    expect(pagesOf(found)[0]).toBe('Remove Password');
+    expect(found).toHaveLength(MAX_RESULTS);
   });
 });
