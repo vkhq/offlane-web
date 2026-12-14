@@ -1,0 +1,90 @@
+---
+title: Split PDF
+description: Cut a PDF into several smaller PDFs, where you choose or by page, bookmark or size.
+covers: [tool:split-pdf]
+---
+
+Split PDF cuts a PDF into parts and saves each part as a PDF of its own, together in one folder. You cut it where you want, or let Offlane cut it for you: every page, every few pages, at bookmarks, under a size, into odd and even pages, or at blank pages. Your original PDF is never changed.
+
+<OpenInOffline id="tool:split-pdf" />
+
+<Shot id="tool:split-pdf" alt="Split PDF with a PDF open: its pages framed in three coloured parts, each with its name over its first page, and the panel showing Split By with My Cuts chosen and Parts listing 3 parts · 12 pages above the Split into 3 PDFs button." />
+
+Open the tool and add one PDF, as with [any tool](/docs/using-a-tool). If it has a password, type it in and click **Unlock** first.
+
+## Cut where you want
+
+Click the gap between two pages to cut there: a new part starts at the page after it. Click the gap again to take the cut away. You can also point at a page and click its scissors, or select a page and press <Keys>K</Keys>. Right-click a page for **Cut Before This Page** or **Remove Cut Before This Page**.
+
+Each part is framed in its own colour, with its name over its first page. <Keys>⌘Z</Keys> undoes a cut.
+
+## Let Offlane cut it
+
+Choose a way in **Split By**:
+
+- **My Cuts**: only the cuts you make.
+- **Every Page**: each page on its own.
+- **Every N Pages**: type how many pages go in each part in **Pages in Each**. It starts at 2.
+- **Bookmarks**: a part at each bookmark. Choose how deep: **Top**, **2 Levels** or **3 Levels**. Pages before the first bookmark make a part called **Opening Pages**. It says **None** when the PDF has no bookmarks.
+- **Size**: parts no bigger than the size you type in **Each Under**, from 0.1 to 300 MB. It starts at 5 MB.
+- **Odd and Even Pages**: one PDF of the odd pages and one of the even pages.
+- **Blank Pages**: a cut wherever there is a blank page, a page with no words and almost nothing printed. The blank pages are left out.
+
+The cuts show on the pages. Change any of them by hand and the way turns to **My Cuts**, keeping the rest as your own.
+
+**Parts** in the panel lists each part, with its pages and about how big it will be.
+
+## Name the parts
+
+Click a part’s name over its first page, or in **Parts**, and type. Press <Keys>↵</Keys> to keep it or <Keys>Esc</Keys> to leave it as it was. A name you type stays with its part while you change other cuts.
+
+Without a name of your own, parts are named after the PDF and numbered, such as `Lease 1`, `Lease 2`. With ten parts or more, the numbers have the same number of digits, such as `Lease 01`. Split by bookmarks, each part is numbered and named after its bookmark, such as `2 Methods`. Odd and even pages are `Lease Odd Pages` and `Lease Even Pages`.
+
+## Split
+
+Click **Split into 3 PDFs**, which says how many it will make. For more than 50, Offlane asks first, **This makes 120 PDFs, in one folder.** Click **Make 120 PDFs** to go on.
+
+## Options
+
+<Options tool="split-pdf">
+  <Option name="size">Set for you when you split by **Size**: the size typed in **Each Under**. It is 0 for every other way.</Option>
+</Options>
+
+**Password** is the PDF’s own password, used only to open it.
+
+## Good to know
+
+- The parts go together in a folder named after the PDF, such as `Lease parts`, in your save folder or beside the original if you chose that in Settings › Launcher › **Save Results**. See [Results](/docs/results).
+- Split by **Size**, the sizes are worked out before the split, so a part can come out a little over. A single page bigger than the size on its own is a part of its own, and the panel says so. When it is done, Offlane says how many came out over, such as **1 PDF came out over 5.0 MB. Try a smaller size.**
+- Each part keeps its pages’ links, notes, form fields and page numbers. Bookmarks and links that lead to a page in another part are taken out.
+- A PDF with a password gives parts with the same password.
+- If the PDF has been digitally signed, Offlane first says **This PDF is signed. Saving a copy with changes makes that signature invalid.** Click **Save Anyway** to go on.
+- One split makes at most 2,000 PDFs.
+
+## If something goes wrong
+
+### Click between two pages to cut there, or press K.
+
+There is only one part, which would be the PDF again. Make a cut, or choose another way.
+
+### This PDF has no bookmarks to split at.
+
+Choose another way in **Split By**.
+
+### No pages look blank, so there is nowhere to split.
+
+Offlane found no blank pages. Choose another way.
+
+### This PDF couldn’t be looked through for that. Choose another way.
+
+Offlane couldn’t read the bookmarks, sizes or blank pages it needed. Cut by hand, or choose another way.
+
+### That’s more than Offlane can save in one go. Choose fewer parts or shorter names.
+
+Make fewer parts, or give them shorter names.
+
+## See also
+
+- [Extract Pages](/docs/extract-pages)
+- [Merge PDFs](/docs/merge-pdfs)
+- [Compress PDF](/docs/compress-pdf)

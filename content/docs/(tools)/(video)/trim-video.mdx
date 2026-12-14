@@ -1,0 +1,74 @@
+---
+title: Trim Video
+description: Keep only the part of a video you need, cut on the exact frame.
+covers: [tool:trim-video]
+---
+
+Trim Video keeps the part of a video between a start and an end, and makes a new MP4 of it. You set the two ends on a timeline of the video’s frames.
+
+<OpenInOffline id="tool:trim-video" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:trim-video" alt="Trim Video with a video open: the picture above, and under it a timeline of frames with a handle at each end of the part kept, from 0:02.00 to 0:07.00, and the times of the part above it." />
+
+Open it and add one video, as with [any tool](/docs/using-a-tool). It works on one video at a time. It needs [the Media toolkit](/docs/toolkits): the programs Offlane uses for video and audio, downloaded once for every tool that uses them.
+
+## Choose the part to keep
+
+<Steps>
+  <Step title="Drag the handles">
+    Drag the handle at the left end of the timeline to where the part starts, and the one at the right end to where it stops. The video shows the frame under a handle while you hold it.
+  </Step>
+  <Step title="Check it">
+    Click the play button above the timeline, or press <Keys>Space</Keys>. Playing from before the end handle stops there. Beside the play button, Offlane shows where the part starts and ends, and how long it is.
+  </Step>
+  <Step title="Click Trim">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+<Shot id="tool:trim-video-result" alt="Trim Video after it has finished: the part from 0:02.00 to 0:07.00 marked on the timeline, and under Video Trimmed the card for Harbour walk-trimmed.mp4, an MP4 of 4.0 MB lasting 0:05, with a play button." />
+
+You can also type the times in **Start** and **End** in the options, such as `1:05.5`, or a number of seconds such as `65`. The handles follow.
+
+To set an end to the frame, zoom in on the timeline: click the plus and minus buttons beside it, or pinch. **Fit Selection** zooms to the part you are keeping, and **Whole Video** shows all of it again.
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>Space</Keys> | Plays or pauses. |
+| <Keys>←</Keys> <Keys>→</Keys> | Move the playhead 5 seconds. |
+| <Keys>↑</Keys> <Keys>↓</Keys> | Move the playhead to the next or last of: the video’s start, the start of the part, its end, and the video’s end. |
+
+With a handle selected, <Keys>←</Keys> and <Keys>→</Keys> move it a tenth of a second, or a second with <Keys>⇧</Keys> held.
+
+## Options
+
+<Options tool="trim-video" />
+
+**Start** and **End** are the times of the part kept. The part must be at least a tenth of a second long.
+
+## Good to know
+
+- Your original video is never changed. The new file has the original’s name with `-trimmed` on the end, such as `holiday-trimmed.mp4`, and goes in your save folder. See [Results](/docs/results).
+- The new file is always an MP4. Its picture is made afresh so that it can start on any frame, at about the same quality as the original.
+- It keeps the video and its first sound track. Other sound tracks and subtitles aren’t kept.
+
+## If something goes wrong
+
+### End was past the end of the video, so the rest is kept.
+
+**End** was later than the video lasts, so the new file runs to the end of the video. Nothing else is wrong.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+Offlane can’t make a new picture from a video stored this way, so nothing is made.
+
+## See also
+
+- [Using a Tool](/docs/using-a-tool)
+- [Video to GIF](/docs/video-to-gif), to make a part of a video into a GIF.
+- [Merge Videos](/docs/merge-videos), to join parts back together.
+- [Cut Silences](/docs/cut-silences), to shorten every pause in a talk instead.

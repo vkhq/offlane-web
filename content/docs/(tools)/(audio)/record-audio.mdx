@@ -1,0 +1,81 @@
+---
+title: Record Audio
+description: Record from your microphone, from your Mac’s own sound, or both, and save it as M4A, MP3 or WAV.
+covers: [tool:record-audio]
+---
+
+Record Audio records sound on your Mac: your voice through the microphone, what the Mac itself is playing, or both together. When you stop, you choose the format and save it.
+
+<OpenInOffline id="tool:record-audio" />
+
+<Shot id="tool:record-audio" alt="Record Audio ready to record: Ready to record, the input it records from, and the Record button." />
+
+Open it from the sidebar, as with [any tool](/docs/using-a-tool). There are no files to add: the page shows **Ready to record**.
+
+## Make a recording
+
+<Steps>
+  <Step title="Choose what to record">
+    Under **Ready to record**, choose **Microphone**, **System Audio** or **Both**. **System Audio** is what your Mac plays through its speakers, such as a call or a video.
+  </Step>
+  <Step title="Click Record">
+    If macOS asks whether Offlane may use the microphone, allow it.
+  </Step>
+  <Step title="Pause or stop">
+    The clock counts up and the level shows the sound coming in. Click **Pause** to stop for a moment and **Resume** to go on. Click **Stop** when you are done.
+  </Step>
+  <Step title="Choose a format and save">
+    Choose **Format** and **Quality**, then click **Save Recording**.
+  </Step>
+</Steps>
+
+To make another, click **Record Again**.
+
+## The engine
+
+An engine is what does a tool’s work. Record Audio offers two, under **Engine**, first in the options bar that shows once you have recorded:
+
+- **macOS**, the Mac’s own, needs no download and is used unless you choose otherwise. It saves M4A and WAV.
+- The Media toolkit’s engine saves MP3 as well. It needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them. More on [toolkits](/docs/toolkits).
+
+**MP3** in **Format** is greyed while **macOS** is chosen, and says **Not with macOS’s engine**. Both engines work on your Mac: the recording isn’t sent anywhere.
+
+## Options
+
+<Options tool="record-audio" />
+
+**Quality** sets how much of the sound is kept in an M4A or MP3: **High** keeps all the recorder took, **Medium** sounds nearly the same for speech and music at about two thirds of the size, and **Low** is enough for a voice note at about a third. WAV keeps everything, so it has no **Quality**.
+
+## Good to know
+
+- The recording is named after when it started, such as `Recording 2026-11-20 at 10.15.32.m4a`, and is saved where your results go. See [Results](/docs/results).
+- It is written to disk as you record. If Offlane closes before you save one, the page asks the next time, such as **A recording from 10:42 wasn’t saved. Keep it?** Click **Keep** to carry on with it, or **Delete**.
+- Recording the Mac’s own sound needs macOS 13 or later. On an older Mac, **System Audio** and **Both** are greyed and say why.
+
+## If something goes wrong
+
+### Offlane isn’t allowed to use the microphone.
+
+Allow it in System Settings › Privacy & Security › Microphone, then try again.
+
+### No microphone was found.
+
+Connect a microphone, or choose **System Audio**.
+
+### The microphone is in use by another app.
+
+Quit the other app that is recording, then try again.
+
+### The Mac’s own sound couldn’t be recorded. Choose Microphone, then try again.
+
+No sound came from the Mac. Record from the microphone instead.
+
+### There isn’t enough free space to keep recording.
+
+Your Mac’s disk is full. Free some space, then record again.
+
+## See also
+
+- [Trim Audio](/docs/trim-audio), to cut the start and end
+- [Clean Up Audio](/docs/clean-up-audio)
+- [Transcribe](/docs/transcribe), to turn the speech into text

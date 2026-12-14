@@ -1,0 +1,224 @@
+# Watches for a release of Offlane newer than the one the docs describe. When
+# there is one, it brings content/features.json up to it on one branch, has
+# the screenshots taken again there, and opens a pull request whose text says
+# what the docs need: new features no page covers, features that changed and
+# the pages to read again, features gone, and the release's own notes. A pull
+# request already open is updated rather than another opened, and a newer
+# release takes over the open one.
+#
+# It runs once a day, and by hand (Actions, Docs release, Run workflow) for a
+# version you name. Opening the pull request needs "Allow GitHub Actions to
+# create and approve pull requests" on, in Settings, Actions, General.
+#
+# The work is done by scripts/docs/release.mjs; each job here has only the
+# permissions its own step needs. Inputs reach the shell through environment
+# variables only, never written into a command. Actions from other
+# repositories are pinned to a commit, since a tag can be moved to point at
+# other code; the tag is in the comment beside each.
+name: Docs release
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The Offlane version to bring the docs up to, such as 1.12.0; the newest release if empty.
+        required: false
+        default: ''
+
+permissions: {}
+
+# One run at a time, as each writes to the same branch and pull request.
+concurrency:
+  group: docs-release
+  cancel-in-progress: false
+
+env:
+  # The one branch the pull request is made from; release.mjs has the same.
+  BRANCH: claude/docs-new-release
+
+jobs:
+  find:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.find.outputs.version }}
+      reuse: ${{ steps.find.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # The script needs nothing from npm to find the release.
+      - name: Find a newer release
+        id: find
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: node scripts/docs/release.mjs find --version "$VERSION"
+
+  prepare:
+    needs: find
+    if: needs.find.outputs.version != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      shots: ${{ steps.report.outputs.shots }}
+    env:
+      VERSION: ${{ needs.find.outputs.version }}
+      REUSE: ${{ needs.find.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The report compares with the features the default branch describes,
+      # which is what the pull request will be read against.
+      - name: Keep the features as they are
+        run: cp content/features.json "$RUNNER_TEMP/before.json"
+
+      # The open pull request's branch is built on, keeping whatever has been
+      # committed to it; with none open, the branch starts again from here.
+      - name: Go to the branch
+        run: |
+          if [ "$REUSE" = true ]; then
+            git fetch --no-tags origin "refs/heads/$BRANCH"
+            git checkout -B "$BRANCH" FETCH_HEAD
+          else
+            git checkout -B "$BRANCH"
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # The same release of gitleaks as checks.yml, checked against its
+      # SHA-256, for the commit hook in .githooks, which stays on.
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # docs:sync and docs:check, and the report of what they mean.
+      - name: Sync, check and report
+        id: report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DOCS_SKIP_WORDS: ${{ vars.DOCS_SKIP_WORDS }}
+        run: |
+          node scripts/docs/release.mjs prepare --version "$VERSION" \
+            --before "$RUNNER_TEMP/before.json" --out "$RUNNER_TEMP/report.md"
+          npm run docs:check -- --report
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/features.json
+          changed=true
+          if git diff --cached --quiet; then changed=false
+          else git commit -m "The features list follows Offlane $VERSION"
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          # On an open pull request's branch, only a change is pushed, so that
+          # pictures the screenshots workflow committed since are never pushed
+          # over. With none open, the branch is this run's alone, and whatever
+          # an older, closed one left on it is replaced.
+          if [ "$REUSE" = true ]; then
+            if [ "$changed" = false ]; then exit 0; fi
+            git push origin "HEAD:refs/heads/$BRANCH"
+          else
+            git push --force origin "HEAD:refs/heads/$BRANCH"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report
+          path: ${{ runner.temp }}/report.md
+          if-no-files-found: error
+          retention-days: 14
+
+  # The screenshots workflow is started on the branch, as it is; it commits
+  # the pictures to it when it is done.
+  shots:
+    needs: [find, prepare]
+    if: needs.prepare.outputs.shots == 'true' && needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Start the screenshots
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.find.outputs.version }}
+        run: node scripts/docs/release.mjs shots --version "$VERSION"
+
+  pull-request:
+    needs: [find, prepare, shots]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: report
+          path: ${{ runner.temp }}/report
+
+      - name: Open or update the pull request
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.find.outputs.version }}
+          HAS_SHOTS: ${{ needs.prepare.outputs.shots }}
+          CHANGED: ${{ needs.prepare.outputs.changed }}
+          SHOTS_RESULT: ${{ needs.shots.result }}
+        run: |
+          if [ "$HAS_SHOTS" != true ]; then shots=missing
+          elif [ "$CHANGED" != true ]; then shots=unchanged
+          elif [ "$SHOTS_RESULT" = success ]; then shots=started
+          else shots=failed
+          fi
+          node scripts/docs/release.mjs pr --version "$VERSION" \
+            --report "$RUNNER_TEMP/report/report.md" --shots "$shots"

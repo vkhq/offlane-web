@@ -1,0 +1,5 @@
+{
+  "//": "The recipes here are ES modules, which Node loads as they are once their types are stripped.",
+  "type": "module",
+  "private": true
+}

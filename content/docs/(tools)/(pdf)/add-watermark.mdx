@@ -1,0 +1,78 @@
+---
+title: Add Watermark
+description: Put words or a picture faintly across the pages of a PDF, such as DRAFT or your logo.
+covers: [tool:add-watermark]
+---
+
+Add Watermark saves a copy of a PDF with words or a picture across the middle of its pages, turned and see-through. You see it on every page as you choose. Your original PDF is never changed.
+
+<OpenInOffline id="tool:add-watermark" />
+
+<Shot id="tool:add-watermark" alt="Add Watermark with a PDF open: the first of its four pages shown large with DRAFT across it at an angle, and the panel showing Text and Picture, Size, Angle, Strength and Pages above the Add Watermark to 4 Pages button." />
+
+Open the tool and add one PDF, as with [any tool](/docs/using-a-tool). If the PDF has a password, type it and click **Unlock** first.
+
+## Add words
+
+<Steps>
+  <Step title="Type the words">
+    Under **Watermark**, leave **Text** chosen and type the words, up to 100 characters on one line. It starts as `DRAFT`.
+  </Step>
+  <Step title="Set how it looks">
+    Choose a **Size**: **Small**, **Medium** or **Large**, for how much of each page it spans. Drag **Angle** to turn it, from -90° to 90°; it starts at 45°, rising from bottom left to top right. Drag **Strength** to make it fainter or stronger, from 5% to 100%; it starts at 20%.
+  </Step>
+  <Step title="Click Add Watermark">
+    The button says how many pages it goes on, such as **Add Watermark to 4 Pages**.
+  </Step>
+</Steps>
+
+Words are written in black, made faint by **Strength**.
+
+## Add a picture
+
+Choose **Picture**, then click **Choose…** and pick a picture, such as a logo. **Size**, **Angle** and **Strength** work as for words, and the picture keeps its own shape and colours. Use **Change…** to pick another.
+
+Most kinds of picture can be used, such as PNG, JPEG, HEIC, WebP, TIFF and a camera’s RAW files. An SVG drawing can’t.
+
+## Put it on some pages only
+
+Under **Pages**, choose **Pages Typed** and type the pages, such as `1-3, 8, last`. You can also type `odd`, `even` or `first`, or a range with one end left open, such as `5-` for page 5 to the end. **All Pages** puts it on every page.
+
+## Options
+
+<Options tool="add-watermark" />
+
+**Password** is the PDF’s own password, used only to open it. The other choices are in the panel.
+
+## Good to know
+
+- The watermark is written into each page, on top of what is there. It is part of the page, not a note laid over it.
+- However large you choose, it is made smaller if a corner would go off the page.
+- The copy is named after the original with `-watermarked` on the end, such as `report-watermarked.pdf`, unless you type another name in **Save As**.
+- It is saved in your save folder, or beside the original if you chose that in Settings › Launcher › **Save Results**. A file already there is never replaced. See [Results](/docs/results).
+- A PDF with a password gives a watermarked copy with the same password.
+- If the PDF has been digitally signed, Offlane first says that saving a changed copy makes the signature invalid. Click **Save Anyway** to go on.
+
+## If something goes wrong
+
+### Type the words for the watermark first.
+
+**Text** is chosen but empty. Type some words, or choose **Picture**.
+
+### Choose a picture for the watermark first.
+
+**Picture** is chosen, but no picture is. Click **Choose…**.
+
+### The watermark’s file isn’t a picture Offlane can use. Choose a PNG, JPEG or HEIC.
+
+The file you chose isn’t a picture, or is a kind Offlane can’t put on a page. Choose another.
+
+### There’s no page 9: the last is 8.
+
+A page you typed in **Pages Typed** isn’t in the PDF. Check the numbers.
+
+## See also
+
+- [Add Page Numbers](/docs/add-page-numbers)
+- [Sign PDF](/docs/sign-pdf)
+- [Using a Tool](/docs/using-a-tool)

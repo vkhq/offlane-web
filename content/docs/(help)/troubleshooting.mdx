@@ -1,0 +1,156 @@
+---
+title: Troubleshooting
+description: Fix the problems that don’t belong to one tool, by what you see.
+covers: []
+---
+
+Find what you see below. A message that belongs to one tool or command is on its own page, under **If something goes wrong**. If nothing here helps, make a diagnostics file and [get support](/docs/support).
+
+## The launcher
+
+### The hotkey does nothing
+
+<Steps>
+  <Step title="Check that the launcher is on">
+    Open Settings › Launcher and turn on **Enable Launcher**.
+  </Step>
+  <Step title="Check the hotkey">
+    If Settings › Launcher shows the hotkey in red with **is in use by another app**, another app has the same keys. Choose other keys, or change them in that app. [The Launcher](/docs/launcher#change-the-hotkey) shows how.
+  </Step>
+  <Step title="Open it from the menu bar">
+    Choose **Open Launcher** in the menu of Offlane’s icon in the menu bar. If there is no icon, either Offlane isn’t running, so open it from Applications, or **Show in Menu Bar** is off in Settings › Launcher.
+  </Step>
+</Steps>
+
+### A file isn’t found
+
+The first time, the launcher has to list your files, which takes a while. Without [Full Disk Access](/docs/permissions#full-disk-access), some folders aren’t listed. Files in your home folder’s Library, in the Bin and inside apps are left out on purpose. [File Search](/docs/file-search#if-something-goes-wrong) says what to do for each.
+
+## Pasting
+
+Pasting into another app needs the [Accessibility](/docs/permissions#accessibility) permission. Without it, Offlane copies what you chose, and you paste it yourself with <Keys>⌘V</Keys>.
+
+### Copied: press ⌘V. To paste at once, allow Accessibility in Settings
+
+Offlane couldn’t paste, so it copied instead. Press <Keys>⌘V</Keys> now. Then allow Accessibility: Settings › Launcher › **Permissions**, **Open System Settings** in the **Accessibility** row, and turn on the switch beside Offlane.
+
+Offlane also copies instead of pasting while a password box has the keyboard, even with Accessibility allowed, as macOS lets no app type there.
+
+### It couldn’t be pasted there. Press ⌘V.
+
+Accessibility is allowed, but the app you were in didn’t come back to the front in time, or a password box took the keyboard. What you chose is copied: press <Keys>⌘V</Keys>.
+
+### This snippet uses the selected text, which needs Accessibility. Allow it in Settings › Launcher.
+
+A [snippet](/docs/snippets) that puts in the text you have selected can’t read it without Accessibility. Allow it as above, then use the snippet again.
+
+## Permissions
+
+### A permission is on, but a feature says to allow it
+
+Open Settings › Launcher and look at **Permissions**. Each row shows what macOS answers: **Allowed**, **Not Allowed**, **Not Asked Yet** or **Unknown**. If a row isn’t **Allowed**, click **Open System Settings** and turn on the switch beside Offlane.
+
+To see every permission at once, run **Permission Check** in the launcher, then **Permission Check Results**. [Permissions](/docs/permissions#check-every-permission) says more.
+
+For the camera or the microphone, **Reset a Permission** in the launcher makes macOS ask again. Type **reset microphone for Offlane**, choose Offlane, and press <Keys>↵</Keys> twice to confirm.
+
+### macOS doesn’t ask
+
+It asks only once. After that, you change your answer in System Settings › Privacy & Security. See [Allow a permission](/docs/permissions#allow-a-permission).
+
+## Sound
+
+### The Mac’s own sound couldn’t be recorded. Choose Microphone, then try again.
+
+You chose **System Audio** or **Both**, and no sound of the Mac’s came. Offlane needs the [System Audio Recording](/docs/permissions#system-audio-recording) permission for this. Allow it in System Settings › Privacy & Security, then try again. [Record Audio](/docs/record-audio#if-something-goes-wrong) has the microphone’s messages too.
+
+### Offlane isn’t allowed to use the microphone.
+
+Allow it in System Settings › Privacy & Security › Microphone, then try again.
+
+## Tools
+
+### Install First
+
+The tool needs the Media toolkit, a set of programs some tools need, downloaded separately. Click **Install** on the page. See [Toolkits and Engines](/docs/toolkits#install-the-media-toolkit).
+
+### A toolkit or an engine doesn’t download
+
+The Media toolkit can’t be downloaded at the moment, as the website it comes from can’t be reached: see [Install the Media toolkit](/docs/toolkits#install-the-media-toolkit).
+
+Offlane checks each download, and doesn’t keep one that arrives damaged, such as “The download of … didn’t match its checksum, so it wasn’t kept.” Trying again fetches it afresh: for a toolkit, click **Try Again**.
+
+- **No download source answered.** or **The download failed (HTTP …).** Check your internet connection, then try again later.
+- **There isn’t enough space on this Mac: this needs … GB free, and there is … GB.** Free some space, then try again.
+- **This toolkit isn’t offered for this computer.** There is no build of it for your Mac.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+Some videos, many from iPhones among them, are stored as HEVC. Offlane can’t make a new picture from them, so Compress Video, Trim Video and most other video tools stop here. [Convert Video](/docs/convert-video) can often still put the video into another kind of file as it is, without changing the picture, and says which.
+
+To have an iPhone record videos Offlane can work on, choose **Most Compatible** in its Settings › Camera › Formats. This changes only what you record from then on.
+
+### A tool is dimmed, with Needs macOS 26
+
+It can’t run on your version of macOS with any engine. [Requirements](/docs/requirements#a-newer-macos-or-a-downloaded-engine) lists what each tool needs.
+
+### I can’t find the new file
+
+New files go in your save folder, which is Downloads unless you chose another, or beside the original. Click **Show in Finder** on the result. See [Where files go](/docs/using-a-tool#where-files-go).
+
+### The new file isn’t beside the original
+
+If you chose to save beside the original and Offlane can’t write in that folder, the new file goes to your save folder, and the result says so: **Saved in the save folder, as Offlane can’t save beside the original.**
+
+### There isn’t enough free space to save it.
+
+Your Mac’s disk is nearly full. Free some space, then run the tool again. Settings › [Storage](/docs/storage-and-privacy) shows what Offlane itself keeps, and what you can clear.
+
+### Offlane isn’t allowed to save in the save folder.
+
+Choose a folder you can write to in Settings › Preferences › **Download Folder**. If it is Desktop, Documents or Downloads, check that Offlane is turned on for it in System Settings › Privacy & Security › **Files and Folders**.
+
+### The save folder isn’t there any more.
+
+The folder was moved, renamed or deleted, or is on a drive that isn’t connected. Choose another in Settings › Preferences › **Download Folder**.
+
+### This PDF is locked, and the password didn’t open it. Unlock it, then try again.
+
+Make a copy without its password with [Remove Password](/docs/remove-password), then use the tool on that copy.
+
+### Offlane isn’t allowed to read this file.
+
+macOS hasn’t let Offlane open files in that folder. In System Settings › Privacy & Security › **Files and Folders**, turn on the folder under Offlane.
+
+## Opening, updating and quitting
+
+### macOS asks whether to open Offlane
+
+After installing it, and sometimes after an update, macOS says Offlane is an app downloaded from the internet. Click **Open**. Offlane doesn’t start until you answer, and the question can be behind other windows.
+
+### The window doesn’t open after an update
+
+An update ends every part of Offlane. If the part that runs in the background is still the old one, the new window can’t reach it, so it closes, and the next start uses the new copy. Open Offlane again from Applications.
+
+### Offlane’s background part didn’t start.
+
+The window couldn’t reach the part of Offlane that runs your tools. Click **Try Again**. If it says this again, click **Quit**, then open Offlane again. The message names the file where what happened is written: [Get Support](/docs/support) says how to send it.
+
+### Offlane’s background part isn’t answering. Try again in a moment.
+
+The window couldn’t reach the part of Offlane that runs your tools. Wait a moment, then do what you were doing again. Settings › Background shows **Not Reachable** while it can’t be reached, and it starts again by itself. See [Background](/docs/background#if-something-goes-wrong).
+
+### Homebrew won’t update or remove Offlane
+
+Closing Offlane’s window doesn’t quit it: the launcher and the background part keep running. Choose **Quit Offlane** in the menu bar icon’s menu, then run the `brew` command again. See [Updates](/docs/updates#update-offlane).
+
+### Offlane is still running after I close its window
+
+It is meant to be: the launcher stays ready, and tools go on working. To stop all of it, choose **Quit Offlane** in the menu bar icon’s menu. See [Background](/docs/background).
+
+## See also
+
+- [Get Support](/docs/support)
+- [Permissions](/docs/permissions)
+- [Requirements](/docs/requirements)
+- [Updates](/docs/updates)

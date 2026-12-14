@@ -1,0 +1,91 @@
+---
+title: Extract Text
+description: Copy the words out of photos, screenshots and scanned PDFs, or make a scanned PDF searchable.
+covers: [tool:extract-text]
+---
+
+Extract Text reads the words in a picture or a PDF and saves them as text you can copy, search and edit. For a scanned PDF, it can instead make a copy whose words can be searched and selected.
+
+<OpenInOffline id="tool:extract-text" />
+
+<Shot id="tool:extract-text" alt="Extract Text with a PDF added, and the options bar showing Engine macOS, Language Automatic, Format Plain Text, Keep Line Breaks On and Password None, above the Extract Text button." />
+
+Open it and add your files as with [any tool](/docs/using-a-tool). It takes JPEG, PNG, HEIC, TIFF, camera RAW and PDF files.
+
+## Get the text out of a picture or PDF
+
+<Steps>
+  <Step title="Add the files">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose a format">
+    In **Format**, choose **Plain Text**, or **Markdown**, which marks the headings it finds as headings.
+  </Step>
+  <Step title="Click Extract Text">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+Each file’s text is saved as a new file, with its paragraphs and columns in reading order. For a PDF, a page that has text of its own is read as it is; only pages that are pictures, such as scans, are read from the picture.
+
+<Shot id="tool:extract-text-result" alt="Extract Text after it has finished: under Extracted Text, the card for Invoice 0142.txt, a text file of 630 B, showing the invoice’s text: the sender’s name and address, Invoice 0142, its dates and who it is billed to." />
+
+## Make a scanned PDF searchable
+
+Choose **Searchable PDF** in **Format**, then click **Extract Text**. Offlane reads each scanned page and puts the words it finds into it, unseen, where they are on the page. The PDF looks the same, but you can now search it and select its words. Pages that already have text are left as they are. When it is done, the card says how many pages were made searchable.
+
+A searchable copy is made only of a PDF. With **Searchable PDF** chosen, a picture’s text is saved as plain text, and its card says so.
+
+## The engine
+
+An engine is what does a tool’s work. **Engine**, first in the options bar, says which reads the text:
+
+- **macOS**, the Mac’s own, needs no download and is used unless you choose otherwise.
+- Another engine may be offered for download in the same menu. Its row says how big the download is. Choosing it shows every file that would be downloaded, with its size and licence, before you click **Download**. Its languages are downloaded one at a time, with **Add Language…** at the end of **Language**.
+
+Both work on your Mac. Nothing you work on is sent anywhere: a download only brings files in. You can remove downloaded engines in Settings › Engines.
+
+## Options
+
+<Options tool="extract-text" />
+
+**Language** is the language of the text. **Automatic** leaves it to the engine to tell. **Keep Line Breaks** keeps each line as it is in the picture; turned off, the lines of a paragraph are joined, as the text would be typed. **Password** is only for a locked PDF.
+
+## Good to know
+
+- Your original files are never changed.
+- The text is saved with the original’s name, such as `receipt.txt` from `receipt.jpg`, or `.md` for Markdown. A searchable copy has `-searchable` on the end, such as `scan-searchable.pdf`.
+- New files go in your save folder, or beside the originals if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- Up to 2,000,000 characters are read from one file. If a file has more, the card says the rest was left out.
+
+## If something goes wrong
+
+### No text was found in receipt.jpg.
+
+There are no words Offlane could read in that file, so nothing was saved for it.
+
+### This Mac can’t read text in that language. Choose another under Language.
+
+Choose the language the text is in, or **Automatic**.
+
+### This PDF is locked. Type its password, then try again.
+
+Type the PDF’s password in **Password**, then click **Extract Text** again.
+
+### That password didn’t open this PDF. Type it again.
+
+Check the password and type it again in **Password**.
+
+### This PDF doesn’t allow its text to be copied.
+
+The PDF asks not to have its text copied. If it’s yours, [Remove Password](/docs/remove-password) can take that limit off.
+
+### scan.pdf can already be searched: every page has text of its own.
+
+There are no scanned pages to read, so no searchable copy was made. Choose **Plain Text** to save the text it has.
+
+## See also
+
+- [Translate](/docs/translate)
+- [Summarize](/docs/summarize)
+- [Using a Tool](/docs/using-a-tool)

@@ -1,0 +1,88 @@
+---
+title: Trim Audio
+description: Keep only the part of an audio file you need, cut exactly where you set it.
+covers: [tool:trim-audio]
+---
+
+Trim Audio keeps the part of an audio file between a start and an end you set, and saves it as a new file.
+
+<OpenInOffline id="tool:trim-audio" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:trim-audio" alt="Trim Audio with a recording open: the waveform along a timeline, with handles at 0:02 and 0:13 framing the part kept, the Play button and the times kept above it, and Start and End in the options bar below." />
+
+Open it and add an audio file as with [any tool](/docs/using-a-tool). It takes MP3, M4A, WAV, FLAC, OGG, AIFF and WMA files, one at a time.
+
+## Install the Media toolkit first
+
+Trim Audio needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them. If it isn’t installed, the page says **Install First**. Click **Install**. If Offlane then shows a licence for the build it offers your Mac, click **Download and Install**. More on [toolkits](/docs/toolkits).
+
+## Trim a file
+
+<Steps>
+  <Step title="Add the file">
+    Its waveform is drawn along a timeline, with the whole file kept to begin with.
+  </Step>
+  <Step title="Set the start and end">
+    Drag the handle at each end of the part kept. The rest is washed out. Click or drag anywhere else on the timeline to move the playhead there.
+  </Step>
+  <Step title="Listen">
+    Click the play button, or press <Keys>Space</Keys>, to hear it from the playhead.
+  </Step>
+  <Step title="Click Trim">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+<Shot id="tool:trim-audio-result" alt="Trim Audio after it has finished: the part from 0:02.00 to 0:13.00 marked on the waveform, and under Audio File Trimmed the card for Quay tune-trimmed.mp3, with its format, size, waveform and a play button." />
+
+To type exact times instead, use **Start** and **End** in the options bar, such as `1:05.25` or `65.5`.
+
+## Zoom in to set an end exactly
+
+Click the zoom buttons beside the timeline, or pinch on the trackpad, to see a part closer. **Fit Selection** zooms to the part kept, and **Whole File** shows all of it again. Zoomed in, scroll along with two fingers.
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>Space</Keys> | Plays and pauses. |
+| <Keys>←</Keys> <Keys>→</Keys> | Move the playhead 5 seconds. |
+| <Keys>↑</Keys> <Keys>↓</Keys> | Move the playhead to the next or previous of: the beginning, the start, the end, and the end of the file. |
+
+With a handle selected, <Keys>←</Keys> and <Keys>→</Keys> move it a tenth of a second, or a second with <Keys>⇧</Keys>.
+
+## Options
+
+<Options tool="trim-audio" />
+
+**Start** and **End** are times in the file. The handles set them as you drag. The table gives the starting values before a file is open; once one is, **End** is the end of the file.
+
+## Good to know
+
+- Your original file is never changed. The new file has the original’s name with `-trimmed` on the end, such as `interview-trimmed.mp3`.
+- It is cut on the exact moment you set, and stays in the same format at the same quality, with its details and cover art. A WMA file comes out as M4A, as Offlane can’t make WMA files, and its card says so.
+- If **End** is past the end of the file, the rest of the file is kept, and the card says so.
+- New files go in your save folder, or beside the original if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+
+## If something goes wrong
+
+### End must be after Start.
+
+Move the end handle, or type a later time in **End**.
+
+### Start is after the end of the file, which is 95.5 s long.
+
+The message says how long the file is. Set **Start** to a time before that.
+
+### This file has no sound to trim.
+
+The file you added has no sound in it. Check that it is the right file.
+
+## See also
+
+- [Clean Up Audio](/docs/clean-up-audio)
+- [Record Audio](/docs/record-audio)
+- [Cut Silences](/docs/cut-silences), to shorten every pause in a recording instead
+- [Using a Tool](/docs/using-a-tool)

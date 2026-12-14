@@ -1,0 +1,88 @@
+---
+title: Burn In Subtitles
+description: Put subtitles onto a video’s picture for good, from a subtitle file or from what is said in it.
+covers: [tool:burn-in-subtitles]
+---
+
+Burn In Subtitles draws subtitles onto the picture of a video, so they show in every player and can’t be turned off. The words come from a subtitle file you have, or Offlane can hear them from the video’s own speech.
+
+<OpenInOffline id="tool:burn-in-subtitles" />
+
+<Shot id="tool:burn-in-subtitles" alt="Burn In Subtitles with a video added, and the options bar showing Engine, Subtitles From File, Subtitle File Harbour walk.srt, Text Size Medium and Style Outline, with the Subtitles Preview under it." />
+
+Open it and add your videos as with [any tool](/docs/using-a-tool). You can add several: each gets the same subtitles.
+
+## Burn in a subtitle file
+
+<Steps>
+  <Step title="Add the video">
+    Drag it onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose the subtitle file">
+    Leave **Subtitles** at **From File**. Click **Subtitle File** and choose **Choose File…**, then an SRT, VTT or ASS file.
+  </Step>
+  <Step title="Check the preview">
+    Under **Subtitles Preview**, Offlane shows a frame from a little way into the first subtitle, drawn as it will be. Change **Text Size** or **Style** to see the difference.
+  </Step>
+  <Step title="Click Burn In">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+<Shot id="tool:burn-in-subtitles-result" alt="Burn In Subtitles after it has finished: under Burned In, the card for Harbour walk-subtitled.mp4, an MP4 of 13.1 MB, with the subtitles along the foot of its picture and a play button, and the What’s next? button below." />
+
+If you made the subtitle file with [Transcribe](/docs/transcribe) or [Translate](/docs/translate), choose **Burn In Subtitles** under **What’s next?** on its result. The tool opens with that file chosen, and with its video where Offlane knows it.
+
+## Make subtitles from the video’s speech
+
+Choose **Transcribe** in **Subtitles**, then the language spoken in **Language**. When you click **Burn In**, Offlane first listens to the video and writes subtitles of what is said, then draws them on. The preview shows a sample line until then, to check the size and style.
+
+The speech is heard on your Mac, as [Transcribe](/docs/transcribe) hears it. If your Mac can’t transcribe, or needs the language first, the page says so in place of the button.
+
+## Options
+
+<Options tool="burn-in-subtitles" />
+
+**Engine** is what draws the subtitles. **macOS** is built into your Mac and needs nothing downloaded, but it reads only MP4, MOV and M4V videos and SRT and VTT subtitle files, and draws the letters with a dark edge only. **FFmpeg** reads nearly any video, takes ASS files too, and needs [the Media toolkit](/docs/toolkits): the programs Offlane uses for video and audio, downloaded once for every tool that uses them. Until you choose one, Offlane uses **macOS** where it can read your files, and **FFmpeg** where it can’t.
+
+**Text Size** and **Style** are for SRT and VTT files. **Outline** draws white letters with a dark edge; **Box** draws them on a dark box, and needs **FFmpeg**. An ASS file keeps its own look.
+
+## Good to know
+
+- Your original video is never changed. The new video has the original’s name with `-subtitled` on the end, such as `talk-subtitled.mp4`, and goes in your save folder. See [Results](/docs/results).
+- The new file is always an MP4, with the video and its first sound track.
+- Burnt-in subtitles are part of the picture: they can’t be turned off, edited or translated afterwards. Keep your subtitle file.
+- A subtitle file can be up to 5 MB.
+- Up to 8 hours of a video’s speech can be transcribed at a time.
+
+## If something goes wrong
+
+### Choose a subtitle file first.
+
+**Subtitles** is **From File** and no file is chosen. Choose one under **Subtitle File**.
+
+### None of these subtitles start before the video ends. Check it’s the right file.
+
+Every subtitle in the file comes after the video has finished, so none would show. The file may be for another video.
+
+### No speech was heard in this video. Choose a subtitle file under Subtitles instead.
+
+Offlane didn’t hear anyone speaking. Check the **Language**, or use a subtitle file.
+
+### This video has no sound to transcribe. Choose a subtitle file under Subtitles instead.
+
+There is no sound to hear words from. Use a subtitle file.
+
+### macOS can’t read ASS: use FFmpeg.
+
+The **macOS** engine can’t draw an ASS file. Choose **FFmpeg** under **Engine**.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+**FFmpeg** can’t make a new picture from a video stored this way, so nothing is made.
+
+## See also
+
+- [Transcribe](/docs/transcribe)
+- [Replace Audio](/docs/replace-audio)
+- [Using a Tool](/docs/using-a-tool)

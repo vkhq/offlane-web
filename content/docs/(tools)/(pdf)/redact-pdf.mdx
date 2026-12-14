@@ -1,0 +1,133 @@
+---
+title: Redact PDF
+description: Black out words and pictures in a PDF so that they are gone from the copy you share, not only hidden.
+covers: [tool:redact-pdf]
+---
+
+Redact PDF takes words and parts of pictures out of a PDF for good. You mark what has to go, check it, and save a redacted copy. Your original PDF is never changed.
+
+<OpenInOffline id="tool:redact-pdf" />
+
+<Shot id="tool:redact-pdf" alt="Redact PDF with a page open: two names and a phone number are outlined in red, and the panel on the right shows Mark, Find and Mark and the Marked list, above the Redact 5 Places button." />
+
+Open the tool and add one PDF, as with [any tool](/docs/using-a-tool). It works on one PDF at a time; opening another starts the marks afresh. If the PDF has a password, type it in and click **Unlock** first.
+
+## Mark words
+
+Drag across the words you want gone, as you would to select them. When you let go, the words are marked with a red outline. A word that a mark touches at all is taken out whole.
+
+## Mark part of a page
+
+Drag anywhere that isn’t on a word to draw a box. To draw a box over words, hold <Keys>⌥</Keys> as you drag. Use a box for a signature, a photo, a stamp or a scanned page, where there are no words to select.
+
+You can also click **Add Box**, then click where the box goes, or press <Keys>↵</Keys> to put it in the middle of the page. Drag its edges to size it.
+
+## Find and mark every match
+
+<Steps>
+  <Step title="Choose what to find">
+    In **Find and Mark**, choose **Words**, **Email Addresses**, **Phone Numbers** or **Card Numbers** from **Find**.
+  </Step>
+  <Step title="Type the words, if you chose Words">
+    Type a name, number or phrase. Only whole words match, and capitals and accents don’t matter.
+  </Step>
+  <Step title="Click Mark All">
+    Every match on every page is marked, and Offlane says how many places it marked on how many pages.
+  </Step>
+</Steps>
+
+Find reads the words on a page. It can’t find words on a page that is only a picture, such as a scan: Offlane tells you which, and you mark those with boxes.
+
+## Check before you save
+
+- **Marked** lists every mark by page, with the words it takes, or **Box** for a mark over no words. Click one to go to it.
+- Turn on **Show as Redacted** to see in black exactly what goes. It also lists the words that will be taken out of the rest of the file, as below.
+
+To change a mark, select it: drag it to move it, or drag its edges to resize it. Right-click it for **Duplicate**, **Repeat on Pages…** and **Remove**. **Repeat on Pages…** puts the same box in the same place on the pages you type, such as `2-5, 8`, which helps with a header or footer on every page. **Remove All** under the list removes every mark. <Keys>⌘Z</Keys> undoes.
+
+## Redact
+
+<Warning>
+  What you redact can’t be recovered from the new PDF. Check every page before you save: anything you didn’t mark stays in it.
+</Warning>
+
+Click **Redact**, which says how many places it will redact. Offlane writes a new PDF, then opens it again and checks that nothing you marked can still be found in it. Only then is it kept. When it is done, the panel says **Checked: none of the 12 can be found in the new file.**, with the number of places you marked.
+
+If the PDF has been digitally signed, Offlane first says that saving a changed copy makes the signature invalid. Click **Save Anyway** to go on.
+
+## What is taken out
+
+Under each mark:
+
+- **Text** is removed from the page, not covered, so it can’t be selected, searched or copied. Every word a mark touches is removed whole, along with both halves of a word split across two lines.
+- **Pictures** lose the part under the mark. The rest of the picture stays.
+- **Lines and shapes** that lie wholly under the mark are removed. One that only passes under it, such as a table’s ruling, stays, covered by the black box.
+- **Notes, links and form fields** that overlap the mark are deleted.
+
+A black box is drawn where each mark was.
+
+Elsewhere in the file, every word you redacted is also taken out wherever it is found in the PDF’s details (such as its title and keywords), its bookmarks, notes, links and form fields. A link whose address holds one is deleted, and so is an attached file whose name or contents hold one.
+
+The new PDF is written whole, so no earlier version of the page is left inside it.
+
+## What stays
+
+- **The same word in places you didn’t mark.** Redacting a name on page 1 doesn’t take it off page 4. Use **Find and Mark** to mark every match.
+- **The space a word took.** The box keeps its size, so someone could guess how long a removed word was.
+- **Everything you didn’t mark**, which can still be selected and searched as before.
+- **A password.** A locked PDF gives a redacted copy with the same password.
+
+## Keys
+
+With a mark selected:
+
+| Keys | What they do |
+| --- | --- |
+| Arrow keys | Move it a point. Hold <Keys>⇧</Keys> to move it ten. |
+| <Keys>⌥</Keys> and arrow keys | Resize it. |
+| <Keys>⌘D</Keys> | Duplicates it. |
+| <Keys>⇧⌘D</Keys> | Repeats it on other pages. |
+| <Keys>⌫</Keys> | Removes it. |
+| <Keys>Esc</Keys> | Lets go of it. |
+
+<Keys>⌘Z</Keys> undoes and <Keys>⇧⌘Z</Keys> redoes, except while you are typing in a field.
+
+## Options
+
+<Options tool="redact-pdf" />
+
+**Save As** is the new PDF’s name, without `.pdf`. Left blank, it is the original’s name followed by `-redacted`. **Password** is the PDF’s own password, used only to open it.
+
+## Good to know
+
+- The new PDF is saved in your save folder, or beside the original if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number, such as `report-redacted (2).pdf`. See [Results](/docs/results).
+- Your marks stay with the tab until you close it. They are never saved into a PDF.
+- Up to 2,000 places can be redacted at once. For more, redact in two goes.
+- A new PDF can be up to 300 MB.
+
+## If something goes wrong
+
+### Something marked could still be found in the new PDF, so it wasn’t kept. Nothing was saved.
+
+The check after redacting found something you marked still in the new file, so Offlane didn’t keep it. Your original is unchanged. Try again.
+
+### This PDF is locked, and the password didn’t open it. Unlock it, then try again.
+
+Type the PDF’s password and click **Unlock**, then redact.
+
+### Offlane couldn’t read this PDF. It may be damaged, or not a PDF.
+
+Open the PDF in another app and save a fresh copy of it, then try that copy.
+
+### The PDF changed since it was opened. Open it again, then save.
+
+The file was changed on disk while you were marking it. Open it again. Your marks may no longer be in the right places, so check them.
+
+### The PDF was moved or deleted. Choose it again.
+
+Add the PDF again from where it is now.
+
+## See also
+
+- [Using a Tool](/docs/using-a-tool)
+- [Results](/docs/results)

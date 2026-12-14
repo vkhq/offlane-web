@@ -1,0 +1,98 @@
+---
+title: Cut Silences
+description: Shorten the pauses in a talk, a video or a podcast, and cut “um” and “uh” if you want.
+covers: [tool:cut-silences]
+since: 1.11.0
+---
+
+Cut Silences finds the pauses in a recording and shortens each one, then joins what is left into a new file. It can also cut each “um” and “uh”. It works on videos and on sound files, one at a time.
+
+<OpenInOffline id="tool:cut-silences" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:cut-silences" alt="Cut Silences with a talk open: the video above, and under it a card with the play button, Removes 4 s, and the sound’s waveform with the pause that would be cut washed out, and the Skip Cuts switch below." />
+
+Open it and add one file, as with [any tool](/docs/using-a-tool). It takes videos and sound files, such as MP4, MOV, MP3, M4A and WAV. It needs [the Media toolkit](/docs/toolkits): the programs Offlane uses for video and audio, downloaded once for every tool that uses them.
+
+## Shorten the pauses
+
+<Steps>
+  <Step title="Add the file">
+    Offlane finds the pauses at once. Under the video, the sound’s waveform shows every part that would be cut washed out, and above it Offlane says how much would go, such as **Removes 1 min 42 s**.
+  </Step>
+  <Step title="Set the pauses">
+    In **Shortest Pause**, set how long a pause must be before it is shortened, in seconds. In **Pause to Leave**, set how much of each one stays. The waveform changes as you do.
+  </Step>
+  <Step title="Listen to it">
+    Click the play button. While **Skip Cuts** is on, playing jumps over what would be cut, so you hear the result before it is made. Click or drag on the waveform to move the playhead.
+  </Step>
+  <Step title="Click Cut Silences">
+    Or press <Keys>⌘↵</Keys>. When it has finished, the file’s card says what was cut, such as **Cut 38 pauses: 1 min 42 s in all.**
+  </Step>
+</Steps>
+
+Pauses are found by how loud the sound is, measured against the rest of the same file, so a quiet recording or one made in a noisy room works too. No transcript is needed.
+
+## Cut “um” and “uh”
+
+Turn on **Cut Um and Uh**, and choose the **Language** spoken. Each “um” and “uh” is cut with the pause after it. The languages are English, German, French, Spanish, Italian and Dutch.
+
+These sounds are found by listening to the words, and the Mac’s own speech engine leaves them out of what it hears. So this needs a speech engine downloaded in Settings › Engines. Until one is, the page says so in place of the button, with a **Download** button. Hearing the words makes the run take longer. The waveform shows only the pauses: the “um” and “uh” are found when you click **Cut Silences**.
+
+## Keys
+
+These work while the playhead, the line across the waveform, is selected: click it, or press <Keys>⇥</Keys> until it is.
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>Space</Keys> | Plays or pauses. |
+| <Keys>←</Keys> <Keys>→</Keys> | Move the playhead 5 seconds, or 1 second with <Keys>⇧</Keys> held. |
+| <Keys>↑</Keys> <Keys>↓</Keys> | Move the playhead to just before the next or the last join. |
+| <Keys>Home</Keys> <Keys>End</Keys> | Move the playhead to the start or the end. |
+
+## Options
+
+| Option | Choices | Starts as |
+| --- | --- | --- |
+| **Shortest Pause** | A number of seconds | 0.5 |
+| **Pause to Leave** | A number of seconds | 0.25 |
+| **Cut Um and Uh** | On or off | Off |
+| **Language** | English, German, French, Spanish, Italian or Dutch, shown while **Cut Um and Uh** is on | English |
+
+**Shortest Pause** can be from 0.2 to 10 seconds. **Pause to Leave** can be from 0 to 5 seconds, and is never more than **Shortest Pause**. Half of the pause left stays after the sound before it, and half before the sound after. A pause at the very start or end of the file is cut down to the half next to the sound.
+
+## Good to know
+
+- Your original file is never changed. The new file has the original’s name with `-cut` on the end, such as `talk-cut.mp4`. See [Results](/docs/results).
+- A video always comes out as an MP4, its picture and sound cut together. A sound file stays in its own format. A format Offlane can’t make, such as WMA, comes out as M4A, and the card says so.
+- Each cut is made at the quietest moment near it, and the sound fades over a few thousandths of a second at each join, so the joins don’t click.
+- Up to 2,000 cuts are made in one file. Past that, the shortest pauses are left as they are.
+
+## If something goes wrong
+
+### This video has no sound
+
+Pauses are found in the sound, so a file with none can’t be cut. A sound file without any says **This file has no sound**.
+
+### No pauses could be told from the sound, so none were cut.
+
+The quiet and loud parts of the file are too alike, as in music or a recording with steady noise. Nothing is cut.
+
+### No pauses long enough were found, so nothing was cut.
+
+Lower **Shortest Pause** and try again.
+
+### No “um” or “uh” was heard.
+
+None were found in the language chosen. Check **Language**. The pauses are still cut.
+
+### Only the 2,000 longest pauses were cut.
+
+The file had more pauses than one run cuts. Run the new file through Cut Silences again to cut more.
+
+## See also
+
+- [Cut by Words](/docs/cut-by-words), to cut a recording by striking out words in its transcript
+- [Trim Video](/docs/trim-video) and [Trim Audio](/docs/trim-audio)
+- [Clean Up Audio](/docs/clean-up-audio)

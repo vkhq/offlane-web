@@ -1,0 +1,4 @@
+{
+  "command:pause-downloads": "internal",
+  "command:resume-downloads": "internal"
+}

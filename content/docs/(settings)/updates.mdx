@@ -1,0 +1,68 @@
+---
+title: Updates
+description: See which version of Offlane and its toolkits you have, and put a newer version of Offlane in place.
+covers: [topic:settings-updates]
+---
+
+Settings › Updates lists the version of Offlane you have, and of each toolkit. A toolkit is a set of programs some tools need, downloaded separately. Offlane doesn’t download a new version of itself: you put it in place the same way you installed it, and Offlane carries on from there.
+
+## See which versions you have
+
+Open Settings with <Keys>⌘,</Keys> in Offlane’s window, and choose **Updates** in the list on the left. Under **Versions**:
+
+- **App** is the version of Offlane.
+- A row for each toolkit, such as **Media Toolkit**, says **Installed** with its version and size, or **Not installed**. It ends with **Update available** when there is a newer one.
+
+**About Offlane**, in the same list, also shows the version, and whether your copy is an **Official** build. More on what changed in each version in [What’s New](/docs/whats-new).
+
+## Update Offlane
+
+Use the way you installed it. See [Install](/docs/install) for each.
+
+- **With Homebrew**: choose **Quit Offlane** in the menu bar icon’s menu, run `brew upgrade --cask offlane`, then open Offlane again. Homebrew doesn’t update Offlane while any part of it is running.
+- **With the script**: run the same install command again. It checks the download, then quits Offlane and puts the new version in its place.
+- **With the disk image**: download the newest one, open it and drag Offlane onto Applications, replacing the copy there.
+
+### What happens to work under way
+
+Offlane’s background part, which runs your tools and the launcher, can go on running after you replace the app. It looks for a new version every minute, and when it finds one:
+
+<Steps>
+  <Step title="It takes no new jobs">
+    Tools already running are let finish.
+  </Step>
+  <Step title="It restarts on the new version">
+    As soon as no tool is running. A toolkit or engine still downloading after half an hour is paused, and carries on after the restart. The launcher and the window connect to the new version on their own.
+  </Step>
+</Steps>
+
+The script quits Offlane before it puts the new version in place, so a tool still running then is stopped. Let it finish first.
+
+## Update a toolkit
+
+A new version of Offlane can come with a newer toolkit. When it does, the toolkit’s row in Settings › Updates says **Update available**, and **Update** shows beside it in Settings › Toolkits, with what it adds and its size. Click **Update** there. More in [Toolkits and Engines](/docs/toolkits).
+
+## If something goes wrong
+
+### Offlane is running. Choose Quit Offlane in its menu bar, then run brew again.
+
+Homebrew says this in Terminal, and changes nothing, while Offlane’s window, launcher or background part is running. Quit Offlane from its menu bar icon, then run the command again. If a tool is still working, let it finish first.
+
+### Not built by Offlane. It gets no automatic updates from Offlane.
+
+Shown in **About Offlane** under **Build**, for a copy of Offlane built by someone else, such as one built from its source code. Install Offlane from one of the ways in [Install](/docs/install) to get Offlane’s own builds.
+
+### Clipboard history and snippets were saved by a newer version of Offlane, and this one can’t read them.
+
+You went back to an older version of Offlane after using a newer one. Install the newer version again.
+
+### That backup was made by a newer version of Offlane
+
+Update Offlane on this Mac, then open the backup again. See [Backups](/docs/backups).
+
+## See also
+
+- [Install](/docs/install)
+- [Toolkits and Engines](/docs/toolkits)
+- [Background](/docs/background)
+- [What’s New](/docs/whats-new)

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { createMDX } from "fumadocs-mdx/next";
 import { DESKTOP_HEADERS, DESKTOP_REDIRECTS, desktopRewrites } from "./app/(desktop)/routing";
 
 const nextConfig: NextConfig = {
@@ -14,6 +15,12 @@ const nextConfig: NextConfig = {
   headers: async () => DESKTOP_HEADERS,
   // The pages' old addresses under /desktop, sent on to their new ones.
   redirects: async () => DESKTOP_REDIRECTS,
+  // The docs' Markdown, search, share pictures and feature links are made
+  // from these files as the site is built; should the host ever make one
+  // again, the files must be beside it.
+  outputFileTracingIncludes: {
+    "/docs/**": ["./content/docs/**/*", "./lib/docs/fonts/*", "./app/theme.css"],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -24,4 +31,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// The docs' pages are compiled from content/docs by the collection that
+// lib/docs/source.ts defines. The plugin compiles only the modules that
+// import its macro, so it needs no list of them.
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);

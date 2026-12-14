@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "burn-in-subtitles",
+    "change-aspect-ratio",
+    "change-speed",
+    "compress-video",
+    "convert-video",
+    "crop-video",
+    "cut-by-words",
+    "cut-silences",
+    "easier-to-follow",
+    "merge-videos",
+    "mute-video",
+    "replace-audio",
+    "resize-video",
+    "rotate-video",
+    "trim-video",
+    "video-to-gif",
+    "..."
+  ]
+}

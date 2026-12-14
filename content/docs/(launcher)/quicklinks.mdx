@@ -1,0 +1,137 @@
+---
+title: Quicklinks
+description: Save a link, a file or a folder under a short word, and open it from the launcher, filled in with what you type.
+covers: [command:create-quicklink, command:create-quicklink-from-tab, command:quicklink-library, command:edit-quicklinks, command:import-quicklinks, command:export-quicklinks]
+---
+
+A quicklink opens a link, a file or a folder from the [launcher](/docs/launcher). It goes by a short word of your own, its alias, and it can have blanks that are filled in with what you type after it. With a search page saved as `s`, typing `s cats` and pressing <Keys>↵</Keys> opens that site’s results for cats.
+
+<OpenInOffline id="command:create-quicklink" />
+
+<Shot id="quicklinks" alt="The launcher with an alias and a word typed: the matching quicklink is first in the list, with the typed word shown beside its name." />
+
+## Open it
+
+- In the launcher, type a quicklink’s alias, or part of its name or tags. Quicklinks are listed with the rest of the results, marked **Quicklink**.
+- To make one, run **Create Quicklink**, **Create Quicklink from Tab** or **Add Quicklink from Library**.
+- To see them all, run **Edit Quicklinks**.
+
+## Make a quicklink
+
+<Steps>
+  <Step title="Run Create Quicklink">
+    A form opens in the launcher. **Quicklinks Guide**, at its top, sums up what a link can hold.
+  </Step>
+  <Step title="Type the Link">
+    A web address, such as `https://example.com/search?q={query}`. An address without `https://`, such as `example.com`, has it added. For a file or folder, click the **Choose File or Folder** button in the corner of the box, or type a path such as `~/Movies`. A link another app on your Mac opens works too.
+  </Step>
+  <Step title="Type an alias in Alias & Icon">
+    This is the word you type to open it, and also its name in the launcher. Beside it, pick an icon, or keep the one chosen for you: a globe for a website, a folder for a file or folder.
+  </Step>
+  <Step title="Choose where it opens">
+    **Open With** starts on the app that opens this kind of link anyway, marked **Default**. Choose another app to open it there instead.
+  </Step>
+  <Step title="Add Tags, if you like">
+    Other words to find it by.
+  </Step>
+  <Step title="Click Save Quicklink">
+    Or press <Keys>⌘↵</Keys>. The launcher says **Quicklink created**.
+  </Step>
+</Steps>
+
+<Shot id="create-quicklink" alt="The Create Quicklink form in the launcher, with a link holding {query}, an alias and icon, Open With and Tags, and the Save Quicklink button at the foot." />
+
+## Fill in blanks as you open it
+
+Click the **Insert Placeholder** button in the corner of the **Link** box, or the braces in the hint under it, and choose one:
+
+| Choose | What goes there |
+| --- | --- |
+| **Query** | What you type after the alias, or what you are asked for. |
+| **Argument** | Something asked for by name. Give it a name between the quotes. |
+| **Copied Text** | The text on the clipboard. |
+| **Browser Tab Address**, **Browser Tab Title**, **Browser Tab Domain** | The page in front in your browser. |
+| **Date**, **Time**, **Date and Time** | Now, written as your Mac writes dates. |
+| **Unique ID** | A new random ID each time. |
+
+A link can ask for up to three things. Add `default="…"` to give one a starting value, or `options="a,b,c"` to choose it from a list, as in `{argument name="to" default="en" options="en,fr"}`.
+
+## Open a quicklink
+
+- Type the alias, a space and what to fill in, then press <Keys>↵</Keys>. The quicklink is first in the list.
+- Type the alias alone and press <Keys>↵</Keys>. If the quicklink asks for something, a form asks for it, with **Open Quicklink** at its foot.
+- Press <Keys>⇥</Keys> on a quicklink, or choose **Fill In…** with <Keys>⌘K</Keys>, to be asked for everything it takes, starting values and all.
+- Type `#` and a tag, such as `#work`, to list only the quicklinks with that tag. Type more after it to narrow them.
+
+## Start from the page you are on
+
+Run **Create Quicklink from Tab** with your browser in front. The form opens with the page’s address as the link, and its title as the alias. Change what you like and save it. This works for web pages and files, not for a browser’s own pages.
+
+## Add one from the library
+
+Run **Add Quicklink from Library** to see ready-made quicklinks: searches of well-known sites, maps and a dictionary, and **Offlane Save Folder**, which opens the folder Offlane saves its results in. Choose one and press <Keys>↵</Keys> to add it. The launcher says what to type, such as **Added Dictionary: type “def …”**. Those you have already aren’t listed. If something else has its alias already, it is added without one.
+
+## Change or delete a quicklink
+
+Press <Keys>⌘K</Keys> on a quicklink to see what you can do with it:
+
+- **Edit Quicklink** opens its form again.
+- **Delete Quicklink** asks you to press <Keys>↵</Keys> a second time to be sure. It can’t be undone.
+- **Set Alias…** and **Set Hotkey…** give it another word, or a key of its own to open it from any app.
+- **Show as QR Code**, for a quicklink that asks for nothing.
+
+**Edit Quicklinks** lists them all, to change or delete.
+
+## Save them to a file, or bring them in
+
+**Export Quicklinks** saves every quicklink to a file named like `Quicklinks 2026-12-14.json`, in the folder where Offlane saves its results, and shows it in Finder. A file made earlier is never replaced.
+
+**Import Quicklinks** reads such a file back. If any in it has the name or alias of a quicklink you have, Offlane asks first, under **If One Is Already Here**: **Keep Both** or **Replace**. Then it says what it did, such as **Quicklinks: 3 added, 1 already there**. If any were left out, it lists each with why.
+
+## Settings
+
+**Site Icons**, in Settings › Launcher, lets a quicklink to a website show that site’s own icon. It starts at **None**, which asks nothing over the network. **From the Site** asks each site for its icon, which tells the site you have it saved.
+
+## Good to know
+
+- You can have up to 200 quicklinks. An alias can be up to 40 letters, starting with a letter or a digit. A link can be up to 2,000 characters, on one line.
+- An alias belongs to one thing only. It can’t be one a snippet has as its keyword, or one that already searches one kind of thing, such as `f`.
+- Some kinds of link can’t be saved, such as `javascript:` and `data:` links.
+- Import reads files up to 1 MB, and up to 1,000 quicklinks in one file.
+
+## If something goes wrong
+
+### Another quicklink has that alias
+
+Choose another alias, or change the other quicklink’s.
+
+### There’s nothing at …
+
+The file or folder the quicklink opens has moved or been deleted. Choose **Edit Quicklink** and give it the new place.
+
+### … isn’t installed any more
+
+The app chosen in **Open With** has gone. Edit the quicklink and choose another app, or the default.
+
+### That page can’t be kept as a quicklink
+
+**Create Quicklink from Tab** keeps web pages and files only.
+
+### No browser is in front
+
+**Create Quicklink from Tab**, and quicklinks that use the browser tab, need your browser to be the app in front.
+
+### Allow Offlane to control …
+
+macOS hasn’t let Offlane ask your browser which page is open. The launcher shows this as a row: press <Keys>↵</Keys> on it to open System Settings, and allow it there.
+
+### That file isn’t a list of quicklinks
+
+Import Quicklinks reads a file Export Quicklinks made, or a list of quicklinks, each with a `name` and a `template`, which is its link.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Snippets](/docs/snippets), which use the same placeholders in text.
+- [Aliases and hotkeys](/docs/aliases-and-hotkeys)
+- [Backups](/docs/backups)

@@ -1,0 +1,118 @@
+---
+title: Storage and Privacy
+description: See what Offlane keeps on your Mac and how much space it takes, clear what you don’t need, and choose whether to share anonymous usage data.
+covers: [topic:settings-storage, topic:settings-privacy]
+---
+
+What Offlane keeps for itself on your Mac, such as History and your launcher’s set-up, is in a folder of its own, and Settings › Storage shows all of it. Settings › Privacy is where you choose whether Offlane may send anonymous usage data, and see exactly what it sent.
+
+<Shot id="settings-storage" alt="Settings open at Storage: the total space Offlane uses above a coloured bar split into Your Files, App Data, Caches, and Electron and System, then the rows of Your Files, Saved Files and Scripts, each with its size, what it holds, where it is and a Show button, and the App Data section beginning below." />
+
+## Open it
+
+Open Settings with <Keys>⌘,</Keys> in Offlane’s window, and choose **Storage** or **Privacy** in the list on the left.
+
+## See what Offlane keeps
+
+**On This Computer**, at the top of Storage, shows the space everything takes together, and a bar with how much is in each group. The line under the heading says where Offlane’s own data folder is. Offlane measures it each time you open Storage; click **Measure Again** to measure it once more.
+
+Below that, each group has a row for each kind of data, with its size, how many files where that is worth knowing, what it is, and where it is. **Show** opens that place in Finder.
+
+**Your Files** are files that are yours:
+
+- **Saved Files**: the files tools made since Offlane opened, in your save folder.
+- **Scripts**: the scripts you put in the launcher’s Scripts folder, if you use it. Offlane never deletes or changes them.
+
+**App Data** is what Offlane keeps to work:
+
+- **Toolkits**: the programs some tools need, downloaded separately.
+- **History**: every tool session in History, with its pictures and options.
+- **Tool Results**: the results each tool lists under its page.
+- **Launcher**: what the launcher has learnt from use, its calculator history, your quicklinks, aliases, hotkeys, pins, timers and settings, its automatic backups, and its list of your apps.
+- **Clipboard History and Snippets**: your snippets and Pad pages, and what you copied if clipboard history is on. It is encrypted.
+- **Saved Signatures**: the signatures you kept for signing PDFs, each encrypted with a key in your Keychain.
+- **Usage Sharing**: your answer about usage data and, while you share it, what goes with it. See below.
+- **Settings**: your settings, which tweaks are on, and the options each tool was last run with.
+
+**Caches** are copies Offlane can make again, such as **Window Cache** and **Window Storage**, which holds your open tabs, the tools you used lately and Home’s layout.
+
+**Electron and System** lists files the system keeps for Offlane. Most can’t be cleared, as they are made again while Offlane runs.
+
+Some features keep only so much and let the rest go on their own: see [Clipboard History](/docs/clipboard-history) and [automatic backups](/docs/backups#back-up-automatically).
+
+## Clear what you don’t need
+
+Each row that can be cleared has its own button. Where it matters, Offlane asks first and says what will go, with a button to go on and **Not Now** to stop.
+
+- **Saved Files**: **Move to Trash…** moves them to the Trash, where you can still get them back.
+- **Toolkits**: **Remove All…** deletes every toolkit. Tools that need one ask for it to be downloaded again.
+- **History**: **Clear…** empties History. Your saved files aren’t touched.
+- **Tool Results**: **Clear Finished** takes finished, failed and cancelled results off the tools’ pages. The files stay, but renames made by Batch Rename can no longer be undone.
+- **Launcher**: **Reset…** deletes your quicklinks, snippets, Pad pages, aliases, hotkeys and pins, cancels timers, deletes and turns off clipboard history and automatic backups, and puts the launcher’s settings back as they were when Offlane was new. Backups you exported yourself stay.
+- **Clipboard History and Snippets**: **Clear Clipboard History…** deletes everything clipboard history kept, pinned items too. Your snippets stay.
+- **Saved Signatures**: **Delete All…** deletes every saved signature.
+- **Settings**: **Reset…** puts every setting back as it was when Offlane was new.
+- **Caches**: **Clear**, or **Clear…** for **Window Storage**, which forgets the tools you used lately and Home’s layout, and reloads the window.
+
+<Warning>
+  Clearing History, clipboard history, saved signatures and the launcher can’t be undone. A [backup](/docs/backups) made first can bring back the launcher’s set-up and copied text, but not History or signatures.
+</Warning>
+
+## Start afresh
+
+**Erase…**, under **Erase All App Data**, clears everything Offlane keeps except the files you saved. Toolkits, History, caches and settings are all deleted, and Offlane starts as if new. Your saved files stay where they are, but Offlane stops listing them. Click **Erase Everything** to go on.
+
+<Warning>
+  This can’t be undone, and it also deletes your answer about usage data, so Offlane asks again.
+</Warning>
+
+## Share anonymous usage data, or stop
+
+Offlane asks once whether you want to share anonymous usage data: after you choose your toolkits the first time, or on Home. Click **Share Usage Data** or **Not Now**. It is off until you say yes.
+
+To change your answer at any time, turn **Share Anonymous Usage Data** on or off in Settings › Privacy.
+
+<Shot id="settings-privacy" alt="Settings open at Privacy: the Share Anonymous Usage Data switch turned on, and under Recent Events a list of events such as tool_run with their values and the time of each." />
+
+### What is sent
+
+Only which parts of Offlane you use, each as a name from a fixed list, such as:
+
+- that Offlane started, and how, and that you opened its window or the launcher, and from where;
+- which screens of the window you open, and which tools;
+- that a tool finished, failed or was cancelled, where it was started from, and roughly how long it took, such as **5-30s**;
+- which of the launcher’s lists you open, such as clipboard history or snippets, and that you opened its actions with <Keys>⌘K</Keys>;
+- the kind of row you ran from the launcher, and which one if it is one of Offlane’s tools or commands or a pane of System Settings. For your own apps, files, quicklinks, scripts, snippets and copies, only the kind is sent;
+- that some settings changed, and for a switch, whether it is now on or off;
+- that a toolkit or engine was installed, removed or updated.
+
+With these go the versions of Offlane, your macOS version, whether your Mac has an Apple or an Intel chip, its language, and the country of the Region set on your Mac, never where you are. Each event also carries a number for the visit it belongs to, how long you were using Offlane before it, and whether it came from the window, the launcher or the background part.
+
+Never sent: your files or their names, paths, links, what you search for, copy or type, why something failed, and anything that names you or your Mac. Events are counted against a random number made when you turn sharing on, from nothing about you.
+
+Events are sent to Google Analytics, marked as not for advertising. They are sent when 20 are waiting or a minute after the first, and an event that couldn’t be sent within 71 hours is dropped.
+
+### See what was sent
+
+**Recent Events**, in Settings › Privacy, lists the last 100 events sent, newest first, each exactly as it went, with when. The heading says how many are waiting to be sent.
+
+### What happens when you turn it off
+
+Nothing more is sent. The random number, the events waiting and the list of those sent are deleted at once. Only your answer is kept, so Offlane doesn’t ask again. If you turn sharing on later, Offlane starts with a new random number, so the two can’t be joined up.
+
+## If something goes wrong
+
+### Not available in this build.
+
+Shown under **Share Anonymous Usage Data** in a copy of Offlane that wasn’t built by Offlane, such as one built from its source code. That copy has nowhere to send usage data, so nothing is ever sent.
+
+### Couldn’t delete the usage data.
+
+Offlane turned sharing off, and nothing more is sent, but some of its files couldn’t be deleted. Offlane tries again the next time it starts.
+
+## See also
+
+- [Backups](/docs/backups)
+- [Clipboard History](/docs/clipboard-history)
+- [Toolkits and Engines](/docs/toolkits)
+- [Settings](/docs/settings)

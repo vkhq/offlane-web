@@ -1,0 +1,199 @@
+---
+title: Calculator
+description: Work out sums, units, money, times, dates and colours as you type them in the launcher, and copy the answer.
+covers: [command:calc-history]
+---
+
+The calculator is part of the [launcher](/docs/launcher). There is nothing to open: type a sum where you would type an app’s name, and the answer shows at the top of the list, under **Calculator**. Press <Keys>↵</Keys> to copy it.
+
+<Shot id="calculator" alt="The launcher with “5 km in miles” typed, and the answer, 3.106855961 mi, under Calculator at the top of the list." />
+
+## Work out a sum
+
+<Steps>
+  <Step title="Open the launcher">
+    Press <Keys>⌥Space</Keys>, or the hotkey you chose.
+  </Step>
+  <Step title="Type the sum">
+    The answer changes as you type. Under it, the launcher shows what it worked out, such as `12 × 7`, so you can see it read you right.
+  </Step>
+  <Step title="Press ↵ to copy the answer">
+    The answer is copied without the spaces or commas that group its digits, so `1,024` is copied as `1024`. Press <Keys>⌘↵</Keys> instead to copy the calculation.
+  </Step>
+</Steps>
+
+Each answer you copy is kept in [Calculator History](#find-an-answer-again).
+
+You can write a sum with symbols or with words, and start it with `=` or end it with `?` if you like. All of these work:
+
+| Type | You get |
+| --- | --- |
+| `12 * 7`, `12 × 7` or `12 times 7` | 84 |
+| `2 + 3 * 4` | 14 |
+| `(1 + 2) ^ 3` | 27 |
+| `100 divided by 8` | 12.5 |
+| `2 to the power of 8` | 256 |
+| `what's 12 * 7?` | 84 |
+| `1.5k * 3` | 4,500 |
+| `2 million / 4` | 500,000 |
+| `half of 30` | 15 |
+| `3 squared` | 9 |
+| `5!` | 120 |
+| `17 mod 5` | 2 |
+
+## Percentages
+
+| Type | You get |
+| --- | --- |
+| `20% of 80` | 16 |
+| `80 + 20%` | 96 |
+| `15% off 80` | 68 |
+| `20% more than 50` | 60 |
+| `15% tip on 42` | 6.3 |
+| `30 as a % of 120` | 25% |
+| `what % of 120 is 30` | 25% |
+
+## Functions and constants
+
+You can use `sqrt`, `cbrt`, `abs`, `round`, `floor`, `ceil`, `min`, `max`, `average`, `sum`, `gcd`, `lcm`, `mod`, `pow`, `hypot`, `exp`, `ln`, `log` (base 10), `log2`, and `sin`, `cos`, `tan` and their inverses. The constants are `pi` (or `π`), `e`, `tau` and `phi`.
+
+| Type | You get |
+| --- | --- |
+| `sqrt 16` | 4 |
+| `√2` | 1.414213562 |
+| `cube root of 27` | 3 |
+| `average of 3, 5, 10` | 6 |
+| `max(3, 9, 4)` | 9 |
+| `gcd(12, 18)` | 6 |
+| `round(3.14159, 2)` | 3.14 |
+| `log 100` | 2 |
+| `ln 10` | 2.302585093 |
+| `2 pi` | 6.283185307 |
+| `sin 30°` | 0.5 |
+| `asin 0.5 in deg` | 30° |
+
+## Convert units
+
+Put `in` or `to` between the amount and the unit you want. For a length, weight, volume, area, speed or temperature, you can type the amount alone: it is turned into the other system, metric into US and imperial units and the other way round.
+
+| Type | You get |
+| --- | --- |
+| `5 km in miles` | 3.106855961 mi |
+| `6 ft` | 1.8288 m |
+| `5'10" in cm` or `5 ft 10 in in cm` | 177.8 cm |
+| `20 kg` | 44.09245244 lb |
+| `1 stone in kg` | 6.35029318 kg |
+| `72 f` | 22.22222222 °C |
+| `100 c in f` | 212 °F |
+| `20 c to kelvin` | 293.15 K |
+| `2 cups in ml` | 473.176473 ml |
+| `2 gallons in litres` | 7.570823568 l |
+| `10 sq ft in sq m` | 0.9290304 m² |
+| `1 acre in m2` | 4,046.856422 m² |
+| `70 mph in km/h` | 112.65408 km/h |
+| `500 GB in TB` | 0.5 TB |
+| `60 kWh in J` | 216,000,000 J |
+| `90 min in hours` | 1.5 h |
+| `100 km / (80 km/h)` | 1.25 h |
+
+## Convert money
+
+Type an amount and a currency, by its code, its sign or its name: `100 usd`, `$100 in inr`, `€20 to yen`, `50 quid in eur`, `USD 1k in EUR`. `m` after an amount of money is a million, so `1.5m inr` is one and a half million rupees.
+
+With no currency to convert into, the answer is in your Mac’s own currency, from its Region. Under the answer, the launcher says the day of the rates it used, such as “100 USD to GBP at the rate of 11 Dec 2026”.
+
+The rates are the European Central Bank’s reference rates for the day, which cover about thirty currencies. Offlane asks for them at most once a day, when you open the launcher, and sends nothing of yours with the request. Without a connection it uses the last rates it has, so the day it shows may be some days ago. Until it has had rates once, money isn’t converted.
+
+## Times and dates
+
+Dates are written the way your Mac’s Region writes them. These were typed on Monday 14 December 2026, at 10:00 in London.
+
+| Type | You get |
+| --- | --- |
+| `days until christmas` | 11 days |
+| `weeks since 1 jan` | 49 weeks 4 days |
+| `days between 25 dec and 5 jan` | 11 days |
+| `what day is 25 dec 2027` | Saturday, 25 December 2027 |
+| `in 3 weeks` or `today + 3 weeks` | Monday, 4 January 2027 |
+| `3 weeks ago` | Monday, 23 November 2026 |
+| `2 days before christmas` | Wednesday, 23 December 2026 |
+| `next fri` | Friday, 18 December 2026 |
+| `5pm + 90 min` | 18:30 |
+| `now + 3 hours` | 13:00 |
+| `3h 20m + 45m` | 4 h 5 min |
+| `2:30 in seconds` | 150 s |
+
+### Hours worked
+
+| Type | You get |
+| --- | --- |
+| `9am to 5:30pm` | 8 h 30 min |
+| `9am to 5:30pm minus 45 min` | 7 h 45 min |
+| `9am to 5pm in hours` | 8 h |
+
+### Time somewhere else
+
+Name a city to see the time there, or to turn a time in one place into the time in another. `here` is where your Mac is.
+
+| Type | You get |
+| --- | --- |
+| `time in tokyo` or `tokyo time` | 19:00 |
+| `5pm london in sf` | 9:00 |
+| `3pm in new york` | 10:00 |
+| `time difference between london and tokyo` | +9 h |
+
+When the answer falls on another day, it says so, such as **(next day)**.
+
+## Sums for video
+
+| Type | You get |
+| --- | --- |
+| `8 Mbps for 10 min` | 600 MB |
+| `2 GB at 8 Mbps` | 33:20 |
+| `90 s at 25 fps` | 2,250 frames |
+| `1500 frames at 24 fps` | 00:01:02:12 |
+| `00:01:30:12 at 25 fps` | 2,262 frames |
+| `16:9 of 1080p` | 1920×1080 |
+| `16:9 at 1920 wide` | 1920×1080 |
+| `1920x1080 aspect ratio` | 16:9 |
+
+For a size or a bitrate, <Keys>⌘K</Keys> on the answer also offers **Open Compress Video**. For a frame size or an aspect ratio, it offers **Open Change Aspect Ratio**.
+
+## Colours
+
+| Type | You get |
+| --- | --- |
+| `#e5432a` | rgb(229, 67, 42) |
+| `rgb(229, 67, 42)` | #e5432a |
+| `#e5432a in hsl` | hsl(8, 78.2%, 53.1%) |
+| `colour teal` or `teal in hex` | #008080 |
+| `#e5432a at 50%` | #e5432a80 |
+| `mix red and blue` | #800080 |
+| `lighten teal by 20%` | #00e6e6 |
+| `#fff on #e5432a` | 4.06:1 · AA for large text only |
+| `contrast of black and white` | 21:1 · AAA |
+
+The last two say how well text of the first colour reads on the second. A swatch of the colour shows beside the answer. Press <Keys>⌘K</Keys> on a colour to copy it in another way: **Copy as Hex**, **Copy as RGB**, **Copy as HSL**, **Copy as OKLCH** or **Copy as SwiftUI**.
+
+## Find an answer again
+
+Run **Calculator History** in the launcher. It lists the last 50 answers you copied, newest first, under **Copied Lately**. Type to find one, then press <Keys>↵</Keys> to copy its answer, or <Keys>⌘↵</Keys> to copy its calculation. Copying the same calculation again moves it to the top rather than keeping it twice.
+
+## Settings
+
+**Decimal Separator**, in Settings › Launcher under **Files and Results**, sets how the calculator reads what you type and writes its answers, copied ones too. **Same as Region** follows your Mac. Choose **Comma** to type and get `1,5`, or **Point** for `1.5`.
+
+**Reset Learning**, in Settings › Launcher under **Learning**, empties Calculator History, along with what the launcher has learnt about what you use.
+
+## Good to know
+
+- Nothing is worked out until it looks like a sum, so a date such as `2026-12-14`, a phone number or a version such as `1.2.3` is left alone.
+- Answers show up to ten figures. Very large and very small numbers are written as powers of ten.
+- What you type can be up to 200 characters long.
+- Everything but money is worked out on your Mac, with no connection.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Timers](/docs/timers), to start a timer from what you type.
+- [Compress Video](/docs/compress-video)

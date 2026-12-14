@@ -1,0 +1,84 @@
+---
+title: Convert Images
+description: Save pictures as JPEG, PNG, WebP, HEIC, AVIF or TIFF, camera RAW files included.
+covers: [tool:convert-images]
+---
+
+Convert Images saves a copy of each picture in the format you choose. It turns iPhone HEIC photos into JPEGs, PNGs into WebP, and camera RAW files into pictures any app can open.
+
+<OpenInOffline id="tool:convert-images" />
+
+<Shot id="tool:convert-images" alt="Convert Images with four HEIC photos added, and the options bar showing Format JPEG above the Convert 4 Images button." />
+
+Open it and add your pictures as with [any tool](/docs/using-a-tool).
+
+## Change the format
+
+<Steps>
+  <Step title="Add the pictures">
+    Drag them onto the page, or click **Browse**. They can be of different formats.
+  </Step>
+  <Step title="Choose a format">
+    In **Format**, choose **JPEG**, **PNG**, **WebP**, **HEIC**, **AVIF** or **TIFF**. It starts at **JPEG** each time.
+  </Step>
+  <Step title="Click Convert">
+    Or press <Keys>⌘↵</Keys>. With several pictures, the button says how many, such as **Convert 4 Images**.
+  </Step>
+</Steps>
+
+Each picture is saved the right way up, with its colours and the details stored in it, such as the date it was taken.
+
+<Shot id="tool:convert-images-result" alt="Convert Images after it has finished: under 4 Images Converted, a card for each photo, from IMG_2044.jpg to IMG_2041.jpg, with JPG and its size, a Show in Finder button and a What’s next? button." />
+
+## Convert camera RAW files
+
+Convert Images opens the RAW files most cameras save, such as `.cr3`, `.nef`, `.arw`, `.raf` and `.dng`. While a RAW file is among the pictures, a further option shows, **From RAW**:
+
+- **Full Picture** makes the whole photo from the RAW file, at its full size. This is the usual choice.
+- **Camera’s Preview (Fast)** takes out the JPEG the camera saved inside the RAW file, which is much quicker, then converts that. It needs [the Media toolkit](/docs/toolkits).
+
+Some cameras save only a small preview. The card then says so, such as **The camera saved only a small preview: 1620 × 1080.** A file with no preview is made the full way, and the card says that too.
+
+If macOS can’t yet open a newer camera’s RAW files and the Media toolkit is installed, Offlane makes the picture with the toolkit’s own camera RAW reader, and the card says so.
+
+A picture made from the whole RAW file is saved with more of it kept than other pictures. A JPEG is saved at a higher quality, with its colour kept at every pixel rather than shared between neighbours. A PNG or TIFF keeps 16 bits for each colour rather than 8, so it holds far finer steps of light and colour, and a HEIC keeps 10.
+
+The RAW file itself is only read, never changed.
+
+## Options
+
+<Options tool="convert-images" />
+
+**From RAW** shows only while a camera RAW file is added, and is used only for RAW files.
+
+## Good to know
+
+- Your original pictures are never changed. Each new file has the original’s name with the new format’s ending, such as `IMG_2041.jpg`. If a file of that name is already there, the new one gets a number, such as `IMG_2041 (2).jpg`. See [Results](/docs/results).
+- A picture already in the format you chose is copied as it is, and the card says **It’s already a JPEG, so it was kept as it is.**
+- JPEG can’t be see-through, so transparent parts become white. Of the formats here only WebP can move, so an animated picture saved as anything else keeps only its first frame. The card says when either happens.
+- TIFF files made here don’t keep the camera details and dates.
+- Convert Images opens JPEG, PNG, WebP, GIF, TIFF, AVIF, HEIC, BMP and camera RAW files. It can’t open SVG drawings. For the full list, see [File Formats](/docs/file-formats).
+
+## If something goes wrong
+
+### macOS can’t open this camera’s RAW files yet. The Media toolkit can: install it from Settings.
+
+The camera is newer than your Mac’s macOS. Install the Media toolkit in Settings › Toolkits, then try again. If the message says to update it, update the toolkit there instead.
+
+### macOS can’t open this camera’s RAW files yet. Choose Camera’s Preview to get the picture the camera saved.
+
+Choose **Camera’s Preview (Fast)** in **From RAW**, then click **Convert** again.
+
+### Install the Media toolkit to use this.
+
+**Camera’s Preview (Fast)** needs the Media toolkit. Install it, or choose **Full Picture**.
+
+### SVG drawings aren’t supported. Open it in a browser and save it as a PNG first.
+
+Offlane doesn’t open SVG files. Save the drawing as a PNG in another app, then convert that.
+
+## See also
+
+- [Compress Images](/docs/compress-images)
+- [Remove Metadata](/docs/remove-metadata)
+- [File Formats](/docs/file-formats)

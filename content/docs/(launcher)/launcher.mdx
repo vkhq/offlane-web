@@ -1,0 +1,145 @@
+---
+title: The Launcher
+description: Open apps, run Offlane’s tools and commands, and work out sums from any app, with a key you press.
+covers: [topic:launcher, topic:walkthrough, command:keep-open, command:about-launcher, topic:settings-launcher]
+---
+
+The launcher is a search field that opens over whatever app you are in. Type a few letters to open an app, run one of Offlane’s tools or commands, work out a sum or find a setting, then press <Keys>↵</Keys>. It keeps running when Offlane’s window is closed.
+
+<Shot id="launcher" alt="The launcher open over the desktop: a search field at the top, with Suggestions and Commands listed under it." />
+
+## Open it
+
+- Press <Keys>⌥Space</Keys> in any app. Press it again to close the launcher.
+- Click the Offlane icon in the menu bar and choose **Open Launcher**.
+- In Offlane’s window, press <Keys>⌘⇧K</Keys>. The launcher opens holding the files on the page you are on, ready for another tool.
+
+The launcher is on to begin with. You can turn it off in Settings › Launcher with **Enable Launcher**.
+
+## Change the hotkey
+
+<Steps>
+  <Step title="Open Settings › Launcher">
+    Or press <Keys>⌘,</Keys> while the launcher is open.
+  </Step>
+  <Step title="Click the Hotkey button">
+    It shows the hotkey you have now, and changes to **Press keys…**.
+  </Step>
+  <Step title="Press the new shortcut">
+    Use at least one of <Keys>⌘</Keys>, <Keys>⌃</Keys> or <Keys>⌥</Keys>, or a function key on its own. <Keys>Esc</Keys> cancels.
+  </Step>
+</Steps>
+
+If another app already uses the shortcut, Settings says so and offers **Use ⌃⌥Space** instead.
+
+## The walkthrough
+
+The first time you open the launcher, a short walkthrough of three steps shows in it. Press <Keys>↵</Keys> or click **Continue** to go on, or **Skip** to end it. Once ended, it doesn’t show again.
+
+<Steps>
+  <Step title="Choose Your Hotkey">
+    Keep <Keys>⌥Space</Keys>, or click the hotkey and press another.
+  </Step>
+  <Step title="Allow Accessibility">
+    Click **Open System Settings** and turn on Offlane, as in [Allow Accessibility](#allow-accessibility) below. You can do this later instead.
+  </Step>
+  <Step title="Try Three Things">
+    **Open an App**, **Work Out a Sum** (type `12 * 7` and press <Keys>↵</Keys> to copy the answer) and **Use a Tool on a File** (drop a file on the launcher, then pick what to do with it). Each is ticked once you have done it. Click **Done** when you have seen enough.
+  </Step>
+</Steps>
+
+## Search
+
+Type part of a name, then press <Keys>↵</Keys> to run the row that is selected. What you choose often moves up the list, and so does what you choose after typing the same few letters.
+
+<Shot id="launcher-search" alt="The launcher with “comp” typed: Compress Images, Compress PDF and Compress Video at the top of Results, other tools under them, and matching System Settings below." />
+
+The launcher finds apps, Offlane’s tools, Offlane’s commands and the commands that control your Mac, quicklinks, and the panes and options of System Settings. It also works out sums, units and dates as you type them. To find files, choose **Search in Files**, or type **f** and a space first. See [File Search](/docs/file-search).
+
+## What the results are
+
+With something typed, the results come in sections, each shown only when it has something in it:
+
+- **Calculator**: the answer to a sum. Press <Keys>↵</Keys> to copy it.
+- **Timer**: a timer to start, when you type something like `timer 25m`.
+- **Results**: the apps, tools and commands that match.
+- **System Settings**: up to five panes or options of System Settings.
+- **Use “…” with…**: other places to look for what you typed, such as **Search in Files** or a search of the web.
+
+With nothing typed, the launcher shows:
+
+- **Just Finished**: what a tool you ran from the launcher made.
+- **Permission Needed**: a permission something you use is waiting for.
+- **Clipboard**: **Paste Copied Files** or **Paste Copied Image**, after you copy a file or a picture, to use it with a tool.
+- **Finder Selection**: the files selected in Finder, when **Use Finder Selection** is on in Settings › Launcher.
+- **Pinned**: [what you have pinned to the top](/docs/aliases-and-hotkeys).
+- **Suggestions**: what you use most.
+- **Commands**: Offlane’s commands and tools.
+- **Getting Started**: a few tips, for the first times you open the launcher.
+
+## Move about by keyboard
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>↓</Keys> <Keys>↑</Keys> | Choose the next or the previous row. |
+| <Keys>↵</Keys> | Runs or opens the row you chose. |
+| <Keys>⌘↵</Keys> | Does the second thing the row can do, shown at the foot of the launcher. |
+| <Keys>⌘1</Keys> to <Keys>⌘9</Keys> | Run one of the first nine rows. Hold <Keys>⌘</Keys> to see their numbers. |
+| <Keys>⌘K</Keys> | Lists [everything you can do with the row](/docs/launcher-actions). |
+| <Keys>⇥</Keys> | Holds the file you chose, so you can [pick a tool for it](/docs/tools-from-the-launcher). |
+| <Keys>⌘⇧P</Keys> | Pins the row to the top of the empty launcher, or unpins it. |
+| <Keys>⌘⇧L</Keys> | Keeps the launcher open, or stops keeping it open. |
+| <Keys>⌘,</Keys> | Opens Settings › Launcher. |
+| <Keys>⌘/</Keys> | Lists every key the launcher knows. |
+| <Keys>Esc</Keys> | Goes back a step, then closes the launcher. |
+
+<Keys>⌃N</Keys> and <Keys>⌃P</Keys> also move down and up. With nothing typed, <Keys>↑</Keys> brings back what you searched for before.
+
+## Allow Accessibility
+
+Accessibility is a macOS permission that lets Offlane act in other apps for you. The launcher uses it to paste what you pick from Clipboard History, Snippets and Character Finder straight into the app you are in, to search the menus of the app in front, and to dismiss notifications. Without it, what you pick is copied, and you press <Keys>⌘V</Keys> to paste it.
+
+To allow it, open Settings › Launcher, find **Accessibility** under **Permissions**, and click **Open System Settings**. Turn on Offlane in the list that opens. More on [permissions](/docs/permissions).
+
+## Close it
+
+Press <Keys>Esc</Keys>. Each press goes back one step: it clears what you typed, leaves a list you opened, then closes the launcher. The launcher also closes when you press the hotkey again, click somewhere else, or switch to another app.
+
+To keep it open while you work in another app, press <Keys>⌘⇧L</Keys> or run **Keep Launcher Open**. A pin shows in the search field while it is kept open; click it to stop. Once the launcher closes, it is no longer kept open.
+
+## A smaller launcher
+
+Turn on **Slim Start** in Settings › Launcher to have the launcher open as its search field alone. The list shows as you type, or when there is something to show. **Interface Size** draws the launcher and its text **Small**, **Default** or **Large**.
+
+## Settings
+
+These are in Settings › Launcher. Its other sections belong to the features they set up, such as Clipboard History.
+
+- **Show On**: which display the launcher opens on, if you have several. It starts at **Display with the Pointer**.
+- **Show in Menu Bar**: the Offlane icon in the menu bar. On to begin with.
+- **Open at Login**: starts Offlane with your Mac, with the launcher ready and no window.
+- **Return to Main Search**: how long after closing the launcher opens empty again. Until then, it opens with what you typed. It starts at **At Once**.
+- **Escape Key**: whether <Keys>Esc</Keys> clears what you typed first, or closes the launcher at once.
+- **Matching**: **Loose** forgives more missing or wrong letters. **Strict** lists only what starts with what you typed.
+- **When Nothing Else Matches**: which of the **Use “…” with…** rows show, and in what order.
+- **Return on a File**: whether <Keys>↵</Keys> on a file opens it, or shows what you can do with it.
+- **Save Results**: whether what a tool makes goes to the save folder, or beside the original file. This is for every tool, from the launcher or the window.
+
+To read about the launcher in the launcher itself, run **About Launcher**. It shows the version, your hotkey and a summary of what you can type.
+
+## If something goes wrong
+
+### The hotkey does nothing
+
+Another app may be using the same shortcut. Settings › Launcher shows the hotkey in red, with **is in use by another app**. Click **Use ⌃⌥Space**, or set another hotkey.
+
+### Turn the launcher on in Settings first
+
+<Keys>⌘⇧K</Keys> was pressed while the launcher is off. Turn on **Enable Launcher** in Settings › Launcher.
+
+## See also
+
+- [Clipboard History](/docs/clipboard-history)
+- [Actions](/docs/launcher-actions)
+- [Aliases and hotkeys](/docs/aliases-and-hotkeys)
+- [Tools from the launcher](/docs/tools-from-the-launcher)

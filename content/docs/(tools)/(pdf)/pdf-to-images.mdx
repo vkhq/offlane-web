@@ -1,0 +1,67 @@
+---
+title: PDF to Images
+description: Save the pages of a PDF as PNG, JPEG or WebP pictures, to share or use in other apps.
+covers: [tool:pdf-to-images]
+---
+
+PDF to Images saves each page you choose as a picture of its own. Your PDF is never changed.
+
+<OpenInOffline id="tool:pdf-to-images" />
+
+<Shot id="tool:pdf-to-images" alt="PDF to Images with a PDF open: its pages as thumbnails, all ticked, and the panel on the right showing Format PNG, Resolution 150 dpi, Pages All, the size in pixels of the first page, and the Export 12 Images button." />
+
+Open it and add one PDF, as with [any tool](/docs/using-a-tool). If it has a password, type it in and click **Unlock** first.
+
+## Save pages as pictures
+
+<Steps>
+  <Step title="Choose a format">
+    Under **Format**, choose **PNG**, **JPEG** or **WebP**. PNG keeps every detail and makes the largest files; JPEG and WebP make smaller ones.
+  </Step>
+  <Step title="Choose a resolution">
+    Under **Resolution**, choose **72 dpi**, **150 dpi** or **300 dpi**. More dots an inch make larger, sharper pictures. **Pictures** shows the size in pixels of the page you are on, and about how big all the pictures come to.
+  </Step>
+  <Step title="Choose the pages">
+    Every page is chosen to start with. Click, <Keys>⌘</Keys>-click or <Keys>⇧</Keys>-click pages to choose others, or type them in **Pages**, such as `1-3, 8, last`. **Choose All** chooses every page again.
+  </Step>
+  <Step title="Click Export">
+    The button says how many pictures it makes, such as **Export 12 Images**.
+  </Step>
+</Steps>
+
+## Options
+
+<Options tool="pdf-to-images" />
+
+**Pages** left empty means every page. A PDF that shows its own page numbers, such as `iv`, is read by those first; type `#7` for the seventh page, whatever it is called.
+
+## Good to know
+
+- Each page is drawn as you see it in any PDF app, on white, with its notes and form fields.
+- One picture is named after the PDF and the page, such as `lease-03.png`; a PDF of one page gives `lease.png`. Several pictures go together in a folder named after the PDF.
+- The pictures are saved in your save folder, or beside the PDF if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced. See [Results](/docs/results).
+- A picture can be at most 12,000 pixels a side. A page that would be larger at the resolution you chose is left out, and Offlane says which. The others are still saved.
+
+## If something goes wrong
+
+### These pages are too big at 300 dpi. Choose a lower resolution.
+
+Every page you chose would be over 12,000 pixels a side. Choose a lower **Resolution**.
+
+### There’s no page 14: the last is 12.
+
+A page typed in **Pages** isn’t in the PDF. Fix the pages you typed.
+
+### There wasn’t enough memory to draw these pages at 300 dpi. Choose a lower resolution.
+
+Choose a lower **Resolution**, or save fewer pages at a time.
+
+### There isn’t enough free space to save it.
+
+Your Mac’s disk is full. Make some room, then try again. Nothing was kept.
+
+## See also
+
+- [Images to PDF](/docs/images-to-pdf)
+- [Extract Pages](/docs/extract-pages)
+- [Results](/docs/results)

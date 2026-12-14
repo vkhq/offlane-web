@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:03,500
+The harbour is quiet this early.
+
+2
+00:00:03,800 --> 00:00:06,800
+Only the fishing boats are out.
+
+3
+00:00:07,100 --> 00:00:09,800
+We'll walk along the quay to the lighthouse.

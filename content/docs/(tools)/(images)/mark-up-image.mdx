@@ -1,0 +1,112 @@
+---
+title: Mark Up Image
+description: Draw arrows, boxes, text and numbered steps on a picture, blur or cover what shouldn’t be seen, and crop it.
+covers: [tool:mark-up-image]
+---
+
+Mark Up Image is for pointing things out on a screenshot or photo: arrows, boxes, words, numbered steps. It also hides parts of a picture for good, by blurring or covering them, and crops it. You save a marked copy; the picture you started with is never changed.
+
+<OpenInOffline id="tool:mark-up-image" />
+
+<Shot id="tool:mark-up-image" alt="Mark Up Image with a photo of a desk open: a red box drawn round the cup of coffee and a red arrow pointing at it. The tools are in a bar above the picture, with the colours under them." />
+
+Open the tool and add one picture, as with [any tool](/docs/using-a-tool). It works on one picture at a time. Adding another while one is open offers to start a new tab with it.
+
+## Draw on the picture
+
+Choose a tool in the bar above the picture, then drag across the picture to draw. The tools are, in order: **Select**, **Arrow**, **Line**, **Box**, **Oval**, **Pen**, **Highlighter**, **Text**, **Step**, **Blur**, **Cover** and **Crop**. Each has a letter you can press instead, shown in the table below.
+
+- Hold <Keys>⇧</Keys> as you drag to keep an arrow or line to the nearest eighth of a turn, or a box or oval square.
+- **Highlighter** draws a broad, see-through line in the colour chosen, as a highlighter pen does. Choose **Yellow** for the usual look.
+- Under the bar, choose the colour: **Red**, **Orange**, **Yellow**, **Green**, **Blue**, **Purple**, **Black**, **White**, or **Other Colour…** for any. **Size** sets how thick a line is, or how large text and steps are: **Fine**, **Medium**, **Thick** or **Heavy**.
+
+## Add words and numbered steps
+
+<Steps>
+  <Step title="Add text">
+    Choose **Text** and click where the words go. Type, then press <Keys>↵</Keys>. For a new line, press <Keys>⇧↵</Keys>. <Keys>Esc</Keys> leaves it out.
+  </Step>
+  <Step title="Add steps">
+    Choose **Step** and click where each step goes. Each new one takes the next number: 1, 2, 3 and on.
+  </Step>
+</Steps>
+
+To change words you have added, pick them with **Select** and press <Keys>↵</Keys>.
+
+## Hide part of the picture
+
+Drag a box with **Blur** or **Cover** over what shouldn’t be seen, such as a name, an email address or a card number.
+
+- **Blur** makes what is under it unreadable.
+- **Cover** fills it with one solid colour, black to start with.
+
+For passwords and numbers, use **Cover**: it leaves nothing of what was under it. Offlane says this too while **Blur** is chosen.
+
+<Note>
+  In the saved copy, a blurred or covered part is replaced, not laid over the top. What was under it isn’t in the file and can’t be brought back from it.
+</Note>
+
+## Change or remove a mark
+
+Choose **Select**, then click a mark. Drag it to move it, or drag its edges to resize it. Pick a colour or size to change it. Click **Delete Mark** or press <Keys>⌫</Keys> to remove it. **Undo** and **Redo** in the bar take back any change, as <Keys>⌘Z</Keys> and <Keys>⇧⌘Z</Keys> do.
+
+## Crop the picture
+
+Choose **Crop** and drag across the part to keep. What is left out is dimmed. Drag the edges to adjust it, or use the arrow keys to move it and <Keys>⌥</Keys> with them to resize it. Press <Keys>Esc</Keys> when it is right. What is outside the crop is left out of the saved copy.
+
+## Give it a backdrop
+
+Click **Backdrop** in the bar to put the picture on a colour or gradient, with space round it, rounded corners and a shadow. The choices are those of [Add Backdrop](/docs/add-backdrop). **Remove Backdrop** takes it away.
+
+## Save the marked copy
+
+Click **Save**, or press <Keys>⌘↵</Keys>. The button stays off until you have marked, cropped or given the picture a backdrop. To name the copy yourself, type the name in **Save As**.
+
+Your marks stay with the tab until you close it, so you can come back to them. Once saved, they become part of the copy.
+
+## Keys
+
+Once you have clicked the picture, or moved to it with <Keys>⇥</Keys>:
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>V</Keys> <Keys>A</Keys> <Keys>L</Keys> <Keys>R</Keys> <Keys>O</Keys> <Keys>P</Keys> | Select, Arrow, Line, Box, Oval, Pen. |
+| <Keys>H</Keys> <Keys>T</Keys> <Keys>N</Keys> <Keys>B</Keys> <Keys>K</Keys> <Keys>C</Keys> | Highlighter, Text, Step, Blur, Cover, Crop. |
+| <Keys>↵</Keys> | Puts a mark of the tool chosen in the middle of what is in view, for any tool but **Select** and **Crop**. On picked words, changes them. |
+| <Keys>⇥</Keys> | Picks each mark in turn. |
+| Arrow keys | Move the picked mark, or the crop. Hold <Keys>⇧</Keys> to move it ten times as far. |
+| <Keys>⌥</Keys> and arrow keys | Resize the picked mark, or the crop. |
+| <Keys>⌫</Keys> | Deletes the picked mark. |
+| <Keys>Esc</Keys> | Lets go of the picked mark, or finishes the crop. |
+| <Keys>⌘Z</Keys>, <Keys>⇧⌘Z</Keys> | Undo, redo. |
+| <Keys>⌘+</Keys>, <Keys>⌘−</Keys> | Zoom in, zoom out. |
+| <Keys>⌘0</Keys>, <Keys>⌘1</Keys> | Zoom to fit, actual size. |
+
+## Options
+
+<Options tool="mark-up-image" />
+
+**Save As** is the copy’s name, without its ending. Left blank, it is the picture’s name with `-marked` on the end, such as `screenshot-marked.png`.
+
+## Good to know
+
+- The copy is saved in the picture’s own format, in your save folder or beside the original. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- The copy keeps none of the picture’s hidden details: its location, the camera and the date are taken out. The card says so when it had some.
+- A moving picture keeps only its first frame. A BMP file is saved as a PNG, and a camera RAW file as a JPEG, at a higher quality with its colour kept at every pixel.
+- One picture can have up to 500 marks.
+
+## If something goes wrong
+
+### Mark the picture first: draw on it, add text or steps, blur or crop it, or give it a backdrop.
+
+Nothing has been marked yet, so there is nothing to save.
+
+### This picture has changed since it was marked. Open it again, then save.
+
+The picture’s width or height changed on disk while you were marking it. Add it again, and mark it again.
+
+## See also
+
+- [Add Backdrop](/docs/add-backdrop)
+- [Remove Metadata](/docs/remove-metadata)
+- [Redact PDF](/docs/redact-pdf)

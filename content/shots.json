@@ -1,0 +1,734 @@
+{
+  "backups": {
+    "file": "backups.8373436965.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "calculator": {
+    "file": "calculator.9897783e2d.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "characters": {
+    "file": "characters.8aaabd0985.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "choose-your-toolkits": {
+    "file": "choose-your-toolkits.8cf89d3dc0.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "clipboard-history": {
+    "file": "clipboard-history.715331c682.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "colour-schemes": {
+    "file": "colour-schemes.73d9d4efb9.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "colour-schemes-editor": {
+    "file": "colour-schemes-editor.1f2678ea12.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "create-quicklink": {
+    "file": "create-quicklink.98841d7b8f.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "create-snippet": {
+    "file": "create-snippet.a820d078ed.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "file-search": {
+    "file": "file-search.c7b608cff3.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "history": {
+    "file": "history.fde52da827.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "launcher": {
+    "file": "launcher.35276a83cd.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "launcher-actions": {
+    "file": "launcher-actions.b651172ca9.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "launcher-held-file": {
+    "file": "launcher-held-file.fc6d4f6940.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "launcher-search": {
+    "file": "launcher-search.3125cef2fc.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "main-window": {
+    "file": "main-window.a83f963c1a.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "menu-search": {
+    "file": "menu-search.1943f855fd.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "quicklinks": {
+    "file": "quicklinks.1374d20a7d.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "recipes": {
+    "file": "recipes.a5ba1d0379.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "scripts": {
+    "file": "scripts.96afdcebed.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "settings": {
+    "file": "settings.9fcd36af07.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "settings-background": {
+    "file": "settings-background.77cb071186.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "settings-keys-and-names": {
+    "file": "settings-keys-and-names.15b25cf731.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "settings-launcher": {
+    "file": "settings-launcher.fe3779c7f0.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "settings-privacy": {
+    "file": "settings-privacy.5186cc1aac.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "settings-storage": {
+    "file": "settings-storage.ee69aff5c8.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "settings-support": {
+    "file": "settings-support.843dda114d.webp",
+    "width": 660,
+    "height": 143,
+    "app": "1.11.0"
+  },
+  "settings-tweaks": {
+    "file": "settings-tweaks.37681e9378.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "snippets": {
+    "file": "snippets.68e683e59f.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "timers": {
+    "file": "timers.e8e6589163.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "tool:add-backdrop": {
+    "file": "tool-add-backdrop.98e804163e.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:add-backdrop-result": {
+    "file": "tool-add-backdrop-result.2bdf008544.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:add-page-numbers": {
+    "file": "tool-add-page-numbers.2429c7b72a.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:add-page-numbers-result": {
+    "file": "tool-add-page-numbers-result.e1dd01f12b.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:add-password": {
+    "file": "tool-add-password.a967c0ed0c.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:add-watermark": {
+    "file": "tool-add-watermark.49827594a9.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:add-watermark-result": {
+    "file": "tool-add-watermark-result.30c5607937.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:batch-rename": {
+    "file": "tool-batch-rename.7ede164f54.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:batch-rename-result": {
+    "file": "tool-batch-rename-result.1c81868a78.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:burn-in-subtitles": {
+    "file": "tool-burn-in-subtitles.a81faf9443.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:burn-in-subtitles-result": {
+    "file": "tool-burn-in-subtitles-result.e7257ff9cd.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:change-aspect-ratio": {
+    "file": "tool-change-aspect-ratio.f468b207e9.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:change-aspect-ratio-result": {
+    "file": "tool-change-aspect-ratio-result.298a279242.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:change-speed": {
+    "file": "tool-change-speed.fa6cc173a3.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:change-speed-result": {
+    "file": "tool-change-speed-result.6f55bd3661.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:clean-up-audio": {
+    "file": "tool-clean-up-audio.8daea12d3a.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:clean-up-audio-result": {
+    "file": "tool-clean-up-audio-result.efa9140c74.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:compress-images": {
+    "file": "tool-compress-images.3a5046f625.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:compress-images-result": {
+    "file": "tool-compress-images-result.3ba69ea7b3.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:compress-pdf": {
+    "file": "tool-compress-pdf.bf490b29ce.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:compress-pdf-result": {
+    "file": "tool-compress-pdf-result.dcd81d67a9.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:compress-video": {
+    "file": "tool-compress-video.67ffba6c6d.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:compress-video-result": {
+    "file": "tool-compress-video-result.22b25157c0.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:convert-audio": {
+    "file": "tool-convert-audio.a7d10a82b7.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:convert-audio-result": {
+    "file": "tool-convert-audio-result.1d76812af8.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:convert-images": {
+    "file": "tool-convert-images.34f0889200.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:convert-images-result": {
+    "file": "tool-convert-images-result.c15af956ca.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:convert-video": {
+    "file": "tool-convert-video.25bbc09dc2.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:convert-video-result": {
+    "file": "tool-convert-video-result.0dde6c1ae1.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:create-archive": {
+    "file": "tool-create-archive.4a9cf41a8b.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:create-archive-result": {
+    "file": "tool-create-archive-result.747dbdcecc.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:crop-pdf": {
+    "file": "tool-crop-pdf.a16fdc7783.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:crop-video": {
+    "file": "tool-crop-video.a38bb2c1c2.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:crop-video-result": {
+    "file": "tool-crop-video-result.041410eb0d.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:cut-by-words": {
+    "file": "tool-cut-by-words.185026a87b.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:cut-silences": {
+    "file": "tool-cut-silences.19d1663c79.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:delete-pages": {
+    "file": "tool-delete-pages.3c9dd16b9d.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:easier-to-follow": {
+    "file": "tool-easier-to-follow.393fcd18d1.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:extract-archive": {
+    "file": "tool-extract-archive.04090a7b9a.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:extract-archive-result": {
+    "file": "tool-extract-archive-result.1fa6eff032.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:extract-audio": {
+    "file": "tool-extract-audio.34f1176300.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:extract-audio-result": {
+    "file": "tool-extract-audio-result.573af24189.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:extract-pages": {
+    "file": "tool-extract-pages.d0e71baafe.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:extract-text": {
+    "file": "tool-extract-text.92f111b57b.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:extract-text-result": {
+    "file": "tool-extract-text-result.69a089db22.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:images-to-pdf": {
+    "file": "tool-images-to-pdf.944cd3786c.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:images-to-pdf-result": {
+    "file": "tool-images-to-pdf-result.547a781829.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:mark-up-image": {
+    "file": "tool-mark-up-image.49dc996d9a.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:merge-pdfs": {
+    "file": "tool-merge-pdfs.d369975b8d.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:merge-pdfs-result": {
+    "file": "tool-merge-pdfs-result.9029897cc8.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:merge-videos": {
+    "file": "tool-merge-videos.1b70cf90f1.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:merge-videos-result": {
+    "file": "tool-merge-videos-result.9d8d7e12a3.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:mute-video": {
+    "file": "tool-mute-video.fc6f2c1669.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:mute-video-result": {
+    "file": "tool-mute-video-result.55ae751827.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:organize-pdf": {
+    "file": "tool-organize-pdf.9a0ae09ffb.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:pdf-to-images": {
+    "file": "tool-pdf-to-images.a9f3eef04b.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:record-audio": {
+    "file": "tool-record-audio.d2bc4eaf27.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:record-screen": {
+    "file": "tool-record-screen.87dfc24d5c.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:redact-pdf": {
+    "file": "tool-redact-pdf.a691914917.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:redact-pdf-result": {
+    "file": "tool-redact-pdf-result.711f7a5739.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:remove-background": {
+    "file": "tool-remove-background.c090f80625.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:remove-background-result": {
+    "file": "tool-remove-background-result.9bcd1b9bd9.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:remove-metadata": {
+    "file": "tool-remove-metadata.0d1e2f89c3.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:remove-metadata-result": {
+    "file": "tool-remove-metadata-result.7ad3b64b69.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:remove-password": {
+    "file": "tool-remove-password.0494278fda.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:remove-pdf-metadata": {
+    "file": "tool-remove-pdf-metadata.32b06340f9.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:remove-pdf-metadata-result": {
+    "file": "tool-remove-pdf-metadata-result.2960178772.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:replace-audio": {
+    "file": "tool-replace-audio.727b5fdc5c.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:replace-audio-result": {
+    "file": "tool-replace-audio-result.a81904519d.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:resize-images": {
+    "file": "tool-resize-images.3bc4df7cea.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:resize-images-result": {
+    "file": "tool-resize-images-result.6373de6666.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:resize-video": {
+    "file": "tool-resize-video.6ac437be64.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:resize-video-result": {
+    "file": "tool-resize-video-result.1573877e17.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:rotate-images": {
+    "file": "tool-rotate-images.b748df6175.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:rotate-images-result": {
+    "file": "tool-rotate-images-result.a329f37699.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:rotate-video": {
+    "file": "tool-rotate-video.343dc62447.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:rotate-video-result": {
+    "file": "tool-rotate-video-result.ecf8c0a292.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:sign-pdf": {
+    "file": "tool-sign-pdf.9a86750a7c.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:split-pdf": {
+    "file": "tool-split-pdf.8f3c119c10.webp",
+    "width": 1360,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:summarize": {
+    "file": "tool-summarize.3bc5d71fe7.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "tool:summarize-result": {
+    "file": "tool-summarize-result.109e4efe4a.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "tool:transcribe": {
+    "file": "tool-transcribe.08b68b75cc.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "tool:translate": {
+    "file": "tool-translate.32a4e6f4de.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "tool:translate-result": {
+    "file": "tool-translate-result.13e3099476.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "tool:trim-audio": {
+    "file": "tool-trim-audio.e209afd613.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:trim-audio-result": {
+    "file": "tool-trim-audio-result.6ccb13f3bf.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:trim-video": {
+    "file": "tool-trim-video.3d6fd9df66.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:trim-video-result": {
+    "file": "tool-trim-video-result.0616eabcc4.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:video-to-gif": {
+    "file": "tool-video-to-gif.c30dbe8e7e.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "tool:video-to-gif-result": {
+    "file": "tool-video-to-gif-result.525661e6e1.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "using-a-tool": {
+    "file": "using-a-tool.173ce01aa9.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "window-management": {
+    "file": "window-management.26a532694b.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  }
+}

@@ -1,0 +1,107 @@
+---
+title: Cut by Words
+description: Cut a talk, a video or a podcast by striking out words in its transcript.
+covers: [tool:cut-by-words]
+since: 1.11.0
+---
+
+Cut by Words shows the words spoken in a recording beside its player. Strike out the words you don’t want, and Offlane makes a new file without them. It can save subtitles for the new file too. It works on videos and on sound files, one at a time.
+
+<OpenInOffline id="tool:cut-by-words" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:cut-by-words" alt="Cut by Words with a talk open: the video and its play button on the left, and on the right, under the Undo, Redo, Correct Word… and Restore All buttons and the Find field, a note that Offlane can hear the words on this Mac, with the Hear the Words button." />
+
+Open it and add one file, as with [any tool](/docs/using-a-tool). It takes videos and sound files, such as MP4, MOV, MP3, M4A and WAV. It needs [the Media toolkit](/docs/toolkits): the programs Offlane uses for video and audio, downloaded once for every tool that uses them.
+
+## Get the words
+
+If words are already kept with the file, they show at once. If not, the page says **No words are kept with this file.** Click **Hear the Words**, and Offlane listens to the recording on your Mac, in your Mac’s language. It shows how long it has been going, and a long recording takes a while. Click **Cancel** to stop.
+
+Offlane keeps the words it heard for the last few files only, and only until it quits. Nothing is written beside your file.
+
+## Strike out words
+
+<Steps>
+  <Step title="Choose the words">
+    Drag across words to choose them, or click one word and <Keys>⇧</Keys>-click another. Clicking a word also plays from it.
+  </Step>
+  <Step title="Strike them out">
+    Press <Keys>⌫</Keys>. The words are struck through, and beside the play button Offlane says how much would go, such as **Removes 12 s**. Choose struck-out words and press <Keys>⌫</Keys> again to put them back.
+  </Step>
+  <Step title="Listen to it">
+    Click the play button. Playing jumps over what is struck out, and the word being said is marked.
+  </Step>
+  <Step title="Click Cut by Words">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+**Undo** and **Redo** step through your changes. **Restore All** puts back every word struck out.
+
+To find a word, type it in **Find** above the transcript, and press <Keys>Return</Keys> for the next place it is said, or <Keys>⇧Return</Keys> for the one before.
+
+## Put a misheard word right
+
+Click the word, then **Correct Word…**, type it as it was said and click **Correct**. This changes only the subtitles: the recording is cut the same way.
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>←</Keys> <Keys>→</Keys> <Keys>↑</Keys> <Keys>↓</Keys> | Move to the next word, or the line above or below. With <Keys>⇧</Keys>, choose more words. |
+| <Keys>Home</Keys> <Keys>End</Keys> | Move to the start or the end of the line. With <Keys>⌘</Keys>, to the first or the last word. |
+| <Keys>⌘A</Keys> | Chooses every word. |
+| <Keys>⌫</Keys> | Strikes out the words chosen, or puts them back. |
+| <Keys>Return</Keys> | Plays from the words chosen. |
+| <Keys>⌘Z</Keys> <Keys>⇧⌘Z</Keys> | Undo and redo. |
+| <Keys>⌘F</Keys> | Goes to **Find**. |
+| <Keys>⌘G</Keys> <Keys>⇧⌘G</Keys> | The next or the last place found. |
+
+## Options
+
+<Options tool="cut-by-words" />
+
+**Subtitles** saves the words kept as subtitles timed to the new file, with any words you put right. Choose **None** for no subtitles.
+
+## Good to know
+
+- Your original file is never changed. The new file has the original’s name with `-cut` on the end, such as `interview-cut.mp4`, and its subtitles are beside it, such as `interview-cut.srt`. See [Results](/docs/results).
+- A video always comes out as an MP4, its picture and sound cut together. A sound file stays in its own format. A format Offlane can’t make, such as WMA, comes out as M4A, and the card says so.
+- Each cut is made at the quietest moment near it, so the joins fall in silence.
+- What you strike out belongs to that file. It isn’t kept for the next one.
+- While you have changes that haven’t been cut yet, closing the tab asks **Close this tab?** first, and **Start Over** asks **Start over?**. Click **Keep Open** or **Keep Editing** to go back to them.
+
+## If something goes wrong
+
+### Nothing is struck out, so there is nothing to cut.
+
+Shown in place of the button until you strike out a word.
+
+### Cutting these would leave nothing of the file.
+
+Every word is struck out. Put some back.
+
+### That’s more cuts than can be made at once. Save part of them first.
+
+Cut part of the file, then open the new file and go on there.
+
+### No speech engine is ready to hear it yet.
+
+No engine that hears speech is ready on this Mac. macOS’s own needs macOS 26 or later; on an older Mac, download one of Transcribe’s engines in Settings › Engines. See [Toolkits and Engines](/docs/toolkits#engines).
+
+### The words weren’t at hand any more, so no subtitles were saved. Open the file in Cut by Words again to save them.
+
+The file was cut, but the words heard for it were no longer kept. Open the file in Cut by Words again to get subtitles.
+
+### This video has no sound
+
+A file with no sound has no words to cut by. A sound file without any says **This file has no sound**.
+
+## See also
+
+- [Cut Silences](/docs/cut-silences), to shorten every pause
+- [Transcribe](/docs/transcribe), for the words as text
+- [Burn In Subtitles](/docs/burn-in-subtitles), to put the subtitles on the picture
+- [Trim Video](/docs/trim-video)

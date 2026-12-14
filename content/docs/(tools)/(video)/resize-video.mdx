@@ -1,0 +1,80 @@
+---
+title: Resize Video
+description: Make a video’s picture bigger or smaller, keeping its shape.
+covers: [tool:resize-video]
+---
+
+Resize Video makes a video’s picture a new size, such as 1280 × 720 to make it lighter to send. Its shape is always kept, so nothing is stretched or cut off.
+
+<OpenInOffline id="tool:resize-video" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:resize-video" alt="Resize Video with a video open inside a frame with handles at its corners and sides, and under it the new size, 1280 × 720, at 67% of 1920 × 1080, with Size 1280 × 720 in the options bar." />
+
+Open it and add one video, as with [any tool](/docs/using-a-tool). It works on one video at a time. It needs [the Media toolkit](/docs/toolkits): the programs Offlane uses for video and audio, downloaded once for every tool that uses them.
+
+## Choose a size
+
+<Steps>
+  <Step title="Pick a size">
+    Choose one in **Size**, from **3840 × 2160** down to **640 × 360**. Beside each, the menu says what it comes to for this video where that differs, such as **→ 608 × 1080** for an upright phone video.
+  </Step>
+  <Step title="Check it">
+    Under the video, Offlane shows the new size and how it compares, such as **1280 × 720 (67% of 1920 × 1080)**.
+  </Step>
+  <Step title="Click Resize">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+<Shot id="tool:resize-video-result" alt="Resize Video after it has finished: the new size, 1280 × 720 at 67% of 1920 × 1080, and under Video Resized the card for Harbour walk-resized.mp4, an MP4 of 3.8 MB, with a play button." />
+
+The video is fitted inside the size you choose. A video of another shape comes out smaller on one side: an upright 1080 × 1920 video inside **1920 × 1080** comes out 608 × 1080.
+
+## Set a size of your own
+
+Drag a handle of the frame around the video, or choose **Custom** in **Size** and type a **Width** or **Height**. Offlane fills in the other side to keep the shape. With one of its handles selected, the arrow keys make the frame larger or smaller by 1% of the video’s width, or 10% with <Keys>⇧</Keys> held.
+
+Sides can be from 16 to 4096 pixels.
+
+## Make a video bigger
+
+You can drag the frame past the video’s own size, shown dashed. Under the video, Offlane then says **Upscaling: lower quality**: a bigger picture can’t hold more detail than the original had, so it may look softer.
+
+## Options
+
+<Options tool="resize-video" />
+
+**Width** and **Height** show only when **Size** is **Custom**.
+
+## Good to know
+
+- Your original video is never changed. The new file has the original’s name with `-resized` on the end, such as `holiday-resized.mp4`, and goes in your save folder. See [Results](/docs/results).
+- The new file is always an MP4, with the video and its first sound track. Other sound tracks and subtitles aren’t kept.
+- A smaller picture makes a smaller file. To make a file fit under a size, use [Compress Video](/docs/compress-video).
+- The launcher can make a video smaller too, as **Resize to 1920 × 1080**, **Resize to 1280 × 720** and [the other sizes](/docs/tools-from-the-launcher).
+
+## If something goes wrong
+
+### Upscaled from 1280 × 720, so it may look softer.
+
+The size you chose was bigger than the video, so it was made bigger. Choose a smaller size if it looks soft.
+
+### It was already 1920 × 1080, so its size is kept.
+
+The video was already the size you chose. The new file is the same size.
+
+### Width and Height must be at least 16 px.
+
+Type a larger **Width** or **Height**. Each can be at most 4096 pixels too.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+Offlane can’t make a new picture from a video stored this way, so nothing is made.
+
+## See also
+
+- [Compress Video](/docs/compress-video)
+- [Change Aspect Ratio](/docs/change-aspect-ratio), to change the shape instead.
+- [Crop Video](/docs/crop-video)

@@ -1,0 +1,92 @@
+---
+title: Tools from the Launcher
+description: Give the launcher a file, from Finder, the clipboard or a search, and run one of Offlane’s tools on it without opening the window.
+covers: [topic:launcher-file-tools, command:choose-file]
+---
+
+The [launcher](/docs/launcher) can run Offlane’s tools on your files. Give it a file and it asks **What do you want to do?**, with the tools that can work on that kind of file. Press <Keys>↵</Keys> on one and it runs there and then, or opens in Offlane’s window for you to adjust.
+
+<Shot id="launcher-held-file" alt="The launcher holding a video, shown as a chip in the search field, with What do you want to do? as the field’s hint and the Do Now and Open to Adjust sections listed under it." />
+
+## Give the launcher a file
+
+A file you give the launcher is held: it shows as a chip in the search field, and the list shows what you can do with it.
+
+- **Drop it.** Drag files onto the launcher. While you drag, it says **Drop to see what you can do**. Drop them on a tool’s row to open that tool with them.
+- **Search for it.** Type part of the file’s name, select it and press <Keys>⇥</Keys>, or <Keys>→</Keys> at the end of what you typed. To hold several, choose them with <Keys>⇧↓</Keys> or <Keys>⇧↑</Keys> first.
+- **Choose it.** Press <Keys>⌘O</Keys>, or run **Choose a File…**, and pick one or more files in the window that opens.
+- **Paste it.** Copy a file or a picture, open the launcher and press <Keys>⌘V</Keys>. With nothing typed, the launcher also offers **Paste Copied Files** or **Paste Copied Image** under **Clipboard**.
+- **From Finder.** Turn on **Use Finder Selection** in Settings › Launcher. Then, when you open the launcher with Finder in front, it starts with the files you have selected there. It is off to begin with. The first time, macOS asks whether Offlane may control Finder: that is how it learns what is selected. See [Permissions](/docs/permissions#automation-finder).
+- **From Offlane’s window.** On a tool’s page, press <Keys>⌘⇧K</Keys>. The launcher opens holding the page’s files, or the result you chose.
+
+To add more files to those held, press <Keys>⌘⇧O</Keys> and search for them. To let go, press <Keys>⇧⇥</Keys> or click **Let Go** on the chip. <Keys>⌫</Keys> in the empty field lets go of the file added last.
+
+## Choose what to do
+
+With a file held, the list has three sections:
+
+- **Do Now**: tools that run at once with <Keys>↵</Keys>, such as **Compress Video** or **Convert to MP4**.
+- **Open to Adjust**: tools that open in Offlane’s window with the files added, so you can set their options first.
+- **File**: **Open**, **Reveal in Finder**, **Quick Look**, **Copy File** and **Copy Path**. **Open** is there for one file only, and with several files the copy rows are **Copy Files** and **Copy Paths**.
+
+Type to narrow the list, such as `gif` or `mp4`. The tools you use most for a kind of file move up. Press <Keys>⌘↵</Keys> on a tool to open it in the window instead of running it.
+
+Batch Rename, Add Password, Remove Password and Sign PDF always open in the window, because they need something from you first.
+
+You can also pick the tool first: select a tool in the launcher and press <Keys>⇥</Keys>. The field asks **Which file?**. Type part of a file’s name, choose it and press <Keys>↵</Keys>.
+
+## While it runs
+
+<Steps>
+  <Step title="Press ↵ on a tool under Do Now">
+    A card under the search field shows how far it has gone. If you run it on more than 20 files, or more than 10 GB, the launcher asks first, such as **Compress 34 videos, 18 GB? ↵ again**.
+  </Step>
+  <Step title="Carry on, or wait">
+    Click **Run in Background**, or close the launcher: the run carries on, and the menu bar icon’s menu lists it. **Cancel**, or <Keys>⌘.</Keys>, stops it.
+  </Step>
+  <Step title="Use the result">
+    When it has finished, the card says what was saved, and its size, with **Show in Finder**, **Open** when it made one file, and **Copy** when it made text.
+  </Step>
+</Steps>
+
+If the launcher is closed when the run ends, a notification says so, with what it made. Turn off **Notify When Done** in Settings › Launcher if you don’t want it.
+
+The last three runs that ended in the past 10 minutes are listed under **Just Finished** when you open the launcher with nothing typed, with **Show in Finder**, **Quick Look**, **Copy File** and more in <Keys>⌘K</Keys>.
+
+To do the same again to other files of that kind, hold them and press <Keys>⌘R</Keys>.
+
+## Undo a run
+
+Press <Keys>⌘Z</Keys>, with nothing typed, within 10 seconds of a run ending: the files it made go to the Trash. Later, press <Keys>⌘K</Keys> on the run under **Just Finished** and choose **Undo: Move to Trash**. Only files the run made, and that haven’t changed since, are moved. The files you ran it on are never touched.
+
+## Good to know
+
+- Results go to the save folder, or beside the original files if you chose **Beside the Original** for **Save Results** in Settings › Launcher. This is the same for every tool, from the launcher or the window, except that pasted or recorded files, and files in a folder Offlane can’t write to, always go to the save folder. To save the other way for one run, press <Keys>⌘K</Keys> on the tool and choose **Run and Save Beside the Original** or **Run and Save in the Save Folder**.
+- Offlane takes up to 1,000 files at once.
+- A tool that needs a toolkit says so in the list, such as **Needs the Media toolkit**. See [Toolkits and Engines](/docs/toolkits).
+- Press <Keys>↵</Keys> on a run’s card, **Open in History**, to open it in [History](/docs/main-window#history) in Offlane’s window.
+
+## If something goes wrong
+
+### Nothing here opens this kind of file.
+
+None of Offlane’s tools works on that kind of file.
+
+### Nothing here takes all of these together.
+
+The files held are of different kinds, and no tool takes them all. Let go of some, and run the tool on one kind at a time.
+
+### Offlane takes at most 1,000 files at once
+
+Hold fewer files, and run the tool again for the rest.
+
+### Allow Offlane to see Finder’s selection
+
+**Use Finder Selection** is on, but macOS hasn’t let Offlane control Finder. Press <Keys>↵</Keys> on the row to open System Settings, and turn on Offlane under Automation.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Actions](/docs/launcher-actions)
+- [Using a Tool](/docs/using-a-tool)
+- [Results](/docs/results)

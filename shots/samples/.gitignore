@@ -1,0 +1,13 @@
+# The samples that weigh what real ones do: photos, full HD videos, the zip
+# of the photos and the report they are in. They pass the size kept in git,
+# so the Screenshots workflow makes them before each run (see shots.yml),
+# with the scripts in scripts/shots, which make the same files each time.
+/Desk.jpg
+/Harbour morning.jpg
+/Hills at dusk.jpg
+/Harbour walk.mp4
+/Hills at dusk.mp4
+/Boats in the bay.mp4
+/Boats in the bay.mov
+/Holiday photos.zip
+/Quarterly report.pdf

@@ -1,0 +1,78 @@
+---
+title: Remove Background
+description: Cut the person or thing out of a photo, onto a see-through background or a colour.
+covers: [tool:remove-background]
+---
+
+Remove Background finds the subject of each photo, such as a person, a pet or a product, and saves a copy with everything behind it taken away. You can leave the background see-through, or put a colour there.
+
+<OpenInOffline id="tool:remove-background" />
+
+<Shot id="tool:remove-background" alt="Remove Background with a photo added, the options bar showing Engine macOS, Background Transparent, Crop to Subject Off and Format PNG, and under it the Preview step, still empty, above the Remove Background button." />
+
+Open it and add your pictures as with [any tool](/docs/using-a-tool).
+
+## What it runs on
+
+The cutting out is done on your Mac, by an engine: the program that finds the subject. Offlane uses macOS’s own, which needs macOS 14 or later, or one you download. **Engine** in the options shows which, and lets you choose. On an older Mac the page says so in place of the button, and offers the engine to download. More on engines in Settings › Engines.
+
+## Cut out a subject
+
+<Steps>
+  <Step title="Add the photos">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Check the preview">
+    Under the options, **Preview** shows the first photo before and after. Drag the handle across it to compare. The preview is made again when you change **Background** or **Crop to Subject**. It is always shown with a see-through background kept, whichever **Format** you choose.
+  </Step>
+  <Step title="Click Remove Background">
+    Or press <Keys>⌘↵</Keys>. With several photos, the button says how many, such as **Remove Background · 3 Images**.
+  </Step>
+</Steps>
+
+<Shot id="tool:remove-background-result" alt="Remove Background after it has finished: under Background Removed, the card for Blue mug-cutout.png, a PNG of 156.8 KB, showing the mug alone, with a Show in Finder button." />
+
+## Put a colour behind it
+
+In **Background**, choose **White** or **Black**, or **Colour…** to pick any colour. With **Transparent**, the background is see-through, ready to place on something else.
+
+To make the picture no bigger than the subject, turn on **Crop to Subject**. The see-through space round it is cut away.
+
+## Options
+
+<Options tool="remove-background" />
+
+**Colour** shows only when **Background** is **Colour…**. **Format** is the kind of file saved: PNG and WebP can be see-through, JPEG can’t.
+
+Offlane remembers the engine, background, crop and format you last used. A colour of your own is chosen afresh each time.
+
+## Good to know
+
+- Your original photos are never changed. Each new file has the original’s name with `-cutout` on the end, such as `portrait-cutout.png`. See [Results](/docs/results) for where it goes.
+- The cut-out keeps the photo’s colours but none of its hidden details, such as where it was taken.
+- A moving picture gives a still cut-out of its first frame.
+- If no subject is found in one photo, its card says so and the others still run.
+
+## If something goes wrong
+
+### JPEG can’t be see-through. Choose a background, or save as PNG or WebP.
+
+**Format** is **JPEG** while **Background** is **Transparent**. Choose a colour in **Background**, or **PNG** or **WebP** in **Format**.
+
+### No subject found in portrait.jpg.
+
+The engine found nothing in front to cut out. Try a photo where the subject stands out from what is behind it, or another engine.
+
+### No subject was found to cut out.
+
+With **Crop to Subject** on, Offlane found nothing clear enough to crop to. Turn **Crop to Subject** off, or try a photo where the subject stands out.
+
+### Remove Background needs macOS 14 or later.
+
+macOS’s own engine can’t run on this Mac. Download the other engine when the page offers it: once it has downloaded, the tool uses it.
+
+## See also
+
+- [Add Backdrop](/docs/add-backdrop)
+- [Convert Images](/docs/convert-images)
+- [Using a Tool](/docs/using-a-tool)

@@ -171,9 +171,11 @@ test('the pages are served at their new addresses, and none under /desktop', asy
   const pages = (await readdir(app, { recursive: true }))
     .map((name) => name.replaceAll('\\', '/'))
     .filter((name) => /(?:^|\/)page\.tsx?$/.test(name));
-  // A folder in parentheses is a group, and not part of the address.
+  // A folder in parentheses is a group, and not part of the address. The docs'
+  // pages, under /docs, are checked by their own tests in lib/docs.
   const addresses = pages
     .map((name) => `/${name.split('/').slice(0, -1).filter((part) => !/^\(.*\)$/.test(part)).join('/')}`)
+    .filter((address) => address !== '/docs' && !address.startsWith('/docs/'))
     .sort();
   assert.deepEqual(addresses, ['/', '/account', '/privacy', '/sign-in', '/sign-in/x', '/terms']);
 });

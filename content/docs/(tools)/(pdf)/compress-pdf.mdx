@@ -1,0 +1,78 @@
+---
+title: Compress PDF
+description: Make a PDF smaller to email or upload, by choosing a quality or a size to fit under.
+covers: [tool:compress-pdf]
+---
+
+Compress PDF makes a smaller copy of each PDF you give it. Most of what it saves comes from the pictures in the file. Your original PDF is never changed.
+
+<OpenInOffline id="tool:compress-pdf" />
+
+<Shot id="tool:compress-pdf" alt="Compress PDF with one PDF open: a page shown before and after with a handle between them, and the panel on the right listing Smaller, Balanced and Best Quality, each with its likely size, above the Compress PDF button." />
+
+Open it and add one or more PDFs, as with [any tool](/docs/using-a-tool). If a PDF has a password, type it in and click **Unlock** first.
+
+## Make a PDF smaller
+
+<Steps>
+  <Step title="Choose a quality">
+    Under **Quality**, choose **Smaller** (96 dpi), **Balanced** (150 dpi) or **Best Quality** (225 dpi). Each shows about how big the file will be, such as **About 1.2 MB · 64% smaller**.
+  </Step>
+  <Step title="Compare a page">
+    With one PDF, a page is shown at real size as it is and as it will be. Drag the handle across it to compare, and choose another page above it.
+  </Step>
+  <Step title="Click Compress PDF">
+    With several PDFs, the button says how many, such as **Compress 3 PDFs**, and each PDF is made into a file of its own.
+  </Step>
+</Steps>
+
+The dpi is how much detail a picture keeps: a picture shown with more detail than that is made smaller, and one with less is left as it is.
+
+## Fit a PDF under a size
+
+Click **Target Size…** and type a size beside **Under**, such as `5 MB` or `800 KB`. A number on its own is taken as megabytes. While you aim at a size, the qualities are dimmed.
+
+Offlane tries **Best Quality** first, then each smaller one, until the file is under your size. If none gets under it, it keeps the smallest it made and says so. To stop aiming at a size, click the cross beside the field.
+
+## See where the size goes
+
+**In This File** shows how much of the PDF is **Pictures**, **Fonts** and **Other**. A PDF that is mostly text hardly gets smaller. When no quality would make it much smaller, the panel says **Most of this file is text and fonts, which are already packed.**
+
+## What changes in the copy
+
+- **Pictures** in colour or grey are drawn again with less detail, and kept only where that makes them smaller. Black and white pictures, pictures with see-through parts, and pictures made for print are left as they are.
+- **Fonts** keep only the letters the pages use. In a PDF with a form, fonts are kept whole, so the form can still be typed into.
+- Anything in the file that nothing uses is left out.
+
+The words, bookmarks, links and form fields are kept, and the pages are the same size. A PDF with a password gives a copy with the same password.
+
+## Options
+
+<Options tool="compress-pdf" />
+
+## Good to know
+
+- Each new PDF has the original’s name with `-compressed` on the end, such as `lease-compressed.pdf`. It is saved in your save folder, or beside the original if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced. See [Results](/docs/results).
+- A copy is never bigger than the original. If it would save less than 3%, no file is made and the run says **Already as small as it gets.**
+- A PDF to make smaller can be up to 1 GB.
+- If a PDF has been digitally signed, Offlane first says that saving a changed copy makes the signature invalid. Click **Save Anyway** to go on.
+
+## If something goes wrong
+
+### Offlane couldn’t get it under 5.0 MB. The smallest it could make is 6.2 MB.
+
+The smallest copy Offlane could make was kept. Choose a larger size, or take out pages you don’t need with [Delete Pages](/docs/delete-pages).
+
+### Type a size such as “5 MB” or “800 KB”.
+
+The size in **Under** couldn’t be read. Type a number, then `KB`, `MB` or `GB`.
+
+### This PDF is locked, and the password didn’t open it. Unlock it, then try again.
+
+Type the PDF’s password and click **Unlock**, then compress.
+
+## See also
+
+- [Using a Tool](/docs/using-a-tool)
+- [Split PDF](/docs/split-pdf)
+- [Delete Pages](/docs/delete-pages)

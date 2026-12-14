@@ -1,0 +1,244 @@
+# Takes the docs' screenshots from the released app, on one of GitHub's
+# Macs, and commits the pictures that changed back to the branch they were
+# taken for. See shots/README.md.
+#
+# It runs by hand (Actions, Screenshots, Run workflow), or on a push that
+# changes a recipe in shots/ on a claude/* branch. Its own commit is pushed
+# with the workflow's token, which never starts another run, so it cannot
+# loop.
+#
+# Actions from other repositories are pinned to a commit, since a tag can be
+# moved to point at other code; the tag is in the comment beside each.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The Offlane version to take them on; the one content/features.json describes if empty.
+        required: false
+        default: ''
+      ids:
+        description: The shots to take, by id, separated by commas; all of them if empty.
+        required: false
+        default: ''
+      branch:
+        description: The branch to read the recipes from and commit the pictures to (claude/* or docs-site).
+        required: true
+  push:
+    branches: ['claude/*']
+    paths: ['shots/**']
+
+permissions: {}
+
+# One run at a time for a branch, so two never commit over each other.
+concurrency:
+  group: shots-${{ inputs.branch || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  BRANCH: ${{ inputs.branch || github.ref_name }}
+
+jobs:
+  # The sample files that weigh what real ones do (photos, full HD videos,
+  # a report with photos in it) pass the size kept in git, so they are made
+  # here, on Linux, where FFmpeg and the PDF library install quickly, and
+  # handed to the Mac. The scripts make the same files each time.
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.branch || github.ref_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: |
+          npm ci
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg zip
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet reportlab==5.0.1
+
+      # In this order: the PDFs and videos are made from the photos.
+      - name: Make the samples
+        run: |
+          node scripts/shots/samples.mjs
+          "$RUNNER_TEMP/venv/bin/python" scripts/shots/samples-pdf.py
+          sh scripts/shots/samples-media.sh
+          ls -l shots/samples
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: samples
+          path: shots/samples/
+          if-no-files-found: error
+          retention-days: 1
+
+  take:
+    needs: samples
+    runs-on: macos-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      # Pictures go only to branches made for this work, never to main or
+      # staging.
+      - name: Check the branch
+        run: |
+          case "$BRANCH" in
+            claude/*|docs-site) ;;
+            *) echo "::error::Screenshots are committed only to claude/* branches or docs-site, not $BRANCH."; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BRANCH }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Laid over the checkout's own samples: the same files, and the large
+      # ones git doesn't keep.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: samples
+          path: shots/samples
+
+      - name: Install Offlane
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          version="${VERSION:-$(node -p "require('./content/features.json').app")}"
+          echo "Installing Offlane $version"
+          curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh \
+            | sh -s -- --version "$version" --no-open --yes
+
+      # The Media toolkit is downloaded from another site; whether this Mac
+      # reaches it is written to the log, to tell a failed install's cause.
+      - name: Check the Media toolkit's download
+        continue-on-error: true
+        run: curl -sS -o /dev/null -w '%{http_code} after %{time_total} s\n' --max-time 60 -r 0-1023 https://www.osxexperts.net/ffmpeg9arm.zip
+
+      # Scroll bars only while scrolling, as most Macs show them.
+      - name: Set up the Mac
+        run: defaults write -g AppleShowScrollBars -string WhenScrolling
+
+      - name: Take the screenshots
+        env:
+          IDS: ${{ inputs.ids }}
+        run: node scripts/shots/run.mjs --only "$IDS" --out "$RUNNER_TEMP/shots-out"
+
+      - name: Report
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/shots-out/report.md" ]; then
+            cat "$RUNNER_TEMP/shots-out/report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Kept even when the run stopped part-way: the runner lists each
+      # picture as it keeps it, so what is there is whole.
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures
+          path: |
+            public/shots/
+            content/shots.json
+          if-no-files-found: error
+          retention-days: 7
+
+      # The report, contact sheet, failures and what the screen showed when a
+      # try failed, for reading the run afterwards.
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report
+          path: ${{ runner.temp }}/shots-out/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  commit:
+    needs: take
+    # The pictures a run kept are committed even if it stopped part-way.
+    if: always() && needs.take.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        id: pictures
+        continue-on-error: true
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+
+      # The same release of gitleaks as checks.yml, checked against its
+      # SHA-256, for the commit hook in .githooks, which stays on.
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Commit what changed
+        if: steps.pictures.outcome == 'success'
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pictures/public/shots"
+          rsync -a --delete "$RUNNER_TEMP/pictures/public/shots/" public/shots/
+          cp "$RUNNER_TEMP/pictures/content/shots.json" content/shots.json
+          git config core.hooksPath .githooks
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A public/shots content/shots.json
+          if git diff --cached --quiet; then
+            echo "No picture changed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          added=$(git diff --cached --name-only --diff-filter=AM -- public/shots)
+          version="${VERSION:-$(node -p "require('./content/features.json').app")}"
+          git commit -m "Screenshots of Offlane $version that changed are taken again"
+          # A push made to the branch since this run began is kept: this
+          # commit, the workflow's own, goes on top of it.
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$BRANCH"; then break; fi
+            git pull --rebase origin "$BRANCH"
+          done
+          sha=$(git rev-parse HEAD)
+          {
+            echo "## Pictures committed"
+            echo
+            for file in $added; do
+              echo "<img src=\"https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${sha}/${file}\" width=\"360\" alt=\"${file}\"> "
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,76 @@
+---
+title: Actions
+description: Press ⌘K on anything in the launcher to see everything you can do with it.
+covers: [topic:launcher-actions]
+---
+
+Every row in the [launcher](/docs/launcher) has a main thing it does when you press <Keys>↵</Keys>, and often more. Press <Keys>⌘K</Keys> on a row to list all of them: open an app’s folder, copy a file’s path, set a hotkey, pin a row, and so on.
+
+<Shot id="launcher-actions" alt="The launcher with an app selected and its actions open beside it: Open Application and Reveal in Finder at the top, then Show Info, Set Alias…, Set Hotkey…, Copy Deep Link and Pin, and Search for actions… at the foot." />
+
+## Open the list
+
+Select a row and press <Keys>⌘K</Keys>. The foot of the launcher shows **Actions** <Keys>⌘K</Keys> on every row that has them, beside what <Keys>↵</Keys> and <Keys>⌘↵</Keys> do.
+
+The list has the row’s name at the top. The first action is what <Keys>↵</Keys> does, then what <Keys>⌘↵</Keys> does if the row has a second action, then the row’s other actions. Below them come the actions for files under **File**, the tools that can open it under **Tools**, and last, after a line, the actions that can’t be undone, in red.
+
+## Choose an action
+
+- Press <Keys>↓</Keys> and <Keys>↑</Keys>, then <Keys>↵</Keys>. Or click it.
+- Or type: the field at the foot, **Search for actions…**, narrows the list as you type and selects the first action that starts with what you typed.
+- A row with › opens more choices, such as **Open With** when several tools can open a file. Press <Keys>→</Keys> or <Keys>↵</Keys> to open it, and <Keys>←</Keys> to close it.
+
+Some actions show a key beside them, which works without opening the list: <Keys>⌘Y</Keys> for **Quick Look**, <Keys>⌘C</Keys> for **Copy File**, <Keys>⌘⇧P</Keys> for **Pin** and <Keys>⇥</Keys> for **Fill In…**.
+
+Press <Keys>Esc</Keys> or <Keys>⌘K</Keys> to close the list. The launcher stays open.
+
+## What you can do with each kind of row
+
+| Row | <Keys>↵</Keys> | <Keys>⌘↵</Keys> |
+| --- | --- | --- |
+| An app | **Open Application** | **Reveal in Finder** |
+| An Offlane tool | **Open Tool** | **Open in Background Tab** |
+| A command | **Run Command** | |
+| A file | **Open** | **Reveal in Finder** |
+| One of your usual folders, such as Downloads | **Open** | **Reveal in Finder** |
+| A quicklink | **Open Quicklink** | |
+| A snippet | **Paste Snippet** | **Copy to Clipboard** |
+| A script | **Run Script** | |
+| A pane of System Settings | **Open Settings** | |
+| A sum | **Copy Answer** | **Copy Calculation** |
+
+The list has more for some kinds of row:
+
+- **An app**: **Copy Path** and **Show Info**. While it is running, **Hide Application**, **Quit Application**, **Restart Application** and **Force Quit Application**. **Remove App…**, for an app in Applications that didn’t come with macOS.
+- **A file**: **Quick Look**, **Copy File**, **Copy Path**, **Copy Name**, the tools that can open it, and **Move to Trash**.
+- **One of your usual folders**: **Quick Look**, **Copy Path** and **Copy Name**. A folder you find by searching has a file’s actions instead.
+- **A quicklink**: **Fill In…** for one that takes words, or **Show as QR Code** for one that doesn’t. **Edit Quicklink** and **Delete Quicklink**.
+- **A snippet**: **Edit Snippet** and **Delete Snippet**.
+- **A sum** that is a colour: **Copy as Hex**, **Copy as RGB**, **Copy as HSL**, **Copy as OKLCH** and **Copy as SwiftUI**.
+
+Most rows also have these, where they make sense:
+
+- **Set Alias…** and **Set Hotkey…**: a short name to type, or a key that works from any app. See [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys).
+- **Pin** or **Unpin**: keeps the row near the top of the empty launcher, above **Suggestions**.
+- **Hide from Launcher**, or **Disable Command** for a command.
+- **Copy Deep Link**: copies a link that runs the row from another app. Offlane says **Link copied**.
+- **Reset Ranking**: makes the launcher forget how often you chose this row, so it moves back to where it would be. Offlane says **Ranking reset**.
+
+Clipboard History, Snippets and the other lists in the launcher have actions of their own, described on their pages, such as [Clipboard History](/docs/clipboard-history#do-more-with-a-copy).
+
+## Actions that ask twice
+
+Some actions can’t be undone, so the launcher asks you to press <Keys>↵</Keys> a second time to be sure. The row then says, for example, **Press ↵ Again to Move to Trash**. If you don’t press it in time, nothing happens.
+
+<Warning>
+  **Move to Trash**, **Delete Quicklink**, **Delete Snippet** and **Force Quit Application** ask twice before they act. So do commands such as **Empty Trash**, **Restart**, **Shut Down** and **Log Out**. Read the row before you press <Keys>↵</Keys> again.
+</Warning>
+
+You have two seconds to press <Keys>↵</Keys> again. To have five, set **Time to Confirm** in Settings › Launcher to **5 Seconds**.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys)
+- [Tools from the Launcher](/docs/tools-from-the-launcher)
+- [Keyboard Shortcuts](/docs/keyboard-shortcuts#the-launcher)

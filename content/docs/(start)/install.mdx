@@ -1,0 +1,74 @@
+---
+title: Install
+description: Install Offlane with Homebrew, a script or the disk image, and remove it again.
+covers: []
+checked: 1.11.0
+---
+
+Offlane needs a Mac with Apple silicon and macOS 13 or later. Choose one of three ways to install it.
+
+## Homebrew
+
+```sh
+brew tap vkhq/tap
+brew trust --cask vkhq/tap/offlane
+brew install --cask offlane
+```
+
+Homebrew asks you to trust a cask that comes from a tap other than its own, which is what `brew trust` does.
+
+## Script
+
+```sh
+curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh
+```
+
+Before it installs anything, the script checks the download’s SHA-256 checksum, its signature and Apple’s notarization. On a Mac without Apple silicon, or with a macOS older than 13, it stops before it downloads anything.
+
+If Offlane is already installed, the script quits it and puts the new version in its place. If that copy is in an Applications folder your account can’t change, the script stops and asks you to run it again with `--system`. If Offlane isn’t installed yet, the script installs it in your Applications folder, or in the Applications folder in your home folder if your account can’t write to the first. It opens Offlane when it has finished.
+
+Options go after `sh -s --`; for example, to install a given version:
+
+```sh
+curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh -s -- --version 1.0.1
+```
+
+| Option | What it does |
+| --- | --- |
+| `--version <x.y.z>` | Installs that version instead of the newest. |
+| `--dir <folder>` | Installs into that folder. |
+| `--system` | Installs into Applications, asking for an administrator’s password if your account can’t write there. |
+| `--no-open` | Doesn’t open Offlane afterwards. |
+| `--yes` | Doesn’t ask before going ahead. |
+| `--help` | Lists the options. |
+
+## Disk image
+
+[Download the disk image](https://github.com/vkhq/offlane-app/releases/latest/download/Offlane-mac-arm64.dmg), open it and drag Offlane onto Applications. The disk image is signed and notarized, as the app inside it is. Each release on the [Releases page](https://github.com/vkhq/offlane-app/releases) also has a zip, and a `.sha256` file beside each download to check it with.
+
+## The first start
+
+The first time you open Offlane, it asks two things, once each:
+
+- **Choose Your Toolkits**: which toolkits to download now. A toolkit is a set of programs some tools need, such as the ones for video and audio. In this version none is offered on this screen, so click **Continue** and add the Media toolkit later. See [Toolkits and Engines](/docs/toolkits#install-the-media-toolkit).
+- **Share Anonymous Usage Data**: whether to share what you do in Offlane, never your files. You can change this later in Settings › Privacy.
+
+[Quickstart](/docs/quickstart) takes you through both, and on to your first file.
+
+## Uninstall
+
+If you installed with Homebrew:
+
+```sh
+brew uninstall --cask offlane
+```
+
+Choose **Quit Offlane** in the menu bar icon’s menu first: Homebrew doesn’t remove Offlane while it is running. Add `--zap` to delete Offlane’s data and settings too.
+
+Otherwise, use the script:
+
+```sh
+curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh -s -- --uninstall
+```
+
+The script quits Offlane and removes it, and keeps its data and settings. Add `--zap --yes` to delete Offlane’s data and settings too.

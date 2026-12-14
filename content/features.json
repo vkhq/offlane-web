@@ -1,0 +1,5809 @@
+{
+  "v": 1,
+  "core": "1.47.0",
+  "app": "1.11.0",
+  "features": [
+    {
+      "id": "tool:add-backdrop",
+      "kind": "tool",
+      "group": "images",
+      "name": "Add Backdrop",
+      "description": "Put pictures on a colour or gradient, with room round them, rounded corners and a shadow.",
+      "options": [
+        {
+          "key": "backdrop",
+          "label": "Backdrop",
+          "kind": "select",
+          "value": "Sky",
+          "choices": [
+            "White",
+            "Mist",
+            "Graphite",
+            "Black",
+            "Sky",
+            "Dawn",
+            "Meadow",
+            "Ember",
+            "Ocean",
+            "Dusk",
+            "Colour…"
+          ]
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "kind": "colour",
+          "value": "#ffffff"
+        },
+        {
+          "key": "shape",
+          "label": "Shape",
+          "kind": "select",
+          "value": "Fit",
+          "choices": [
+            "Fit",
+            "16:9",
+            "Square",
+            "4:5"
+          ]
+        },
+        {
+          "key": "space",
+          "label": "Space",
+          "kind": "select",
+          "value": "Medium",
+          "choices": [
+            "None",
+            "Small",
+            "Medium",
+            "Large"
+          ]
+        },
+        {
+          "key": "corners",
+          "label": "Corners",
+          "kind": "select",
+          "value": "Medium",
+          "choices": [
+            "Square",
+            "Small",
+            "Medium",
+            "Large"
+          ]
+        },
+        {
+          "key": "shadow",
+          "label": "Shadow",
+          "kind": "select",
+          "value": "Soft",
+          "choices": [
+            "None",
+            "Soft",
+            "Strong"
+          ]
+        }
+      ],
+      "hash": "7d80c5e0f02c"
+    },
+    {
+      "id": "tool:add-page-numbers",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Add Page Numbers",
+      "description": "Number the pages of a PDF, where you choose on them.",
+      "options": [
+        {
+          "key": "stamp",
+          "label": "Numbers",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "3b3240875813"
+    },
+    {
+      "id": "tool:add-password",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Add Password",
+      "description": "Protect a PDF so it needs a password to open.",
+      "options": [
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        },
+        {
+          "key": "open",
+          "label": "Current Password",
+          "kind": "password"
+        },
+        {
+          "key": "print",
+          "label": "Printing",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "copy",
+          "label": "Copying",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "edit",
+          "label": "Editing",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        }
+      ],
+      "hash": "eed89fb60a64"
+    },
+    {
+      "id": "tool:add-watermark",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Add Watermark",
+      "description": "Put words or a picture faintly across the pages of a PDF.",
+      "options": [
+        {
+          "key": "stamp",
+          "label": "Watermark",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "picture",
+          "label": "Picture",
+          "kind": "file"
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "cdcf155d3448"
+    },
+    {
+      "id": "tool:batch-rename",
+      "kind": "tool",
+      "group": "files",
+      "name": "Batch Rename",
+      "description": "Rename many files at once with a pattern.",
+      "options": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "kind": "select",
+          "value": "Replace Text",
+          "choices": [
+            "Replace Text",
+            "Add Text",
+            "Format"
+          ]
+        },
+        {
+          "key": "find",
+          "label": "Find",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "replaceWith",
+          "label": "Replace With",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "matchCase",
+          "label": "Match Case",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "addText",
+          "label": "Add",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "addWhere",
+          "label": "Where",
+          "kind": "select",
+          "value": "After Name",
+          "choices": [
+            "After Name",
+            "Before Name"
+          ]
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "Name and Index",
+          "choices": [
+            "Name and Index",
+            "Name and Counter",
+            "Name and Date",
+            "Name and Date Taken",
+            "Name and Camera",
+            "Name and Lens"
+          ]
+        },
+        {
+          "key": "name",
+          "label": "Custom Format",
+          "kind": "text",
+          "value": "File"
+        },
+        {
+          "key": "where",
+          "label": "Where",
+          "kind": "select",
+          "value": "After Name",
+          "choices": [
+            "After Name",
+            "Before Name"
+          ]
+        },
+        {
+          "key": "startAt",
+          "label": "Start Numbers At",
+          "kind": "number",
+          "value": 1
+        },
+        {
+          "key": "case",
+          "label": "Case",
+          "kind": "select",
+          "value": "Unchanged",
+          "choices": [
+            "Unchanged",
+            "lowercase",
+            "UPPERCASE",
+            "Title Case"
+          ]
+        },
+        {
+          "key": "includeExtension",
+          "label": "Include Extension",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "order",
+          "label": "Sort",
+          "kind": "select",
+          "value": "As Added",
+          "choices": [
+            "As Added",
+            "Name",
+            "Date Created",
+            "Date Modified",
+            "Date Taken"
+          ]
+        }
+      ],
+      "hash": "5445762d7f31"
+    },
+    {
+      "id": "tool:burn-in-subtitles",
+      "kind": "tool",
+      "group": "video",
+      "name": "Burn In Subtitles",
+      "description": "Add permanent captions from a transcript or a file.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "subtitles",
+          "label": "Subtitles",
+          "kind": "select",
+          "value": "From File",
+          "choices": [
+            "From File",
+            "Transcribe"
+          ]
+        },
+        {
+          "key": "subtitleFile",
+          "label": "Subtitle File",
+          "kind": "file"
+        },
+        {
+          "key": "language",
+          "label": "Language",
+          "kind": "macChoice",
+          "value": ""
+        },
+        {
+          "key": "textSize",
+          "label": "Text Size",
+          "kind": "select",
+          "value": "Medium",
+          "choices": [
+            "Small",
+            "Medium",
+            "Large"
+          ]
+        },
+        {
+          "key": "style",
+          "label": "Style",
+          "kind": "select",
+          "value": "Outline",
+          "choices": [
+            "Outline",
+            "Box"
+          ]
+        }
+      ],
+      "hash": "151ad17925a8"
+    },
+    {
+      "id": "tool:change-aspect-ratio",
+      "kind": "tool",
+      "group": "video",
+      "name": "Change Aspect Ratio",
+      "description": "Reshape a video for Reels, Shorts or YouTube, with bars or a crop.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "aspect",
+          "label": "Aspect Ratio",
+          "kind": "select",
+          "value": "None",
+          "choices": [
+            "None",
+            "16:9 Landscape",
+            "9:16 Vertical",
+            "1:1 Square",
+            "4:5 Portrait",
+            "4:3 Classic",
+            "21:9 Cinema",
+            "Custom"
+          ]
+        },
+        {
+          "key": "fit",
+          "label": "Fit",
+          "kind": "select",
+          "value": "Fit with Bars",
+          "choices": [
+            "Fit with Bars",
+            "Fill and Crop"
+          ]
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "kind": "number",
+          "value": 1080
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "kind": "number",
+          "value": 1920
+        },
+        {
+          "key": "cropX",
+          "label": "Crop X",
+          "kind": "editor",
+          "value": -1
+        },
+        {
+          "key": "cropY",
+          "label": "Crop Y",
+          "kind": "editor",
+          "value": -1
+        }
+      ],
+      "hash": "75d5e9d33402"
+    },
+    {
+      "id": "tool:change-speed",
+      "kind": "tool",
+      "group": "video",
+      "name": "Change Speed",
+      "description": "Speed up or slow down a video without changing pitch.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "speed",
+          "label": "Speed",
+          "kind": "select",
+          "value": "2×",
+          "choices": [
+            "0.25×",
+            "0.5×",
+            "0.75×",
+            "1×",
+            "1.25×",
+            "1.5×",
+            "1.75×",
+            "2×",
+            "2.5×",
+            "3×",
+            "3.5×",
+            "4×"
+          ]
+        },
+        {
+          "key": "removeAudio",
+          "label": "Remove Audio",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "audio",
+          "label": "Audio",
+          "kind": "info",
+          "value": "Pitch kept"
+        }
+      ],
+      "hash": "1253bd313f78"
+    },
+    {
+      "id": "tool:clean-up-audio",
+      "kind": "tool",
+      "group": "audio",
+      "name": "Clean Up Audio",
+      "description": "Reduce noise, even out volume and remove silences.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "reduceNoise",
+          "label": "Reduce Noise",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "normalizeVolume",
+          "label": "Normalize Volume",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "removeSilence",
+          "label": "Remove Silence",
+          "kind": "toggle",
+          "value": false
+        }
+      ],
+      "hash": "17a77cae4993"
+    },
+    {
+      "id": "tool:compress-images",
+      "kind": "tool",
+      "group": "images",
+      "name": "Compress Images",
+      "description": "Make image files smaller with little visible loss.",
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "info",
+          "value": "Same as original"
+        },
+        {
+          "key": "quality",
+          "label": "Quality",
+          "kind": "slider",
+          "value": 80
+        },
+        {
+          "key": "fit",
+          "label": "Fit Under",
+          "kind": "select",
+          "value": "None",
+          "choices": [
+            "None",
+            "8 MB",
+            "25 MB",
+            "100 MB",
+            "Other Size"
+          ]
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "kind": "text",
+          "value": ""
+        }
+      ],
+      "hash": "6e7f8749f133"
+    },
+    {
+      "id": "tool:compress-pdf",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Compress PDF",
+      "description": "Make a PDF smaller for email and uploads, or under a size you set.",
+      "options": [
+        {
+          "key": "preset",
+          "label": "Quality",
+          "kind": "select",
+          "value": "Balanced",
+          "choices": [
+            "Smaller",
+            "Balanced",
+            "Best Quality"
+          ]
+        },
+        {
+          "key": "target",
+          "label": "Target Size",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "fec94128628b"
+    },
+    {
+      "id": "tool:compress-video",
+      "kind": "tool",
+      "group": "video",
+      "name": "Compress Video",
+      "description": "Shrink video files while keeping them sharp enough to share.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "info",
+          "value": "MP4 · H.264"
+        },
+        {
+          "key": "quality",
+          "label": "Quality",
+          "kind": "slider",
+          "value": 80
+        },
+        {
+          "key": "fit",
+          "label": "Fit Under",
+          "kind": "select",
+          "value": "None",
+          "choices": [
+            "None",
+            "8 MB",
+            "25 MB",
+            "100 MB",
+            "Other Size"
+          ]
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "kind": "text",
+          "value": ""
+        }
+      ],
+      "hash": "862570d90b89"
+    },
+    {
+      "id": "tool:convert-audio",
+      "kind": "tool",
+      "group": "audio",
+      "name": "Convert Audio",
+      "description": "Change audio to MP3, M4A, WAV and other formats.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "MP3",
+          "choices": [
+            "MP3",
+            "M4A",
+            "WAV",
+            "FLAC",
+            "OGG",
+            "Opus",
+            "AIFF",
+            "ALAC"
+          ]
+        },
+        {
+          "key": "bitrate",
+          "label": "Bitrate",
+          "kind": "select",
+          "value": "192 kbps",
+          "choices": [
+            "Same as File",
+            "320 kbps",
+            "256 kbps",
+            "192 kbps",
+            "128 kbps"
+          ]
+        }
+      ],
+      "hash": "ac36a7c488e1"
+    },
+    {
+      "id": "tool:convert-images",
+      "kind": "tool",
+      "group": "images",
+      "name": "Convert Images",
+      "description": "Change images to JPEG, PNG, WebP and other formats.",
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "JPEG",
+          "choices": [
+            "JPEG",
+            "PNG",
+            "WebP",
+            "HEIC",
+            "AVIF",
+            "TIFF"
+          ]
+        },
+        {
+          "key": "fromRaw",
+          "label": "From RAW",
+          "kind": "select",
+          "value": "Full Picture",
+          "choices": [
+            "Full Picture",
+            "Camera’s Preview (Fast)"
+          ]
+        }
+      ],
+      "hash": "01ba514244cb"
+    },
+    {
+      "id": "tool:convert-video",
+      "kind": "tool",
+      "group": "video",
+      "name": "Convert Video",
+      "description": "Change videos to MP4, MOV, WebM and other formats.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "MP4",
+          "choices": [
+            "MP4",
+            "MOV",
+            "WebM",
+            "MKV",
+            "AVI"
+          ]
+        }
+      ],
+      "hash": "74ea4e69bac2"
+    },
+    {
+      "id": "tool:create-archive",
+      "kind": "tool",
+      "group": "files",
+      "name": "Create Archive",
+      "description": "Pack files and folders into one ZIP, 7z or tar archive.",
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "ZIP",
+          "choices": [
+            "ZIP",
+            "7z",
+            "TAR.GZ",
+            "TAR.XZ",
+            "TAR.ZST"
+          ]
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        }
+      ],
+      "hash": "4658111d0db7"
+    },
+    {
+      "id": "tool:crop-pdf",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Crop Pages",
+      "description": "Trim the margins from the pages of a PDF.",
+      "options": [
+        {
+          "key": "crop",
+          "label": "Crop",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "a2fa6b1f1a1b"
+    },
+    {
+      "id": "tool:crop-video",
+      "kind": "tool",
+      "group": "video",
+      "name": "Crop Video",
+      "description": "Cut away the edges to keep just the part you want.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "shape",
+          "label": "Shape",
+          "kind": "select",
+          "value": "Free",
+          "choices": [
+            "Free",
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:5",
+            "4:3"
+          ]
+        },
+        {
+          "key": "left",
+          "label": "Left",
+          "kind": "editor",
+          "value": 0
+        },
+        {
+          "key": "top",
+          "label": "Top",
+          "kind": "editor",
+          "value": 0
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "kind": "editor",
+          "value": 0
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "kind": "editor",
+          "value": 0
+        }
+      ],
+      "hash": "574827c77944"
+    },
+    {
+      "id": "tool:cut-by-words",
+      "kind": "tool",
+      "group": "video",
+      "name": "Cut by Words",
+      "description": "Cut a recording by striking out words in its transcript.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "cuts",
+          "label": "Cuts",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "subtitles",
+          "label": "Subtitles",
+          "kind": "select",
+          "value": "SRT",
+          "choices": [
+            "SRT",
+            "VTT",
+            "None"
+          ]
+        }
+      ],
+      "hash": "95f21960d5cb"
+    },
+    {
+      "id": "tool:cut-silences",
+      "kind": "tool",
+      "group": "video",
+      "name": "Cut Silences",
+      "description": "Shorten the pauses in a recording, and cut “um” and “uh”.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "shortest",
+          "label": "Shortest Pause",
+          "kind": "number",
+          "value": 0.5
+        },
+        {
+          "key": "leave",
+          "label": "Pause to Leave",
+          "kind": "number",
+          "value": 0.25
+        },
+        {
+          "key": "fillers",
+          "label": "Cut Um and Uh",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "fillersAbout",
+          "label": "Um and Uh",
+          "kind": "info",
+          "value": "Found by Whisper: macOS’s speech engine leaves them out."
+        },
+        {
+          "key": "language",
+          "label": "Language",
+          "kind": "select",
+          "value": "English",
+          "choices": [
+            "English",
+            "German",
+            "French",
+            "Spanish",
+            "Italian",
+            "Dutch"
+          ]
+        }
+      ],
+      "hash": "b7b70e2a2639"
+    },
+    {
+      "id": "tool:delete-pages",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Delete Pages",
+      "description": "Mark the pages you don't need and save a PDF without them.",
+      "options": [
+        {
+          "key": "plan",
+          "label": "Pages",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "7914da2e1f45"
+    },
+    {
+      "id": "tool:easier-to-follow",
+      "kind": "tool",
+      "group": "video",
+      "name": "Make Easier to Follow",
+      "description": "Show the clicks and shortcuts in a screen recording, with a larger pointer and zooms on clicks.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "clicks",
+          "label": "Show Clicks",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "shortcuts",
+          "label": "Show Shortcuts",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "pointer",
+          "label": "Larger, Steadier Pointer",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "zoom",
+          "label": "Zoom In on Clicks",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "zoomsOff",
+          "label": "Zooms Turned Off",
+          "kind": "editorList",
+          "value": ""
+        }
+      ],
+      "hash": "37d097de7866"
+    },
+    {
+      "id": "tool:extract-archive",
+      "kind": "tool",
+      "group": "files",
+      "name": "Extract Archive",
+      "description": "Unpack a ZIP, 7z, RAR, tar, ISO or cpio archive beside it.",
+      "options": [
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "4e6379104fba"
+    },
+    {
+      "id": "tool:extract-audio",
+      "kind": "tool",
+      "group": "audio",
+      "name": "Extract Audio",
+      "description": "Pull the soundtrack out of a video file.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "tracks",
+          "label": "Tracks",
+          "kind": "editorList",
+          "value": ""
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "Original",
+          "choices": [
+            "Original",
+            "MP3",
+            "M4A",
+            "WAV",
+            "FLAC",
+            "OGG"
+          ]
+        },
+        {
+          "key": "bitrate",
+          "label": "Bitrate",
+          "kind": "select",
+          "value": "Same as Track",
+          "choices": [
+            "Same as Track",
+            "320 kbps",
+            "256 kbps",
+            "192 kbps",
+            "128 kbps"
+          ]
+        }
+      ],
+      "hash": "a2da357adab6"
+    },
+    {
+      "id": "tool:extract-pages",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Extract Pages",
+      "description": "Save the pages you pick as a new PDF, or one PDF for each.",
+      "options": [
+        {
+          "key": "plan",
+          "label": "Pages",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "e993b214cd8b"
+    },
+    {
+      "id": "tool:extract-text",
+      "kind": "tool",
+      "group": "text",
+      "name": "Extract Text",
+      "description": "Read the text out of images and scanned PDFs.",
+      "needs": [
+        "text"
+      ],
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "language",
+          "label": "Language",
+          "kind": "macChoice",
+          "value": ""
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "Plain Text",
+          "choices": [
+            "Plain Text",
+            "Markdown",
+            "Searchable PDF"
+          ]
+        },
+        {
+          "key": "keepLineBreaks",
+          "label": "Keep Line Breaks",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "1388fe4347ae"
+    },
+    {
+      "id": "tool:images-to-pdf",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Images to PDF",
+      "description": "Combine images into one PDF, on the paper size you choose.",
+      "options": [
+        {
+          "key": "pageSize",
+          "label": "Page Size",
+          "kind": "select",
+          "value": "Fit Picture",
+          "choices": [
+            "Fit Picture",
+            "A4",
+            "Letter"
+          ]
+        },
+        {
+          "key": "orientation",
+          "label": "Orientation",
+          "kind": "select",
+          "value": "Automatic",
+          "choices": [
+            "Automatic",
+            "Portrait",
+            "Landscape"
+          ]
+        },
+        {
+          "key": "margins",
+          "label": "Margins",
+          "kind": "select",
+          "value": "None",
+          "choices": [
+            "None",
+            "Small",
+            "Large"
+          ]
+        },
+        {
+          "key": "each",
+          "label": "One PDF per Picture",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "turns",
+          "label": "Turns",
+          "kind": "plan",
+          "value": ""
+        }
+      ],
+      "hash": "dc18067d962a"
+    },
+    {
+      "id": "tool:mark-up-image",
+      "kind": "tool",
+      "group": "images",
+      "name": "Mark Up Image",
+      "description": "Draw arrows, boxes, text and numbered steps on a picture, blur or cover parts of it, and crop it.",
+      "options": [
+        {
+          "key": "marks",
+          "label": "Marks",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        }
+      ],
+      "hash": "1ab304111967"
+    },
+    {
+      "id": "tool:merge-pdfs",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Merge PDFs",
+      "description": "Join several PDFs into one, whole files or page by page.",
+      "options": [
+        {
+          "key": "plan",
+          "label": "Pages",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "perFile",
+          "label": "Bookmark for Each File",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "eb6368bd89c7"
+    },
+    {
+      "id": "tool:merge-videos",
+      "kind": "tool",
+      "group": "video",
+      "name": "Merge Videos",
+      "description": "Join several clips into one continuous video.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "order",
+          "label": "Order",
+          "kind": "info",
+          "value": "Drag to reorder"
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "kind": "info",
+          "value": "Matches largest video"
+        }
+      ],
+      "hash": "469a814bda67"
+    },
+    {
+      "id": "tool:mute-video",
+      "kind": "tool",
+      "group": "video",
+      "name": "Mute Video",
+      "description": "Remove the audio track from a video.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "removeSubtitles",
+          "label": "Remove Subtitles",
+          "kind": "toggle",
+          "value": false
+        }
+      ],
+      "hash": "df15f11f6bd4"
+    },
+    {
+      "id": "tool:organize-pdf",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Organize PDF",
+      "description": "Reorder, turn, copy and remove pages, in one PDF or several.",
+      "options": [
+        {
+          "key": "plan",
+          "label": "Pages",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "79df33079422"
+    },
+    {
+      "id": "tool:pdf-to-images",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "PDF to Images",
+      "description": "Save the pages of a PDF as PNG, JPEG or WebP images.",
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "PNG",
+          "choices": [
+            "PNG",
+            "JPEG",
+            "WebP"
+          ]
+        },
+        {
+          "key": "resolution",
+          "label": "Resolution",
+          "kind": "select",
+          "value": "150 dpi",
+          "choices": [
+            "72 dpi",
+            "150 dpi",
+            "300 dpi"
+          ]
+        },
+        {
+          "key": "pages",
+          "label": "Pages",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "bb75f0e7c738"
+    },
+    {
+      "id": "tool:record-audio",
+      "kind": "tool",
+      "group": "audio",
+      "name": "Record Audio",
+      "description": "Capture audio from your microphone or the system.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "input",
+          "label": "Input",
+          "kind": "select",
+          "value": "Microphone",
+          "choices": [
+            "Microphone",
+            "System Audio",
+            "Both"
+          ]
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "M4A",
+          "choices": [
+            "M4A",
+            "MP3",
+            "WAV"
+          ]
+        },
+        {
+          "key": "quality",
+          "label": "Quality",
+          "kind": "select",
+          "value": "High",
+          "choices": [
+            "High",
+            "Medium",
+            "Low"
+          ]
+        }
+      ],
+      "hash": "99aee8ec8b47"
+    },
+    {
+      "id": "tool:redact-pdf",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Redact PDF",
+      "description": "Black out words and pictures in a PDF, and take them out for good.",
+      "options": [
+        {
+          "key": "marks",
+          "label": "Marks",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "dcd60647bf0b"
+    },
+    {
+      "id": "tool:remove-background",
+      "kind": "tool",
+      "group": "images",
+      "name": "Remove Background",
+      "description": "Cut the subject out of a photo automatically.",
+      "needs": [
+        "subject"
+      ],
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "background",
+          "label": "Background",
+          "kind": "select",
+          "value": "Transparent",
+          "choices": [
+            "Transparent",
+            "White",
+            "Black",
+            "Colour…"
+          ]
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "kind": "colour",
+          "value": "#2f6feb"
+        },
+        {
+          "key": "crop",
+          "label": "Crop to Subject",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "PNG",
+          "choices": [
+            "PNG",
+            "WebP",
+            "JPEG"
+          ]
+        }
+      ],
+      "hash": "e2323f40cfeb"
+    },
+    {
+      "id": "tool:remove-metadata",
+      "kind": "tool",
+      "group": "images",
+      "name": "Remove Metadata",
+      "description": "Strip location, camera and date details from images.",
+      "options": [
+        {
+          "key": "location",
+          "label": "Location",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "cameraDetails",
+          "label": "Camera Details",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "dateTime",
+          "label": "Date & Time",
+          "kind": "toggle",
+          "value": true
+        }
+      ],
+      "hash": "05ecd0bd66dc"
+    },
+    {
+      "id": "tool:remove-password",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Remove Password",
+      "description": "Unlock a PDF you know the password for, or lift its limits.",
+      "options": [
+        {
+          "key": "open",
+          "label": "Password",
+          "kind": "password"
+        },
+        {
+          "key": "owner",
+          "label": "Owner Password",
+          "kind": "password"
+        },
+        {
+          "key": "mine",
+          "label": "Mine to Change",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        }
+      ],
+      "hash": "698311c2aeaa"
+    },
+    {
+      "id": "tool:remove-pdf-metadata",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Remove PDF Metadata",
+      "description": "Take the author, dates, comments and hidden details out of a PDF.",
+      "options": [
+        {
+          "key": "author",
+          "label": "Author",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "title",
+          "label": "Title and Subject",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "software",
+          "label": "Software",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "dates",
+          "label": "Dates",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "other",
+          "label": "Other Details",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "attachments",
+          "label": "Attachments",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "comments",
+          "label": "Comments",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "145d842dd4e8"
+    },
+    {
+      "id": "tool:replace-audio",
+      "kind": "tool",
+      "group": "video",
+      "name": "Replace Audio",
+      "description": "Swap a video's soundtrack for another audio file.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "audio",
+          "label": "Audio",
+          "kind": "file"
+        },
+        {
+          "key": "loopToFill",
+          "label": "Loop to Fill",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "volume",
+          "label": "Volume",
+          "kind": "select",
+          "value": "Same",
+          "choices": [
+            "Same",
+            "Louder",
+            "Quieter"
+          ]
+        },
+        {
+          "key": "keepOriginal",
+          "label": "Keep Original Sound",
+          "kind": "toggle",
+          "value": false
+        }
+      ],
+      "hash": "a688e2edb5a4"
+    },
+    {
+      "id": "tool:resize-images",
+      "kind": "tool",
+      "group": "images",
+      "name": "Resize Images",
+      "description": "Scale images to a new width, keeping proportions.",
+      "options": [
+        {
+          "key": "width",
+          "label": "Width",
+          "kind": "select",
+          "value": "1920 px",
+          "choices": [
+            "3840 px",
+            "2560 px",
+            "1920 px",
+            "1280 px",
+            "640 px"
+          ]
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "kind": "info",
+          "value": "Keeps proportions"
+        }
+      ],
+      "hash": "6f7f36e93d22"
+    },
+    {
+      "id": "tool:resize-video",
+      "kind": "tool",
+      "group": "video",
+      "name": "Resize Video",
+      "description": "Make a video bigger or smaller, keeping its shape.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "size",
+          "label": "Size",
+          "kind": "select",
+          "value": "1920 × 1080",
+          "choices": [
+            "3840 × 2160",
+            "2560 × 1440",
+            "1920 × 1080",
+            "1280 × 720",
+            "854 × 480",
+            "640 × 360",
+            "Custom"
+          ]
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "kind": "number",
+          "value": 1920
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "kind": "number",
+          "value": 1080
+        }
+      ],
+      "hash": "d903b78a30e5"
+    },
+    {
+      "id": "tool:rotate-images",
+      "kind": "tool",
+      "group": "images",
+      "name": "Rotate Images",
+      "description": "Rotate or flip a batch of images at once.",
+      "options": [
+        {
+          "key": "rotate",
+          "label": "Rotate",
+          "kind": "select",
+          "value": "90° Right",
+          "choices": [
+            "90° Right",
+            "90° Left",
+            "180°"
+          ]
+        },
+        {
+          "key": "flipHorizontally",
+          "label": "Flip Horizontally",
+          "kind": "toggle",
+          "value": false
+        }
+      ],
+      "hash": "59c5efdbdf56"
+    },
+    {
+      "id": "tool:rotate-video",
+      "kind": "tool",
+      "group": "video",
+      "name": "Rotate Video",
+      "description": "Turn a sideways video upright, or flip it.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "rotate",
+          "label": "Rotate",
+          "kind": "select",
+          "value": "None",
+          "choices": [
+            "None",
+            "90° Right",
+            "90° Left",
+            "180°"
+          ]
+        },
+        {
+          "key": "flipHorizontally",
+          "label": "Flip Horizontally",
+          "kind": "toggle",
+          "value": false
+        }
+      ],
+      "hash": "e2534b08df3f"
+    },
+    {
+      "id": "tool:sign-pdf",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Sign PDF",
+      "description": "Sign a PDF, add text, dates and ticks, and fill in its form.",
+      "options": [
+        {
+          "key": "things",
+          "label": "Placed",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "fields",
+          "label": "Fields",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "name",
+          "label": "Save As",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "flatten",
+          "label": "Make Permanent",
+          "kind": "toggle",
+          "value": true
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "43585013d0ef"
+    },
+    {
+      "id": "tool:split-pdf",
+      "kind": "tool",
+      "group": "pdf",
+      "name": "Split PDF",
+      "description": "Cut a PDF into several files: by page, bookmark or size.",
+      "options": [
+        {
+          "key": "plan",
+          "label": "Pages",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Most Each",
+          "kind": "number",
+          "value": 0
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "b3bc76e60514"
+    },
+    {
+      "id": "tool:summarize",
+      "kind": "tool",
+      "group": "text",
+      "name": "Summarize",
+      "description": "Get the key points of a long document.",
+      "needs": [
+        "model"
+      ],
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "length",
+          "label": "Length",
+          "kind": "select",
+          "value": "Medium",
+          "choices": [
+            "Short",
+            "Medium",
+            "Detailed"
+          ]
+        },
+        {
+          "key": "style",
+          "label": "Style",
+          "kind": "select",
+          "value": "Paragraph",
+          "choices": [
+            "Paragraph",
+            "Bullet Points"
+          ]
+        }
+      ],
+      "hash": "25a20efb75ed"
+    },
+    {
+      "id": "tool:transcribe",
+      "kind": "tool",
+      "group": "text",
+      "name": "Transcribe",
+      "description": "Turn speech in audio or video into text.",
+      "needs": [
+        "media",
+        "speech"
+      ],
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "language",
+          "label": "Language",
+          "kind": "macChoice",
+          "value": ""
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "Plain Text",
+          "choices": [
+            "Plain Text",
+            "SRT",
+            "VTT"
+          ]
+        },
+        {
+          "key": "timestamps",
+          "label": "Timestamps",
+          "kind": "toggle",
+          "value": false
+        }
+      ],
+      "hash": "75bda3befa38"
+    },
+    {
+      "id": "tool:translate",
+      "kind": "tool",
+      "group": "text",
+      "name": "Translate",
+      "description": "Translate documents and subtitles into another language.",
+      "needs": [
+        "translation"
+      ],
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "from",
+          "label": "From",
+          "kind": "macChoice",
+          "value": ""
+        },
+        {
+          "key": "to",
+          "label": "To",
+          "kind": "macChoice",
+          "value": ""
+        }
+      ],
+      "hash": "5b71390237ce"
+    },
+    {
+      "id": "tool:trim-audio",
+      "kind": "tool",
+      "group": "audio",
+      "name": "Trim Audio",
+      "description": "Cut an audio file down to just the part you need.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "start",
+          "label": "Start",
+          "kind": "number",
+          "value": 0
+        },
+        {
+          "key": "end",
+          "label": "End",
+          "kind": "number",
+          "value": 10
+        }
+      ],
+      "hash": "8eccdc0836ec"
+    },
+    {
+      "id": "tool:trim-video",
+      "kind": "tool",
+      "group": "video",
+      "name": "Trim Video",
+      "description": "Cut a video down to just the part you need.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "start",
+          "label": "Start",
+          "kind": "number",
+          "value": 0
+        },
+        {
+          "key": "end",
+          "label": "End",
+          "kind": "number",
+          "value": 10
+        }
+      ],
+      "hash": "1b2b3b88ea22"
+    },
+    {
+      "id": "tool:video-to-gif",
+      "kind": "tool",
+      "group": "video",
+      "name": "Video to GIF",
+      "description": "Turn part of a video into a looping GIF.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "start",
+          "label": "Start",
+          "kind": "number",
+          "value": 0
+        },
+        {
+          "key": "end",
+          "label": "End",
+          "kind": "number",
+          "value": 10
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "kind": "select",
+          "value": "640 px",
+          "choices": [
+            "960 px",
+            "640 px",
+            "480 px",
+            "320 px"
+          ]
+        },
+        {
+          "key": "frameRate",
+          "label": "Frame Rate",
+          "kind": "select",
+          "value": "15 fps",
+          "choices": [
+            "30 fps",
+            "24 fps",
+            "15 fps",
+            "10 fps"
+          ]
+        },
+        {
+          "key": "loop",
+          "label": "Loop",
+          "kind": "toggle",
+          "value": true
+        }
+      ],
+      "hash": "991b360c17d3"
+    },
+    {
+      "id": "command:about-launcher",
+      "kind": "command",
+      "name": "About Launcher",
+      "hash": "a57b213c52ff"
+    },
+    {
+      "id": "command:agenda",
+      "kind": "command",
+      "name": "Agenda",
+      "hash": "c574156885fb"
+    },
+    {
+      "id": "command:automatic-backups",
+      "kind": "command",
+      "name": "Automatic Backups",
+      "hash": "6f84da663a4b"
+    },
+    {
+      "id": "command:brighter-display",
+      "kind": "command",
+      "name": "Brighten Display",
+      "hash": "de5c6b064dd7"
+    },
+    {
+      "id": "command:calc-history",
+      "kind": "command",
+      "name": "Calculator History",
+      "hash": "da84f15c472a"
+    },
+    {
+      "id": "command:capture-area",
+      "kind": "command",
+      "name": "Capture Area",
+      "hash": "cca91e734979"
+    },
+    {
+      "id": "command:capture-last-area",
+      "kind": "command",
+      "name": "Capture Last Area Again",
+      "hash": "c26619ecd36b"
+    },
+    {
+      "id": "command:capture-screen",
+      "kind": "command",
+      "name": "Capture Screen",
+      "hash": "cef4ca2c3fe7"
+    },
+    {
+      "id": "command:capture-scrolling-area",
+      "kind": "command",
+      "name": "Capture Scrolling Area",
+      "hash": "d33e35b0cb7b"
+    },
+    {
+      "id": "command:capture-window",
+      "kind": "command",
+      "name": "Capture Window",
+      "hash": "75bb23794192"
+    },
+    {
+      "id": "command:character-finder",
+      "kind": "command",
+      "name": "Character Finder",
+      "hash": "5ba121f18d84"
+    },
+    {
+      "id": "command:choose-file",
+      "kind": "command",
+      "name": "Choose a File…",
+      "hash": "e1aaf55f5af6"
+    },
+    {
+      "id": "command:clear-edge-tray",
+      "kind": "command",
+      "name": "Clear Top-Edge Tray",
+      "hash": "94d1a27cbb45"
+    },
+    {
+      "id": "command:clear-out-screenshots",
+      "kind": "command",
+      "name": "Clear Out Old Screenshots",
+      "hash": "fb4748747fee"
+    },
+    {
+      "id": "command:clear-work-history",
+      "kind": "command",
+      "name": "Clear Work Session History",
+      "hash": "acaa9b2a3bcc"
+    },
+    {
+      "id": "command:clipboard-history",
+      "kind": "command",
+      "name": "Clipboard History",
+      "hash": "86faf2d5144b"
+    },
+    {
+      "id": "command:close-project",
+      "kind": "command",
+      "name": "Close Project",
+      "hash": "1750e59f3cd6"
+    },
+    {
+      "id": "command:collect-copies",
+      "kind": "command",
+      "name": "Start Collecting",
+      "hash": "bfd546b450f4"
+    },
+    {
+      "id": "command:copy-screen-text",
+      "kind": "command",
+      "name": "Copy Text from Screen",
+      "hash": "19b20b928d34"
+    },
+    {
+      "id": "command:create-quicklink",
+      "kind": "command",
+      "name": "Create Quicklink",
+      "hash": "7eb8e1c04eb5"
+    },
+    {
+      "id": "command:create-quicklink-from-tab",
+      "kind": "command",
+      "name": "Create Quicklink from Tab",
+      "hash": "20042602317a"
+    },
+    {
+      "id": "command:create-snippet",
+      "kind": "command",
+      "name": "Create Snippet",
+      "hash": "640813d9a8bc"
+    },
+    {
+      "id": "command:dimmer-display",
+      "kind": "command",
+      "name": "Dim Display",
+      "hash": "e775aa39c7bf"
+    },
+    {
+      "id": "command:dismiss-notifications",
+      "kind": "command",
+      "name": "Dismiss All Notifications",
+      "hash": "98dcde470e49"
+    },
+    {
+      "id": "command:edge-tray",
+      "kind": "command",
+      "name": "Top-Edge Tray",
+      "hash": "3c9b9cb4a361"
+    },
+    {
+      "id": "command:edit-quicklinks",
+      "kind": "command",
+      "name": "Edit Quicklinks",
+      "hash": "3d2676c38f77"
+    },
+    {
+      "id": "command:end-work-session",
+      "kind": "command",
+      "name": "End Work Session",
+      "hash": "ffe7882a22f8"
+    },
+    {
+      "id": "command:export-everything",
+      "kind": "command",
+      "name": "Export Everything",
+      "hash": "debc5ffcf1e9"
+    },
+    {
+      "id": "command:export-quicklinks",
+      "kind": "command",
+      "name": "Export Quicklinks",
+      "hash": "63c837a4722f"
+    },
+    {
+      "id": "command:export-snippets",
+      "kind": "command",
+      "name": "Export Snippets",
+      "hash": "dfa8c636dbf0"
+    },
+    {
+      "id": "command:forget-display-arrangement",
+      "kind": "command",
+      "name": "Forget Display Arrangement",
+      "hash": "b5df753c20b7"
+    },
+    {
+      "id": "command:forget-shelf",
+      "kind": "command",
+      "name": "Forget Shelved Session",
+      "hash": "543d327f5df2"
+    },
+    {
+      "id": "command:history",
+      "kind": "command",
+      "name": "History",
+      "hash": "6f0904778e04"
+    },
+    {
+      "id": "command:idle-app-closer",
+      "kind": "command",
+      "name": "Idle App Closer",
+      "hash": "f893390b67c8"
+    },
+    {
+      "id": "command:import-backup",
+      "kind": "command",
+      "name": "Import Backup",
+      "hash": "b86a097fdb9f"
+    },
+    {
+      "id": "command:import-quicklinks",
+      "kind": "command",
+      "name": "Import Quicklinks",
+      "hash": "eca17b9c0b5e"
+    },
+    {
+      "id": "command:import-snippets",
+      "kind": "command",
+      "name": "Import Snippets",
+      "hash": "9eaac853bb4b"
+    },
+    {
+      "id": "command:keep-open",
+      "kind": "command",
+      "name": "Keep Launcher Open",
+      "hash": "ba5073734aa5"
+    },
+    {
+      "id": "command:mute-microphones",
+      "kind": "command",
+      "name": "Mute All Microphones",
+      "hash": "0dc4f5ecca89"
+    },
+    {
+      "id": "command:new-project",
+      "kind": "command",
+      "name": "New Project",
+      "hash": "5132dd896da5"
+    },
+    {
+      "id": "command:new-script",
+      "kind": "command",
+      "name": "New Script",
+      "hash": "c7516cc2263f"
+    },
+    {
+      "id": "command:new-work-list",
+      "kind": "command",
+      "name": "New Work Session List",
+      "hash": "28a260f037bb"
+    },
+    {
+      "id": "command:next-output",
+      "kind": "command",
+      "name": "Next Output",
+      "hash": "b2c4053b797d"
+    },
+    {
+      "id": "command:open-offlane",
+      "kind": "command",
+      "name": "Open Offlane",
+      "hash": "5f17329fd476"
+    },
+    {
+      "id": "command:paste-next-in-order",
+      "kind": "command",
+      "name": "Paste Next in Order",
+      "hash": "6351477b8366"
+    },
+    {
+      "id": "command:paste-plain-text",
+      "kind": "command",
+      "name": "Paste as Plain Text",
+      "hash": "9ca810c3bf04"
+    },
+    {
+      "id": "command:pause-downloads",
+      "kind": "command",
+      "name": "Pause All Downloads",
+      "hash": "f945431cfbf7"
+    },
+    {
+      "id": "command:pause-reading",
+      "kind": "command",
+      "name": "Pause or Resume Reading",
+      "hash": "1991c156bee1"
+    },
+    {
+      "id": "command:pause-recording",
+      "kind": "command",
+      "name": "Pause or Resume Recording",
+      "hash": "c35a203d5f70"
+    },
+    {
+      "id": "command:permission-check",
+      "kind": "command",
+      "name": "Permission Check",
+      "hash": "74a57eb95c46"
+    },
+    {
+      "id": "command:permission-check-results",
+      "kind": "command",
+      "name": "Permission Check Results",
+      "hash": "50d9ec61a661"
+    },
+    {
+      "id": "command:pick-colour",
+      "kind": "command",
+      "name": "Pick Colour from Screen",
+      "hash": "106196380ebf"
+    },
+    {
+      "id": "command:pomodoro",
+      "kind": "command",
+      "name": "Start Pomodoro",
+      "hash": "2847a0b06a51"
+    },
+    {
+      "id": "command:projects",
+      "kind": "command",
+      "name": "Projects",
+      "hash": "140fd5ac856b"
+    },
+    {
+      "id": "command:quick-add",
+      "kind": "command",
+      "name": "Quick Add",
+      "hash": "b4ddd46f52a8"
+    },
+    {
+      "id": "command:quicklink-library",
+      "kind": "command",
+      "name": "Add Quicklink from Library",
+      "hash": "2005c3757531"
+    },
+    {
+      "id": "command:read-aloud",
+      "kind": "command",
+      "name": "Read Aloud",
+      "hash": "c23ef0df99aa"
+    },
+    {
+      "id": "command:read-faster",
+      "kind": "command",
+      "name": "Read Faster",
+      "hash": "5b2ab1f08af2"
+    },
+    {
+      "id": "command:read-slower",
+      "kind": "command",
+      "name": "Read Slower",
+      "hash": "07bdb0e48cdc"
+    },
+    {
+      "id": "command:recent-colours",
+      "kind": "command",
+      "name": "Recent Colours",
+      "hash": "c2928d299aaf"
+    },
+    {
+      "id": "command:record-area",
+      "kind": "command",
+      "name": "Record Area",
+      "hash": "449348190336"
+    },
+    {
+      "id": "command:record-screen",
+      "kind": "command",
+      "name": "Record Screen",
+      "hash": "91253ee0ecaa"
+    },
+    {
+      "id": "command:record-window",
+      "kind": "command",
+      "name": "Record Window",
+      "hash": "cb9d8237dc52"
+    },
+    {
+      "id": "command:reshape-text",
+      "kind": "command",
+      "name": "Reshape Text",
+      "hash": "6201d91a106b"
+    },
+    {
+      "id": "command:restore-backup",
+      "kind": "command",
+      "name": "Restore Backup",
+      "hash": "79d8f1240f21"
+    },
+    {
+      "id": "command:restore-shelf",
+      "kind": "command",
+      "name": "Restore Shelved Session",
+      "hash": "5ed1c1898e0e"
+    },
+    {
+      "id": "command:resume-downloads",
+      "kind": "command",
+      "name": "Resume All Downloads",
+      "hash": "493d9ac01c80"
+    },
+    {
+      "id": "command:save-as-project",
+      "kind": "command",
+      "name": "Save as Project",
+      "hash": "59f4eb3227fa"
+    },
+    {
+      "id": "command:save-display-arrangement",
+      "kind": "command",
+      "name": "Save Display Arrangement",
+      "hash": "773c35585832"
+    },
+    {
+      "id": "command:screenshot-finder",
+      "kind": "command",
+      "name": "Screenshot Finder",
+      "hash": "81825701f8f1"
+    },
+    {
+      "id": "command:search-file-contents",
+      "kind": "command",
+      "name": "Search File Contents",
+      "hash": "cfa3f65b2cf4"
+    },
+    {
+      "id": "command:search-menus",
+      "kind": "command",
+      "name": "Search Menu Items",
+      "hash": "ff80a0e2bd5f"
+    },
+    {
+      "id": "command:search-recordings",
+      "kind": "command",
+      "name": "Search Recordings",
+      "hash": "14a209215b93"
+    },
+    {
+      "id": "command:search-snippets",
+      "kind": "command",
+      "name": "Search Snippets",
+      "hash": "56edf0b6946c"
+    },
+    {
+      "id": "command:search-windows",
+      "kind": "command",
+      "name": "Search Windows",
+      "hash": "2b05415bb97f"
+    },
+    {
+      "id": "command:settings",
+      "kind": "command",
+      "name": "Settings",
+      "hash": "0b34562afab7"
+    },
+    {
+      "id": "command:shelf",
+      "kind": "command",
+      "name": "Shelved Session",
+      "hash": "2701f6e09a9e"
+    },
+    {
+      "id": "command:shelve-everything",
+      "kind": "command",
+      "name": "Shelve Everything",
+      "hash": "31c4343de053"
+    },
+    {
+      "id": "command:show-qr-code",
+      "kind": "command",
+      "name": "Show as QR Code",
+      "hash": "98dda203a272"
+    },
+    {
+      "id": "command:show-save-folder",
+      "kind": "command",
+      "name": "Show Save Folder",
+      "hash": "240956106b49"
+    },
+    {
+      "id": "command:sound-outputs",
+      "kind": "command",
+      "name": "Sound Outputs",
+      "hash": "4b9389ce1dce"
+    },
+    {
+      "id": "command:start-timer",
+      "kind": "command",
+      "name": "Start Timer",
+      "hash": "3c2ad3dd335f"
+    },
+    {
+      "id": "command:start-work-session",
+      "kind": "command",
+      "name": "Start Work Session",
+      "hash": "e9be2b9bef11"
+    },
+    {
+      "id": "command:stop-paste-in-order",
+      "kind": "command",
+      "name": "Stop Paste in Order",
+      "hash": "69d0aaed004e"
+    },
+    {
+      "id": "command:stop-reading",
+      "kind": "command",
+      "name": "Stop Reading",
+      "hash": "7130b6703cba"
+    },
+    {
+      "id": "command:stop-recording",
+      "kind": "command",
+      "name": "Stop Recording",
+      "hash": "fa00a142e7e2"
+    },
+    {
+      "id": "command:system-activity-board",
+      "kind": "command",
+      "name": "Activity Board",
+      "hash": "098551eac25d"
+    },
+    {
+      "id": "command:system-auto-dark",
+      "kind": "command",
+      "name": "Toggle Automatic Dark Mode",
+      "hash": "ab9023bff5e5"
+    },
+    {
+      "id": "command:system-dark-mode",
+      "kind": "command",
+      "name": "Toggle Dark Mode",
+      "hash": "199fc3b04d61"
+    },
+    {
+      "id": "command:system-desktop-icons",
+      "kind": "command",
+      "name": "Toggle Desktop Icons",
+      "hash": "37e966cb4180"
+    },
+    {
+      "id": "command:system-disk-tidy",
+      "kind": "command",
+      "name": "Disk Tidy",
+      "hash": "0262b305e65e"
+    },
+    {
+      "id": "command:system-dnd-off",
+      "kind": "command",
+      "name": "Do Not Disturb Off",
+      "hash": "b3347339cb8e"
+    },
+    {
+      "id": "command:system-dnd-on",
+      "kind": "command",
+      "name": "Do Not Disturb On",
+      "hash": "9600f311f943"
+    },
+    {
+      "id": "command:system-eject",
+      "kind": "command",
+      "name": "Eject All Disks",
+      "hash": "731dd090bb67"
+    },
+    {
+      "id": "command:system-empty-trash",
+      "kind": "command",
+      "name": "Empty Trash",
+      "hash": "94abf2ba2d78"
+    },
+    {
+      "id": "command:system-hidden-files",
+      "kind": "command",
+      "name": "Toggle Hidden Files",
+      "hash": "fa04b4516f5c"
+    },
+    {
+      "id": "command:system-hide-all",
+      "kind": "command",
+      "name": "Hide All Apps",
+      "hash": "7cc0bb2c4457"
+    },
+    {
+      "id": "command:system-lock",
+      "kind": "command",
+      "name": "Lock Screen",
+      "hash": "54c7c7b8f228"
+    },
+    {
+      "id": "command:system-log-out",
+      "kind": "command",
+      "name": "Log Out",
+      "hash": "416d2bac7865"
+    },
+    {
+      "id": "command:system-mute",
+      "kind": "command",
+      "name": "Toggle Mute",
+      "hash": "6988ccddf987"
+    },
+    {
+      "id": "command:system-quit-all",
+      "kind": "command",
+      "name": "Quit All Apps",
+      "hash": "c0a67a575f1b"
+    },
+    {
+      "id": "command:system-quit-all-keep",
+      "kind": "command",
+      "name": "Quit All Apps: Apps to Keep",
+      "hash": "508c31f9e683"
+    },
+    {
+      "id": "command:system-restart",
+      "kind": "command",
+      "name": "Restart",
+      "hash": "200defeac3ef"
+    },
+    {
+      "id": "command:system-screen-saver",
+      "kind": "command",
+      "name": "Start Screen Saver",
+      "hash": "119c734e67d7"
+    },
+    {
+      "id": "command:system-show-desktop",
+      "kind": "command",
+      "name": "Show Desktop",
+      "hash": "db3198123acc"
+    },
+    {
+      "id": "command:system-shut-down",
+      "kind": "command",
+      "name": "Shut Down",
+      "hash": "78cabfc0bcf1"
+    },
+    {
+      "id": "command:system-sleep",
+      "kind": "command",
+      "name": "Sleep",
+      "hash": "e33fdac8faa0"
+    },
+    {
+      "id": "command:system-sleep-displays",
+      "kind": "command",
+      "name": "Sleep Displays",
+      "hash": "b01dc5279fdc"
+    },
+    {
+      "id": "command:system-speed-test",
+      "kind": "command",
+      "name": "Speed Test",
+      "hash": "9469f6755a92"
+    },
+    {
+      "id": "command:system-stay-awake",
+      "kind": "command",
+      "name": "Stay Awake",
+      "hash": "96066965f6d6"
+    },
+    {
+      "id": "command:system-stay-awake-15m",
+      "kind": "command",
+      "name": "Stay Awake for 15 Minutes",
+      "hash": "63c3fe6d6031"
+    },
+    {
+      "id": "command:system-stay-awake-1h",
+      "kind": "command",
+      "name": "Stay Awake for 1 Hour",
+      "hash": "b8681ae5caf2"
+    },
+    {
+      "id": "command:system-stay-awake-3h",
+      "kind": "command",
+      "name": "Stay Awake for 3 Hours",
+      "hash": "006adfe2bd29"
+    },
+    {
+      "id": "command:system-stay-awake-app",
+      "kind": "command",
+      "name": "Stay Awake While an App Runs",
+      "hash": "f1de7c0a35ac"
+    },
+    {
+      "id": "command:system-stay-awake-stop",
+      "kind": "command",
+      "name": "Stop Staying Awake",
+      "hash": "c2cf1e688a20"
+    },
+    {
+      "id": "command:system-volume-down",
+      "kind": "command",
+      "name": "Volume Down",
+      "hash": "552815520690"
+    },
+    {
+      "id": "command:system-volume-up",
+      "kind": "command",
+      "name": "Volume Up",
+      "hash": "ba2761d60b22"
+    },
+    {
+      "id": "command:system-wifi",
+      "kind": "command",
+      "name": "Toggle Wi-Fi",
+      "hash": "674571d99958"
+    },
+    {
+      "id": "command:timers",
+      "kind": "command",
+      "name": "Timers",
+      "hash": "c32f7b5cb1e8"
+    },
+    {
+      "id": "command:today",
+      "kind": "command",
+      "name": "Today",
+      "hash": "ab523f4e9e7b"
+    },
+    {
+      "id": "command:translate",
+      "kind": "command",
+      "name": "Translate",
+      "hash": "f9f737e98841"
+    },
+    {
+      "id": "command:unmute-microphones",
+      "kind": "command",
+      "name": "Unmute All Microphones",
+      "hash": "005b57e36bf9"
+    },
+    {
+      "id": "command:wifi-qr-code",
+      "kind": "command",
+      "name": "Make Wi-Fi QR Code",
+      "hash": "2edeb892fc09"
+    },
+    {
+      "id": "command:window-bottom-centre-sixth",
+      "kind": "command",
+      "name": "Bottom Centre Sixth",
+      "hash": "cf32afe8a5b2"
+    },
+    {
+      "id": "command:window-bottom-half",
+      "kind": "command",
+      "name": "Bottom Half",
+      "hash": "06537c577f8f"
+    },
+    {
+      "id": "command:window-bottom-left-quarter",
+      "kind": "command",
+      "name": "Bottom Left Quarter",
+      "hash": "9712ab4942eb"
+    },
+    {
+      "id": "command:window-bottom-left-sixth",
+      "kind": "command",
+      "name": "Bottom Left Sixth",
+      "hash": "22fdcaad7ac7"
+    },
+    {
+      "id": "command:window-bottom-right-quarter",
+      "kind": "command",
+      "name": "Bottom Right Quarter",
+      "hash": "6180b278bde2"
+    },
+    {
+      "id": "command:window-bottom-right-sixth",
+      "kind": "command",
+      "name": "Bottom Right Sixth",
+      "hash": "7d331d7f3fd5"
+    },
+    {
+      "id": "command:window-bottom-third",
+      "kind": "command",
+      "name": "Bottom Third",
+      "hash": "62ee2e8f10c3"
+    },
+    {
+      "id": "command:window-bottom-two-thirds",
+      "kind": "command",
+      "name": "Bottom Two-Thirds",
+      "hash": "877aa8842477"
+    },
+    {
+      "id": "command:window-centre",
+      "kind": "command",
+      "name": "Centre Window",
+      "hash": "d9d82abe65b8"
+    },
+    {
+      "id": "command:window-centre-half",
+      "kind": "command",
+      "name": "Centre Half",
+      "hash": "b48ee0c7b115"
+    },
+    {
+      "id": "command:window-centre-third",
+      "kind": "command",
+      "name": "Centre Third",
+      "hash": "0dc810a7276c"
+    },
+    {
+      "id": "command:window-exact-size",
+      "kind": "command",
+      "name": "Exact Window Size…",
+      "hash": "f728e1686acb"
+    },
+    {
+      "id": "command:window-fill",
+      "kind": "command",
+      "name": "Fill Screen",
+      "hash": "3a4c04248180"
+    },
+    {
+      "id": "command:window-fill-height",
+      "kind": "command",
+      "name": "Fill Height",
+      "hash": "f6e7a256a95a"
+    },
+    {
+      "id": "command:window-fill-width",
+      "kind": "command",
+      "name": "Fill Width",
+      "hash": "c1dbfea2ae32"
+    },
+    {
+      "id": "command:window-first-fourth",
+      "kind": "command",
+      "name": "First Fourth",
+      "hash": "8a85301dbf32"
+    },
+    {
+      "id": "command:window-grid",
+      "kind": "command",
+      "name": "Place Window on Grid",
+      "hash": "3c64968c2f20"
+    },
+    {
+      "id": "command:window-larger",
+      "kind": "command",
+      "name": "Make Window Larger",
+      "hash": "fd204a122b22"
+    },
+    {
+      "id": "command:window-last-fourth",
+      "kind": "command",
+      "name": "Last Fourth",
+      "hash": "8fd38c2c7f18"
+    },
+    {
+      "id": "command:window-left-half",
+      "kind": "command",
+      "name": "Left Half",
+      "hash": "9ebe77643af9"
+    },
+    {
+      "id": "command:window-left-third",
+      "kind": "command",
+      "name": "Left Third",
+      "hash": "b6de7c7be77a"
+    },
+    {
+      "id": "command:window-left-three-fourths",
+      "kind": "command",
+      "name": "Left Three-Fourths",
+      "hash": "c491557c244c"
+    },
+    {
+      "id": "command:window-left-two-thirds",
+      "kind": "command",
+      "name": "Left Two-Thirds",
+      "hash": "9f9f4a878f1f"
+    },
+    {
+      "id": "command:window-middle-third",
+      "kind": "command",
+      "name": "Middle Third",
+      "hash": "33d520f56e5a"
+    },
+    {
+      "id": "command:window-new-command",
+      "kind": "command",
+      "name": "Create Window Command…",
+      "hash": "d08ee348f4d4"
+    },
+    {
+      "id": "command:window-next-display",
+      "kind": "command",
+      "name": "Move to Next Display",
+      "hash": "53e8583a319b"
+    },
+    {
+      "id": "command:window-previous-display",
+      "kind": "command",
+      "name": "Move to Previous Display",
+      "hash": "e3f6a0d98131"
+    },
+    {
+      "id": "command:window-reasonable-size",
+      "kind": "command",
+      "name": "Reasonable Size",
+      "hash": "c3d2028b07ca"
+    },
+    {
+      "id": "command:window-restore",
+      "kind": "command",
+      "name": "Restore Window",
+      "hash": "aa6a70da7116"
+    },
+    {
+      "id": "command:window-right-half",
+      "kind": "command",
+      "name": "Right Half",
+      "hash": "de409f03cca1"
+    },
+    {
+      "id": "command:window-right-third",
+      "kind": "command",
+      "name": "Right Third",
+      "hash": "b8cd7e50a5af"
+    },
+    {
+      "id": "command:window-right-three-fourths",
+      "kind": "command",
+      "name": "Right Three-Fourths",
+      "hash": "cc452a8573bd"
+    },
+    {
+      "id": "command:window-right-two-thirds",
+      "kind": "command",
+      "name": "Right Two-Thirds",
+      "hash": "f80c5ca5db31"
+    },
+    {
+      "id": "command:window-save-layout",
+      "kind": "command",
+      "name": "Save Window Layout…",
+      "hash": "4101e761d637"
+    },
+    {
+      "id": "command:window-second-fourth",
+      "kind": "command",
+      "name": "Second Fourth",
+      "hash": "42eeced700f4"
+    },
+    {
+      "id": "command:window-smaller",
+      "kind": "command",
+      "name": "Make Window Smaller",
+      "hash": "06548dd3945c"
+    },
+    {
+      "id": "command:window-third-fourth",
+      "kind": "command",
+      "name": "Third Fourth",
+      "hash": "a4d6b295f622"
+    },
+    {
+      "id": "command:window-top-centre-sixth",
+      "kind": "command",
+      "name": "Top Centre Sixth",
+      "hash": "a6526ce6c55c"
+    },
+    {
+      "id": "command:window-top-half",
+      "kind": "command",
+      "name": "Top Half",
+      "hash": "a63f3d1ff233"
+    },
+    {
+      "id": "command:window-top-left-quarter",
+      "kind": "command",
+      "name": "Top Left Quarter",
+      "hash": "ce2fb76bbce3"
+    },
+    {
+      "id": "command:window-top-left-sixth",
+      "kind": "command",
+      "name": "Top Left Sixth",
+      "hash": "ae460c10756f"
+    },
+    {
+      "id": "command:window-top-right-quarter",
+      "kind": "command",
+      "name": "Top Right Quarter",
+      "hash": "0a12ac9ad9d4"
+    },
+    {
+      "id": "command:window-top-right-sixth",
+      "kind": "command",
+      "name": "Top Right Sixth",
+      "hash": "395ccd5bf400"
+    },
+    {
+      "id": "command:window-top-third",
+      "kind": "command",
+      "name": "Top Third",
+      "hash": "69f5a5c9e1c5"
+    },
+    {
+      "id": "command:window-top-two-thirds",
+      "kind": "command",
+      "name": "Top Two-Thirds",
+      "hash": "c55b4713442f"
+    },
+    {
+      "id": "command:wipe-down-lock",
+      "kind": "command",
+      "name": "Wipe-Down Lock",
+      "hash": "9638adbd93b2"
+    },
+    {
+      "id": "command:work-session",
+      "kind": "command",
+      "name": "Work Sessions",
+      "hash": "bbd26053121e"
+    },
+    {
+      "id": "command:work-session-break",
+      "kind": "command",
+      "name": "Take a Break",
+      "hash": "56ea68a95645"
+    },
+    {
+      "id": "command:work-session-resume",
+      "kind": "command",
+      "name": "End Break",
+      "hash": "a04b1e100f32"
+    },
+    {
+      "id": "card:awake-why",
+      "kind": "card",
+      "name": "What’s Keeping My Mac Awake",
+      "phrases": [
+        "why won't my mac sleep",
+        "why won't the mac sleep",
+        "why doesn't my mac sleep",
+        "who is keeping my mac awake",
+        "who's keeping my mac awake",
+        "what is keeping my mac awake",
+        "what's keeping my mac awake",
+        "pmset -g assertions"
+      ],
+      "hash": "af1251d627b2"
+    },
+    {
+      "id": "card:back-up-now",
+      "kind": "card",
+      "name": "Back Up Now",
+      "phrases": [
+        "time machine",
+        "time machine status",
+        "back up now",
+        "backup now",
+        "back up my mac",
+        "backup my mac",
+        "start backup",
+        "start a backup",
+        "stop backup",
+        "stop the backup",
+        "backup status",
+        "is my mac backed up",
+        "tmutil",
+        "tmutil status",
+        "tmutil startbackup"
+      ],
+      "hash": "e91d39dd2d76"
+    },
+    {
+      "id": "card:battery",
+      "kind": "card",
+      "name": "Battery",
+      "phrases": [
+        "battery",
+        "battery level",
+        "battery status",
+        "battery life",
+        "battery health",
+        "battery condition",
+        "battery cycles",
+        "battery cycle count",
+        "cycle count",
+        "pmset -g batt"
+      ],
+      "hash": "ac93d0b36ed4"
+    },
+    {
+      "id": "card:big-folders",
+      "kind": "card",
+      "name": "Biggest Folders",
+      "phrases": [
+        "big folders",
+        "biggest folders",
+        "largest folders",
+        "large folders",
+        "folder sizes",
+        "folder size",
+        "du",
+        "du -sh",
+        "du -sh *",
+        "what is taking up space",
+        "what's taking up space",
+        "what is using my disk",
+        "what's using my disk"
+      ],
+      "hash": "82f48eb6e16b"
+    },
+    {
+      "id": "card:came-from",
+      "kind": "card",
+      "name": "Where Did This Come From?",
+      "phrases": [
+        "where did this come from",
+        "where did it come from",
+        "where did this file come from",
+        "where did this download come from",
+        "where was this downloaded from",
+        "where is this from",
+        "where from",
+        "downloaded from",
+        "download source",
+        "download link",
+        "mdls",
+        "mdls -name kmditemwherefroms"
+      ],
+      "hash": "ccf2c4d62036"
+    },
+    {
+      "id": "card:certificate",
+      "kind": "card",
+      "name": "Certificate",
+      "phrases": [
+        "certificate {host}",
+        "certificate for {host}",
+        "certificate of {host}",
+        "cert {host}",
+        "ssl {host}",
+        "tls {host}",
+        "ssl certificate {host}",
+        "ssl certificate for {host}",
+        "{host} certificate",
+        "{host} ssl certificate",
+        "{host}'s certificate",
+        "when does {host} certificate expire",
+        "when does {host}'s certificate expire",
+        "certificate {host}:{port}",
+        "cert {host}:{port}",
+        "ssl {host}:{port}",
+        "tls {host}:{port}",
+        "certificate {host} port {port}",
+        "openssl s_client -connect {host}:{port}",
+        "openssl s_client {host}:{port}"
+      ],
+      "hash": "b9bb01a234c9"
+    },
+    {
+      "id": "card:checksum",
+      "kind": "card",
+      "name": "Checksum",
+      "phrases": [
+        "checksum",
+        "sha256",
+        "sha-256",
+        "sha256sum",
+        "shasum",
+        "shasum -a 256",
+        "file hash",
+        "verify checksum",
+        "checksum {hash}",
+        "sha256 {hash}",
+        "sha-256 {hash}",
+        "shasum {hash}",
+        "verify {hash}"
+      ],
+      "hash": "08ecef84a28d"
+    },
+    {
+      "id": "card:crashed",
+      "kind": "card",
+      "name": "What Crashed",
+      "phrases": [
+        "what crashed",
+        "what crashed?",
+        "what crashed on my mac",
+        "what has crashed",
+        "crash",
+        "crashes",
+        "crashed",
+        "recent crashes",
+        "crash report",
+        "crash reports",
+        "crash log",
+        "crash logs",
+        "app crashed",
+        "why did it crash",
+        "why did my app crash"
+      ],
+      "hash": "ea835c387035"
+    },
+    {
+      "id": "card:disk-space",
+      "kind": "card",
+      "name": "Disk Space",
+      "phrases": [
+        "disk space",
+        "free space",
+        "free disk space",
+        "storage",
+        "storage space",
+        "how much space",
+        "how much space is left",
+        "how much space do i have",
+        "df",
+        "df -h"
+      ],
+      "hash": "fc12ae03f938"
+    },
+    {
+      "id": "card:dont-sleep",
+      "kind": "card",
+      "name": "Don’t Sleep",
+      "phrases": [
+        "don't sleep",
+        "don't sleep {time}",
+        "don't sleep for {time}",
+        "don't sleep until {clock}",
+        "don't sleep forever",
+        "don't sleep for eternity",
+        "don't let my mac sleep",
+        "don't let the mac sleep",
+        "no sleep",
+        "no sleep {time}",
+        "no sleep for {time}",
+        "stay awake {time}",
+        "stay awake for {time}",
+        "stay awake until {clock}",
+        "keep awake {time}",
+        "keep awake for {time}",
+        "keep awake until {clock}",
+        "keep my mac awake",
+        "keep the mac awake",
+        "awake",
+        "awake {time}",
+        "awake for {time}",
+        "awake until {clock}",
+        "caffeinate",
+        "caffeinate {time}",
+        "caffeinate -d",
+        "caffeinate -i",
+        "caffeinate -di",
+        "caffeinate -t {seconds}",
+        "caffeinate -di -t {seconds}",
+        "caffeinate -dit {seconds}",
+        "caffeine",
+        "caffeine {time}"
+      ],
+      "hash": "577621f243fc"
+    },
+    {
+      "id": "card:extensions",
+      "kind": "card",
+      "name": "Extensions",
+      "phrases": [
+        "extensions",
+        "system extensions",
+        "my extensions",
+        "mac extensions",
+        "macos extensions",
+        "kernel extensions",
+        "kexts",
+        "network extensions",
+        "driver extensions",
+        "what is installed into macos",
+        "systemextensionsctl",
+        "systemextensionsctl list"
+      ],
+      "hash": "3bfb9295da14"
+    },
+    {
+      "id": "card:file-date",
+      "kind": "card",
+      "name": "Change Its Date",
+      "phrases": [
+        "change date",
+        "change its date",
+        "change the date",
+        "change file date",
+        "change date of file",
+        "change modified date",
+        "change date modified",
+        "set file date",
+        "touch file",
+        "change date to {date}",
+        "change its date to {date}",
+        "change the date to {date}",
+        "change file date to {date}",
+        "set date to {date}",
+        "set file date to {date}"
+      ],
+      "hash": "a8970356d3a3"
+    },
+    {
+      "id": "card:file-switches",
+      "kind": "card",
+      "name": "Lock, Hide, Make Runnable",
+      "phrases": [
+        "lock file",
+        "lock this file",
+        "lock a file",
+        "unlock file",
+        "unlock this file",
+        "hide file",
+        "hide this file",
+        "unhide file",
+        "make runnable",
+        "make it runnable",
+        "make executable",
+        "make it executable",
+        "make file executable",
+        "chmod +x",
+        "chmod -x",
+        "chflags",
+        "chflags uchg",
+        "chflags nouchg",
+        "chflags hidden",
+        "chflags nohidden",
+        "file switches"
+      ],
+      "hash": "15e4ad2075c0"
+    },
+    {
+      "id": "card:fix",
+      "kind": "card",
+      "name": "Fix Something",
+      "phrases": [
+        "fix",
+        "fix something",
+        "fix my mac",
+        "something is stuck",
+        "restart part of macos",
+        "fix finder",
+        "fix the finder",
+        "restart finder",
+        "restart the finder",
+        "relaunch finder",
+        "finder not working",
+        "finder isn't working",
+        "finder stuck",
+        "finder is stuck",
+        "finder frozen",
+        "finder is frozen",
+        "finder broken",
+        "finder is broken",
+        "fix dock",
+        "fix the dock",
+        "restart dock",
+        "restart the dock",
+        "relaunch dock",
+        "dock not working",
+        "dock isn't working",
+        "dock stuck",
+        "dock is stuck",
+        "dock frozen",
+        "dock is frozen",
+        "dock broken",
+        "dock is broken",
+        "fix launchpad",
+        "fix the launchpad",
+        "restart launchpad",
+        "restart the launchpad",
+        "relaunch launchpad",
+        "launchpad not working",
+        "launchpad isn't working",
+        "launchpad stuck",
+        "launchpad is stuck",
+        "launchpad frozen",
+        "launchpad is frozen",
+        "launchpad broken",
+        "launchpad is broken",
+        "fix mission control",
+        "fix the mission control",
+        "restart mission control",
+        "restart the mission control",
+        "relaunch mission control",
+        "mission control not working",
+        "mission control isn't working",
+        "mission control stuck",
+        "mission control is stuck",
+        "mission control frozen",
+        "mission control is frozen",
+        "mission control broken",
+        "mission control is broken",
+        "fix app switcher",
+        "fix the app switcher",
+        "restart app switcher",
+        "restart the app switcher",
+        "relaunch app switcher",
+        "app switcher not working",
+        "app switcher isn't working",
+        "app switcher stuck",
+        "app switcher is stuck",
+        "app switcher frozen",
+        "app switcher is frozen",
+        "app switcher broken",
+        "app switcher is broken",
+        "fix menu bar",
+        "fix the menu bar",
+        "restart menu bar",
+        "restart the menu bar",
+        "relaunch menu bar",
+        "menu bar not working",
+        "menu bar isn't working",
+        "menu bar stuck",
+        "menu bar is stuck",
+        "menu bar frozen",
+        "menu bar is frozen",
+        "menu bar broken",
+        "menu bar is broken",
+        "fix menubar",
+        "fix the menubar",
+        "restart menubar",
+        "restart the menubar",
+        "relaunch menubar",
+        "menubar not working",
+        "menubar isn't working",
+        "menubar stuck",
+        "menubar is stuck",
+        "menubar frozen",
+        "menubar is frozen",
+        "menubar broken",
+        "menubar is broken",
+        "fix control centre",
+        "fix the control centre",
+        "restart control centre",
+        "restart the control centre",
+        "relaunch control centre",
+        "control centre not working",
+        "control centre isn't working",
+        "control centre stuck",
+        "control centre is stuck",
+        "control centre frozen",
+        "control centre is frozen",
+        "control centre broken",
+        "control centre is broken",
+        "fix control center",
+        "fix the control center",
+        "restart control center",
+        "restart the control center",
+        "relaunch control center",
+        "control center not working",
+        "control center isn't working",
+        "control center stuck",
+        "control center is stuck",
+        "control center frozen",
+        "control center is frozen",
+        "control center broken",
+        "control center is broken",
+        "fix copy paste",
+        "fix the copy paste",
+        "restart copy paste",
+        "restart the copy paste",
+        "relaunch copy paste",
+        "copy paste not working",
+        "copy paste isn't working",
+        "copy paste stuck",
+        "copy paste is stuck",
+        "copy paste frozen",
+        "copy paste is frozen",
+        "copy paste broken",
+        "copy paste is broken",
+        "fix copy and paste",
+        "fix the copy and paste",
+        "restart copy and paste",
+        "restart the copy and paste",
+        "relaunch copy and paste",
+        "copy and paste not working",
+        "copy and paste isn't working",
+        "copy and paste stuck",
+        "copy and paste is stuck",
+        "copy and paste frozen",
+        "copy and paste is frozen",
+        "copy and paste broken",
+        "copy and paste is broken",
+        "fix clipboard",
+        "fix the clipboard",
+        "restart clipboard",
+        "restart the clipboard",
+        "relaunch clipboard",
+        "clipboard not working",
+        "clipboard isn't working",
+        "clipboard stuck",
+        "clipboard is stuck",
+        "clipboard frozen",
+        "clipboard is frozen",
+        "clipboard broken",
+        "clipboard is broken",
+        "fix pasteboard",
+        "fix the pasteboard",
+        "restart pasteboard",
+        "restart the pasteboard",
+        "relaunch pasteboard",
+        "pasteboard not working",
+        "pasteboard isn't working",
+        "pasteboard stuck",
+        "pasteboard is stuck",
+        "pasteboard frozen",
+        "pasteboard is frozen",
+        "pasteboard broken",
+        "pasteboard is broken",
+        "fix airdrop",
+        "fix the airdrop",
+        "restart airdrop",
+        "restart the airdrop",
+        "relaunch airdrop",
+        "airdrop not working",
+        "airdrop isn't working",
+        "airdrop stuck",
+        "airdrop is stuck",
+        "airdrop frozen",
+        "airdrop is frozen",
+        "airdrop broken",
+        "airdrop is broken",
+        "fix air drop",
+        "fix the air drop",
+        "restart air drop",
+        "restart the air drop",
+        "relaunch air drop",
+        "air drop not working",
+        "air drop isn't working",
+        "air drop stuck",
+        "air drop is stuck",
+        "air drop frozen",
+        "air drop is frozen",
+        "air drop broken",
+        "air drop is broken",
+        "fix handoff",
+        "fix the handoff",
+        "restart handoff",
+        "restart the handoff",
+        "relaunch handoff",
+        "handoff not working",
+        "handoff isn't working",
+        "handoff stuck",
+        "handoff is stuck",
+        "handoff frozen",
+        "handoff is frozen",
+        "handoff broken",
+        "handoff is broken",
+        "fix notifications",
+        "fix the notifications",
+        "restart notifications",
+        "restart the notifications",
+        "relaunch notifications",
+        "notifications not working",
+        "notifications isn't working",
+        "notifications stuck",
+        "notifications is stuck",
+        "notifications frozen",
+        "notifications is frozen",
+        "notifications broken",
+        "notifications is broken",
+        "fix notification centre",
+        "fix the notification centre",
+        "restart notification centre",
+        "restart the notification centre",
+        "relaunch notification centre",
+        "notification centre not working",
+        "notification centre isn't working",
+        "notification centre stuck",
+        "notification centre is stuck",
+        "notification centre frozen",
+        "notification centre is frozen",
+        "notification centre broken",
+        "notification centre is broken",
+        "fix notification center",
+        "fix the notification center",
+        "restart notification center",
+        "restart the notification center",
+        "relaunch notification center",
+        "notification center not working",
+        "notification center isn't working",
+        "notification center stuck",
+        "notification center is stuck",
+        "notification center frozen",
+        "notification center is frozen",
+        "notification center broken",
+        "notification center is broken",
+        "fix icloud",
+        "fix the icloud",
+        "restart icloud",
+        "restart the icloud",
+        "relaunch icloud",
+        "icloud not working",
+        "icloud isn't working",
+        "icloud stuck",
+        "icloud is stuck",
+        "icloud frozen",
+        "icloud is frozen",
+        "icloud broken",
+        "icloud is broken",
+        "fix icloud drive",
+        "fix the icloud drive",
+        "restart icloud drive",
+        "restart the icloud drive",
+        "relaunch icloud drive",
+        "icloud drive not working",
+        "icloud drive isn't working",
+        "icloud drive stuck",
+        "icloud drive is stuck",
+        "icloud drive frozen",
+        "icloud drive is frozen",
+        "icloud drive broken",
+        "icloud drive is broken",
+        "fix icloud sync",
+        "fix the icloud sync",
+        "restart icloud sync",
+        "restart the icloud sync",
+        "relaunch icloud sync",
+        "icloud sync not working",
+        "icloud sync isn't working",
+        "icloud sync stuck",
+        "icloud sync is stuck",
+        "icloud sync frozen",
+        "icloud sync is frozen",
+        "icloud sync broken",
+        "icloud sync is broken",
+        "fix quick look",
+        "fix the quick look",
+        "restart quick look",
+        "restart the quick look",
+        "relaunch quick look",
+        "quick look not working",
+        "quick look isn't working",
+        "quick look stuck",
+        "quick look is stuck",
+        "quick look frozen",
+        "quick look is frozen",
+        "quick look broken",
+        "quick look is broken",
+        "fix quicklook",
+        "fix the quicklook",
+        "restart quicklook",
+        "restart the quicklook",
+        "relaunch quicklook",
+        "quicklook not working",
+        "quicklook isn't working",
+        "quicklook stuck",
+        "quicklook is stuck",
+        "quicklook frozen",
+        "quicklook is frozen",
+        "quicklook broken",
+        "quicklook is broken",
+        "fix previews",
+        "fix the previews",
+        "restart previews",
+        "restart the previews",
+        "relaunch previews",
+        "previews not working",
+        "previews isn't working",
+        "previews stuck",
+        "previews is stuck",
+        "previews frozen",
+        "previews is frozen",
+        "previews broken",
+        "previews is broken",
+        "fix thumbnails",
+        "fix the thumbnails",
+        "restart thumbnails",
+        "restart the thumbnails",
+        "relaunch thumbnails",
+        "thumbnails not working",
+        "thumbnails isn't working",
+        "thumbnails stuck",
+        "thumbnails is stuck",
+        "thumbnails frozen",
+        "thumbnails is frozen",
+        "thumbnails broken",
+        "thumbnails is broken",
+        "refresh previews",
+        "refresh quick look",
+        "reset quick look",
+        "qlmanage -r",
+        "qlmanage -r cache",
+        "fix fonts",
+        "fix the fonts",
+        "restart fonts",
+        "restart the fonts",
+        "relaunch fonts",
+        "fonts not working",
+        "fonts isn't working",
+        "fonts stuck",
+        "fonts is stuck",
+        "fonts frozen",
+        "fonts is frozen",
+        "fonts broken",
+        "fonts is broken",
+        "fix font cache",
+        "fix the font cache",
+        "restart font cache",
+        "restart the font cache",
+        "relaunch font cache",
+        "font cache not working",
+        "font cache isn't working",
+        "font cache stuck",
+        "font cache is stuck",
+        "font cache frozen",
+        "font cache is frozen",
+        "font cache broken",
+        "font cache is broken",
+        "fix font caches",
+        "fix the font caches",
+        "restart font caches",
+        "restart the font caches",
+        "relaunch font caches",
+        "font caches not working",
+        "font caches isn't working",
+        "font caches stuck",
+        "font caches is stuck",
+        "font caches frozen",
+        "font caches is frozen",
+        "font caches broken",
+        "font caches is broken",
+        "refresh fonts",
+        "clear font cache",
+        "clear font caches",
+        "reset font cache",
+        "atsutil databases -removeuser",
+        "fix sound",
+        "fix the sound",
+        "restart sound",
+        "restart the sound",
+        "relaunch sound",
+        "sound not working",
+        "sound isn't working",
+        "sound stuck",
+        "sound is stuck",
+        "sound frozen",
+        "sound is frozen",
+        "sound broken",
+        "sound is broken",
+        "fix audio",
+        "fix the audio",
+        "restart audio",
+        "restart the audio",
+        "relaunch audio",
+        "audio not working",
+        "audio isn't working",
+        "audio stuck",
+        "audio is stuck",
+        "audio frozen",
+        "audio is frozen",
+        "audio broken",
+        "audio is broken",
+        "fix speakers",
+        "fix the speakers",
+        "restart speakers",
+        "restart the speakers",
+        "relaunch speakers",
+        "speakers not working",
+        "speakers isn't working",
+        "speakers stuck",
+        "speakers is stuck",
+        "speakers frozen",
+        "speakers is frozen",
+        "speakers broken",
+        "speakers is broken",
+        "fix bluetooth",
+        "fix the bluetooth",
+        "restart bluetooth",
+        "restart the bluetooth",
+        "relaunch bluetooth",
+        "bluetooth not working",
+        "bluetooth isn't working",
+        "bluetooth stuck",
+        "bluetooth is stuck",
+        "bluetooth frozen",
+        "bluetooth is frozen",
+        "bluetooth broken",
+        "bluetooth is broken",
+        "fix camera",
+        "fix the camera",
+        "restart camera",
+        "restart the camera",
+        "relaunch camera",
+        "camera not working",
+        "camera isn't working",
+        "camera stuck",
+        "camera is stuck",
+        "camera frozen",
+        "camera is frozen",
+        "camera broken",
+        "camera is broken",
+        "fix webcam",
+        "fix the webcam",
+        "restart webcam",
+        "restart the webcam",
+        "relaunch webcam",
+        "webcam not working",
+        "webcam isn't working",
+        "webcam stuck",
+        "webcam is stuck",
+        "webcam frozen",
+        "webcam is frozen",
+        "webcam broken",
+        "webcam is broken"
+      ],
+      "hash": "702957bccf3a"
+    },
+    {
+      "id": "card:free-port",
+      "kind": "card",
+      "name": "Free Port",
+      "phrases": [
+        "kill {port}",
+        "kill :{port}",
+        "kill port {port}",
+        "free {port}",
+        "free port {port}",
+        "free :{port}",
+        "npx kill-port {port}"
+      ],
+      "hash": "0b39a0a16c7f"
+    },
+    {
+      "id": "card:intel-apps",
+      "kind": "card",
+      "name": "Intel Apps",
+      "phrases": [
+        "intel apps",
+        "intel only apps",
+        "apps for intel",
+        "rosetta",
+        "rosetta apps",
+        "apps using rosetta",
+        "which apps use rosetta",
+        "apple silicon apps",
+        "not apple silicon",
+        "lipo -archs"
+      ],
+      "hash": "74831b937036"
+    },
+    {
+      "id": "card:is-down",
+      "kind": "card",
+      "name": "Is It Down?",
+      "phrases": [
+        "is {host} down",
+        "is {host} down?",
+        "is {host} up",
+        "is {host} up?",
+        "is {host} working",
+        "is {host} down for everyone",
+        "is {host} down for everyone or just me",
+        "{host} down",
+        "{host} not working",
+        "is it down {host}",
+        "is down {host}",
+        "down {host}",
+        "curl -i {host}",
+        "curl -si {host}"
+      ],
+      "hash": "12f7d8e6d1dc"
+    },
+    {
+      "id": "card:kill",
+      "kind": "card",
+      "name": "Kill by Name",
+      "phrases": [
+        "kill {name}",
+        "kill -9 {name}",
+        "killall {name}",
+        "killall -9 {name}",
+        "pkill {name}",
+        "pkill -9 {name}",
+        "force quit {name}",
+        "end process {name}"
+      ],
+      "hash": "6d5468cfa81e"
+    },
+    {
+      "id": "card:look-up",
+      "kind": "card",
+      "name": "Look Up",
+      "phrases": [
+        "ping {host}",
+        "dig {host}",
+        "nslookup {host}",
+        "look up {host}",
+        "lookup {host}",
+        "dns {host}",
+        "dns lookup {host}",
+        "whois {host}",
+        "who owns {host}"
+      ],
+      "hash": "ef758c7af92e"
+    },
+    {
+      "id": "card:mac-details",
+      "kind": "card",
+      "name": "Mac Details",
+      "phrases": [
+        "mac info",
+        "mac details",
+        "about this mac",
+        "about my mac",
+        "macos version",
+        "mac version",
+        "which macos",
+        "what macos am i on",
+        "what mac do i have",
+        "mac model",
+        "serial number",
+        "mac serial number",
+        "sw_vers",
+        "system_profiler"
+      ],
+      "hash": "f0540a2f6c1c"
+    },
+    {
+      "id": "card:my-ip",
+      "kind": "card",
+      "name": "My IP Address",
+      "phrases": [
+        "ip",
+        "my ip",
+        "ip address",
+        "my ip address",
+        "what's my ip",
+        "what is my ip",
+        "what's my ip address",
+        "what is my ip address",
+        "local ip",
+        "local ip address",
+        "public ip",
+        "public ip address",
+        "external ip",
+        "ifconfig",
+        "ipconfig getifaddr en0"
+      ],
+      "hash": "68018093ea60"
+    },
+    {
+      "id": "card:nearby",
+      "kind": "card",
+      "name": "Devices Nearby",
+      "phrases": [
+        "devices nearby",
+        "nearby devices",
+        "devices on my network",
+        "devices on my wifi",
+        "devices on my wi-fi",
+        "who is on my wifi",
+        "who is on my wi-fi",
+        "who's on my wifi",
+        "who's on my wi-fi",
+        "who is on my network",
+        "who's on my network",
+        "what is on my network",
+        "what's on my network",
+        "network devices",
+        "arp",
+        "arp -a"
+      ],
+      "hash": "93e3fed8fa72"
+    },
+    {
+      "id": "card:network-use",
+      "kind": "card",
+      "name": "Apps Using the Network",
+      "phrases": [
+        "network usage",
+        "network use",
+        "network activity",
+        "nettop",
+        "who is using wifi",
+        "who's using wifi",
+        "who is using the wifi",
+        "who's using the wifi",
+        "who is using the network",
+        "who's using the network",
+        "what is using the network",
+        "what's using the network",
+        "what is using my internet",
+        "what's using my internet",
+        "apps using the network"
+      ],
+      "hash": "8dd4c86cac09"
+    },
+    {
+      "id": "card:port",
+      "kind": "card",
+      "name": "Port",
+      "phrases": [
+        "port {port}",
+        ":{port}",
+        "localhost:{port}",
+        "who's on {port}",
+        "who is on {port}",
+        "who's on port {port}",
+        "who is on port {port}",
+        "what's on {port}",
+        "what is on {port}",
+        "what's on port {port}",
+        "what is on port {port}",
+        "who's using port {port}",
+        "who is using port {port}",
+        "lsof -i :{port}",
+        "lsof -i tcp:{port}",
+        "lsof -ti :{port}",
+        "lsof -ti tcp:{port}"
+      ],
+      "hash": "418a1ab2a6f5"
+    },
+    {
+      "id": "card:ports",
+      "kind": "card",
+      "name": "Ports",
+      "phrases": [
+        "ports",
+        "running ports",
+        "open ports",
+        "listening ports",
+        "used ports",
+        "servers",
+        "running servers",
+        "localhost",
+        "lsof -i",
+        "lsof -i -p",
+        "netstat"
+      ],
+      "hash": "d94f16973947"
+    },
+    {
+      "id": "card:printer",
+      "kind": "card",
+      "name": "Stuck Printer",
+      "phrases": [
+        "printer stuck",
+        "stuck printer",
+        "printer not working",
+        "printer queue",
+        "print queue",
+        "print jobs",
+        "printing stuck",
+        "cancel printing",
+        "cancel print job",
+        "cancel print jobs",
+        "clear print queue",
+        "lpstat",
+        "lpstat -o"
+      ],
+      "hash": "61dbe95c6a09"
+    },
+    {
+      "id": "card:read-aloud",
+      "kind": "card",
+      "name": "Read It Aloud",
+      "phrases": [
+        "read it aloud",
+        "read this aloud",
+        "read this out",
+        "read it out",
+        "read the clipboard",
+        "read clipboard",
+        "read clipboard aloud",
+        "speak clipboard",
+        "say clipboard",
+        "speak this",
+        "say this",
+        "text to speech"
+      ],
+      "hash": "f23c24743b6b"
+    },
+    {
+      "id": "card:reset-permission",
+      "kind": "card",
+      "name": "Reset a Permission",
+      "phrases": [
+        "reset camera for {name}",
+        "reset camera permission for {name}",
+        "reset camera access for {name}",
+        "reset webcam for {name}",
+        "reset microphone for {name}",
+        "reset microphone permission for {name}",
+        "reset microphone access for {name}",
+        "reset mic for {name}",
+        "reset screen recording for {name}",
+        "reset camera",
+        "reset camera permission",
+        "reset microphone",
+        "reset microphone permission",
+        "reset mic",
+        "reset screen recording",
+        "reset permission",
+        "reset permissions",
+        "reset a permission",
+        "reset privacy",
+        "tccutil reset camera",
+        "tccutil reset microphone"
+      ],
+      "hash": "fdb404d44059"
+    },
+    {
+      "id": "card:reshape",
+      "kind": "card",
+      "name": "Reshape Text",
+      "phrases": [
+        "pretty json",
+        "prettify json",
+        "tidy json",
+        "format json",
+        "json pretty",
+        "minify json",
+        "compact json",
+        "sort lines",
+        "sort the lines",
+        "remove duplicates",
+        "remove duplicate lines",
+        "remove repeated lines",
+        "unique lines",
+        "count words",
+        "word count",
+        "count characters",
+        "character count",
+        "base64",
+        "base64 encode",
+        "encode base64",
+        "base64 decode",
+        "decode base64",
+        "base64 -d",
+        "url encode",
+        "urlencode",
+        "encode url",
+        "url decode",
+        "urldecode",
+        "decode url",
+        "remove blank lines",
+        "join lines",
+        "tidy the clipboard",
+        "tidy clipboard"
+      ],
+      "hash": "116342df718f"
+    },
+    {
+      "id": "card:same-files",
+      "kind": "card",
+      "name": "Are These the Same?",
+      "phrases": [
+        "are these the same",
+        "are these the same?",
+        "are they the same",
+        "are these files the same",
+        "are these two files the same",
+        "same file",
+        "same files",
+        "compare files",
+        "compare two files",
+        "compare these files",
+        "diff",
+        "diff files",
+        "cmp",
+        "what is different",
+        "what's different"
+      ],
+      "hash": "66542f67d3fd"
+    },
+    {
+      "id": "card:secure-input",
+      "kind": "card",
+      "name": "Why Don’t My Shortcuts Work?",
+      "phrases": [
+        "shortcuts not working",
+        "shortcuts are not working",
+        "shortcuts aren't working",
+        "shortcuts don't work",
+        "my shortcuts don't work",
+        "why don't my shortcuts work",
+        "why don't my shortcuts work?",
+        "keyboard shortcuts not working",
+        "keyboard shortcuts don't work",
+        "hotkeys not working",
+        "hotkeys don't work",
+        "why don't my hotkeys work",
+        "why don't my hotkeys work?",
+        "secure input",
+        "secure keyboard entry",
+        "secure input on",
+        "who is holding the keyboard",
+        "what's holding the keyboard",
+        "ioreg"
+      ],
+      "hash": "4b92c0f78a8f"
+    },
+    {
+      "id": "card:security-check",
+      "kind": "card",
+      "name": "Security Check",
+      "phrases": [
+        "security check",
+        "security status",
+        "is my mac secure",
+        "is my mac safe",
+        "firewall",
+        "firewall status",
+        "is my firewall on",
+        "filevault",
+        "filevault status",
+        "is filevault on",
+        "gatekeeper",
+        "gatekeeper status",
+        "sip status",
+        "system integrity protection",
+        "csrutil status",
+        "fdesetup status",
+        "spctl --status"
+      ],
+      "hash": "a7ff1bdc442a"
+    },
+    {
+      "id": "card:servers",
+      "kind": "card",
+      "name": "Servers I Know",
+      "phrases": [
+        "servers i know",
+        "my servers",
+        "ssh",
+        "ssh hosts",
+        "ssh servers",
+        "ssh config",
+        "ssh {server}",
+        "ssh to {server}"
+      ],
+      "hash": "df00c3792444"
+    },
+    {
+      "id": "card:services",
+      "kind": "card",
+      "name": "Background Services",
+      "phrases": [
+        "services",
+        "background services",
+        "my services",
+        "launch agents",
+        "launchagents",
+        "launch agent",
+        "launchctl",
+        "launchctl list",
+        "brew services",
+        "brew services list",
+        "homebrew services",
+        "what runs in the background",
+        "what is running in the background",
+        "what's running in the background"
+      ],
+      "hash": "74075bb115d0"
+    },
+    {
+      "id": "card:sharing",
+      "kind": "card",
+      "name": "What I’m Sharing",
+      "phrases": [
+        "what i'm sharing",
+        "what am i sharing",
+        "what am i sharing?",
+        "what is shared",
+        "what's shared",
+        "file sharing",
+        "shared folders",
+        "my shared folders",
+        "sharing",
+        "who is connected",
+        "who's connected",
+        "who is connected to my mac",
+        "who's connected to my mac",
+        "sharing -l"
+      ],
+      "hash": "b80fc615b33e"
+    },
+    {
+      "id": "card:sleep-later",
+      "kind": "card",
+      "name": "Sleep Later",
+      "phrases": [
+        "sleep in {time}",
+        "sleep after {time}",
+        "sleep at {clock}",
+        "go to sleep in {time}",
+        "go to sleep at {clock}",
+        "put my mac to sleep in {time}",
+        "put my mac to sleep at {clock}",
+        "shut down in {time}",
+        "shut down at {clock}",
+        "shutdown in {time}",
+        "shutdown at {clock}",
+        "power off in {time}",
+        "power off at {clock}",
+        "turn off in {time}",
+        "turn off at {clock}"
+      ],
+      "hash": "ba4f251a9e3b"
+    },
+    {
+      "id": "card:slow",
+      "kind": "card",
+      "name": "My Mac Is Slow",
+      "phrases": [
+        "why is my mac slow",
+        "why is my mac so slow",
+        "my mac is slow",
+        "my mac is so slow",
+        "my mac is running slow",
+        "my mac is slow today",
+        "mac is slow",
+        "mac running slow",
+        "slow mac",
+        "my mac is hot",
+        "mac is hot",
+        "fan is loud",
+        "my fan is loud",
+        "the fan is loud",
+        "fans are loud",
+        "beach ball",
+        "spinning beach ball",
+        "spinning wheel"
+      ],
+      "hash": "a6bd138e6138"
+    },
+    {
+      "id": "card:software-updates",
+      "kind": "card",
+      "name": "Software Updates",
+      "phrases": [
+        "software update",
+        "software updates",
+        "macos update",
+        "macos updates",
+        "update macos",
+        "mac update",
+        "update my mac",
+        "system update",
+        "any updates",
+        "softwareupdate",
+        "softwareupdate -l",
+        "softwareupdate --list"
+      ],
+      "hash": "f5cbd8faab72"
+    },
+    {
+      "id": "card:split-join",
+      "kind": "card",
+      "name": "Split and Join",
+      "phrases": [
+        "split file",
+        "split a file",
+        "split this file",
+        "split a large file",
+        "split a big file",
+        "split into parts",
+        "split file into parts",
+        "join files",
+        "join parts",
+        "join these parts",
+        "join split file",
+        "join split files",
+        "join file parts",
+        "split and join",
+        "split or join"
+      ],
+      "hash": "28b48a2e64e3"
+    },
+    {
+      "id": "card:ssh-key",
+      "kind": "card",
+      "name": "Copy My SSH Key",
+      "phrases": [
+        "ssh key",
+        "ssh keys",
+        "my ssh key",
+        "copy ssh key",
+        "copy my ssh key",
+        "ssh public key",
+        "public key",
+        "public ssh key",
+        "copy public key",
+        "id_rsa.pub",
+        "id_ed25519.pub",
+        "pbcopy < ~/.ssh/id_ed25519.pub",
+        "pbcopy < ~/.ssh/id_rsa.pub"
+      ],
+      "hash": "96a7ff8cff59"
+    },
+    {
+      "id": "card:switches",
+      "kind": "card",
+      "name": "Hidden Switches",
+      "phrases": [
+        "hidden switches",
+        "hidden settings",
+        "secret settings",
+        "defaults write",
+        "dock delay",
+        "dock autohide delay",
+        "hidden dock delay",
+        "dock animation",
+        "dock speed",
+        "dock open apps only",
+        "dock only open apps",
+        "dim hidden apps",
+        "dock hidden apps",
+        "finder quit menu",
+        "quit finder menu",
+        "finder full path",
+        "finder path in title",
+        "press and hold",
+        "hold to repeat",
+        "accent menu",
+        "key repeat",
+        "key repeat rate",
+        "faster key repeat",
+        "screenshot shadow",
+        "screenshots without shadow",
+        "screenshot format",
+        "screenshot jpeg",
+        "screenshot jpg",
+        "ds_store",
+        "ds store",
+        "ds_store files",
+        "save to icloud",
+        "save to this mac",
+        "save locally",
+        "time machine new disks",
+        "time machine asks"
+      ],
+      "hash": "bed0bfa13f3b"
+    },
+    {
+      "id": "card:terminal-here",
+      "kind": "card",
+      "name": "Open Terminal Here",
+      "phrases": [
+        "terminal here",
+        "open terminal here",
+        "open a terminal here",
+        "new terminal here",
+        "terminal in this folder",
+        "open terminal in this folder",
+        "terminal in {name}",
+        "open terminal in {name}",
+        "open a terminal in {name}",
+        "cd {name}"
+      ],
+      "hash": "bd2a3b59bad2"
+    },
+    {
+      "id": "card:timed-screenshot",
+      "kind": "card",
+      "name": "Screenshot in 5 Seconds",
+      "phrases": [
+        "timed screenshot",
+        "delayed screenshot",
+        "screenshot timer",
+        "screenshot with timer",
+        "screenshot with a timer",
+        "screenshot later",
+        "screenshot in {seconds}",
+        "screenshot in {seconds}s",
+        "screenshot in {seconds} s",
+        "screenshot in {seconds} sec",
+        "screenshot in {seconds} secs",
+        "screenshot in {seconds} second",
+        "screenshot in {seconds} seconds",
+        "screen shot in {seconds} seconds",
+        "take a screenshot in {seconds} seconds",
+        "screencapture -T {seconds}"
+      ],
+      "hash": "6bf489bbcb1c"
+    },
+    {
+      "id": "card:top",
+      "kind": "card",
+      "name": "Top",
+      "phrases": [
+        "top",
+        "ltop",
+        "htop",
+        "btop",
+        "top -o cpu",
+        "top -o mem",
+        "cpu",
+        "memory",
+        "what's slowing my mac",
+        "what is slowing my mac",
+        "what's slowing down my mac"
+      ],
+      "hash": "413adc20772b"
+    },
+    {
+      "id": "card:uptime",
+      "kind": "card",
+      "name": "Uptime",
+      "phrases": [
+        "uptime",
+        "up time",
+        "how long has my mac been on",
+        "how long has my mac been running",
+        "when did my mac start",
+        "when did my mac restart",
+        "last restart",
+        "last reboot",
+        "boot time"
+      ],
+      "hash": "833e1d55cb1c"
+    },
+    {
+      "id": "card:uuid",
+      "kind": "card",
+      "name": "New UUID",
+      "phrases": [
+        "uuid",
+        "new uuid",
+        "uuidgen",
+        "guid",
+        "new guid",
+        "generate uuid",
+        "generate a uuid",
+        "make a uuid",
+        "random uuid"
+      ],
+      "hash": "7580ff7727d5"
+    },
+    {
+      "id": "card:vpn",
+      "kind": "card",
+      "name": "VPN",
+      "phrases": [
+        "vpn",
+        "vpns",
+        "my vpn",
+        "vpn status",
+        "connect vpn",
+        "connect to vpn",
+        "disconnect vpn",
+        "turn on vpn",
+        "turn off vpn",
+        "vpn on",
+        "vpn off",
+        "scutil --nc list"
+      ],
+      "hash": "ffb5ded20579"
+    },
+    {
+      "id": "card:whats-using",
+      "kind": "card",
+      "name": "What’s Using This",
+      "phrases": [
+        "what is using this",
+        "what's using this",
+        "what is using this file",
+        "what's using this file",
+        "what is using this folder",
+        "what's using this folder",
+        "what is using this disk",
+        "what's using this disk",
+        "who is using this file",
+        "who's using this file",
+        "file in use",
+        "file is in use",
+        "disk in use",
+        "disk won't eject",
+        "drive won't eject",
+        "can't eject",
+        "cannot eject",
+        "can't eject disk",
+        "eject failed",
+        "lsof"
+      ],
+      "hash": "b34c588731ed"
+    },
+    {
+      "id": "card:why-wake",
+      "kind": "card",
+      "name": "Why Did My Mac Wake?",
+      "phrases": [
+        "why did my mac wake",
+        "why did my mac wake up",
+        "why did my mac wake up last night",
+        "why does my mac wake",
+        "why does my mac wake up",
+        "why does my mac keep waking up",
+        "why did it wake",
+        "what woke my mac",
+        "what woke my mac up",
+        "wake reasons",
+        "wake reason",
+        "wake log",
+        "pmset -g log"
+      ],
+      "hash": "258afe0e0ce8"
+    },
+    {
+      "id": "tweak:bluetooth-asleep",
+      "kind": "tweak",
+      "group": "everyday",
+      "name": "Bluetooth Off While Asleep",
+      "description": "Turns Bluetooth off as your Mac sleeps, and back on as it wakes.",
+      "needs": [
+        "bluetooth"
+      ],
+      "hash": "bee1f1db2402"
+    },
+    {
+      "id": "tweak:button-mapper",
+      "kind": "tweak",
+      "group": "mouse",
+      "name": "Button Mapper",
+      "description": "Gives the middle and extra mouse buttons something to do, and makes back and forward work in every app.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "middle",
+          "label": "Middle Button",
+          "kind": "dropdown",
+          "value": "none",
+          "choices": [
+            "none",
+            "back",
+            "forward",
+            "mission-control",
+            "space-left",
+            "space-right",
+            "shortcut",
+            "command"
+          ]
+        },
+        {
+          "key": "middleShortcut",
+          "label": "Middle Button Shortcut",
+          "kind": "hotkey",
+          "value": ""
+        },
+        {
+          "key": "middleCommand",
+          "label": "Middle Button Command",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "back",
+          "label": "Back Button",
+          "kind": "dropdown",
+          "value": "back",
+          "choices": [
+            "none",
+            "back",
+            "forward",
+            "mission-control",
+            "space-left",
+            "space-right",
+            "shortcut",
+            "command"
+          ]
+        },
+        {
+          "key": "backShortcut",
+          "label": "Back Button Shortcut",
+          "kind": "hotkey",
+          "value": ""
+        },
+        {
+          "key": "backCommand",
+          "label": "Back Button Command",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "forward",
+          "label": "Forward Button",
+          "kind": "dropdown",
+          "value": "forward",
+          "choices": [
+            "none",
+            "back",
+            "forward",
+            "mission-control",
+            "space-left",
+            "space-right",
+            "shortcut",
+            "command"
+          ]
+        },
+        {
+          "key": "forwardShortcut",
+          "label": "Forward Button Shortcut",
+          "kind": "hotkey",
+          "value": ""
+        },
+        {
+          "key": "forwardCommand",
+          "label": "Forward Button Command",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "button6",
+          "label": "Button 6",
+          "kind": "dropdown",
+          "value": "none",
+          "choices": [
+            "none",
+            "back",
+            "forward",
+            "mission-control",
+            "space-left",
+            "space-right",
+            "shortcut",
+            "command"
+          ]
+        },
+        {
+          "key": "button6Shortcut",
+          "label": "Button 6 Shortcut",
+          "kind": "hotkey",
+          "value": ""
+        },
+        {
+          "key": "button6Command",
+          "label": "Button 6 Command",
+          "kind": "text",
+          "value": ""
+        },
+        {
+          "key": "button7",
+          "label": "Button 7",
+          "kind": "dropdown",
+          "value": "none",
+          "choices": [
+            "none",
+            "back",
+            "forward",
+            "mission-control",
+            "space-left",
+            "space-right",
+            "shortcut",
+            "command"
+          ]
+        },
+        {
+          "key": "button7Shortcut",
+          "label": "Button 7 Shortcut",
+          "kind": "hotkey",
+          "value": ""
+        },
+        {
+          "key": "button7Command",
+          "label": "Button 7 Command",
+          "kind": "text",
+          "value": ""
+        }
+      ],
+      "hash": "aed7e12b4c39"
+    },
+    {
+      "id": "tweak:character-names",
+      "kind": "tweak",
+      "group": "keyboard",
+      "name": "Characters by Name",
+      "description": "Type : and two letters of a name in any app to pick an emoji or symbol from a list, while the launcher is on.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "terminals",
+          "label": "Also in Terminal Apps",
+          "kind": "checkbox",
+          "value": false
+        }
+      ],
+      "hash": "0ff72debf112"
+    },
+    {
+      "id": "tweak:click-chatter-filter",
+      "kind": "tweak",
+      "group": "mouse",
+      "name": "Double-Click Filter",
+      "description": "Stops a worn mouse turning one click into two, by ignoring a press that comes too soon after the last.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "ms",
+          "label": "Ignore a Press Within",
+          "kind": "dropdown",
+          "value": "80",
+          "choices": [
+            "30",
+            "50",
+            "80",
+            "100",
+            "150"
+          ]
+        },
+        {
+          "key": "buttons",
+          "label": "Buttons",
+          "kind": "dropdown",
+          "value": "left",
+          "choices": [
+            "left",
+            "all"
+          ]
+        }
+      ],
+      "hash": "2fd39fb27ad5"
+    },
+    {
+      "id": "tweak:clipboard-expiry",
+      "kind": "tweak",
+      "group": "clipboard",
+      "name": "Empty the Clipboard",
+      "description": "Empties the clipboard a while after your last copy, or as your Mac sleeps or locks, while Clipboard History is on.",
+      "options": [
+        {
+          "key": "after",
+          "label": "Empty After",
+          "kind": "dropdown",
+          "value": "5",
+          "choices": [
+            "0",
+            "1",
+            "5",
+            "15",
+            "60"
+          ]
+        },
+        {
+          "key": "onLock",
+          "label": "Empty as the Mac sleeps or locks",
+          "kind": "checkbox",
+          "value": false
+        }
+      ],
+      "hash": "ccd51e3e09f1"
+    },
+    {
+      "id": "tweak:close-last-window-quits",
+      "kind": "tweak",
+      "group": "windows",
+      "name": "Close Last Window Quits",
+      "description": "Quits an app as you close its last window, except the apps you keep open.",
+      "needs": [
+        "accessibility"
+      ],
+      "hash": "8e0afbca8af7"
+    },
+    {
+      "id": "tweak:combo-key",
+      "kind": "tweak",
+      "group": "keyboard",
+      "name": "Combo Key",
+      "description": "Makes one key act as ⌃⌥⌘ held together while you hold it, shown as ✦ in hotkeys.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "key",
+          "label": "Key",
+          "kind": "dropdown",
+          "value": "caps-lock",
+          "choices": [
+            "caps-lock",
+            "right-cmd",
+            "right-opt",
+            "right-ctrl",
+            "right-shift",
+            "f13",
+            "f14",
+            "f15",
+            "f16",
+            "f17",
+            "f18",
+            "f19",
+            "f20"
+          ]
+        },
+        {
+          "key": "shift",
+          "label": "Add ⇧ as well",
+          "kind": "checkbox",
+          "value": false
+        },
+        {
+          "key": "alone",
+          "label": "Pressed Alone",
+          "kind": "dropdown",
+          "value": "nothing",
+          "choices": [
+            "nothing",
+            "original",
+            "escape"
+          ]
+        }
+      ],
+      "hash": "7260d3ee9f17"
+    },
+    {
+      "id": "tweak:disk-image-installer",
+      "kind": "tweak",
+      "group": "finder",
+      "name": "Disk Image Installer",
+      "description": "Offers to move an app into Applications as you open its disk image.",
+      "hash": "d5511972ec76"
+    },
+    {
+      "id": "tweak:display-layout-keeper",
+      "kind": "tweak",
+      "group": "displays",
+      "name": "Display Layout Keeper",
+      "description": "Keeps your displays arranged as they are when you turn this on, putting them back after sleep or a cable pulled.",
+      "hash": "cdd3c981e9b0"
+    },
+    {
+      "id": "tweak:dock-click-hides",
+      "kind": "tweak",
+      "group": "windows",
+      "name": "Dock Click Hides",
+      "description": "Clicking the Dock icon of the app in front hides it, as ⌘H does; hold ⌥ as you click for what macOS does.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "hash": "20711e31abd5"
+    },
+    {
+      "id": "tweak:edge-snap",
+      "kind": "tweak",
+      "group": "windows",
+      "name": "Drag to the Edge to Snap",
+      "description": "Drag a window by its title bar to the top of the screen to fill it, to a side for half or to a corner for a quarter; hold ⌘ as you drag to leave it be.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "hash": "6b4b236642d8"
+    },
+    {
+      "id": "tweak:fill-screen-green-button",
+      "kind": "tweak",
+      "group": "windows",
+      "name": "Fill Screen on the Green Button",
+      "description": "Makes a window’s green button fill the screen instead of going full screen; click it again to put the window back, or hold ⌥ as you click for what macOS does.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "hash": "53f64a4e0048"
+    },
+    {
+      "id": "tweak:finder-keys",
+      "kind": "tweak",
+      "group": "finder",
+      "name": "Finder Keys",
+      "description": "In Finder, ⌘X then ⌘V moves files, F2 renames, and ⌘V saves a copied picture as a file, unless you are typing a name.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "cut",
+          "label": "⌘X then ⌘V moves files",
+          "kind": "checkbox",
+          "value": true
+        },
+        {
+          "key": "rename",
+          "label": "F2 renames",
+          "kind": "checkbox",
+          "value": true
+        },
+        {
+          "key": "picture",
+          "label": "⌘V saves a copied picture as a file",
+          "kind": "checkbox",
+          "value": true
+        }
+      ],
+      "hash": "b7fee84c9e04"
+    },
+    {
+      "id": "tweak:hold-to-quit",
+      "kind": "tweak",
+      "group": "keyboard",
+      "name": "Hold to Quit",
+      "description": "Quits an app only once you hold ⌘Q for a moment, so a quick press by mistake does nothing.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "apps",
+          "label": "Apps ⌘Q Goes Straight To",
+          "kind": "tags",
+          "value": ""
+        }
+      ],
+      "hash": "16cd3f81c0af"
+    },
+    {
+      "id": "tweak:key-chatter-filter",
+      "kind": "tweak",
+      "group": "keyboard",
+      "name": "Key Chatter Filter",
+      "description": "Stops a worn key typing twice, by ignoring a press that comes too soon after the same key was let go of.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "ms",
+          "label": "Ignore a Press Within",
+          "kind": "dropdown",
+          "value": "50",
+          "choices": [
+            "30",
+            "50",
+            "80",
+            "100",
+            "150"
+          ]
+        }
+      ],
+      "hash": "d01df1f8b29e"
+    },
+    {
+      "id": "tweak:play-key-guard",
+      "kind": "tweak",
+      "group": "keyboard",
+      "name": "Play Key Guard",
+      "description": "Stops the play key opening Music when nothing is playing and no media app is open.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "apps",
+          "label": "Other Media Apps",
+          "kind": "tags",
+          "value": ""
+        }
+      ],
+      "hash": "3a89ea9cfb1a"
+    },
+    {
+      "id": "tweak:scroll-shaping",
+      "kind": "tweak",
+      "group": "mouse",
+      "name": "Scroll Shaping",
+      "description": "Makes every notch of a mouse wheel scroll the same distance, or glide smoothly, however fast the wheel turns; a trackpad is left as it is.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "style",
+          "label": "Style",
+          "kind": "dropdown",
+          "value": "smooth",
+          "choices": [
+            "smooth",
+            "even"
+          ]
+        },
+        {
+          "key": "lines",
+          "label": "Each Notch Moves",
+          "kind": "dropdown",
+          "value": "3",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "10"
+          ]
+        },
+        {
+          "key": "glideMs",
+          "label": "Smooth Glide Lasts",
+          "kind": "dropdown",
+          "value": "200",
+          "choices": [
+            "120",
+            "160",
+            "200",
+            "250",
+            "300"
+          ]
+        }
+      ],
+      "hash": "94e14e645290"
+    },
+    {
+      "id": "tweak:split-scroll",
+      "kind": "tweak",
+      "group": "mouse",
+      "name": "Split Scroll Direction",
+      "description": "Makes a mouse wheel scroll the opposite way to your trackpad, so natural scrolling can stay on for the trackpad alone.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "hash": "8240c5c60194"
+    },
+    {
+      "id": "tweak:tidy-links",
+      "kind": "tweak",
+      "group": "clipboard",
+      "name": "Tidy Copied Links",
+      "description": "Takes the tracking parts out of a link as you copy it, while Clipboard History is on.",
+      "hash": "81f417573eae"
+    },
+    {
+      "id": "tweak:typed-expansions",
+      "kind": "tweak",
+      "group": "keyboard",
+      "name": "Typed Expansions",
+      "description": "Replaces a snippet’s keyword with the snippet as you type it in any app, while the launcher is on.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "when",
+          "label": "Expand",
+          "kind": "dropdown",
+          "value": "delimiter",
+          "choices": [
+            "delimiter",
+            "space",
+            "now"
+          ]
+        },
+        {
+          "key": "letters",
+          "label": "Capitals",
+          "kind": "dropdown",
+          "value": "adapt",
+          "choices": [
+            "adapt",
+            "any",
+            "exact"
+          ]
+        },
+        {
+          "key": "offIn",
+          "label": "Off In",
+          "kind": "tags",
+          "value": ""
+        },
+        {
+          "key": "inTerminals",
+          "label": "Expand in Terminal apps",
+          "kind": "checkbox",
+          "value": false
+        }
+      ],
+      "hash": "94259a3f6d65"
+    },
+    {
+      "id": "tweak:window-cycler",
+      "kind": "tweak",
+      "group": "windows",
+      "name": "Window Cycler",
+      "description": "Hold ⌥ and press Tab to see every open window, and let go to switch to the one picked, with pictures of them when Screen Recording is allowed.",
+      "needs": [
+        "input-monitoring",
+        "accessibility"
+      ],
+      "options": [
+        {
+          "key": "appKey",
+          "label": "⌥` cycles the front app’s windows",
+          "kind": "checkbox",
+          "value": true
+        }
+      ],
+      "hash": "9271e7015cc4"
+    },
+    {
+      "id": "tool:record-screen",
+      "kind": "tool",
+      "group": "video",
+      "name": "Record Screen",
+      "description": "Record an area, a window or the whole screen, with sound if you like.",
+      "needs": [
+        "screen-recording"
+      ],
+      "hash": "a02325627319"
+    },
+    {
+      "id": "topic:home",
+      "kind": "topic",
+      "group": "start",
+      "name": "Home",
+      "description": "The first page of the window: every tool by group, with a search, shown as a carousel, a grid or a list.",
+      "hash": "bfe155b1f126"
+    },
+    {
+      "id": "topic:tabs",
+      "kind": "topic",
+      "group": "start",
+      "name": "Tabs",
+      "description": "Work on several things at once, each tab with its own back and forward.",
+      "hash": "4436f8220036"
+    },
+    {
+      "id": "topic:sidebar",
+      "kind": "topic",
+      "group": "start",
+      "name": "Sidebar",
+      "description": "The pages, the tools by group, your pinned tools and the ones you used lately.",
+      "hash": "5619127a3ec9"
+    },
+    {
+      "id": "topic:quick-search",
+      "kind": "topic",
+      "group": "start",
+      "name": "Quick Search",
+      "description": "Press ⌘P in the window to open any tool or page by name.",
+      "hash": "39de707a78de"
+    },
+    {
+      "id": "topic:history",
+      "kind": "topic",
+      "group": "start",
+      "name": "History",
+      "description": "Pick up any session where you left off.",
+      "hash": "d84ff8b09569"
+    },
+    {
+      "id": "topic:menu-bar",
+      "kind": "topic",
+      "group": "start",
+      "name": "Menu Bar Icon",
+      "description": "Open the launcher, and see what is running: timers, jobs, folder rules and more.",
+      "hash": "67778afc7cdd"
+    },
+    {
+      "id": "topic:background",
+      "kind": "topic",
+      "group": "start",
+      "name": "Working in the Background",
+      "description": "Offlane keeps working after its window is closed, and can start when you log in.",
+      "hash": "d4bd9f255723"
+    },
+    {
+      "id": "topic:toolkits",
+      "kind": "topic",
+      "group": "start",
+      "name": "Toolkits",
+      "description": "The larger programs some tools need, downloaded only when you choose them.",
+      "hash": "3ba74edece68"
+    },
+    {
+      "id": "topic:media-toolkit",
+      "kind": "topic",
+      "group": "start",
+      "name": "Media Toolkit",
+      "description": "Converts, compresses, trims and plays video and audio, in a standard build or one with every codec.",
+      "hash": "5f083c1f6a4c"
+    },
+    {
+      "id": "topic:engines",
+      "kind": "topic",
+      "group": "start",
+      "name": "Engines",
+      "description": "What does the work behind speech, translation, text recognition, background removal and summaries: macOS's own, or one you download.",
+      "hash": "9e2ce0cba8cc"
+    },
+    {
+      "id": "topic:permissions",
+      "kind": "topic",
+      "group": "help",
+      "name": "Permissions",
+      "description": "What macOS asks you to allow, which features need each permission, and how to allow it.",
+      "hash": "f6c40df2f1e9"
+    },
+    {
+      "id": "topic:permission-accessibility",
+      "kind": "topic",
+      "group": "help",
+      "name": "Accessibility",
+      "description": "Lets Offlane paste, type and move windows for you.",
+      "needs": [
+        "accessibility"
+      ],
+      "hash": "9599636a5e0c"
+    },
+    {
+      "id": "topic:permission-input-monitoring",
+      "kind": "topic",
+      "group": "help",
+      "name": "Input Monitoring",
+      "description": "Lets Offlane notice the keys and mouse buttons that tweaks and Speak to Type respond to.",
+      "needs": [
+        "input-monitoring"
+      ],
+      "hash": "cee4c74fce64"
+    },
+    {
+      "id": "topic:permission-screen-recording",
+      "kind": "topic",
+      "group": "help",
+      "name": "Screen Recording",
+      "description": "Lets Offlane capture and record your screen.",
+      "needs": [
+        "screen-recording"
+      ],
+      "hash": "2c789a85d087"
+    },
+    {
+      "id": "topic:permission-camera",
+      "kind": "topic",
+      "group": "help",
+      "name": "Camera",
+      "description": "Lets a screen recording show you in a corner, and lets the launcher check your camera.",
+      "needs": [
+        "camera"
+      ],
+      "hash": "60f5f265963d"
+    },
+    {
+      "id": "topic:permission-microphone",
+      "kind": "topic",
+      "group": "help",
+      "name": "Microphone",
+      "description": "Lets Offlane record your voice, for recordings, meetings and Speak to Type.",
+      "needs": [
+        "microphone"
+      ],
+      "hash": "9630a1b1a69d"
+    },
+    {
+      "id": "topic:permission-system-audio-recording",
+      "kind": "topic",
+      "group": "help",
+      "name": "System Audio Recording",
+      "description": "Lets Offlane record the sound your Mac plays, for meetings and screen recordings.",
+      "needs": [
+        "system-audio-recording"
+      ],
+      "hash": "4c72b3af059a"
+    },
+    {
+      "id": "topic:permission-speech-recognition",
+      "kind": "topic",
+      "group": "help",
+      "name": "Speech Recognition",
+      "description": "Lets macOS's own speech engine turn what you say into text, for Speak to Type.",
+      "needs": [
+        "speech-recognition"
+      ],
+      "hash": "e14032e6e6bb"
+    },
+    {
+      "id": "topic:permission-calendar",
+      "kind": "topic",
+      "group": "help",
+      "name": "Calendar",
+      "description": "Lets the launcher and the menu bar show your upcoming events, and add the events you create.",
+      "needs": [
+        "calendar"
+      ],
+      "hash": "f8bcbf1d6ce5"
+    },
+    {
+      "id": "topic:permission-contacts",
+      "kind": "topic",
+      "group": "help",
+      "name": "Contacts",
+      "description": "Lets the launcher find people in your contacts, and add the contacts you create.",
+      "needs": [
+        "contacts"
+      ],
+      "hash": "67fa929afeeb"
+    },
+    {
+      "id": "topic:permission-location",
+      "kind": "topic",
+      "group": "help",
+      "name": "Location",
+      "description": "Lets the calculator work out a travel time from where you are.",
+      "needs": [
+        "location"
+      ],
+      "hash": "3a103b184293"
+    },
+    {
+      "id": "topic:permission-bluetooth",
+      "kind": "topic",
+      "group": "help",
+      "name": "Bluetooth",
+      "description": "Lets a tweak turn Bluetooth off while your Mac sleeps.",
+      "needs": [
+        "bluetooth"
+      ],
+      "hash": "6dbd4e80666e"
+    },
+    {
+      "id": "topic:permission-automation-finder",
+      "kind": "topic",
+      "group": "help",
+      "name": "Automation: Finder",
+      "description": "Lets the launcher open the files you have selected in Finder in a tool.",
+      "needs": [
+        "automation-finder"
+      ],
+      "hash": "20f34de9d50e"
+    },
+    {
+      "id": "topic:permission-automation-system-events",
+      "kind": "topic",
+      "group": "help",
+      "name": "Automation: System Events",
+      "description": "Lets the launcher run system commands such as Empty Trash, Toggle Dark Mode and Restart.",
+      "needs": [
+        "automation-system-events"
+      ],
+      "hash": "8ca6abbbad9b"
+    },
+    {
+      "id": "topic:permission-full-disk-access",
+      "kind": "topic",
+      "group": "help",
+      "name": "Full Disk Access",
+      "description": "Lets the launcher list the files in every folder, so it can find any of them by name.",
+      "needs": [
+        "full-disk-access"
+      ],
+      "hash": "a6958dfffe88"
+    },
+    {
+      "id": "topic:permission-folders",
+      "kind": "topic",
+      "group": "help",
+      "name": "Folder Access",
+      "description": "Lets Offlane open files in your Desktop, Documents and Downloads folders, and on removable and network drives.",
+      "hash": "70c99468e045"
+    },
+    {
+      "id": "topic:launcher",
+      "kind": "topic",
+      "group": "launcher",
+      "name": "The Launcher",
+      "description": "Search apps, files and Offlane's tools from any app, with ⌥Space.",
+      "hash": "a2bc19886467"
+    },
+    {
+      "id": "topic:walkthrough",
+      "kind": "topic",
+      "group": "launcher",
+      "name": "Walkthrough",
+      "description": "The launcher's first steps: choose a hotkey, allow Accessibility, then try three things.",
+      "hash": "0a06f2c3f1f4"
+    },
+    {
+      "id": "topic:launcher-actions",
+      "kind": "topic",
+      "group": "launcher",
+      "name": "Actions",
+      "description": "Press ⌘K on anything in the launcher to see all you can do with it.",
+      "hash": "0c5a325b2fdb"
+    },
+    {
+      "id": "topic:aliases",
+      "kind": "topic",
+      "group": "launcher",
+      "name": "Aliases",
+      "description": "Give anything in the launcher a short name of your own to type.",
+      "hash": "9ba588c8104e"
+    },
+    {
+      "id": "topic:hotkeys",
+      "kind": "topic",
+      "group": "launcher",
+      "name": "Hotkeys",
+      "description": "Give anything in the launcher a key of its own, which works from any app.",
+      "hash": "1697d2b73ad3"
+    },
+    {
+      "id": "topic:pins",
+      "kind": "topic",
+      "group": "launcher",
+      "name": "Pinned and Hidden",
+      "description": "Pin what you use most to the top of the launcher, and hide what you never use.",
+      "hash": "430fe9afe867"
+    },
+    {
+      "id": "topic:colour-schemes",
+      "kind": "topic",
+      "group": "launcher",
+      "name": "Colour Schemes",
+      "description": "Choose the launcher's colours, light or dark, or make a scheme of your own.",
+      "hash": "ed7a707758c7"
+    },
+    {
+      "id": "topic:launcher-file-tools",
+      "kind": "topic",
+      "group": "launcher",
+      "name": "Tools in the Launcher",
+      "description": "Drop a file on the launcher, or use what is selected in Finder, and run a tool on it.",
+      "hash": "0736c6d153d3"
+    },
+    {
+      "id": "topic:results",
+      "kind": "topic",
+      "group": "work",
+      "name": "Results",
+      "description": "What a tool made: play it, open it, show it in Finder, copy it or move it to the Bin.",
+      "hash": "ff826cdcaa66"
+    },
+    {
+      "id": "topic:whats-next",
+      "kind": "topic",
+      "group": "work",
+      "name": "What's Next",
+      "description": "When a tool is done, carry its result on to another tool.",
+      "hash": "fd601fdb1084"
+    },
+    {
+      "id": "topic:pad",
+      "kind": "topic",
+      "group": "work",
+      "name": "Pad",
+      "description": "A small window of notes that stays above your other windows.",
+      "hash": "3ef406a0e2b5"
+    },
+    {
+      "id": "topic:recordings",
+      "kind": "topic",
+      "group": "voice",
+      "name": "Recordings",
+      "description": "Record, keep and edit voice recordings in a folder you choose.",
+      "hash": "ea3e8b2dd977"
+    },
+    {
+      "id": "topic:meetings",
+      "kind": "topic",
+      "group": "voice",
+      "name": "Meetings",
+      "description": "Record a meeting, your voice and the Mac's sound, with a transcript written as it goes.",
+      "hash": "13eaa1c0aafa"
+    },
+    {
+      "id": "topic:speak-to-type",
+      "kind": "topic",
+      "group": "voice",
+      "name": "Speak to Type",
+      "description": "Hold a key in any app and speak, and your words are typed in.",
+      "hash": "4dab5086dc0b"
+    },
+    {
+      "id": "topic:recipes",
+      "kind": "topic",
+      "group": "automate",
+      "name": "Recipes",
+      "description": "Save a few steps once, then run them on any file.",
+      "hash": "56c749c1a4d1"
+    },
+    {
+      "id": "topic:folder-rules",
+      "kind": "topic",
+      "group": "automate",
+      "name": "Folder Rules",
+      "description": "Run a recipe on each file that arrives in a folder.",
+      "hash": "a8c69b893966"
+    },
+    {
+      "id": "topic:finder-menu",
+      "kind": "topic",
+      "group": "automate",
+      "name": "Finder's Right-Click Menu",
+      "description": "Run a recipe on files from Finder's Quick Actions.",
+      "hash": "c9eb601deb6c"
+    },
+    {
+      "id": "topic:shortcuts-actions",
+      "kind": "topic",
+      "group": "automate",
+      "name": "Shortcuts Actions",
+      "description": "Run a recipe or a tool, or get the text from a file, in the Shortcuts app.",
+      "hash": "8b929bbe9018"
+    },
+    {
+      "id": "topic:connected-apps",
+      "kind": "topic",
+      "group": "automate",
+      "name": "Connected Apps",
+      "description": "Let AI apps on your Mac use Offlane's tools, on the folders you choose.",
+      "hash": "12ed3b1dbfa4"
+    },
+    {
+      "id": "topic:settings-toolkits",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Toolkits Settings",
+      "description": "Download, update and remove toolkits.",
+      "hash": "1ca5fc9bbafa"
+    },
+    {
+      "id": "topic:settings-engines",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Engines Settings",
+      "description": "Choose the engine for each kind of work, and download or remove one.",
+      "hash": "41ad64182d79"
+    },
+    {
+      "id": "topic:settings-connected-apps",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Connected Apps Settings",
+      "description": "Choose which apps can use Offlane's tools, and what they have done.",
+      "hash": "b18f1ea14429"
+    },
+    {
+      "id": "topic:settings-background",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Background Settings",
+      "description": "Whether Offlane starts at login and keeps working with its window closed.",
+      "hash": "52bdeccabcb1"
+    },
+    {
+      "id": "topic:settings-storage",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Storage Settings",
+      "description": "See and free the space Offlane uses.",
+      "hash": "8e59f505d7a8"
+    },
+    {
+      "id": "topic:settings-privacy",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Privacy Settings",
+      "description": "Whether to share anonymous usage data, and what else is kept.",
+      "hash": "325f00d88582"
+    },
+    {
+      "id": "topic:settings-shortcuts",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Shortcuts Settings",
+      "description": "The window's keyboard shortcuts.",
+      "hash": "fa1f1cb68443"
+    },
+    {
+      "id": "topic:settings-launcher",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Launcher Settings",
+      "description": "Turn the launcher on, and choose its hotkey and where it shows.",
+      "hash": "c91217a62714"
+    },
+    {
+      "id": "topic:settings-tweaks",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Tweaks Settings",
+      "description": "Turn tweaks on and off, and set each one up.",
+      "hash": "a67443887bc0"
+    },
+    {
+      "id": "topic:settings-keys-and-names",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Keys and Names",
+      "description": "Every alias and hotkey in one list, with any clashes marked.",
+      "hash": "f0dc863a9833"
+    },
+    {
+      "id": "topic:settings-about",
+      "kind": "topic",
+      "group": "settings",
+      "name": "About Offlane",
+      "description": "Which version of Offlane you have.",
+      "hash": "8b196b8391ae"
+    },
+    {
+      "id": "topic:settings-support",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Support",
+      "description": "Save a diagnostics file, or send feedback.",
+      "hash": "524bd0396af6"
+    },
+    {
+      "id": "topic:settings-updates",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Updates",
+      "description": "The versions of Offlane and its toolkits.",
+      "hash": "0eb8aaf0769d"
+    },
+    {
+      "id": "topic:settings-changelog",
+      "kind": "topic",
+      "group": "settings",
+      "name": "Changelog",
+      "description": "What changed in each version.",
+      "hash": "b2393ca1c45c"
+    }
+  ]
+}

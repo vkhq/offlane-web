@@ -1,0 +1,79 @@
+---
+title: Merge PDFs
+description: Join several PDFs into one, whole files or only the pages you choose from each.
+covers: [tool:merge-pdfs]
+---
+
+Merge PDFs puts the pages of two or more PDFs one after another in a new PDF. You choose the order of the files and, if you like, which pages each one gives. The PDFs you add are never changed.
+
+<OpenInOffline id="tool:merge-pdfs" />
+
+<Shot id="tool:merge-pdfs" alt="Merge PDFs with three PDFs added as cards in a row, each with its pages, and the panel showing Files, 3 PDFs · 7 pages, About 10.4 MB, and Sort by Name and Sort by Date above the Merge 3 PDFs button." />
+
+Open the tool and add your PDFs, as with [any tool](/docs/using-a-tool). Click **Add Files** in the bar to add more. If a PDF has a password, type it on its card and click **Unlock**.
+
+## Merge whole files
+
+<Steps>
+  <Step title="Put the files in order">
+    Drag the cards into the order they go. Or, with a card in focus, press <Keys>⌥</Keys> and an arrow key to move it a place, or <Keys>⌥⌘</Keys> and an arrow to move it to the start or the end. **Sort by Name** sorts them as Finder does, with `2` before `10`. **Sort by Date** puts the oldest first. Click either again to reverse the order.
+  </Step>
+  <Step title="Click Merge">
+    The button says how many files, such as **Merge 3 PDFs**. The panel says how many pages the new PDF will have, and about how big it will be.
+  </Step>
+</Steps>
+
+## Take only some pages of a file
+
+Each card has a **Pages** field. Left empty, it gives every page. Type pages to give only those, such as `1-3, 8, last`. They go in the order you type them, so `3, 1` puts the third page first. Under the field, Offlane says how many pages that is, such as **3 of 12 pages**, or what it can’t read.
+
+## Mix pages from different files
+
+Choose **Pages** at the top of the panel to see every page of every file on one board, each file’s pages marked with its own colour. There you can drag pages between files, turn them, duplicate them, remove them and put in blank pages. Right-click a page for every choice, or click the gap between two pages and choose **Insert Blank Page**. <Keys>⌘Z</Keys> undoes.
+
+**Pages** can’t be chosen while a file’s **Pages** field can’t be read. Choose **Files** to go back to the cards. If the pages are now mixed across files, turned or added, Offlane asks first: going back puts each file’s pages as they were. Click **Back to Files** to go on.
+
+## Options
+
+<Options tool="merge-pdfs" />
+
+**Save As** is the new PDF’s name, without `.pdf`. Left blank, it is the first file’s name followed by `-merged`. **Bookmark for Each File** puts each file’s pages under a bookmark named after the file, with the file’s own bookmarks inside it. Turned off, the files’ bookmarks follow one another. **Password** is each PDF’s own password, used only to open it.
+
+**Start Each File on an Odd Page**, under **More**, adds a blank page, the size of the page before it, after a file whenever the pages so far come to an odd number. Each file then starts on an odd page, as it would when printed on both sides. It isn’t offered on **Pages**.
+
+## What the new PDF keeps
+
+- Each page’s links, notes and form fields. A link to a page that isn’t in the new PDF is taken out, and so is a bookmark to one.
+- Form fields with the same name in two files are kept apart: the later one is renamed, such as `Name_2`, so filling in one doesn’t fill in both.
+- The first file’s title, author and other details, and every file’s attached files. Two attached files with the same name are kept apart, such as `notes 2.txt`.
+
+## What it doesn’t keep
+
+The new PDF says so when a run leaves something out:
+
+- **One of the PDFs was locked, and the new PDF isn’t. Add a password to it if it needs one.** Use [Add Password](/docs/add-password).
+- **Signatures were taken out, as a changed PDF would make them invalid. Their fields are left empty to sign again.**
+- **The tags that help screen readers weren’t kept in the new PDF.**
+- **A form made to be filled in with its own app is kept as a plain PDF form.**
+
+## Good to know
+
+- If one of the PDFs has been digitally signed, Offlane first says **This PDF is signed. Saving a copy with changes makes that signature invalid.** Click **Save Anyway** to go on.
+- The new PDF is saved in your save folder, or beside the files if you chose that in Settings › Launcher › **Save Results** and they are all in one folder. If they are in different folders, it goes in the save folder, and the card says so. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- A new PDF can be up to 300 MB and 20,000 pages.
+
+## If something goes wrong
+
+### Check the pages of Report.pdf.
+
+What is typed in that file’s **Pages** field can’t be read. The message under the field says why.
+
+### These files can’t be merged as they are. Open them again and try once more.
+
+Close the files and add them again.
+
+## See also
+
+- [Organize PDF](/docs/organize-pdf)
+- [Split PDF](/docs/split-pdf)
+- [Add Password](/docs/add-password)

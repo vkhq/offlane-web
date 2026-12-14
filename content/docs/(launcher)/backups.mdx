@@ -1,0 +1,137 @@
+---
+title: Backups
+description: Save your launcher’s quicklinks, snippets, settings and more to a file sealed with a password, and bring them back on this Mac or another.
+covers: [command:export-everything, command:import-backup, command:restore-backup, command:automatic-backups]
+---
+
+A backup is one file holding what you have set up in Offlane: your settings, quicklinks, snippets, aliases and hotkeys, pinned and hidden items, recipes (a few saved steps you run on any file), projects (the apps, files, links and windows of one piece of work, kept together), what the launcher has learnt you use most, your calculator history, and, if you ask, your clipboard history. It is sealed with a password you choose. You can make one when you like, or have Offlane make one each day or week.
+
+<OpenInOffline id="command:export-everything" />
+
+<Shot id="backups" alt="The launcher showing a backup about to be restored: a ticked box for each part in it, such as Settings and Clipboard History, with how many are in the backup, If One Is Already Here set to Keep What Is Here, and Backup of its date and time at the foot." />
+
+## Open it
+
+All four are commands in the [launcher](/docs/launcher):
+
+- **Export Everything** makes a backup now.
+- **Import Backup** opens a backup file you choose.
+- **Automatic Backups** turns daily or weekly backups on or off.
+- **Restore Backup** opens one of the automatic backups.
+
+## Make a backup
+
+<Steps>
+  <Step title="Run Export Everything">
+    In the launcher, type part of the name and press <Keys>↵</Keys>.
+  </Step>
+  <Step title="Choose a password">
+    Type it in **Password** and again in **Password Again**. It must be at least 8 characters.
+  </Step>
+  <Step title="Choose whether to include clipboard history">
+    **Include Clipboard History** is shown when clipboard history is on, and is ticked to begin with. Only copied text is backed up, never copied pictures.
+  </Step>
+  <Step title="Click Export">
+    The backup is saved in your save folder, and shown in Finder.
+  </Step>
+</Steps>
+
+<Warning>
+  The backup can’t be opened without its password, and the password can’t be recovered. Keep it somewhere safe.
+</Warning>
+
+The file is named for the day, such as `Offlane Backup 2026-12-14.offlanebackup`. A backup made earlier the same day is never replaced: the new one is numbered instead.
+
+## Bring a backup back
+
+Use this to restore a backup on this Mac, or to move your set-up to another Mac.
+
+<Steps>
+  <Step title="Run Import Backup">
+    Choose the backup file and click **Import**.
+  </Step>
+  <Step title="Type its password">
+    The password it was made with, then click **Open**.
+  </Step>
+  <Step title="Choose what to restore">
+    Offlane lists what is in the backup, with how many of each, all ticked. Untick any you want to leave as they are now. Nothing has changed yet.
+  </Step>
+  <Step title="Choose what happens where both have something">
+    **If One Is Already Here** decides what happens when a quicklink, snippet, alias, hotkey or project in the backup differs from one you have. **Keep What Is Here** keeps yours. **Use the Backup’s** puts the backup’s in its place. The note under it says how many differ.
+  </Step>
+  <Step title="Click Restore">
+    **Backup Restored** lists what was done, such as **Snippets: 12 added, 3 already here**.
+  </Step>
+</Steps>
+
+Restoring adds to what you have. It doesn’t delete anything that isn’t in the backup. With **Keep What Is Here**, a setting is only restored if you haven’t changed it on this Mac.
+
+A backup never changes **Enable Launcher**, **Use Finder Selection**, or the folder scripts are run from: those stay as they are on this Mac. Copies are only restored into clipboard history that is on.
+
+## Back up automatically
+
+<Steps>
+  <Step title="Run Automatic Backups">
+    It shows how often backups are made now.
+  </Step>
+  <Step title="Choose how often">
+    Set **Back Up** to **Every Day** or **Every Week**.
+  </Step>
+  <Step title="Choose a password">
+    Each backup is sealed with it. Offlane keeps it, protected by your Keychain, so it can make backups without asking you.
+  </Step>
+  <Step title="Click Save">
+    The first backup is made a minute after you turn them on.
+  </Step>
+</Steps>
+
+The last 5 automatic backups are kept, and older ones are deleted. They don’t hold clipboard history.
+
+To change the password, type a new one; leave **Password** empty to keep the one you have. Backups made before the change keep the old password. To turn automatic backups off, set **Back Up** to **Off**: Offlane then forgets the password.
+
+<Warning>
+  **Delete the Backups Made So Far**, when ticked, deletes every automatic backup as you click **Save**. This can’t be undone.
+</Warning>
+
+## Restore an automatic backup
+
+Run **Restore Backup**. Choose one from **Backup**, listed by when it was made, with its size, and click **Open**. If it was made with the password you have now, it opens straight away; otherwise Offlane asks for its password. Then go on as in [Bring a backup back](#bring-a-backup-back), from choosing what to restore.
+
+## Good to know
+
+- Copied pictures are never in a backup.
+- A backup file larger than 256 MB isn’t opened.
+- Snippets and quicklinks can also be saved on their own, as a plain file without a password: see [Snippets](/docs/snippets) and [Quicklinks](/docs/quicklinks).
+
+## If something goes wrong
+
+### That isn’t the backup’s password
+
+Type the password again. It is the one the backup was made with, not one you set later.
+
+### That file isn’t an Offlane backup
+
+The file chosen wasn’t made by **Export Everything** or by automatic backups.
+
+### That backup was made by a newer version of Offlane
+
+[Update Offlane](/docs/updates) on this Mac, then import the backup again.
+
+### That backup is damaged, and can’t be read
+
+The file has been changed or cut short since it was made. Try another backup.
+
+### There are no automatic backups yet
+
+**Restore Backup** only lists automatic backups. Turn them on with **Automatic Backups**, or open a backup file with **Import Backup**.
+
+### Automatic Backup Failed
+
+Offlane couldn’t make a backup, for example because the disk is full. It tries again each hour.
+
+## See also
+
+- [Clipboard History](/docs/clipboard-history)
+- [Snippets](/docs/snippets)
+- [Quicklinks](/docs/quicklinks)
+- [Storage and privacy](/docs/storage-and-privacy)

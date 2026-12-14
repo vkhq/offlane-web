@@ -1,0 +1,63 @@
+---
+title: Convert Audio
+description: Change audio files to MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or ALAC.
+covers: [tool:convert-audio]
+---
+
+Convert Audio makes a copy of each audio file in another format, such as MP3 for an old player or WAV for an editing app.
+
+<OpenInOffline id="tool:convert-audio" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:convert-audio" alt="Convert Audio with two audio files added, each with a play button and its waveform, and the options bar showing Format MP3 and Bitrate 192 kbps above the Convert 2 Audio Files button." />
+
+Open it and add your files as with [any tool](/docs/using-a-tool). It takes MP3, M4A, WAV, FLAC, OGG, AIFF and WMA files.
+
+## Install the Media toolkit first
+
+Convert Audio needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them. If it isn’t installed, the page says **Install First**. Click **Install**. If Offlane then shows a licence for the build it offers your Mac, click **Download and Install**. More on [toolkits](/docs/toolkits).
+
+## Convert audio files
+
+<Steps>
+  <Step title="Add the files">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose a format">
+    Choose it in **Format**. For MP3, M4A, OGG and Opus, choose a **Bitrate** too.
+  </Step>
+  <Step title="Click Convert">
+    Or press <Keys>⌘↵</Keys>. With several files, the button says how many, such as **Convert 3 Audio Files**.
+  </Step>
+</Steps>
+
+<Shot id="tool:convert-audio-result" alt="Convert Audio after it has finished: under 2 Audio Files Converted, the cards for Voice memo.mp3 and Quay tune.mp3, each with its format, bitrate and size, a note on the bitrate it had before, and a play button." />
+
+## Options
+
+<Options tool="convert-audio" />
+
+**ALAC** is Apple Lossless, saved as an `.m4a` file as **M4A** is. WAV, FLAC, AIFF and ALAC are lossless: they keep every bit of the sound, so they have no **Bitrate**. **Same as File** keeps the original’s own bitrate, from 64 to 320 kbps.
+
+A higher bitrate is a larger file that keeps more detail. It can’t put back what a file never had: converting a 128 kbps file at 192 kbps makes it bigger but no better, and the card says so. In the same way, converting an MP3 to a lossless format makes a bigger file that sounds the same.
+
+## Good to know
+
+- Your original files are never changed. Each new file has the original’s name and the new format’s extension, such as `song.m4a` from `song.mp3`.
+- New files go in your save folder, or beside the originals if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- The file’s details, such as its title and artist, come along. So does its cover art, in MP3, M4A, ALAC, FLAC and AIFF.
+- MP3 holds two channels at most, and MP3 and M4A hold up to 48 kHz. A file with more is mixed down or saved at that rate, and its card says so, such as **Mixed to stereo, the most MP3 holds.**
+- Only the first sound in a file is converted.
+
+## If something goes wrong
+
+### This file has no sound to convert.
+
+The file you added has no sound in it. Check that it is the right file.
+
+## See also
+
+- [Extract Audio](/docs/extract-audio), to take the sound out of a video
+- [Clean Up Audio](/docs/clean-up-audio)
+- [File formats](/docs/file-formats)

@@ -1,0 +1,75 @@
+---
+title: Clean Up Audio
+description: Take out background noise, even out the volume and shorten long pauses in a recording.
+covers: [tool:clean-up-audio]
+---
+
+Clean Up Audio makes a cleaner copy of a recording, such as a voice note, an interview or a podcast. It can take out steady background noise, bring the volume to an even level, and shorten long pauses.
+
+<OpenInOffline id="tool:clean-up-audio" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:clean-up-audio" alt="Clean Up Audio with one recording added, and the options bar showing Reduce Noise and Normalize Volume on and Remove Silence off, above the Clean Up button." />
+
+Open it and add your recordings as with [any tool](/docs/using-a-tool). It takes audio files, such as MP3, M4A, WAV, FLAC and OGG.
+
+## Install the Media toolkit first
+
+Clean Up Audio needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them. If it isn’t installed, the page says **Install First**. Click **Install**. If Offlane then shows a licence for the build it offers your Mac, click **Download and Install**. More on [toolkits](/docs/toolkits).
+
+## Clean up a recording
+
+<Steps>
+  <Step title="Add the recordings">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose what to do">
+    **Reduce Noise** and **Normalize Volume** start on. Turn on **Remove Silence** too if you want long pauses shortened.
+  </Step>
+  <Step title="Click Clean Up">
+    Or press <Keys>⌘↵</Keys>. With several recordings, the button says how many.
+  </Step>
+</Steps>
+
+<Shot id="tool:clean-up-audio-result" alt="Clean Up Audio after it has finished: Voice memo.m4a at the top, and under Cleaned Up the card for Voice memo-clean.m4a, with its format, 64 kbps, 113.4 KB, its waveform and a play button." />
+
+## Options
+
+<Options tool="clean-up-audio" />
+
+The steps run in this order, each only if it is on:
+
+- **Remove Silence** shortens every pause longer than 0.7 seconds to 0.7 seconds, so speech keeps a natural breath between sentences. Offlane first measures how loud the room’s background is, so pauses in a noisy room count too. When it is done, the card says how much shorter the recording is, such as **Pauses shortened: 1:23 → 1:05.**
+- **Reduce Noise** takes out low rumble, such as traffic or air conditioning, and the steady hiss and hum heard between words. It is set from the same measurement, so quiet speech is kept.
+- **Normalize Volume** brings the whole recording to one standard loudness, the level podcasts usually use. It changes the volume of all of it by the same amount, so quiet and loud parts keep their balance.
+
+At least one must be on. If all three are off, the button is held and the page says **Turn on at least one option to clean up.**
+
+## Good to know
+
+- Your original recording is never changed. The new file has the original’s name with `-clean` on the end, such as `interview-clean.mp3`.
+- The new file is in the same format as the original, at its quality, with its cover art and details. A WMA file comes out as M4A, as Offlane can’t make WMA files, and its card says so.
+- New files go in your save folder, or beside the originals if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- Only the first sound in the file is cleaned up.
+
+## If something goes wrong
+
+### This file has no sound to clean up.
+
+The file you added has no sound in it. Check that it is the right file.
+
+### It had no long pauses to shorten.
+
+**Remove Silence** found no pause over 0.7 seconds, so the length is as it was. The rest of the cleaning was still done.
+
+### This file is silent, so its volume was left as it is.
+
+The recording is too quiet to measure, so **Normalize Volume** left it alone.
+
+## See also
+
+- [Trim Audio](/docs/trim-audio)
+- [Convert Audio](/docs/convert-audio)
+- [Cut Silences](/docs/cut-silences), to shorten the pauses and cut “um” and “uh”
+- [Using a Tool](/docs/using-a-tool)
