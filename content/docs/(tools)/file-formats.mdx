@@ -1,0 +1,128 @@
+---
+title: File Formats
+description: Which files each tool opens, and what kind of file it makes.
+covers: []
+---
+
+This page lists, for every tool, the files it takes and the files it makes. A tool's page says more about its options and how its new files are named.
+
+Your original files are never changed, except by Batch Rename, which renames them. Every other tool makes new files.
+
+## Kinds of file
+
+Offlane sorts files into kinds by the ending of their name. A tool takes the kinds it works on, and refuses a file of another kind, saying which tools take it instead.
+
+| Kind | Endings |
+| --- | --- |
+| Video | `.mp4` `.mov` `.m4v` `.mkv` `.webm` `.avi` `.flv` `.wmv` `.mpg` `.mpeg` `.ts` `.3gp` |
+| Sound | `.mp3` `.m4a` `.aac` `.wav` `.flac` `.ogg` `.opus` `.wma` `.aiff` `.aif` |
+| Picture | `.jpg` `.jpeg` `.png` `.webp` `.gif` `.heic` `.heif` `.tif` `.tiff` `.bmp` `.avif`, and camera RAW |
+| PDF | `.pdf` |
+
+## Pictures
+
+The picture tools look at what a file really is, not only its name, so a PNG named `.jpg` is treated as a PNG. They open JPEG, PNG, WebP, GIF, TIFF, AVIF, HEIC, BMP and camera RAW files. They don't open SVG drawings.
+
+| Tool | Makes |
+| --- | --- |
+| [Add Backdrop](/docs/add-backdrop) | The same format as the picture. |
+| [Compress Images](/docs/compress-images) | The same format as the picture. Doesn't take BMP. |
+| [Convert Images](/docs/convert-images) | JPEG, PNG, WebP, HEIC, AVIF or TIFF, as you choose. |
+| [Mark Up Image](/docs/mark-up-image) | The same format as the picture. |
+| [Remove Background](/docs/remove-background) | PNG, WebP or JPEG, as you choose. PNG to start with. |
+| [Remove Metadata](/docs/remove-metadata) | The same format as the picture. |
+| [Resize Images](/docs/resize-images) | The same format as the picture. |
+| [Rotate Images](/docs/rotate-images) | The same format as the picture. |
+
+Offlane can't make BMP files, so a tool that keeps the format saves a BMP as a PNG.
+
+A picture can be up to 1 GB, and up to 268 million pixels (about 16,000 by 16,000). A moving picture can have up to 1,000 frames. GIF and WebP keep moving; any other format keeps only the first frame, and the card says so.
+
+## Camera RAW
+
+A camera RAW file is the photo as the camera's sensor took it, saved before the camera made a JPEG. Offlane opens the RAW files of most cameras: those ending `.3fr`, `.arw`, `.cr2`, `.cr3`, `.crw`, `.dcr`, `.dng`, `.erf`, `.fff`, `.gpr`, `.iiq`, `.kdc`, `.mef`, `.mos`, `.mrw`, `.nef`, `.nrw`, `.orf`, `.pef`, `.raf`, `.rw2`, `.rwl`, `.sr2`, `.srf`, `.srw` and `.x3f`.
+
+- **How it is opened.** macOS makes the picture from the RAW file, at its full size and turned the right way up. If macOS can't yet open a newer camera's files, and the Media toolkit{/* link: /docs/toolkits */} is installed, Offlane uses the toolkit's own camera RAW reader instead, and the card says so. Without the toolkit, Offlane says it can install it.
+- **What is made.** A RAW file is only ever read. Tools that keep a picture's format save a RAW file as a JPEG, with its details, and the card says so. [Convert Images](/docs/convert-images) saves it in the format you choose, and can take the camera's own preview instead of making the full picture.
+- **In the file list.** A RAW file shows its icon, not a picture of it, until it has been made into one.
+
+Extract Text, Images to PDF, and Add Watermark's picture take camera RAW files too.
+
+## Video
+
+The video tools use the Media toolkit. Burn In Subtitles and Replace Audio can also work without it, on macOS's own engine, for some formats. Most can't work on video stored as HEVC (H.265); Convert Video can still put one into an MP4, MOV or MKV file as it is.
+
+| Tool | Opens | Makes |
+| --- | --- | --- |
+| Burn In Subtitles | A video, and a subtitle file (`.srt`, `.vtt` or `.ass`, up to 5 MB) if you have one | MP4 |
+| Change Aspect Ratio | One video | MP4 |
+| Change Speed | One video | MP4 |
+| [Compress Video](/docs/compress-video) | Videos | MP4 |
+| Convert Video | Videos | MP4, MOV, WebM, MKV or AVI, as you choose |
+| Crop Video | One video | MP4 |
+| Make Easier to Follow | One screen recording made with Offlane | MP4 |
+| Merge Videos | Two or more videos | One video: the first clip's format if they all match, else MP4 |
+| Mute Video | Videos | The same format as the video |
+| Replace Audio | Videos, and one sound file | The same format for MP4, MOV and M4V; MP4 for others |
+| Resize Video | One video | MP4 |
+| Rotate Video | One video | MP4 |
+| Trim Video | One video | MP4 |
+| Video to GIF | One video | GIF |
+
+## Sound
+
+The sound tools use the Media toolkit too. Record Audio can also record without it, on macOS's own engine, to M4A or WAV.
+
+| Tool | Opens | Makes |
+| --- | --- | --- |
+| Clean Up Audio | Sound files | The same format; WMA and other formats it can't write become M4A |
+| Convert Audio | Sound files | MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or ALAC, as you choose |
+| Extract Audio | One video | One sound file for each track you pick: its own format, or MP3, M4A, WAV, FLAC or OGG |
+| Record Audio | Your microphone, the Mac's sound, or both | M4A, MP3 or WAV, as you choose |
+| Trim Audio | One sound file | The same format; WMA and other formats it can't write become M4A |
+
+## PDF
+
+The PDF tools open PDFs of up to 1.5 GB or 20,000 pages. A tool that writes a whole new PDF can make one of up to 300 MB.
+
+| Tool | Opens | Makes |
+| --- | --- | --- |
+| Add Page Numbers | One PDF | PDF |
+| Add Password | One PDF | PDF, locked |
+| Add Watermark | One PDF, and a picture if you use one | PDF |
+| Compress PDF | PDFs | PDF |
+| Crop Pages | One PDF | PDF |
+| Delete Pages | One PDF | PDF |
+| Extract Pages | One PDF | One PDF, or one for each page in a new folder |
+| Images to PDF | Pictures | One PDF, or one for each picture |
+| Merge PDFs | Two or more PDFs | One PDF |
+| Organize PDF | PDFs | One PDF |
+| PDF to Images | One PDF | PNG, JPEG or WebP, one for each page, in a new folder when there are several |
+| [Redact PDF](/docs/redact-pdf) | One PDF | PDF |
+| Remove Password | PDFs | PDF |
+| Remove PDF Metadata | PDFs | PDF |
+| Sign PDF | One PDF, and a picture of your signature if you use one | PDF |
+| Split PDF | One PDF | Several PDFs, in a new folder |
+
+## Text
+
+| Tool | Opens | Makes |
+| --- | --- | --- |
+| Extract Text | Pictures and PDFs | Plain text (`.txt`), Markdown (`.md`) or a searchable copy of a PDF |
+| Summarize | Documents: `.txt`, `.md`, `.srt`, `.vtt`, Word (`.doc`, `.docx`), `.rtf`, `.html`, `.odt` and PDF | Markdown (`.md`) |
+| Transcribe | Sound files and videos | Plain text, SRT or VTT, as you choose |
+| Translate | The same documents as Summarize | The same kind for `.txt`, `.md`, `.srt` and `.vtt`; plain text for the rest |
+
+## Files
+
+| Tool | Opens | Makes |
+| --- | --- | --- |
+| Batch Rename | Any files and folders | Nothing new: it renames them where they are |
+| Create Archive | Any files and folders | One ZIP, 7z, TAR.GZ, TAR.XZ or TAR.ZST archive |
+| Extract Archive | ZIP, 7z, RAR, tar, ISO and cpio archives | A new folder beside the archive, with what was in it |
+
+## See also
+
+- [Using a Tool](/docs/using-a-tool)
+- [Results](/docs/results)
+- Toolkits{/* link: /docs/toolkits */}
