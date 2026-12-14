@@ -1,0 +1,65 @@
+---
+title: Video to GIF
+description: Turn a few seconds of a video into a GIF that loops, to share where videos don't play.
+covers: [tool:video-to-gif]
+---
+
+Video to GIF makes a GIF from part of a video. You choose the part on a timeline, and see the GIF itself before you save it.
+
+<OpenInOffline id="tool:video-to-gif" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:video-to-gif" alt="Video to GIF with a video open on a timeline with five seconds chosen, and below it the GIF Preview playing, with 640 × 360 px · 75 frames · Loops · 2.1 MB under it." />
+
+Open it and add one video, as with any tool{/* link: /docs/using-a-tool */}. It works on one video at a time. It needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}.
+
+## Make a GIF
+
+<Steps>
+  <Step title="Choose the part">
+    To begin with, 5 seconds from the middle of the video are chosen. Drag the handles at each end to change it, as in [Trim Video](/docs/trim-video#choose-the-part-to-keep), or type times in **Start** and **End**.
+  </Step>
+  <Step title="Check the GIF">
+    Under **GIF Preview**, the GIF plays as it will be saved, with its size, its number of frames, whether it loops, and how big the file is. It is made again a moment after you change anything.
+  </Step>
+  <Step title="Click Create GIF">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+## Make a GIF smaller
+
+GIF files grow fast. To make one smaller, choose a shorter part, a smaller **Width** or a lower **Frame Rate**. The preview shows the new file size each time.
+
+## Options
+
+<Options tool="video-to-gif" />
+
+**Width** is never more than the video's own width: a narrower video keeps its width. With **Loop** off, the GIF plays once and stops on its last frame.
+
+## Good to know
+
+- Your original video is never changed. The GIF has the original's name, such as `holiday.gif`, and goes in your save folder. See Results{/* link: /docs/results */}.
+- A GIF has no sound.
+- A GIF holds up to 256 colours, so smooth shading can look banded.
+
+## If something goes wrong
+
+### This GIF is 14 MB. A shorter part, a smaller width or a lower frame rate makes it smaller.
+
+The GIF was saved, but it is large. Make it again with a shorter part, a smaller **Width** or a lower **Frame Rate**.
+
+### End was past the end of the video, so the rest is kept.
+
+**End** was later than the video lasts, so the GIF runs to the end of the video.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+Offlane can't read the picture of a video stored this way, so no GIF is made.
+
+## See also
+
+- [Trim Video](/docs/trim-video)
+- [Compress Video](/docs/compress-video)
+- Using a Tool{/* link: /docs/using-a-tool */}

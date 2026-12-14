@@ -1,0 +1,66 @@
+---
+title: Convert Video
+description: Change videos to MP4, MOV, WebM, MKV or AVI, losing nothing where the new format allows.
+covers: [tool:convert-video]
+---
+
+Convert Video makes a copy of each video in another format: **MP4**, **MOV**, **WebM**, **MKV** or **AVI**. Where the new format can hold the video as it is, it is copied across untouched, which is quick and loses nothing.
+
+<OpenInOffline id="tool:convert-video" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:convert-video" alt="Convert Video with three videos added, and the options bar showing Format MP4 above the Convert 3 Videos button." />
+
+Open it and add your videos as with any tool{/* link: /docs/using-a-tool */}. It needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}.
+
+## Convert a video
+
+<Steps>
+  <Step title="Add the videos">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose a format">
+    Choose one in **Format**. It starts at **MP4**, which plays almost everywhere.
+  </Step>
+  <Step title="Click Convert">
+    Or press <Keys>⌘↵</Keys>. With several videos, the button says how many, such as **Convert 3 Videos**.
+  </Step>
+</Steps>
+
+When it is done, each video's card says what happened, such as **Nothing was re-encoded, so nothing was lost.**
+
+## What is kept
+
+- **The picture** is copied as it is if the new format can hold it. Otherwise it is made afresh, at about the same quality, which takes longer.
+- **Every sound track** is kept, each copied or made afresh in the same way.
+- **Subtitles** are kept where the format can hold them. MP4, MOV and WebM keep subtitles that are text, MKV keeps all of them, and AVI keeps none.
+- **A cover picture** isn't kept, and only the first video track is.
+
+The card says what was left out or changed, such as **AVI can’t hold subtitles, so 1 subtitle track was left out.**
+
+## Options
+
+<Options tool="convert-video" />
+
+## Good to know
+
+- Your original videos are never changed. Each new file has the original's name with the new format's ending, such as `holiday.mp4` from `holiday.mov`, and goes in your save folder. A file that is already there is never replaced: the new one gets a number. See Results{/* link: /docs/results */}.
+- To make a video smaller as well, use [Compress Video](/docs/compress-video), which makes MP4 files.
+- The launcher can convert a video too, as **Convert to MP4**, **Convert to MOV** and the other formats{/* link: /docs/tools-from-the-launcher */}.
+
+## If something goes wrong
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet. It can still go into MP4, MOV or MKV, as it is.
+
+Offlane can't make a new picture from a video stored this way, but it can copy it. Choose **MP4**, **MOV** or **MKV** in **Format**.
+
+### Surround sound was mixed down to stereo, as AVI holds MP3.
+
+Sound in AVI files has at most two channels, so surround sound was made stereo. Choose another format to keep it.
+
+## See also
+
+- [Compress Video](/docs/compress-video)
+- File formats{/* link: /docs/file-formats */}
+- Using a Tool{/* link: /docs/using-a-tool */}

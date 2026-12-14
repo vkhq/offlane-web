@@ -1,0 +1,79 @@
+---
+title: Replace Audio
+description: Put music or another sound file in place of a video's own sound, or under it.
+covers: [tool:replace-audio]
+---
+
+Replace Audio takes the sound out of a video and puts the sound of an audio file you choose in its place, such as a piece of music or a voice-over. The picture is copied as it is, so it looks exactly the same.
+
+<OpenInOffline id="tool:replace-audio" />
+
+<Shot id="tool:replace-audio" alt="Replace Audio with a video added, the options bar showing Engine macOS, Audio music.m4a, Loop to Fill off, Volume Same and Keep Original Sound off, and the Lengths line Video 3:05 · Audio 2:10 · silence for the last 0:55 above the Replace Audio button." />
+
+Open it and add your videos as with any tool{/* link: /docs/using-a-tool */}. You can add several: each gets the same new sound.
+
+## Put new sound on a video
+
+<Steps>
+  <Step title="Add the video">
+    Drag it onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose the audio">
+    Click **Audio** in the options and choose **Choose File…**, then the sound file.
+  </Step>
+  <Step title="Check the lengths">
+    Under **Lengths**, Offlane shows how long the video and the audio are, and what happens where they differ, such as **Video 3:05 · Audio 2:10 · silence for the last 0:55**.
+  </Step>
+  <Step title="Click Replace Audio">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+The new video always lasts as long as the original. Audio that is longer is cut off where the video ends. Audio that is shorter is followed by silence, or, with **Loop to Fill** on, starts again from the beginning until the video ends.
+
+## Keep the video's own sound too
+
+Turn on **Keep Original Sound** to put the new audio under the video's own sound rather than in place of it, such as music under someone speaking. The video's sound stays as it was, and the new audio plays more quietly beneath it.
+
+## Options
+
+<Options tool="replace-audio" />
+
+**Engine** is what makes the new video. **macOS** is built into your Mac and needs nothing downloaded, but it reads only MP4, MOV and M4V videos, and M4A, MP3, WAV, AIFF, AAC, CAF and FLAC sound files. **FFmpeg** reads nearly any video or sound file, and needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}. Until you choose one, Offlane uses **macOS** where it can read your files, and **FFmpeg** where it can't.
+
+**Volume** makes the new audio **Louder** or **Quieter** than it is. **Louder** can only be used with **FFmpeg**.
+
+## Good to know
+
+- Your original video and sound file are never changed. The new video has the original's name with `-new-audio` on the end, such as `holiday-new-audio.mov`, and goes in your save folder. See Results{/* link: /docs/results */}.
+- MP4, MOV and M4V videos stay the same kind of file. Any other video is saved as an MP4, and its card says so, such as **Saved as MP4 (the video was MKV).**
+- The new video has one sound track: the new sound, or both mixed together with **Keep Original Sound**. Subtitles aren't kept.
+- The launcher opens this tool for a video, so that you can choose the audio{/* link: /docs/tools-from-the-launcher */}.
+
+## If something goes wrong
+
+### Choose the audio to put in.
+
+No sound file is chosen yet. Choose one under **Audio**.
+
+### music.m4a is silent: there is no sound in it to use.
+
+The sound file you chose has nothing in it to hear, so no video was made. Choose another. With **FFmpeg**, Offlane listens for this before it starts.
+
+### music.m4a has no sound in it.
+
+The file you chose holds no sound that Offlane can read. Choose another sound file.
+
+### macOS can’t read MKV: use FFmpeg.
+
+The **macOS** engine can't open this kind of file. Choose **FFmpeg** under **Engine**.
+
+### This video had no sound of its own to keep.
+
+**Keep Original Sound** was on, but the video was silent, so only the new audio is in it.
+
+## See also
+
+- [Mute Video](/docs/mute-video), to take the sound out and put nothing in.
+- [Burn In Subtitles](/docs/burn-in-subtitles)
+- Using a Tool{/* link: /docs/using-a-tool */}

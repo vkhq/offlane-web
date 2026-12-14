@@ -1,0 +1,72 @@
+---
+title: Merge Videos
+description: Join several clips into one video, in the order you choose.
+covers: [tool:merge-videos]
+---
+
+Merge Videos joins two or more clips into one video, one after another. Clips made the same way are joined as they are, losing nothing. Others are fitted together into one MP4.
+
+<OpenInOffline id="tool:merge-videos" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:merge-videos" alt="Merge Videos with three clips in a list, and the options bar showing Order Drag to reorder and Size Matches largest video above the Merge 3 Videos button." />
+
+Open it and add your clips as with any tool{/* link: /docs/using-a-tool */}. It needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}.
+
+## Join clips
+
+<Steps>
+  <Step title="Add the clips">
+    Drag two or more onto the page, or click **Browse**.
+  </Step>
+  <Step title="Put them in order">
+    They are joined from the top of the list down. Drag a clip up or down to move it, or select it and press <Keys>⌥↑</Keys> or <Keys>⌥↓</Keys>.
+  </Step>
+  <Step title="Click Merge">
+    Or press <Keys>⌘↵</Keys>. The button says how many, such as **Merge 3 Videos**.
+  </Step>
+</Steps>
+
+## How the clips are joined
+
+If every clip was made the same way, with the same size, frame rate and kind of picture and sound, as clips from one camera often are, they are joined as they are. That is quick, and the card says **Joined without re-encoding, so nothing was lost.**
+
+Otherwise Offlane makes one new MP4:
+
+- Every clip is fitted into the size of the largest, with black bars where its shape differs. The card says so, such as **Clips of other sizes were fitted into 1920 × 1080, with black bars.**
+- The whole video has the highest frame rate of the clips, up to 60 frames a second.
+- A clip with no sound is silent in the new video.
+- Only each clip's first sound track is kept, and subtitles are left out.
+
+## Options
+
+<Options tool="merge-videos" />
+
+Neither can be changed: they say how the clips are put in order and how big the result is.
+
+## Good to know
+
+- Your clips are never changed. The new file has the first clip's name with `-merged` on the end, such as `beach-merged.mp4`, and goes in your save folder. See Results{/* link: /docs/results */}.
+- Clips joined as they are keep the first clip's kind of file if it is MP4, MOV, MKV or WebM. Others are saved as MKV.
+- To join only part of a clip, cut it first with [Trim Video](/docs/trim-video).
+
+## If something goes wrong
+
+### Choose two or more videos to merge.
+
+Add at least one more clip.
+
+### beach.mov is in HEVC (H.265), which Offlane can’t convert yet. Clips of the same size, frame rate and sound can be joined without converting.
+
+The clips aren't all alike, so a new video has to be made, and Offlane can't make one from a clip stored this way. Merge clips that were all made the same way, or leave that clip out.
+
+### Can’t tell how long beach.mov is, so it can’t be merged.
+
+Offlane couldn't read the clip's length, which it needs to fit clips together. The clip may be damaged: leave it out, or check that it plays.
+
+## See also
+
+- [Trim Video](/docs/trim-video)
+- [Convert Video](/docs/convert-video)
+- Using a Tool{/* link: /docs/using-a-tool */}
