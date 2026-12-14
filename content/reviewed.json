@@ -1,4 +1,5 @@
 {
+  "card:switches": "bed0bfa13f3b",
   "command:about-launcher": "a57b213c52ff",
   "command:automatic-backups": "6f84da663a4b",
   "command:calc-history": "da84f15c472a",
@@ -33,6 +34,7 @@
   "command:settings": "0b34562afab7",
   "command:start-timer": "3c2ad3dd335f",
   "command:stop-paste-in-order": "69d0aaed004e",
+  "command:system-hidden-files": "fa04b4516f5c",
   "command:timers": "c32f7b5cb1e8",
   "tool:add-backdrop": "7d80c5e0f02c",
   "tool:add-page-numbers": "3b3240875813",

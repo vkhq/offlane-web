@@ -1,0 +1,121 @@
+---
+title: Hidden Switches
+description: Turn on settings of macOS that have no place in System Settings, see whether each is on, and put any of them back as it was.
+covers: [card:switches, command:system-hidden-files]
+---
+
+Some of macOS’s settings can’t be found in System Settings, such as the wait before a hidden Dock slides in, or how fast a held key repeats. Hidden Switches lists a fixed set of them, says whether each is on, and lets you turn it on or off. Offlane remembers how each was before it first changed it, so you can always put it back.
+
+Hidden Switches lives in the [launcher](/docs/launcher), the search window Offlane opens with a hotkey.
+
+## Open it
+
+- In the launcher, type **hidden switches**, **hidden settings** or **secret settings**, and choose **Hidden Switches…**.
+- Or type the name of one switch, such as **dock delay**, **key repeat** or **screenshot jpeg**. The row is named after that switch, and the list opens with it at the top.
+
+Nothing on your Mac is read until you choose the row.
+
+## What you can change
+
+Each row says whether the switch is **On** or **Off**, and what it does.
+
+| Switch | What it does | Type, for example |
+| --- | --- | --- |
+| **Show the Hidden Dock at Once** | No wait before a hidden Dock slides in | **dock delay** |
+| **Quicker Dock Sliding** | A hidden Dock slides in and out faster | **dock speed** |
+| **Only Open Apps in the Dock** | Apps kept in the Dock show only while open | **dock open apps only** |
+| **Dim Hidden Apps in the Dock** | An app hidden with <Keys>⌘H</Keys> is shown faded | **dim hidden apps** |
+| **Quit Finder from Its Menu** | Adds Quit Finder, <Keys>⌘Q</Keys>, to Finder’s menu | **finder quit menu** |
+| **Full Path in Finder’s Title** | A Finder window’s title shows where it is | **finder full path** |
+| **Hold a Key to Repeat It** | In place of the menu of accents | **press and hold** |
+| **Faster Key Repeat** | Faster than Keyboard settings allow | **key repeat** |
+| **Window Screenshots Without Shadow** | A window taken alone has no shadow round it | **screenshot shadow** |
+| **Screenshots as JPEG** | Smaller files than PNG, for photos | **screenshot format** |
+| **No .DS_Store Files on Network Disks** | Finder leaves no files of its own on shared folders | **ds store** |
+| **Save New Documents to This Mac** | Save offers this Mac first, not iCloud | **save locally** |
+| **Don’t Offer New Disks for Time Machine** | No question about backups each time a disk is plugged in | **time machine asks** |
+
+Only settings that have worked the same way since macOS 13 are in the list. Type in **Search Switches…** to narrow it.
+
+## Turn a switch on or off
+
+Some switches restart part of macOS so that it reads the change at once:
+
+- The four Dock switches restart the Dock.
+- The two Finder switches restart Finder.
+- The two screenshot switches restart the menu bar.
+
+<Warning>
+  Restarting Finder stops a copy that is under way. Let it finish first.
+</Warning>
+
+<Steps>
+  <Step title="Choose the switch">
+    The foot of the launcher shows the command that the switch stands for, as it would be typed in Terminal.
+  </Step>
+  <Step title="Press ↵">
+    The launcher asks you to press <Keys>↵</Keys> again, for example **Press ↵ again to turn on Show the Hidden Dock at Once, which restarts the Dock**.
+  </Step>
+  <Step title="Press ↵ again">
+    The switch is changed, and Offlane reads it back to check that it held. It then says, for example, **Show the Hidden Dock at Once is on**.
+  </Step>
+</Steps>
+
+You have two seconds for the second <Keys>↵</Keys>. To have five, set **Time to Confirm** in Settings › Launcher to **5 Seconds**.
+
+A few switches take effect later, and the message says when:
+
+- **Faster Key Repeat** and **No .DS_Store Files on Network Disks**: **After you log out and in again**.
+- **Hold a Key to Repeat It** and **Save New Documents to This Mac**: **In apps opened after it changes**.
+
+## Put a switch back
+
+The first time Offlane changes a switch, it keeps the value that was there before, even if there was none. Once a switch differs from that, press <Keys>⌘K</Keys> on its row and choose **Put It Back**, then press <Keys>↵</Keys> again. Offlane says **… is back as it was**.
+
+Turning a switch off also puts back what was there before, if that wasn’t the same as on. Otherwise it removes the setting, so macOS’s own default holds.
+
+<Feature id="command:system-hidden-files">
+
+## Show hidden files in Finder
+
+<OpenInOffline id="command:system-hidden-files" />
+
+Run **Toggle Hidden Files** in the launcher to show the files Finder normally hides, such as those whose names start with a dot. Run it again to hide them.
+
+This command restarts Finder at once, so that it shows the change. It doesn’t ask first, so let any copy in Finder finish before you run it.
+
+</Feature>
+
+## Good to know
+
+- Switches can only be changed by a press in the launcher. A hotkey, link or script can’t change one.
+- A switch that holds a value of a kind Offlane doesn’t write shows **Set in another way** and is left as it is.
+- If another app changes a switch while the list is open, Offlane doesn’t change it, and shows how it is now.
+
+## If something goes wrong
+
+### Hidden switches couldn’t be read
+
+None of the settings could be read. Try again in a moment.
+
+### … couldn’t be changed
+
+macOS didn’t keep the change. The row shows the switch as it is now, and what was kept from before is unchanged.
+
+### … is set in another way, so it’s left as it is
+
+The setting holds a value that isn’t one of the switch’s own, or there is nothing to put back. Offlane doesn’t touch it.
+
+### … was changed meanwhile
+
+Something else changed the switch after the list opened. The row now shows how it is. Choose it again if you still want to change it.
+
+### Hidden switches can only be changed from the launcher
+
+A change was asked for from outside the launcher window. Open the list in the launcher and press <Keys>↵</Keys> there.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Actions](/docs/launcher-actions)
+- Tweaks{/* link: /docs/tweaks */}, small changes to how your Mac behaves, turned on in Settings › Tweaks.
