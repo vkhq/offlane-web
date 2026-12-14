@@ -52,6 +52,8 @@
   "tool:create-archive": "4658111d0db7",
   "tool:crop-pdf": "a2fa6b1f1a1b",
   "tool:crop-video": "574827c77944",
+  "tool:cut-by-words": "95f21960d5cb",
+  "tool:cut-silences": "b7b70e2a2639",
   "tool:delete-pages": "7914da2e1f45",
   "tool:easier-to-follow": "37d097de7866",
   "tool:extract-archive": "4e6379104fba",
