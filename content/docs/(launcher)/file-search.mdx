@@ -1,0 +1,134 @@
+---
+title: File Search
+description: Find a file on your Mac by its name, or by words inside it, from the launcher.
+covers: [command:search-file-contents]
+---
+
+File Search finds your files by name, from the [launcher](/docs/launcher). It looks through Offlane's own list of your files' names, kept on this Mac only, so the answer comes as you type. A second search, **Search File Contents**, finds files by the words inside them.
+
+<Shot id="file-search" alt="The launcher with “f invoice” typed: a Files section listing PDFs and a folder whose names hold “invoice”, each with the folder it is in under its name." />
+
+## Open it
+
+- In the launcher, type **f** and a space, then part of a file's name.
+- Type a name in the launcher as usual, then choose **Search in Files** at the foot of the results. What you typed is carried over.
+
+The launcher's own results never list files: these are the ways to them.
+
+## Turn it on
+
+The first time you type **f** and a space, the launcher asks **Search Your Files with Offlane** before it reads anything. Choose one:
+
+- **Allow Full Disk Access** (<Keys>↵</Keys>) opens System Settings. Turn on Offlane in the list that opens. If you do within three minutes, the launcher comes back by itself and starts listing.
+- **Home Folder Only** starts listing at once, without Full Disk Access. Some folders macOS guards aren't listed then.
+- **Not Now** (<Keys>Esc</Keys>) goes back to your results. The launcher asks again next time.
+
+Full Disk Access is a macOS permission that lets an app read every folder. More on permissions{/* link: /docs/permissions */}.
+
+The first listing takes a while. Until it is done, the files list says how far it is, as in **Listing your files… 12,480 so far**, and the launcher's results start with **Preparing Offlane…**. What has been listed already can be found meanwhile.
+
+## Find a file by name
+
+Type part of the name. Capitals and accents don't matter: **resume** finds “Résumé.pdf”. A name that is what you typed comes first, then one that starts with it, then one with a word that does, then one with your words anywhere in it. Files you have opened most through Offlane, then those changed last, come first among equals.
+
+A word can also be a folder's name: **work plan** finds files named with “plan” inside a folder called Work.
+
+With nothing typed after **f**, the files changed last are listed, under **Recent Files**.
+
+## Narrow a search
+
+Add one of these to your words, in any order:
+
+| Type | To find |
+| --- | --- |
+| `kind:pdf` | PDFs only. Also `kind:image`, `kind:video`, `kind:audio`, `kind:folder`, and `kind:other` for any other file. |
+| `date:week` | Files changed since the start of the day a week ago. Also `date:today`, `date:yesterday`, `date:month` and `date:year`. |
+| `in:Documents` | Files in that folder only. A plain name is from your home folder; `~/Work` and a whole path such as `/Volumes/Backup` work too. Put a name with spaces in quotes: `in:"Tax Returns"`. |
+
+For example, `f kind:pdf date:month in:Documents invoice`.
+
+## Do something with a file
+
+Choose a file and press <Keys>↵</Keys> to open it. To have <Keys>↵</Keys> show what you can do with a file instead, set **Return on a File** in Settings › Launcher to **Show What Can Be Done**.
+
+Press <Keys>⌘K</Keys> on a file to see what you can do with it, including **Open**, **Reveal in Finder**, **Quick Look**, **Copy File**, **Copy Path**, **Copy Name** and **Move to Trash**, and the tools that can open it. Press <Keys>⇥</Keys> to hold the file and pick one of Offlane's tools for it{/* link: /docs/tools-from-the-launcher */}.
+
+**Move to Trash** asks you to choose it a second time to be sure.
+
+## Find a file by the words inside it
+
+<OpenInOffline id="command:search-file-contents" />
+
+<Steps>
+  <Step title="Run Search File Contents">
+    In the launcher, type part of its name and press <Keys>↵</Keys>.
+  </Step>
+  <Step title="Type words that are in the file">
+    At least two characters, with a letter or a number among them. Files that hold them are listed under **Results**, those changed last first.
+  </Step>
+  <Step title="Show one kind only, if you like">
+    Press <Keys>⌘P</Keys> and choose **PDFs**, **Images**, **Videos**, **Audio** or **Other Files**. `kind:`, `date:` and `in:` work here too.
+  </Step>
+</Steps>
+
+Fifty files are listed at a time. Choose **Show More Results** at the foot of the list for the next fifty.
+
+This search uses the index macOS keeps of what is in your files, not Offlane's list, so it needs no setting up. It finds only what macOS has read.
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>↵</Keys> | Opens the file. |
+| <Keys>⌘↵</Keys> | Shows the file in Finder. |
+| <Keys>⌘Y</Keys> | Shows the file in Quick Look. |
+| <Keys>⌘C</Keys> | Copies the file, to paste in Finder or another app. |
+| <Keys>⇥</Keys> | Holds the file, to pick a tool for it. |
+| <Keys>⇧↓</Keys> <Keys>⇧↑</Keys> | Chooses several files, to hold together. |
+| <Keys>⌘K</Keys> | Lists everything you can do with the file. |
+
+## Settings
+
+These are in Settings › Launcher, under **File Search**.
+
+- **File Index** says how many files and folders are listed and the space the list takes. **Look Again** looks through every folder again. **Delete Index…** deletes the list.
+- **Full Disk Access** says whether Offlane has it. While it doesn't, **Open Privacy Settings** opens the place in System Settings to turn it on.
+- **Home Folder** is always looked in, but for its Library folder.
+- **Other Folders** are folders outside your home folder to list too, such as another disk. Click **Add Folder…** to add one, up to 20, and **Remove** to take one off.
+
+<Warning>
+  **Delete Index…** makes Offlane forget every file it listed and stop listing them. Offlane asks **Delete the file index?** first. The next time you type **f** and a space, the launcher asks again, as the first time. Your files themselves are not touched.
+</Warning>
+
+## Good to know
+
+- The list keeps itself up to date as files change, and Offlane looks through everything again once a week.
+- What isn't listed: your home folder's Library, the Trash, and folders that tools fill for themselves, such as `node_modules` and `.git`. Apps and other packages are listed as one item, and nothing inside them is. A hidden folder is listed, but not what is in it.
+- Without Full Disk Access, the folders the Music and TV apps keep their libraries in are listed as one folder each.
+- Below 5 GB of free disk space, the list stops growing. It goes on once there is more than 6 GB free.
+- To keep files out of every search, list them in a file named `.offlaneignore` in your home folder, one pattern a line: `Archive/` leaves out every folder called Archive, `*.log` every file ending in .log, and `/Work/old` only the one called old in the Work folder of your home folder. A line starting with `#` is a note. A line starting with `!` lists a file an earlier line left out, unless a folder it is in is left out.
+
+## If something goes wrong
+
+### Full Disk Access is off, so some folders aren’t listed
+
+Offlane had Full Disk Access, and it was turned off. What was listed is kept. Open Settings › Launcher, click **Open Privacy Settings** under **File Search**, and turn on Offlane again.
+
+### Showing the best of many; type more
+
+So many names matched that only some were put in order. Type more of the name, or narrow the search.
+
+### Waiting for free disk space.
+
+Settings › Launcher says this when less than 5 GB is free. Free some space, and the list goes on by itself.
+
+### A file I know is there isn't found
+
+Check that it isn't in your home folder's Library, inside an app or a hidden folder, or named in `.offlaneignore`. If it is on another disk, add that disk under **Other Folders**. Then click **Look Again**.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- Tools from the launcher{/* link: /docs/tools-from-the-launcher */}
+- Permissions{/* link: /docs/permissions */}
+- Storage and privacy{/* link: /docs/storage-and-privacy */}

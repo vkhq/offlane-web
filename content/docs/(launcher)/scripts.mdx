@@ -1,0 +1,123 @@
+---
+title: Script Commands
+description: Turn your own scripts into commands you run from the launcher, with what they print shown there.
+covers: [command:new-script]
+---
+
+A script command is a script of your own, a small program in a text file, that the [launcher](/docs/launcher) lists as a command. You keep your scripts in one folder. Each one says its name and how to show what it prints in a few lines at its top, and runs when you choose it.
+
+<OpenInOffline id="command:new-script" />
+
+<Shot id="scripts" alt="The launcher with a script's name typed: the script listed under Results, marked Script, with what it printed last on its second line." />
+
+## Turn it on
+
+Script commands are off until you choose a folder for them.
+
+<Steps>
+  <Step title="Open Settings › Launcher">
+    Find **Scripts Folder** under **Script Commands**.
+  </Step>
+  <Step title="Click Open Folder, or Choose…">
+    **Open Folder** makes a folder called Scripts in Offlane's own folder and opens it in Finder. **Choose…** uses a folder you already have.
+  </Step>
+</Steps>
+
+Settings then shows the folder and how many scripts are listed from it. **Turn Off** stops listing them, stops any that are running, and forgets which you have approved.
+
+## Write a script
+
+<Steps>
+  <Step title="Run New Script">
+    Offlane writes a new script called `my-script.sh` into your scripts folder and opens it, ready to change. It already holds every line Offlane reads, with what each does.
+  </Step>
+  <Step title="Change it">
+    Give it a title, and replace `echo "Hello from My Script"` with what it should do.
+  </Step>
+  <Step title="Run it from the launcher">
+    Type its title and press <Keys>↵</Keys>. The first time, the launcher asks you to press <Keys>↵</Keys> again to trust it and run it.
+  </Step>
+</Steps>
+
+## What a script says of itself
+
+Each of these goes on a comment line of its own near the top of the file. Only `@offlane.title` is needed: a file without it isn't listed.
+
+| Line | What it does |
+| --- | --- |
+| `# @offlane.title Say Hello` | The command's name in the launcher. |
+| `# @offlane.mode compact` | How what it prints is shown. See below. |
+| `# @offlane.icon sparkles` | Its icon, one of the launcher's own, such as `globe`, `folder`, `clock` or `sparkles`. |
+| `# @offlane.argument1 {"placeholder": "Name"}` | Asks for something before it runs, passed to the script as `$1`. Add `"optional": true` if it may be left empty. Up to three: `argument2` is `$2`. |
+| `# @offlane.refresh 5m` | For an inline script, runs it again this long after each run while the launcher is open: from `10s` to `1d`. |
+| `# @offlane.fallback true` | Offers the script for whatever you type, which it is given as `$1`. |
+
+The first line names the program that runs it, such as `#!/bin/sh`.
+
+## Choose how its output is shown
+
+- **silent** shows nothing, unless it fails. The launcher closes as it starts.
+- **compact**, the mode when none is given, shows the last line it printed in a note.
+- **inline** shows its last line in its own row, under its title. It runs each time the launcher opens, and again as often as `@offlane.refresh` says. A script that asks for something can't be inline, and is compact instead.
+- **full** shows everything it prints in the launcher as it prints it, with its **Status**: **Running**, then **Finished** or what went wrong.
+
+## Run a script on what you typed
+
+A script with `@offlane.fallback true` is listed under **Use “…” with…**, after the results, whatever you type. Choose it and press <Keys>↵</Keys> to run it with what you typed. Such a script can ask for one argument at most, and can't be inline. Up to five are offered. Choose which show, and in what order, under **When Nothing Else Matches** in Settings › Launcher.
+
+## Give a script a key
+
+Press <Keys>⌘K</Keys> on a script and choose **Set Hotkey…** to run it from any app, or **Set Alias…** to give it a short word. A hotkey runs only a script you have already approved in the launcher.
+
+## Good to know
+
+<Warning>
+  A script can do anything you can do on your Mac. Run only scripts you wrote or have read.
+</Warning>
+
+- Only files directly in the scripts folder are listed: not those in folders inside it, or whose names start with a dot. Each must be yours, allowed to run (executable), changeable by you alone, and 1 MB or smaller. Up to 200 are listed.
+- The folder must be one only you can change, or nothing in it runs.
+- Each script is asked about before it first runs, and again whenever it has changed. The launcher names it by its file, and says whether it **is new** or **has changed**.
+- It runs in the scripts folder, with no shell profile, and finds programs in `/usr/bin`, `/bin`, `/usr/sbin`, `/sbin`, `/opt/homebrew/bin` and `/usr/local/bin` only.
+- It is stopped after 30 seconds, with anything it started. Up to 1 MB of what it prints is kept.
+- An inline script runs by itself only once you have approved it, only while the launcher is open, and is stopped as it closes. Up to ten inline scripts are kept fresh.
+
+## If something goes wrong
+
+### Turn on script commands in Settings › Launcher first
+
+**New Script** needs a scripts folder. Choose one as in [Turn it on](#turn-it-on).
+
+### Others can change what is in the scripts folder, so nothing in it is run. Choose a folder only you can change.
+
+Choose another folder in Settings › Launcher, or click **Open Folder** after **Turn Off** to use Offlane's own.
+
+### My script isn't listed
+
+Check that it has an `@offlane.title` line, that it is directly in the scripts folder, and that it is executable. To make it executable, run `chmod u+x` and the file's name in Terminal.
+
+### … failed (exit code …)
+
+The script ended with an error. The rest of the message is the last line of the error it printed.
+
+### … took over 30 seconds, so it and what it started were stopped
+
+A script may run for 30 seconds at most. Anything it started is stopped with it too, so long work has to be done elsewhere.
+
+### … can’t start: its first line should name the program to run it with, such as #!/bin/sh
+
+Add a first line such as `#!/bin/sh`.
+
+### Run … from the launcher first, to approve it
+
+A hotkey doesn't run a script that is new or has changed. Run it from the launcher once and press <Keys>↵</Keys> again to approve it.
+
+### Couldn’t refresh
+
+An inline script's row says this when its last run failed. Run it from the launcher to see why.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- Aliases and hotkeys{/* link: /docs/aliases-and-hotkeys */}
+- [Quicklinks](/docs/quicklinks)
