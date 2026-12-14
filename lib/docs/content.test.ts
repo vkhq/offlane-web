@@ -36,9 +36,11 @@ describe('the pages in content/docs', () => {
     const folders = path.split('/').slice(0, -1);
     const groups = GROUPS.map(({ id }) => `(${id})`);
     const kinds = TOOL_KINDS.map(({ id }) => `(${id})`);
+    // A page about tools in general, such as using-a-tool, sits in (tools)
+    // itself, beside the kinds' folders, as the group's meta.json lists it.
     const placed =
       folders[0] === '(tools)'
-        ? folders.length === 2 && kinds.includes(folders[1])
+        ? folders.length === 1 || (folders.length === 2 && kinds.includes(folders[1]))
         : folders.length === 1 && groups.includes(folders[0]);
     expect(placed, 'a page is in a group folder, and a tool in its kind’s folder under (tools)').toBe(true);
   });
