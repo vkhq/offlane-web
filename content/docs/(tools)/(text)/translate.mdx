@@ -1,0 +1,82 @@
+---
+title: Translate
+description: Translate documents and subtitle files into another language, on your Mac.
+covers: [tool:translate]
+---
+
+Translate makes a copy of a document or a subtitle file in another language. Only the words are translated: subtitles keep their times, and a Markdown file keeps its headings, code and links.
+
+<OpenInOffline id="tool:translate" />
+
+<Shot id="tool:translate" alt="Translate with a subtitle file added, and the options bar showing Engine macOS, From Detect Language and To French, above the Translate to French button." />
+
+Open it and add your files as with any tool{/* link: /docs/using-a-tool */}. It takes TXT, Markdown, SRT, VTT, Word, RTF, HTML, OpenDocument and PDF files.
+
+## Translate a document
+
+<Steps>
+  <Step title="Add the files">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose the language to translate into">
+    Choose it in **To**. Leave **From** at **Detect Language**, or choose the language the document is in.
+  </Step>
+  <Step title="Click Translate">
+    The button names the language, such as **Translate to French**. Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+## The engine
+
+An engine is what does a tool's work. **Engine**, first in the options bar, says which translates:
+
+- **macOS**, the Mac's own, needs no download. It needs macOS 26.4 or later. It translates between the languages added in System Settings › General › Language & Region › Translation Languages. If a language you chose isn't there, the run stops before any work and says which to add.
+- Another engine may be offered for download in the same menu. Its row says how big the download is, and choosing it shows every file that would be downloaded, with its size and licence, before you click **Download**. Its languages are downloaded one at a time, with **Add Language…** at the end of **To**.
+
+**macOS** is used unless you choose otherwise, where it can run; if it can't, an engine you have downloaded is used. Both work on your Mac. Nothing you work on is sent anywhere: a download only brings files in. You can remove downloaded engines in Settings › Engines.
+
+## Options
+
+<Options tool="translate" />
+
+**From** and **To** list the languages the engine chosen can work in.
+
+## Good to know
+
+- Your original file is never changed. The translation has the code of the language it is in on the end of the name, such as `talk-fr.srt` for French.
+- Text, Markdown and subtitle files keep their kind. Word, RTF, HTML, OpenDocument and PDF files are saved as plain text, as their layout can't be kept, and the card says so: **Saved as text: the document’s layout isn’t kept.**
+- New files go in your save folder, or beside the originals if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See Results{/* link: /docs/results */}.
+- Up to 2,000,000 characters of a document are read. If it has more, the card says the rest was left out.
+- In a PDF, pages that are only pictures, such as scans, have no words to read and are left out, and the card says so. Run [Extract Text](/docs/extract-text) on them first.
+
+## If something goes wrong
+
+### Add French and German in System Settings › General › Language & Region › Translation Languages.
+
+A language you chose isn't on your Mac yet. Open System Settings, add it there, then translate again.
+
+### This document is already in French.
+
+**From** was left to detect the language, and it found the language under **To**. Choose another language under **To**.
+
+### From and To are both French. Choose another language under To.
+
+Choose a different language under **To**, or set **From** to **Detect Language**.
+
+### There are no words in this document to translate.
+
+The document is empty, or a PDF made only of pictures. Run [Extract Text](/docs/extract-text) on it first.
+
+### This document is too long to translate in one go. Split it into parts first.
+
+Split the document into smaller documents, then translate each.
+
+### This PDF has a password. Take it off with Remove Password, then try again.
+
+Run Remove Password{/* link: /docs/remove-password */} on it, then translate the copy it makes.
+
+## See also
+
+- [Transcribe](/docs/transcribe), to make subtitles to translate
+- [Summarize](/docs/summarize)
+- [Extract Text](/docs/extract-text)
