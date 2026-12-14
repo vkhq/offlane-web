@@ -1,0 +1,130 @@
+---
+title: Sign PDF
+description: Put your signature, initials, a date, text, ticks and crosses on a PDF, and fill in its form.
+covers: [tool:sign-pdf]
+---
+
+Sign PDF puts a picture of your signature on a PDF's pages, with any dates, words, ticks and crosses it needs, and fills in its form. You place everything where it goes, then save a signed copy. Your original PDF is never changed.
+
+<OpenInOffline id="tool:sign-pdf" />
+
+<Shot id="tool:sign-pdf" alt="Sign PDF with a contract open: a signature placed on the line labelled Signature and a date beside it, and the panel on the right showing two saved signatures, New Signature, New Initials, Date, Text, Tick and Cross, Make Permanent, and the Sign 1 Page button." />
+
+Open the tool and add one PDF, as with any tool{/* link: /docs/using-a-tool */}. If it has a password, type it in and click **Unlock** first.
+
+<Note>
+  A signature here is a picture of your signature, drawn into the page. It isn't a certificate: it doesn't prove who signed, and it doesn't show whether the PDF was changed afterwards. The panel says so under **Make Permanent**: **This adds a picture of your signature. It isn’t a certificate.**
+</Note>
+
+## Make your signature
+
+<Steps>
+  <Step title="Click New Signature">
+    Or **New Initials**, for a shorter one to put on each page.
+  </Step>
+  <Step title="Choose how to make it">
+    - **Draw**: sign above the line with the pointer or trackpad, in **Black** or **Blue** ink. **Undo** takes back the last line, and **Clear** starts again.
+    - **Type**: type your name and choose one of three handwriting styles.
+    - **Picture**: sign on plain white paper, take a photo in good light, and click **Choose Picture…**. Offlane takes the paper out and keeps only the ink. If faint lines go missing, drag **Keep Faint Lines** to the right.
+  </Step>
+  <Step title="Give it a label, and choose whether to keep it">
+    The **Label** is the name it is listed under. With **Keep on this Mac** ticked, the signature is kept encrypted for the next time you sign, with its key in your Mac's Keychain. Unticked, it is kept only until Offlane quits.
+  </Step>
+  <Step title="Click Add Signature">
+    The new signature is picked up, ready to place.
+  </Step>
+</Steps>
+
+Up to 12 signatures and initials are kept. To delete one, click the cross on its tile, then **Delete**.
+
+## Place a signature
+
+Click a signature under **Signatures**, then click on the page where it goes. It follows the pointer until you click; <Keys>Esc</Keys> puts it down unplaced. **Place on Page**, or <Keys>↵</Keys>, puts it in the middle of the page you are on.
+
+As you place it, it snaps to the page's edges and middles, to empty signature fields, and to lines on the page labelled “Signature”, “Sign here”, “Initials” or “Date”.
+
+Once it is placed, drag it to move it (hold <Keys>⌥</Keys> to drag a copy), and drag its corners to resize it. Right-click it for **Duplicate**, **Repeat on Pages…** and **Remove**. **Repeat on Pages…** puts it in the same place on the pages you choose, which helps with initials on every page.
+
+## Add a date, text, ticks and crosses
+
+Under **Add**, pick up **Date**, **Text**, **Tick** or **Cross** and click where it goes.
+
+- **Date** puts today's date. Select it to choose another **Day**, click **Today**, or choose a **Date Style**.
+- **Text** is typed in place: click where it goes, then type. Double-click it, or press <Keys>↵</Keys>, to change it.
+- For a date or text, choose a **Text Size** from 8 to 36 pt, and black or blue.
+
+Ticks and crosses are drawn as lines, so they look the same in every app.
+
+## Fill in a form
+
+If the PDF has a form, **Form** in the panel says how many fields it has. Click a field on the page to fill it in, and press <Keys>Tab</Keys> to go to the next. If a field the form needs is empty, **Go to Needed Field** takes you to it.
+
+A form doesn't work anything out for itself here, such as a total, as scripts in PDFs are turned off: type those in yourself. Read-only fields are left as they are.
+
+With only a form filled in, the button says **Fill In 2 Fields**, and you can save without signing.
+
+## Save the signed copy
+
+<Steps>
+  <Step title="Choose Make Permanent">
+    With **Make Permanent** ticked, as it starts, the form's fields and the PDF's notes become part of the page, so nobody can change them by filling it in again. Untick it to leave the form's fields fillable.
+  </Step>
+  <Step title="Name the copy, if you like">
+    Type a name in **Save As**. Left blank, it is the original's name with `-signed` on the end.
+  </Step>
+  <Step title="Click Sign">
+    The button says how many pages have something on them, such as **Sign 3 Pages**.
+  </Step>
+</Steps>
+
+Everything you placed is drawn into the page itself, not laid on top as a note, so it shows and prints in every app. This is so whether or not **Make Permanent** is ticked.
+
+If the PDF has been digitally signed, Offlane first says **This PDF is signed. Saving a copy with changes makes that signature invalid.** Click **Save Anyway** to go on. The copy no longer has a valid certificate signature.
+
+## Keys
+
+With something placed selected:
+
+| Keys | What they do |
+| --- | --- |
+| Arrow keys | Move it a point. Hold <Keys>⇧</Keys> to move it ten. |
+| <Keys>⌥</Keys> and arrow keys | Resize it. |
+| <Keys>⌘D</Keys> | Duplicates it. |
+| <Keys>⇧⌘D</Keys> | Repeats it on other pages. |
+| <Keys>⌫</Keys> | Removes it. |
+| <Keys>Esc</Keys> | Lets go of it. |
+
+<Keys>⌘Z</Keys> undoes and <Keys>⇧⌘Z</Keys> redoes.
+
+## Options
+
+<Options tool="sign-pdf" />
+
+## Good to know
+
+- The copy is saved in your save folder, or beside the original if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced. See Results{/* link: /docs/results */}.
+- A PDF with a password gives a copy with the same password.
+
+## If something goes wrong
+
+### A signature placed here was deleted. Remove it, or place another.
+
+You deleted a signature after placing it. Remove what is left of it from the page, or place another signature.
+
+### This form needs its own app to be filled in.
+
+The form was made to be filled in only by the app it was made with. You can still place a signature on the PDF.
+
+### Your Mac’s Keychain can’t be used now, so signatures are kept only until Offlane quits.
+
+Offlane can't keep signatures without the Keychain. Make them each time, or try again later.
+
+### This PDF is locked, and the password didn’t open it. Unlock it, then try again.
+
+Type the PDF's password and click **Unlock**, then sign.
+
+## See also
+
+- [Add Password](/docs/add-password)
+- [Add Watermark](/docs/add-watermark)
+- Using a Tool{/* link: /docs/using-a-tool */}

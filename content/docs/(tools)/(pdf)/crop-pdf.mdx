@@ -1,0 +1,85 @@
+---
+title: Crop Pages
+description: Trim the margins from the pages of a PDF, so that only the part you keep is shown.
+covers: [tool:crop-pdf]
+---
+
+Crop Pages trims a PDF's pages to a box you draw. You draw the box once, over the pages laid on each other, and every page you choose is cropped to it. Your original PDF is never changed.
+
+<OpenInOffline id="tool:crop-pdf" />
+
+<Shot id="tool:crop-pdf" alt="Crop Pages with a PDF open: several pages laid on each other, a box over them with the part outside it dimmed, and the panel on the right showing Pages, Keep with Top, Bottom, Left and Right in millimetres, and the Crop 12 Pages button." />
+
+Open the tool and add one PDF, as with any tool{/* link: /docs/using-a-tool */}. If it has a password, type it in and click **Unlock** first.
+
+<Warning>
+  Cropping hides the part outside the box. It doesn't remove it. That part stays in the file, and some apps can show it again. To take something out of a PDF for good, use [Redact PDF](/docs/redact-pdf).
+</Warning>
+
+## Choose the pages
+
+Under **Pages**, choose **All**, **Odd**, **Even** or **Chosen**. With **Chosen**, type the pages, such as `1-3, 8, last`. The pages you choose are laid on each other by their top left corners, so what is on all of them shows through. With more than 12, twelve of them are shown, spread from the first to the last; every page you chose is still cropped.
+
+## Draw the box
+
+- Drag the box to move it, and drag its edges to resize it. It snaps to the pages' edges and middles; hold <Keys>⌘</Keys> as you drag to place it freely.
+- Drag anywhere off the box to draw a new one.
+- Under **Keep**, type how far in from each edge it is in **Top**, **Bottom**, **Left** and **Right**, in millimetres.
+- Click **Trim White Margins** to fit the box round what is on the pages. If they look blank, Offlane says so and the box stays as it was.
+- Click **Whole Page**, or double-click the box, to set it back to the whole page.
+
+Every change can be undone with <Keys>⌘Z</Keys>.
+
+## Crop
+
+<Steps>
+  <Step title="Name the copy, if you like">
+    Type a name in **Save As**. Left blank, it is the original's name with `-cropped` on the end.
+  </Step>
+  <Step title="Click Crop">
+    The button says how many pages it crops, such as **Crop 12 Pages**.
+  </Step>
+</Steps>
+
+Pages you didn't choose are left as they were. On a page smaller than the box, only the part of the box on that page is kept.
+
+## Keys
+
+With the box selected:
+
+| Keys | What they do |
+| --- | --- |
+| Arrow keys | Move it a point. Hold <Keys>⇧</Keys> to move it ten. |
+| <Keys>⌥</Keys> and arrow keys | Move its right or bottom edge, to resize it. |
+| <Keys>⌘Z</Keys> | Undoes a change. <Keys>⇧⌘Z</Keys> redoes it. |
+
+## Options
+
+<Options tool="crop-pdf" />
+
+## Good to know
+
+- The copy is saved in your save folder, or beside the original if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced. See Results{/* link: /docs/results */}.
+- A PDF with a password gives a copy with the same password.
+- Bookmarks, links and the words on the pages are kept, including those under the hidden part.
+- If the PDF has been digitally signed, Offlane first says that saving a changed copy makes the signature invalid. Click **Save Anyway** to go on.
+
+## If something goes wrong
+
+### Drag the box’s edges in to choose the part of the pages to keep.
+
+Shown under the button while the box still covers every whole page, so there is nothing to crop.
+
+### The box leaves almost nothing of page 4. Make it larger, or leave that page out.
+
+The box misses that page, or leaves only a sliver of it, often because the page is smaller than the others. Make the box larger, or choose **Chosen** and leave the page out.
+
+### These pages look blank, so there’s nothing to trim to.
+
+**Trim White Margins** found nothing on the pages. Draw the box yourself.
+
+## See also
+
+- [Redact PDF](/docs/redact-pdf)
+- [Organize PDF](/docs/organize-pdf)
+- Using a Tool{/* link: /docs/using-a-tool */}
