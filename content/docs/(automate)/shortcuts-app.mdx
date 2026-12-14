@@ -1,0 +1,109 @@
+---
+title: Shortcuts App
+description: Run a recipe or a tool, or get the text from a file, as a step in a shortcut you make in macOS’s Shortcuts app.
+covers: [topic:shortcuts-actions]
+---
+
+Offlane adds three actions to macOS’s Shortcuts app. Each takes files from the step before it in a shortcut, works on them with Offlane, and gives back what it made to the next step. Shortcuts decides the rest: when the shortcut runs, and what happens to the results.
+
+## Find the actions
+
+<Steps>
+  <Step title="Open Offlane once">
+    The actions are set up the first time Offlane runs.
+  </Step>
+  <Step title="Open the Shortcuts app and make a shortcut">
+    Or open one you have.
+  </Step>
+  <Step title="Search for Offlane in the list of actions">
+    Drag the action you want into the shortcut, after a step that gives it files.
+  </Step>
+</Steps>
+
+## Run Recipe
+
+**Run Recipe** reads “Run *Recipe* on *Files*”. Click **Recipe** to choose one of your [recipes](/docs/recipes), by name. A recipe is a few saved steps you run on any file. The action gives back the files the recipe made.
+
+- If the recipe saves its results **In a Folder**, they are saved there too. Otherwise they go only to the shortcut, and nothing is left in your save folder.
+- Nothing is asked while a shortcut runs. An option the recipe asks for each time takes its tool’s own starting value.
+
+## Run Tool
+
+**Run Tool** reads “Run *Tool* on *Files*”. Click **Tool** to choose one of Offlane’s tools. The list has the tools that work on files and can run on this Mac now, each with the names of its options under it, or **No options**.
+
+To set options, show the action’s **Options** (the arrow beside it in Shortcuts), and type one option to a line, as “Name: Value”. For Compress Video:
+
+```
+Fit Under: 25 MB
+Quality: 70
+```
+
+- The name is the option’s label as the tool’s page shows it. Capitals don’t matter.
+- For a choice, the value is one of its choices as they are written on the page.
+- For a switch, the value is **On** or **Off**.
+- For a number, the value is the number alone.
+- Options left out keep the tool’s own settings.
+
+The action gives back the files the tool made. They go only to the shortcut, and nothing is left in your save folder.
+
+A password, or a file chosen on the tool’s page, can’t be set this way.
+
+## Get Text from File
+
+**Get Text from File** reads “Get text from *Files*”. It reads the text in pictures and PDFs, scanned pages too, as [Extract Text](/docs/extract-text) does, and gives back the text. With several files, their text is given back as one, with an empty line between each.
+
+## Good to know
+
+- Your own files are never changed: Shortcuts hands Offlane copies of them.
+- Offlane must be running for the actions to work, though its window can be closed. See [Background](/docs/background).
+- One action takes up to 100 files.
+- Up to 16 Offlane actions can run at once, across all your shortcuts.
+- From macOS 14 on, Shortcuts shows how far an action has got.
+- **Get Text from File** gives back up to 512 KB of text. Text past that is left out.
+- A run started by a shortcut goes on if you stop the shortcut, though its results aren’t handed back.
+
+## If something goes wrong
+
+Shortcuts shows these in Offlane’s own words.
+
+### Offlane isn’t running. Open Offlane, then run the shortcut again.
+
+Open Offlane. To keep it running in the background, see [Background](/docs/background).
+
+### Offlane’s actions aren’t set up yet. Open Offlane once, then run the shortcut again.
+
+Offlane was installed or updated, and hasn’t run since. Open it once.
+
+### Offlane didn’t let its actions in. Update Offlane, open it, then run the shortcut again.
+
+See [Updates](/docs/updates).
+
+### The connection to Offlane was lost. Run the shortcut again.
+
+Offlane stopped or restarted while the action ran. Run the shortcut again.
+
+### Write each option as “Name: Value”.
+
+A line under **Options** has no colon. Write it as “Fit Under: 25 MB”.
+
+### Compress Video has no option called “Speed”.
+
+The name doesn’t match a label the tool has. The tool’s options are listed under its name in the **Tool** list.
+
+### Format can be MP4, MOV, WebM, MKV, AVI.
+
+The value isn’t one of the option’s choices, here for Convert Video. Use one of those listed.
+
+### Keep Line Breaks can be On or Off.
+
+Type **On** or **Off** for a switch.
+
+### An action takes 100 files at most
+
+Give the action fewer files, and run it again for the rest.
+
+## See also
+
+- [Recipes](/docs/recipes)
+- [Extract Text](/docs/extract-text)
+- [Background](/docs/background)
