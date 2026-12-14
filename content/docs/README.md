@@ -11,8 +11,8 @@ Every claim on a page comes from the app's code, or from `content/features.json`
 Read the code at the release the docs describe. `content/features.json` says which: its `app` and `core` fields. Clone both beside this repository, at their tags:
 
 ```sh
-git clone --depth 1 --branch v1.10.0 https://github.com/vkhq/offlane-app ../offlane-app
-git clone --depth 1 --branch v1.41.0 https://github.com/vkhq/offlane-core ../offlane-core
+git clone --depth 1 --branch v1.11.0 https://github.com/vkhq/offlane-app ../offlane-app
+git clone --depth 1 --branch v1.47.0 https://github.com/vkhq/offlane-core ../offlane-core
 ```
 
 Where to look:
