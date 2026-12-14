@@ -6,7 +6,7 @@
     "app": "1.11.0"
   },
   "characters": {
-    "file": "characters.25d12f3c3a.webp",
+    "file": "characters.43aa316c0e.webp",
     "width": 750,
     "height": 475,
     "app": "1.11.0"
@@ -27,6 +27,12 @@
     "file": "file-search.de01d17b2c.webp",
     "width": 750,
     "height": 475,
+    "app": "1.11.0"
+  },
+  "history": {
+    "file": "history.626f4f89ae.webp",
+    "width": 1024,
+    "height": 679,
     "app": "1.11.0"
   },
   "launcher": {
@@ -84,7 +90,7 @@
     "app": "1.11.0"
   },
   "timers": {
-    "file": "timers.168154c153.webp",
+    "file": "timers.a5d5ded117.webp",
     "width": 750,
     "height": 475,
     "app": "1.11.0"
@@ -115,6 +121,12 @@
   },
   "tool:batch-rename": {
     "file": "tool-batch-rename.ed2a36d5dd.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "tool:burn-in-subtitles": {
+    "file": "tool-burn-in-subtitles.0a2b320d6f.webp",
     "width": 1024,
     "height": 679,
     "app": "1.11.0"
@@ -163,6 +175,12 @@
   },
   "tool:extract-text": {
     "file": "tool-extract-text.d4d0a6734b.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "tool:images-to-pdf": {
+    "file": "tool-images-to-pdf.01b53924e8.webp",
     "width": 1024,
     "height": 679,
     "app": "1.11.0"
@@ -223,6 +241,12 @@
   },
   "tool:remove-pdf-metadata": {
     "file": "tool-remove-pdf-metadata.7ff2f2f1b8.webp",
+    "width": 1024,
+    "height": 679,
+    "app": "1.11.0"
+  },
+  "tool:replace-audio": {
+    "file": "tool-replace-audio.bdece45c0c.webp",
     "width": 1024,
     "height": 679,
     "app": "1.11.0"
