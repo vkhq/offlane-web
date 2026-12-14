@@ -1,7 +1,6 @@
 [
   "command:agenda",
   "command:brighter-display",
-  "command:capture-scrolling-area",
   "command:clear-edge-tray",
   "command:clear-out-screenshots",
   "command:clear-work-history",
