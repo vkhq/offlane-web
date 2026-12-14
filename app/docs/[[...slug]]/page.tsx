@@ -30,7 +30,9 @@ export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
 
   const { body: Body, toc } = await page.data.load();
   const { title, description, draft, since, checked } = page.data;
-  const sections: TocEntry[] = toc.filter(({ depth }) => depth <= 3);
+  // Main sections only: the smaller headings are mostly messages the app
+  // shows, quoted whole, which would crowd the list.
+  const sections: TocEntry[] = toc.filter(({ depth }) => depth <= 2);
   const { previous, next } = findNeighbour(source.getPageTree(), page.url);
 
   return (
