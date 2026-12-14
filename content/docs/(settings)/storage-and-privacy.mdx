@@ -48,14 +48,14 @@ Each row that can be cleared has its own button. Where it matters, Offlane asks 
 - **Toolkits**: **Remove All…** deletes every toolkit. Tools that need one ask for it to be downloaded again.
 - **History**: **Clear…** empties History. Your saved files aren't touched.
 - **Tool Results**: **Clear Finished** takes finished, failed and cancelled results off the tools' pages. The files stay, but renames made by Batch Rename can no longer be undone.
-- **Launcher**: **Reset…** deletes your quicklinks, snippets, Pad pages, aliases, hotkeys and pins, cancels timers, and puts the launcher's settings back as they were when Offlane was new. Backups you exported yourself stay.
+- **Launcher**: **Reset…** deletes your quicklinks, snippets, Pad pages, aliases, hotkeys and pins, cancels timers, deletes and turns off clipboard history and automatic backups, and puts the launcher's settings back as they were when Offlane was new. Backups you exported yourself stay.
 - **Clipboard History and Snippets**: **Clear Clipboard History…** deletes everything clipboard history kept, pinned items too. Your snippets stay.
 - **Saved Signatures**: **Delete All…** deletes every saved signature.
 - **Settings**: **Reset…** puts every setting back as it was when Offlane was new.
-- **Caches**: **Clear**. Clearing **Window Storage** forgets the tools you used lately and Home's layout, and reloads the window.
+- **Caches**: **Clear**, or **Clear…** for **Window Storage**, which forgets the tools you used lately and Home's layout, and reloads the window.
 
 <Warning>
-  Clearing History, clipboard history, saved signatures and the launcher can't be undone. Make a [backup](/docs/backups) first if you may want them back.
+  Clearing History, clipboard history, saved signatures and the launcher can't be undone. A [backup](/docs/backups) made first can bring back the launcher's set-up and copied text, but not History or signatures.
 </Warning>
 
 ## Start afresh
@@ -78,7 +78,7 @@ To change your answer at any time, turn **Share Anonymous Usage Data** on or off
 
 Only which parts of Offlane you use, each as a name from a fixed list, such as:
 
-- that Offlane or its launcher started, and how;
+- that Offlane started, and how, and that you opened its window or the launcher, and from where;
 - which screens of the window you open, and which tools;
 - that a tool finished, failed or was cancelled, where it was started from, and roughly how long it took, such as **5-30s**;
 - which of the launcher's lists you open, such as clipboard history or snippets, and that you opened its actions with <Keys>⌘K</Keys>;
@@ -86,7 +86,7 @@ Only which parts of Offlane you use, each as a name from a fixed list, such as:
 - that some settings changed, and for a switch, whether it is now on or off;
 - that a toolkit or engine was installed, removed or updated.
 
-With these go the versions of Offlane, your macOS version, whether your Mac has an Apple or an Intel chip, its language, and the country of the Region set on your Mac, never where you are. Each event also carries a number for the visit it belongs to, and how long you were using Offlane before it.
+With these go the versions of Offlane, your macOS version, whether your Mac has an Apple or an Intel chip, its language, and the country of the Region set on your Mac, never where you are. Each event also carries a number for the visit it belongs to, how long you were using Offlane before it, and whether it came from the window, the launcher or the background part.
 
 Never sent: your files or their names, paths, links, what you search for, copy or type, why something failed, and anything that names you or your Mac. Events are counted against a random number made when you turn sharing on, from nothing about you.
 
@@ -115,4 +115,4 @@ Offlane turned sharing off, and nothing more is sent, but some of its files coul
 - [Backups](/docs/backups)
 - [Clipboard History](/docs/clipboard-history)
 - [Toolkits and Engines](/docs/toolkits)
-- Settings{/* link: /docs/settings */}
+- [Settings](/docs/settings)
