@@ -1,0 +1,132 @@
+---
+title: Recipes
+description: Save a few steps once, then run them on any file, from Offlane’s window, the launcher, Finder or the Shortcuts app.
+covers: [topic:recipes]
+---
+
+A recipe is a few saved steps you run on any file. Each step is one of Offlane’s tools with its options set, and each works on what the step before it made: resize some pictures, compress them, then remove where they were taken, in one go.
+
+<Shot id="recipes" alt="The Recipes page with no recipes yet: the Recipes and Folder Rules tabs, Import… and New Recipe at the top, and under Start From, ready-made recipes such as Video for Email and Pictures for the Web." />
+
+## Open it
+
+Click **Recipes** in the sidebar of Offlane’s window. The page has two tabs: **Recipes**, and **Folder Rules**, which run a recipe on files as they arrive in a folder. See [Folder Rules](/docs/folder-rules).
+
+## Start from a ready-made recipe
+
+Under **Start From** are six recipes to begin with: **Video for Email**, **Pictures for the Web**, **Scan to PDF**, **Clean Voice Note**, **Clip to GIF** and **PDF to Send**. Click one to open it in the editor. Nothing is kept until you click **Save Recipe**.
+
+## Make a recipe
+
+<Shot id="recipe-editor" alt="The recipe editor with Pictures for the Web open: its name, three numbered steps (Resize Images, Compress Images and Remove Metadata) each with its options, Add a Step…, Results, the Finder switch and Try It." />
+
+<Steps>
+  <Step title="Click New Recipe">
+    The editor opens with no steps.
+  </Step>
+  <Step title="Give it a name">
+    Type it under **Name**, such as “Video for Email”.
+  </Step>
+  <Step title="Add the steps">
+    Choose a tool in **Add the First Step…**, then the next in **Add a Step…**. The list offers only the tools that can take what the step before makes: after **Video to GIF**, which makes a picture, only tools that take pictures are there. A recipe has up to 12 steps.
+  </Step>
+  <Step title="Set each step’s options">
+    Each step shows its tool’s options, as on the tool’s own page. An option you don’t change keeps the tool’s own starting value.
+  </Step>
+  <Step title="Choose where the results go">
+    See [Results](#results) below.
+  </Step>
+  <Step title="Click Save Recipe">
+    It is listed on the Recipes tab, with its tools in order, such as “Resize Images → Compress Images”.
+  </Step>
+</Steps>
+
+To change the order, drag a step by its name, use the arrows beside it, or press <Keys>⌥↑</Keys> or <Keys>⌥↓</Keys>. The ✕ takes a step out.
+
+Under a step’s options, **Ask each time:** lists options you can leave to each run, such as where a clip starts and ends. Tick one, and it is asked for whenever the recipe runs, instead of being saved.
+
+Steps that put files together, such as **Merge PDFs**, **Merge Videos**, **Images to PDF** and **Create Archive**, take every file the run has reached them with, and make one.
+
+### Save the steps you just did
+
+On a tool’s page, once two steps in a line have run, **Save as Recipe** shows beside **Start Over**. It also shows on a finished entry in History. It opens a sheet with the steps filled in: give it a name and click **Save Recipe**. Results of a recipe saved this way go where Settings says. See [Results](/docs/results).
+
+## Results
+
+Under **Results**, choose where the files the last step makes are saved:
+
+- **Where Settings Says**: your save folder, or beside each original if you chose that in Settings › Launcher. See [Using a Tool](/docs/using-a-tool#where-files-go).
+- **Beside Each Original**: in the folder of the file it came from.
+- **In a Folder**: click **Choose…** and pick one.
+
+**Name Them** leaves each result its own name when empty. Type a name to give them that name and a number instead, such as “Invoice 1.pdf” and “Invoice 2.pdf”, or the name alone where there is one result. Each keeps its own extension. A result is never saved over a file already there: it is called “clip (2).mp4” instead.
+
+Then tick what else happens to the results of a run you start: **Copy Them**, **Show in Finder**, or **Put on the Top-Edge Tray**{/* link: /docs/top-edge-tray */}.
+
+## Try it
+
+**Try It**, near the foot of the editor, runs the recipe as it is saved. Click **Try on Files…**, or drop files on it. A recipe you changed is saved first: the button then says **Save and Try on Files…**. Your original files aren’t changed.
+
+While it runs, it shows the step and how far it is, such as **Step 2 of 3 · 40%**, with **Cancel**. When it has finished, it lists what it saved and any file that failed, at which step and why. Each file goes down the steps on its own, so one failing never stops the others.
+
+**Undo** moves the files the run saved to the Trash. A file you changed since is left where it is, and Offlane says how many were left.
+
+## Run a recipe
+
+- **From the launcher.** Type the recipe’s name, or a tool in it, and press <Keys>↵</Keys>. It runs on the files the launcher holds; with none, on the files selected in Finder, if **Use Finder Selection** is on in Settings › Launcher; otherwise Offlane asks you to choose some. See [Tools from the Launcher](/docs/tools-from-the-launcher).
+- **On files the launcher holds.** The recipes that take all of them are listed first under **Do Now**: the three you use most, and the rest as you type.
+- **From Finder.** See [Finder’s Right-Click Menu](/docs/finder-menu).
+- **From the Shortcuts app.** See [Shortcuts App](/docs/shortcuts-app).
+- **From a folder.** See [Folder Rules](/docs/folder-rules).
+
+If the recipe asks for something each time, the launcher shows a form with the recipe’s name first. Fill it in and press **Run Recipe**.
+
+In the launcher, press <Keys>⌘K</Keys> on a recipe to give it a hotkey or an alias, pin it, or **Copy Deep Link**. See [Aliases and Hotkeys](/docs/aliases-and-hotkeys).
+
+## Share a recipe
+
+Click **Export…** beside a recipe to save it as a file ending in `.offlanerecipe` in your save folder. Offlane says **Saved as “Video for Email.offlanerecipe” in your save folder.**
+
+Click **Import…** and choose such a file to open it in the editor. It isn’t kept until you click **Save Recipe**. A folder the recipe saved in isn’t brought with it: its results go where Settings says until you choose one.
+
+## Delete a recipe
+
+<Warning>
+  Deleting a recipe can’t be undone, and any folder rule that runs it turns off. The files it made are kept.
+</Warning>
+
+Click **Delete** beside it, or **Delete Recipe** in the editor, then **Delete**.
+
+## Good to know
+
+- These tools can’t be a step: those whose work is done by hand on their own page, those that need a password, and a few others. They are Add Page Numbers, Add Password, Add Watermark, Batch Rename, Crop PDF, Crop Video, Cut by Words, Delete Pages, Extract Archive, Extract Pages, Make Easier to Follow, Mark Up Image, Organize PDF, Record Audio, Redact PDF, Remove Password and Sign PDF.
+- A recipe never keeps a password.
+- One run takes up to 1,000 files. You can keep up to 200 recipes.
+
+## If something goes wrong
+
+### Can’t run now.
+
+A tool in the recipe changed since you saved it, such as **Step 2 uses a tool that isn’t in this version of Offlane**. Open the recipe, change or remove that step, and save it again.
+
+### Step 2, Compress Images, can’t take the PDFs step 1 makes
+
+The step can’t work on what the one before makes. Move it, or choose another tool.
+
+### This recipe was made by a newer version of Offlane. Update Offlane to use it.
+
+The file you imported is from a newer Offlane. See [Updates](/docs/updates).
+
+### The recipe’s folder isn’t there, or can’t be saved in
+
+The folder chosen under **In a Folder** was moved, deleted, or is on a disk that isn’t connected. Choose another.
+
+### Video for Email doesn’t take notes.txt
+
+The launcher says this when a file is of a kind the recipe’s first step can’t take.
+
+## See also
+
+- [Folder Rules](/docs/folder-rules)
+- [Results](/docs/results)
+- [Tools from the Launcher](/docs/tools-from-the-launcher)
