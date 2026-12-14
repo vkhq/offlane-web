@@ -1,0 +1,85 @@
+---
+title: Organize PDF
+description: Reorder, turn, copy and remove pages, and add blank ones, in one PDF or several, and save the result as a new PDF.
+covers: [tool:organize-pdf]
+---
+
+Organize PDF shows every page of a PDF so you can put them in a new order, turn them, copy them, remove them and add blank pages. Then it saves the result as a new PDF. The PDFs you add are never changed.
+
+<OpenInOffline id="tool:organize-pdf" />
+
+<Shot id="tool:organize-pdf" alt="Organize PDF with a PDF open: its pages in rows, two selected, and the panel's Pages section with Turn Left, Turn Right, Duplicate and Remove buttons and Move To… above the Save 12 Pages button." />
+
+Open the tool and add a PDF, as with any tool{/* link: /docs/using-a-tool */}. If it has a password, type it in and click **Unlock** first.
+
+## Select pages
+
+Click a page to select it. Hold <Keys>⌘</Keys> as you click to add or take away one page, or <Keys>⇧</Keys> to select every page between. Drag a box across pages to select them. The **More** menu in the bar selects whole sets: **Select All**, **Select None**, **Select Odd Pages**, **Select Even Pages**, **Select Landscape Pages** and **Select Portrait Pages**.
+
+With nothing selected, the buttons in the panel act on the page with the focus. Double-click a page to see it larger.
+
+## Change the pages
+
+- **Move them:** drag them where they go, or click **Move To…** and choose **Before Page**, **After Page**, **At the Start** or **At the End**.
+- **Turn them:** click **Turn Left** or **Turn Right** in the panel, or the turn button on a page.
+- **Copy them:** click **Duplicate Page**. Each copy goes straight after its page.
+- **Remove them:** click **Remove Page**. A PDF needs at least one page, so the last can't be removed.
+- **Add a blank page:** click the gap between two pages and choose **Insert Blank Page**, or right-click a page and choose **Insert Blank Page After**. It is the size of the page before it.
+
+Right-click a page for all of these at once. <Keys>⌘Z</Keys> undoes and <Keys>⇧⌘Z</Keys> redoes.
+
+## Put pages of several PDFs together
+
+Click **Add Files** in the bar to add another PDF. Its pages go at the end, and each file's pages are marked with a colour of their own. Move them among the others as you like. They are saved together as one PDF.
+
+## Save
+
+Click **Save 12 Pages**, which says how many pages the new PDF will have. It can't be pressed until you have changed something: **Move, turn or remove a page first.**
+
+## Keys
+
+With the pages in focus:
+
+| Keys | What they do |
+| --- | --- |
+| Arrow keys | Move the focus. Hold <Keys>⇧</Keys> to select as you go. |
+| <Keys>Space</Keys> | Selects or unselects the page with the focus. |
+| <Keys>⌥</Keys> and arrow keys | Move the selected pages. With <Keys>⌘</Keys> as well, ↑ and ↓ move them to the start or the end. |
+| <Keys>R</Keys> | Turns them right. <Keys>⇧R</Keys> turns them left. |
+| <Keys>⌘D</Keys> | Duplicates them. |
+| <Keys>⌫</Keys> | Removes them. |
+| <Keys>⌘A</Keys> | Selects every page. |
+| <Keys>↵</Keys> | Shows the page larger. |
+| <Keys>⌘C</Keys> | Copies the selected pages as a PDF. |
+| <Keys>Esc</Keys> | Selects none. |
+
+## Options
+
+<Options tool="organize-pdf" />
+
+**Save As** is the new PDF's name, without `.pdf`. Left blank, it is the first file's name followed by `-organized`. **Password** is each PDF's own password, used only to open it.
+
+## Good to know
+
+- Pages keep their links, notes, form fields and page numbers. Bookmarks and links that lead to a page you removed are taken out.
+- A copy of a page has the page's links and notes, but not its form fields: one field can't be on two pages and still be filled in apart.
+- With one PDF, a PDF with a password gives a new PDF with the same password. Pages from several PDFs are joined, and then the new PDF has no password, signatures are taken out and their fields left empty, and Offlane says so when it is done. Use [Add Password](/docs/add-password) to lock it again.
+- If a PDF has been digitally signed, Offlane first says **This PDF is signed. Saving a copy with changes makes that signature invalid.** Click **Save Anyway** to go on.
+- The new PDF is saved in your save folder, or beside the original if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See Results{/* link: /docs/results */}.
+- A new PDF can be up to 300 MB.
+
+## If something goes wrong
+
+### The tags that help screen readers weren’t kept in the new PDF.
+
+The original had tags that let a screen reader follow it. The new PDF has your pages, but not those tags.
+
+### These pages can’t be saved as they are. Open the files again and try once more.
+
+Close the files and add them again.
+
+## See also
+
+- [Merge PDFs](/docs/merge-pdfs)
+- [Delete Pages](/docs/delete-pages)
+- [Split PDF](/docs/split-pdf)
