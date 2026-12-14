@@ -4,18 +4,20 @@ description: Remove Offlane from your Mac, with or without its data and settings
 covers: []
 ---
 
-Remove Offlane the same way you installed it. Each way can keep Offlane's data and settings, so they are there if you install it again, or delete them too.
+Remove Offlane the same way you installed it. Each way can keep Offlane’s data and settings, so they are there if you install it again, or delete them too.
 
 The files Offlane made for you, such as compressed videos and converted pictures, are yours: removing Offlane never deletes them.
 
 ## If you installed with Homebrew
+
+First choose **Quit Offlane** in the menu bar icon’s menu: Homebrew doesn’t remove Offlane while any part of it is running. Then, in Terminal:
 
 ```sh
 brew uninstall --cask offlane
 ```
 
 <Warning>
-Adding `--zap` also deletes Offlane's data and settings, listed below. This can't be undone.
+Adding `--zap` also deletes Offlane’s data and settings, listed below. This can’t be undone.
 </Warning>
 
 ```sh
@@ -28,15 +30,15 @@ brew uninstall --cask --zap offlane
 curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh -s -- --uninstall
 ```
 
-The script looks for Offlane in Applications and in the Applications folder in your home folder, lists what it will remove, quits Offlane and removes it. It keeps Offlane's data and settings, and says so: “Its data and settings were kept; --uninstall --zap also deletes them.”
+The script looks for Offlane in Applications and in the Applications folder in your home folder, lists what it will remove, quits Offlane and removes it. It keeps Offlane’s data and settings, and says so: “Its data and settings were kept; --uninstall --zap also deletes them.”
 
-To delete those as well, add `--zap --yes`. Without `--yes`, the script stops, because it can't ask you first when it is piped to `sh`.
+To delete those as well, add `--zap --yes`. Without `--yes`, the script stops, because it can’t ask you first when it is piped to `sh`.
 
 ```sh
 curl -fsSL https://github.com/vkhq/offlane-app/releases/latest/download/install.sh | sh -s -- --uninstall --zap --yes
 ```
 
-If you installed Offlane somewhere else with `--dir`, add the same `--dir <folder>` here. If Offlane is in an Applications folder your account can't change, the script says “If it is in /Applications, run again with --system.” Do that, and enter an administrator's password when asked.
+If you installed Offlane somewhere else with `--dir`, add the same `--dir <folder>` here. If Offlane is in an Applications folder your account can’t change, the script says “If it is in /Applications, run again with --system.” Do that, and enter an administrator’s password when asked.
 
 When it has finished, it says **Offlane is removed.**, or **Offlane is removed, with its data and settings.** with `--zap`.
 
@@ -44,10 +46,10 @@ When it has finished, it says **Offlane is removed.**, or **Offlane is removed, 
 
 <Steps>
   <Step title="Quit Offlane">
-    Click Offlane's icon in the menu bar and choose **Quit Offlane**. Closing the window isn't enough: Offlane keeps working in the background, and the launcher stays ready.
+    Click Offlane’s icon in the menu bar and choose **Quit Offlane**. Closing the window isn’t enough: Offlane keeps working in the background, and the launcher stays ready.
   </Step>
-  <Step title="Move Offlane to the Bin">
-    In Finder, open Applications and drag Offlane to the Bin.
+  <Step title="Move Offlane to the Trash">
+    In Finder, open Applications and drag Offlane to the Trash.
   </Step>
   <Step title="Delete its data, if you want to">
     The folders and files are listed below.
@@ -56,14 +58,14 @@ When it has finished, it says **Offlane is removed.**, or **Offlane is removed, 
 
 ## What is left behind, and where
 
-These are Offlane's data and settings. `--zap` deletes all of them; after removing Offlane by hand, you can delete them yourself in Finder. Choose **Go › Go to Folder…** and type the path.
+These are Offlane’s data and settings. `--zap` deletes all of them; after removing Offlane by hand, you can delete them yourself in Finder. Choose **Go › Go to Folder…** and type the path.
 
 - `~/Library/Application Support/Offlane`: your settings, history and tool settings, with the Media toolkit and any engines you downloaded.
 - `~/Library/Caches/app.offlane.desktop`
 - `~/Library/Caches/app.offlane.desktop.ShipIt`
 - `~/Library/Caches/offlane-helper`
 - `~/Library/HTTPStorages/app.offlane.desktop`
-- `~/Library/Logs/Offlane`, Offlane's logs.
+- `~/Library/Logs/Offlane`, Offlane’s logs.
 - `~/Library/Preferences/app.offlane.desktop.plist`
 - `~/Library/Preferences/app.offlane.launcher.plist`
 - `~/Library/Saved Application State/app.offlane.desktop.savedState`
@@ -74,7 +76,7 @@ The script also deletes `~/Library/LaunchAgents/app.offlane.desktop.core.plist` 
 
 ### Also outside these folders
 
-- **Quick Actions.** If you added recipes to Finder's right-click menu, each is a `.workflow` file in `~/Library/Services`, named after the recipe. Nothing above deletes them. Delete the ones you added in Finder. A recipe is a few saved steps you run on any file.
+- **Quick Actions.** If you added recipes to Finder’s right-click menu, each is a `.workflow` file in `~/Library/Services`, named after the recipe. Nothing above deletes them. Delete the ones you added in Finder. A recipe is a few saved steps you run on any file.
 - **Permissions.** Offlane may still be listed in System Settings › Privacy & Security, under each permission you allowed. Select it in the list and click the minus button to remove it. See [Permissions](/docs/permissions).
 
 ## See also
