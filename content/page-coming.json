@@ -1,5 +1,4 @@
 [
-  "command:agenda",
   "command:brighter-display",
   "command:capture-area",
   "command:capture-last-area",
@@ -23,7 +22,6 @@
   "command:pause-recording",
   "command:pick-colour",
   "command:projects",
-  "command:quick-add",
   "command:read-aloud",
   "command:read-faster",
   "command:read-slower",
@@ -77,7 +75,6 @@
   "command:system-volume-down",
   "command:system-volume-up",
   "command:system-wifi",
-  "command:today",
   "command:translate",
   "command:unmute-microphones",
   "command:wifi-qr-code",
