@@ -1,0 +1,3 @@
+recipe-editor
+folder-rules
+settings-connected-apps
