@@ -134,5 +134,9 @@
   "topic:tabs": "4436f8220036",
   "topic:toolkits": "3ba74edece68",
   "topic:walkthrough": "0a06f2c3f1f4",
-  "topic:whats-next": "fd601fdb1084"
+  "topic:whats-next": "fd601fdb1084",
+  "tweak:button-mapper": "aed7e12b4c39",
+  "tweak:click-chatter-filter": "2fd39fb27ad5",
+  "tweak:scroll-shaping": "94e14e645290",
+  "tweak:split-scroll": "8240c5c60194"
 }
