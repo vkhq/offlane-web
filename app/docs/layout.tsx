@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { Header } from '@/components/docs/Header';
+import { SearchDialog } from '@/components/docs/SearchDialog';
 import { MacMark } from '@/components/docs/MacMark';
 import { Sidebar } from '@/components/docs/Sidebar';
 import { appVersion } from '@/lib/docs/features';
@@ -27,13 +28,13 @@ export default function Layout({ children }: { children: ReactNode }) {
     .map((page) => page.url);
 
   return (
-    // Search reads one index built with the site, from /docs/search: the
-    // static type is what makes it fetch that once and search in the
-    // browser, rather than ask the server on every key. The theme's own
+    // Search is the docs' own box, which fetches the pages' text from
+    // /docs/search once and searches it in the browser, rather than ask the
+    // server on every key. The theme's own
     // shortcut (the D key) is turned off, as a reader pressing D by chance
     // would see the page change for no reason they could tell.
     <RootProvider
-      search={{ options: { type: 'static', api: '/docs/search' } }}
+      search={{ SearchDialog }}
       theme={{ hotKey: false }}
     >
       {/* The mark set by MacMark changes this element before it is live,
