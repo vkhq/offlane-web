@@ -88,3 +88,5 @@ node scripts/shots/run.ts --ids calculator --report /tmp/shots-report --debug
 ```
 
 It starts the installed app at `/Applications/Offlane.app` itself, so quit Offlane first, and it changes the app's settings and clipboard as the shots need.
+
+`--minutes 30` stops starting shots after half an hour and lists the rest as not reached, so a run with a time limit still writes what it took. The pictures pages show are taken first. The workflow passes `--minutes 105`, to stop well inside its own time limit.
