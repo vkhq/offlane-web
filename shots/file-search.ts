@@ -8,6 +8,9 @@ const shot: Shot = {
   steps: async (h) => {
     await h.openLauncher();
     await h.type('f invoice');
+    // The first search asks which folders may be listed: the home folder
+    // is enough, as the samples have a copy there.
+    if (await h.shows('Home Folder Only')) await h.press('Home Folder Only');
     await h.waitFor('Invoice 1042', { timeout: 60_000 });
   },
 };

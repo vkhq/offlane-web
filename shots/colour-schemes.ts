@@ -6,7 +6,7 @@ const shot: Shot = {
   window: 'main',
   steps: async (h) => {
     await h.openSettings('launcher');
-    await h.press('Colour Schemes');
+    await h.scrollTo('Colour Schemes');
   },
 };
 

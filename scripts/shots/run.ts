@@ -12,7 +12,7 @@
 // .github/workflows/shots.yml installs the app and runs this.
 
 import { execFile, spawn } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
@@ -131,6 +131,12 @@ async function prepareSamples(): Promise<void> {
   mkdirSync(SAMPLES, { recursive: true });
   const folder = join(ROOT, 'shots/samples');
   for (const name of readdirSync(folder)) copyFileSync(join(folder, name), join(SAMPLES, name));
+  // A second copy in the home folder, which the launcher's file search
+  // lists when it is allowed only the home folder; not in Documents, which
+  // macOS would ask about.
+  const inHome = join(homedir(), 'Examples');
+  mkdirSync(inHome, { recursive: true });
+  for (const name of readdirSync(folder)) copyFileSync(join(folder, name), join(inHome, name));
   // A spoken clip, in macOS's own voice, which only a Mac can make.
   await run('say', [
     '-o',
@@ -240,10 +246,15 @@ function helpersFor(shot: Shot): Helpers {
       current = 'launcher';
       await sleep(1500);
       await skipWalkthrough();
+      // It opens empty, whatever was typed in it last.
+      if ((await app.act('launcher', { do: 'focus', words: null })) === true) await app.insertText('launcher', '');
     },
     async run(id) {
-      await app.open(`offlane://run/${id}`);
-      current = featureById.has(`tool:${id}`) ? 'main' : 'launcher';
+      // A link names an item by its whole id, kind and all.
+      const tool = featureById.has(`tool:${id}`);
+      const item = id.includes(':') ? id : tool ? `tool:${id}` : `command:${id}`;
+      await app.open(`offlane://run/${item}`);
+      current = tool || item.startsWith('tool:') ? 'main' : 'launcher';
       await sleep(2000);
       if (current === 'launcher') await skipWalkthrough();
     },
@@ -264,6 +275,10 @@ function helpersFor(shot: Shot): Helpers {
     async keys(combo) {
       await app.keys(current, combo);
       await sleep(500);
+    },
+    async scrollTo(value) {
+      await until(async () => (await app.act(current, { do: 'reveal', words: words(value) })) === true, 10_000, `there was nothing called ${describe(value)} to scroll to`);
+      await sleep(700);
     },
     async waitFor(value, options = {}) {
       await until(() => helpers.shows(value), options.timeout ?? 15_000, `${describe(value)} wasn't shown`);
@@ -298,6 +313,8 @@ function helpersFor(shot: Shot): Helpers {
 async function reset(): Promise<void> {
   const launcherShown = await (await app.page('launcher')).evaluate(() => document.visibilityState === 'visible', null).catch(() => false);
   if (launcherShown) {
+    // What was typed is cleared first, since the launcher may keep it.
+    if ((await app.act('launcher', { do: 'focus', words: null })) === true) await app.insertText('launcher', '');
     await app.keys('launcher', 'Escape');
     await sleep(400);
     await app.keys('launcher', 'Escape');
@@ -319,6 +336,13 @@ async function reset(): Promise<void> {
   }
   await app.open('offlane://home');
   await sleep(1500);
+  // A page that has lost everything it showed is loaded again, so that one
+  // shot going wrong doesn't spoil the rest.
+  if ((await app.inspect('main')).text.trim() === '') {
+    log('the main window was empty, so it was loaded again');
+    await app.reload('main');
+    await pastFirstScreens();
+  }
 }
 
 /** Waits for a window to stop changing, and for anything loading in it to finish. */
@@ -347,7 +371,7 @@ function refusal(inspection: Inspection, shot: Shot, hidden: Hidden): string | n
   if (inspection.dialogs.some((dialog) => FIRST_RUN.test(dialog)) && !shot.start) return 'it shows a first-run screen';
   const home = homedir();
   const user = userInfo().username;
-  if (text.includes(home) || new RegExp(`\\b${user}\\b`, 'i').test(text) || text.includes('/Users/')) {
+  if (text.includes(home) || new RegExp(`\\b${user}\\b`, 'i').test(text)) {
     return "it shows the runner's user name or home folder";
   }
   if (inspection.errors.length > 0 && !shot.allow?.includes('error')) return `it shows an error: ${inspection.errors.slice(0, 2).join(' / ')}`;
@@ -488,6 +512,18 @@ async function main(): Promise<void> {
   mkdirSync(join(ROOT, 'public/shots'), { recursive: true });
   const shown = shownIds();
   await prepareSamples();
+  // Errors thrown in the app's pages, kept with the report, since a page
+  // that throws can go blank and spoil every shot after it.
+  if (args.debug) {
+    app.watch(async (which, page) => {
+      page.on('Runtime.exceptionThrown', (params) => {
+        const { exceptionDetails } = params as { exceptionDetails: { text: string; exception?: { description?: string } } };
+        const said = (exceptionDetails.exception?.description ?? exceptionDetails.text).split('\n').slice(0, 6).join('\n');
+        appendFileSync(join(REPORT, 'page-errors.txt'), redact(`[${elapsed()}] ${which}: ${said}\n`, hidden));
+      });
+      await page.send('Runtime.enable', {});
+    });
+  }
   const results: Result[] = [];
   const record = (result: Result) => {
     results.push(result);

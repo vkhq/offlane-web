@@ -37,7 +37,11 @@ export interface Helpers {
   openLink(link: string): Promise<void>;
   /** Shows the launcher, empty, as it opens. */
   openLauncher(): Promise<void>;
-  /** Runs a launcher command or a tool by its id, through offlane://run/<id>. */
+  /**
+   * Runs a launcher command or a tool through offlane://run/<id>, by its
+   * id with or without its kind: clipboard-history is command:clipboard-history,
+   * and a tool's id is tool:<id>.
+   */
   run(id: string): Promise<void>;
   /**
    * Presses the button, link, tab or row whose visible words (or label)
@@ -61,6 +65,8 @@ export interface Helpers {
   waitGone(words: string | RegExp, options?: WaitOptions): Promise<void>;
   /** Waits this many milliseconds; better to wait for words where there are any. */
   wait(ms: number): Promise<void>;
+  /** Scrolls the heading or line with these words to the top of what holds it. */
+  scrollTo(words: string | RegExp): Promise<void>;
   /** Whether these words are shown now. */
   shows(words: string | RegExp): Promise<boolean>;
   /** Copies text, or a sample picture by its name, to the clipboard. */

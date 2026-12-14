@@ -23,6 +23,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export class Page {
   private next = 1;
   private readonly waiting = new Map<number, { resolve: (value: unknown) => void; reject: (error: Error) => void }>();
+  private readonly listeners = new Map<string, ((params: unknown) => void)[]>();
 
   private readonly socket: WebSocket;
   readonly url: string;
@@ -33,8 +34,12 @@ export class Page {
     this.socket = socket;
     this.url = url;
     socket.addEventListener('message', (event) => {
-      const reply = JSON.parse(String(event.data)) as Reply;
-      if (reply.id === undefined) return;
+      const reply = JSON.parse(String(event.data)) as Reply & { method?: string; params?: unknown };
+      if (reply.id === undefined) {
+        // An event the page sent of its own accord.
+        if (reply.method) for (const listener of this.listeners.get(reply.method) ?? []) listener(reply.params);
+        return;
+      }
       const call = this.waiting.get(reply.id);
       if (!call) return;
       this.waiting.delete(reply.id);
@@ -97,6 +102,11 @@ export class Page {
       throw new Error((exception?.description ?? text).split('\n')[0]);
     }
     return answer.result.value as R;
+  }
+
+  /** Calls `listener` with each event of the kind named, once its domain is enabled. */
+  on(method: string, listener: (params: unknown) => void): void {
+    this.listeners.set(method, [...(this.listeners.get(method) ?? []), listener]);
   }
 
   close(): void {

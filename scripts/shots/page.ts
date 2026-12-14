@@ -10,6 +10,7 @@ export type Action =
   | { do: 'turn'; words: Words; on: boolean }
   | { do: 'focus'; words: Words | null }
   | { do: 'shows'; words: Words }
+  | { do: 'reveal'; words: Words }
   | { do: 'rect'; selector: string }
   | { do: 'closeTab' }
   | { do: 'inspect' };
@@ -161,6 +162,21 @@ export function inPage(action: Action): Answer {
       // and $ can mean a whole line; plain words on the text run together.
       if ('pattern' in action.words) return new RegExp(action.words.pattern, action.words.flags).test(document.body.innerText);
       return collapse(document.body.innerText).toLowerCase().includes(collapse(action.words.text).toLowerCase());
+    }
+    case 'reveal': {
+      // The heading or line with these words, scrolled to the top of what
+      // holds it. The innermost match is taken, so a section's title
+      // rather than the whole page around it.
+      const { exact, start } = matcher(action.words);
+      const all = [...scope().querySelectorAll('h1, h2, h3, h4, h5, h6, legend, [role=heading], p, span, div')];
+      const found = all.find((element) => {
+        if (element.children.length > 0 && !/^H[1-6]$/.test(element.tagName)) return false;
+        const name = collapse((element as HTMLElement).innerText ?? '');
+        return exact(name) || start(name);
+      });
+      if (!found) return false;
+      found.scrollIntoView({ block: 'start' });
+      return true;
     }
     case 'closeTab': {
       // A tab's close button, in the tab bar along the top of the window.

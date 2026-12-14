@@ -6,7 +6,7 @@ const shot: Shot = {
   window: 'launcher',
   steps: async (h) => {
     await h.run('character-finder');
-    await h.waitFor(/Smileys/i);
+    await h.waitFor(/All Characters/i);
   },
 };
 

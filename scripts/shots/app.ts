@@ -44,6 +44,12 @@ const MODIFIERS: Record<string, number> = { Alt: 1, Control: 2, Meta: 4, Shift: 
 export class App {
   private process: ChildProcess | null = null;
   private readonly pages = new Map<Which, Page>();
+  private watcher: ((which: Which, page: Page) => Promise<void>) | null = null;
+
+  /** Calls `watcher` with each page as it is connected, such as to listen for its errors. */
+  watch(watcher: (which: Which, page: Page) => Promise<void>): void {
+    this.watcher = watcher;
+  }
 
   /** Starts the app, with what it prints written to a file rather than the log. */
   async start(logFile: string): Promise<void> {
@@ -95,6 +101,7 @@ export class App {
     if (!target) throw new Error(`the ${which} window's page isn't there`);
     const page = await Page.open(target);
     this.pages.set(which, page);
+    await this.watcher?.(which, page);
     return page;
   }
 
@@ -105,6 +112,12 @@ export class App {
 
   async inspect(which: Which): Promise<Inspection> {
     return (await this.act(which, { do: 'inspect' })) as Inspection;
+  }
+
+  /** Loads a page afresh, for when what it shows has gone. */
+  async reload(which: Which): Promise<void> {
+    await (await this.page(which)).send('Page.reload', {});
+    await sleep(4000);
   }
 
   /** Follows an offlane:// link, as clicking it elsewhere would. */

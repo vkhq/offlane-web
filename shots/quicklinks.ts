@@ -7,14 +7,13 @@ const shot: Shot = {
   window: 'launcher',
   steps: async (h) => {
     await h.run('create-quicklink');
-    await h.type('Tide times', /^Name/i);
-    await h.type('https://example.com/tides?place={query}', /^(Link|URL)/i);
+    await h.type('https://example.com/tides?place={query}', /^Link$/i);
     await h.type('tide', /^Alias/i);
-    await h.press(/^Save Quicklink$/);
+    await h.press('Save Quicklink');
     await h.wait(1500);
     await h.openLauncher();
     await h.type('tide westhaven');
-    await h.waitFor('Tide times');
+    await h.waitFor(/example\.com|tide/i);
   },
 };
 

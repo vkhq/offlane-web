@@ -17,7 +17,7 @@ const shot: Shot = {
       await h.type(name, /^Name/i);
       await h.type(text, /^Text/i);
       await h.type(keyword, /^Keyword/i);
-      await h.press(/^Save Snippet$/);
+      await h.press('Save Snippet');
       await h.wait(1500);
     }
     await h.run('search-snippets');

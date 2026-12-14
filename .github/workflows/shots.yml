@@ -51,6 +51,8 @@ jobs:
       contents: read
     outputs:
       branch: ${{ steps.choose.outputs.branch }}
+      version: ${{ steps.choose.outputs.version }}
+      changed: ${{ steps.gather.outputs.changed }}
     steps:
       # The branch as it is now rather than the commit that started the run,
       # so that pictures committed by an earlier run are compared with.
@@ -114,6 +116,7 @@ jobs:
       # The new pictures go with the report, for the commit job to put on
       # the branch.
       - name: Gather
+        id: gather
         if: always() && steps.choose.outputs.ids != '-'
         run: |
           mkdir -p "$RUNNER_TEMP/report/files"
@@ -121,8 +124,10 @@ jobs:
             const fs = require('fs');
             const report = process.env.RUNNER_TEMP + '/report';
             if (!fs.existsSync(report + '/changes.json')) process.exit(0);
-            const { set } = JSON.parse(fs.readFileSync(report + '/changes.json', 'utf8'));
+            const { set, drop } = JSON.parse(fs.readFileSync(report + '/changes.json', 'utf8'));
             for (const { file } of Object.values(set)) fs.copyFileSync('public/shots/' + file, report + '/files/' + file);
+            const changed = Object.keys(set).length + drop.length > 0;
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'changed=' + changed + '\\n');
           "
           if [ -f "$RUNNER_TEMP/report/failures.md" ]; then
             cat "$RUNNER_TEMP/report/failures.md" >> "$GITHUB_STEP_SUMMARY"
@@ -135,14 +140,70 @@ jobs:
           path: ${{ runner.temp }}/report
           retention-days: 14
 
-  report:
+  commit:
     needs: shoot
+    if: always() && needs.shoot.result != 'cancelled' && needs.shoot.outputs.changed == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions: {}
+    timeout-minutes: 15
+    # The only job that may write, and only to the repository's contents.
+    permissions:
+      contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.shoot.outputs.branch }}
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: shots-report
-          path: report
-      - run: ls -la report
+          path: ${{ runner.temp }}/report
+
+      # The same release of gitleaks as the checks use, checked against its
+      # published SHA-256, for the commit hook to run.
+      - name: Gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # A push can be turned away when someone pushed to the branch while
+      # the pictures were being taken; the changes are then put on the
+      # branch as it is now and pushed again, a few times at most.
+      - name: Commit
+        env:
+          BRANCH: ${{ needs.shoot.outputs.branch }}
+          VERSION: ${{ needs.shoot.outputs.version }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config core.hooksPath .githooks
+          for attempt in 1 2 3 4; do
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+            node scripts/shots/apply.ts "$RUNNER_TEMP/report"
+            git add public/shots content/shots.json
+            if git diff --cached --quiet; then
+              echo "Nothing changed."
+              exit 0
+            fi
+            git commit -m "Docs screenshots retaken from Offlane $VERSION"
+            if git push origin "HEAD:$BRANCH"; then
+              sha=$(git rev-parse HEAD)
+              node scripts/shots/summary.ts "$RUNNER_TEMP/report" "$GITHUB_REPOSITORY" "$sha" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep $((attempt * 15))
+          done
+          echo "::error::The pictures couldn't be pushed to $BRANCH."
+          exit 1
