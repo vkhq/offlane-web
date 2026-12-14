@@ -1,0 +1,3 @@
+settings-tweaks-typed-expansions
+settings-tweaks-button-mapper
+settings-tweaks-finder
