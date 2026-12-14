@@ -1,0 +1,80 @@
+---
+title: Timers
+description: Count down a few minutes or hours from the launcher, and be told when the time is up.
+covers: [command:start-timer, command:timers, command:pomodoro]
+---
+
+A timer counts down from a length you give it, then tells you it has ended. You start one in the [launcher](/docs/launcher) by typing how long, and it keeps counting while the launcher is closed.
+
+<OpenInOffline id="command:start-timer" />
+
+<Shot id="timers" alt="The Timers list in the launcher: two timers under Running, each with its name and, beneath it, the time left and the time it ends." />
+
+## Open it
+
+- In the launcher, type `timer` and a length, such as `timer 25m`, and press <Keys>↵</Keys>.
+- In the launcher, run **Start Timer** to fill in a length and a name.
+- Run **Timers** to see those running.
+
+## Start a timer
+
+Type a length in the launcher, with the word `timer` before or after it. A row under **Timer** shows what it understood, such as **Start Timer for 25 min**. Press <Keys>↵</Keys> to start it.
+
+These all work:
+
+| You type | You get |
+| --- | --- |
+| `timer 25m` | 25 minutes |
+| `timer 10 min tea` | 10 minutes, named “tea” |
+| `set a timer for 1h 30m` | 1 hour 30 minutes |
+| `5 minute timer` | 5 minutes |
+| `timer 1:30` | 1 minute 30 seconds |
+| `timer 25` | 25 minutes: a number alone is minutes |
+| `timer half an hour` | 30 minutes |
+
+Whatever follows the length is the timer's name, up to 60 characters. A timer can be from one second to 24 hours long.
+
+To fill it in instead, run **Start Timer**. Type a **Duration**, such as `25m`, `1h 30m`, `90s` or `1:30`, and a **Name** if you want one, then press <Keys>↵</Keys> or click **Start Timer**.
+
+When the menu bar icon is showing, the launcher closes as the timer starts, and the time left of the next timer to end shows beside the icon. Otherwise the launcher stays open and says **Timer set for 25 min**.
+
+## When it ends
+
+Offlane shows a notification with the timer's name and **25 min is up.** If Offlane can't show notifications, it beeps instead, and **Time’s up:** with the timer's name shows beside the menu bar icon.
+
+If your Mac was asleep or Offlane wasn't running when the timer ended, the notification says when it ended instead, such as **It ended at 15:42.**
+
+## Work in Pomodoros
+
+Run **Start Pomodoro** for 25 minutes of focus followed by a 5 minute break. When the 25 minutes are up, Offlane says **25 min is up. Take a 5 min break.** and the break starts by itself. When it is over, it says **The break is over.** Only one Pomodoro runs at a time.
+
+## See and cancel timers
+
+Run **Timers** to see every timer running, the next to end first. Each shows its name, the time left and the time it ends, such as **24:59 left, ends at 15:42**, counting down as you watch.
+
+To cancel one, choose it and press <Keys>↵</Keys>, or press <Keys>⌘K</Keys> and choose **Cancel Timer**. The menu bar icon's menu also lists the timers running under **Timers**, each with **Cancel Timer**.
+
+## Good to know
+
+- Up to 20 timers can run at once.
+- Timers are kept when you quit Offlane or restart your Mac, and go on counting.
+- A timer longer than 24 hours, or written in days or weeks, isn't offered.
+
+## If something goes wrong
+
+### Use something like 25m, up to 24 h
+
+**Start Timer** couldn't read the length, or it is longer than 24 hours. Type it as minutes, hours or seconds, such as `25m`, `2h` or `90s`.
+
+### There can be 20 timers at most
+
+Cancel a timer you no longer need in **Timers**, then start the new one.
+
+### A Pomodoro is running
+
+Only one Pomodoro runs at a time. Cancel it in **Timers** to start again.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- Background{/* link: /docs/background */}, for what keeps running with the window closed.
