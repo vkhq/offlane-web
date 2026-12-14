@@ -1,0 +1,85 @@
+---
+title: Troubleshooting
+description: Fix the problems people meet most, by what you see.
+covers: []
+---
+
+Find what you see below. A message that belongs to one tool is on that tool’s page, under **If something goes wrong**. If nothing here helps, [get support](/docs/support).
+
+## The launcher
+
+### The hotkey does nothing
+
+1. Open Settings › Launcher and check that **Enable Launcher** is on.
+2. Look at the hotkey there. If it says it **is in use by another app**, choose other keys, or change them in the other app.
+3. Look for Offlane’s icon in the menu bar, and choose **Open Launcher** from its menu. If the icon isn’t there, Offlane isn’t running: open it from Applications. If **Show in Menu Bar** is off in Settings › Launcher, there is no icon to look for.
+
+### It copies instead of pasting
+
+Offlane needs Accessibility to paste for you. Until you allow it, what you pick is copied, and you press <Keys>⌘V</Keys> yourself. See [Accessibility](/docs/permissions#accessibility).
+
+### A file isn’t found
+
+- Type **f** and a space first, to search files alone.
+- The first time, Offlane has to list your files. The launcher says how many it has listed so far; search again when it has finished.
+- Without Full Disk Access, some folders aren’t listed. See [Full Disk Access](/docs/permissions#full-disk-access).
+
+More in [File Search](/docs/file-search).
+
+## Permissions
+
+### A permission is on, but Offlane still says it isn’t allowed
+
+In System Settings › Privacy & Security, turn the switch beside Offlane off and on again. Then choose **Quit Offlane** in the menu bar icon’s menu, and open Offlane again. Settings › Launcher › **Permissions** shows what macOS answers now.
+
+### macOS doesn’t ask
+
+It asks only once. After that, you change your answer in System Settings › Privacy & Security. See [Permissions](/docs/permissions#allow-a-permission).
+
+## Tools
+
+### Install First
+
+The tool needs the Media toolkit, which is downloaded separately. Click **Install** on the page. See [Toolkits and Engines](/docs/toolkits#install-the-media-toolkit).
+
+### A toolkit or an engine doesn’t download
+
+Check your internet connection and the free space on your Mac, then try again. Offlane checks each download and doesn’t use one that arrives damaged: trying again fetches it afresh.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+Some videos, many from iPhones among them, are stored as HEVC. Offlane can’t make a new picture from them, so Compress Video, Trim Video and most other video tools stop here. [Convert Video](/docs/convert-video) can still put one into an MP4, MOV or MKV file as it is.
+
+To have an iPhone record videos Offlane can work on, choose **Most Compatible** in its Settings › Camera › Formats. This changes only what you record from then on.
+
+### A tool is dimmed, and says Needs macOS
+
+It can’t run on your version of macOS with any engine. [Requirements](/docs/requirements#a-newer-macos-or-a-downloaded-engine) lists what each needs.
+
+### I can’t find the new file
+
+New files go in your save folder, which is Downloads unless you chose another, or beside the original. Click **Show in Finder** on the result. See [Where files go](/docs/using-a-tool#where-files-go).
+
+## Opening, updating and quitting
+
+### macOS asks whether to open Offlane
+
+After installing it, and sometimes after an update, macOS says Offlane is an app downloaded from the internet. Click **Open**. Offlane doesn’t start until you answer, and the question can be behind other windows.
+
+### Offlane is running. Choose Quit Offlane in its menu bar, then run brew again.
+
+Homebrew doesn’t update or remove Offlane while any part of it is running, and closing the window doesn’t quit it. Choose **Quit Offlane** in the menu bar icon’s menu, then run the command again. See [Updates](/docs/updates).
+
+### Offlane is still running after I close its window
+
+It is meant to be: the launcher stays ready, and tools go on working. To stop all of it, choose **Quit Offlane** in the menu bar icon’s menu. See [Background](/docs/background).
+
+### Not Reachable
+
+Settings › Background says this when the part of Offlane that runs the tools has stopped. It starts again by itself. If it doesn’t, quit Offlane and open it again.
+
+## See also
+
+- [Get Support](/docs/support)
+- [Permissions](/docs/permissions)
+- [Requirements](/docs/requirements)
