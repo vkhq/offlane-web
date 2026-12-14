@@ -1,0 +1,72 @@
+---
+title: Extract Audio
+description: Save the sound of a video as an audio file, one file for each track you pick.
+covers: [tool:extract-audio]
+---
+
+Extract Audio saves the sound of a video as an audio file of its own. A video can have more than one sound track, such as two languages or a commentary: you pick which to save, and each becomes a file.
+
+<OpenInOffline id="tool:extract-audio" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:extract-audio" alt="Extract Audio with a film open: its picture at the top, then 2 Audio Tracks, English · Default ticked and French unticked, each with a play button, and the options bar showing Format Original above the Extract Track button." />
+
+Open it and add a video as with any tool{/* link: /docs/using-a-tool */}. It takes MP4, MOV, WebM, MKV and AVI files, one at a time.
+
+## Install the Media toolkit first
+
+Extract Audio needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them. If it isn't installed, the page says **Install First**. Click **Install**. If Offlane then shows a licence for the build it offers your Mac, click **Download and Install**. More on toolkits{/* link: /docs/toolkits */}.
+
+## Save a video's sound
+
+<Steps>
+  <Step title="Add the video">
+    Drag it onto the page, or click **Browse**. Offlane reads its tracks and lists them under the picture, such as **2 Audio Tracks**.
+  </Step>
+  <Step title="Pick the tracks">
+    The track the video plays by default is ticked for you, if it marks one. Tick the others you want, or use **Select All** and **Select None**. Play a track to hear which it is.
+  </Step>
+  <Step title="Choose a format">
+    Leave **Format** at **Original** to keep each track exactly as it is in the video, or choose MP3, M4A, WAV, FLAC or OGG.
+  </Step>
+  <Step title="Click Extract Track">
+    Or press <Keys>⌘↵</Keys>. With more than one ticked, it says how many, such as **Extract 2 Tracks**.
+  </Step>
+</Steps>
+
+## Options
+
+<Options tool="extract-audio" />
+
+**Original** copies each track out without changing its sound, so it is quick and loses nothing. Beside it, **Format** says which kind of file that makes, such as **M4A**. A track no audio file can hold as it is, such as some film soundtracks, is saved as M4A instead, and the card says so.
+
+**Bitrate** is only for MP3, M4A and OGG. **Same as Track** keeps the track's own, from 64 to 320 kbps.
+
+## Good to know
+
+- Your video is never changed.
+- Each track is a file of its own, named after the video. For a video with one track it is just the video's name, such as `holiday.m4a`; with several, the track's name is added, such as `holiday - English.m4a`.
+- Tracks are named by their language and title, such as **English (Commentary)**, or **Track 2** where the video doesn't say.
+- New files go in your save folder, or beside the video if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See Results{/* link: /docs/results */}.
+- The picture is never read, so this works on any video Offlane can open.
+
+## If something goes wrong
+
+### This video has no audio tracks to extract.
+
+The video has no sound. There is nothing to save.
+
+### Pick at least one track to extract.
+
+Tick a track in the list. The button stays held until one is ticked.
+
+### The tracks picked aren’t in this video. Pick them again.
+
+The file changed after you picked its tracks. Tick the tracks again, then extract.
+
+## See also
+
+- [Convert Audio](/docs/convert-audio)
+- Transcribe{/* link: /docs/transcribe */}, to turn the speech into text
+- Using a Tool{/* link: /docs/using-a-tool */}
