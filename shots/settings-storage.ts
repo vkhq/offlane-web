@@ -4,6 +4,7 @@ import type { Shot } from '../scripts/shots/types.ts';
 const shot: Shot = {
   id: 'settings-storage',
   window: 'main',
+  skip: 'its first row describes the work of a tool that is off until turned on',
   steps: (h) => h.openSettings('storage'),
 };
 
