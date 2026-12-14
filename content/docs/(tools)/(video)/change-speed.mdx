@@ -1,0 +1,63 @@
+---
+title: Change Speed
+description: Speed up or slow down a whole video, keeping the pitch of its sound.
+covers: [tool:change-speed]
+---
+
+Change Speed makes a video play faster or slower, from a quarter of its speed to four times as fast. Voices keep their pitch, so they don't sound high or low.
+
+<OpenInOffline id="tool:change-speed" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:change-speed" alt="Change Speed with a video open, the speed 2× in a pill between a minus and a plus button, and under it Final length 0:30.00 (from 1:00.00)." />
+
+Open it and add one video, as with any tool{/* link: /docs/using-a-tool */}. It works on one video at a time. It needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}.
+
+## Speed up or slow down a video
+
+<Steps>
+  <Step title="Choose a speed">
+    Under the video, click the − or + button, or drag along the speed between them. It starts at **2×**. You can also choose it in **Speed** in the options.
+  </Step>
+  <Step title="Watch it">
+    The video plays at the speed you chose. Under it, Offlane shows how long it will last, such as **Final length 0:30.00 (from 1:00.00)**.
+  </Step>
+  <Step title="Click Change Speed">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+## Make a silent copy
+
+Turn on **Remove Audio** to leave the sound out, which suits a fast time-lapse. The video then plays silently on the page too.
+
+## Options
+
+<Options tool="change-speed" />
+
+**Audio** only says that the sound keeps its pitch. It goes when **Remove Audio** is on.
+
+## Good to know
+
+- The whole video changes speed. To change only part of it, trim that part first with [Trim Video](/docs/trim-video).
+- Sped up, the video keeps its frame rate: some frames are left out. Slowed down, each frame shows for longer, so movement can look less smooth.
+- Your original video is never changed. The new file has the original's name with the speed on the end, such as `holiday-2x.mp4` or `holiday-0.5x.mp4`, and goes in your save folder. See Results{/* link: /docs/results */}.
+- The new file is always an MP4, with the video and its first sound track. Other sound tracks and subtitles aren't kept.
+- The launcher can change a video's speed too, as **Speed Up to 1.5×**, **Slow Down to 0.5×** and the other speeds{/* link: /docs/tools-from-the-launcher */}.
+
+## If something goes wrong
+
+### Choose a speed other than 1×.
+
+At **1×** nothing would change. Choose a faster or slower speed.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+Offlane can't make a new picture from a video stored this way, so nothing is made.
+
+## See also
+
+- [Trim Video](/docs/trim-video)
+- [Mute Video](/docs/mute-video)
+- Using a Tool{/* link: /docs/using-a-tool */}

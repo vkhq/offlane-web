@@ -1,0 +1,66 @@
+---
+title: Crop Video
+description: Cut away the edges of a video to keep only the part of the picture you want.
+covers: [tool:crop-video]
+---
+
+Crop Video keeps a box of the picture and cuts away everything outside it. The new video is the size of the box, as sharp as the original.
+
+<OpenInOffline id="tool:crop-video" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:crop-video" alt="Crop Video with a video open: a box over the picture with handles at its corners and sides, the rest dimmed, and under it 1080 × 1080 (cut from 1920 × 1080)." />
+
+Open it and add one video, as with any tool{/* link: /docs/using-a-tool */}. It works on one video at a time. It needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}.
+
+## Choose what to keep
+
+<Steps>
+  <Step title="Drag the box">
+    Drag a handle at a corner or side to move that edge; the opposite edge stays put. Drag inside the box to move it. Until you do, the box is the whole picture and the line under the video says **Drag the edges to choose what to keep**.
+  </Step>
+  <Step title="Check the size">
+    Under the video, Offlane shows the box's size and the size it is cut from, such as **1080 × 1080 (cut from 1920 × 1080)**.
+  </Step>
+  <Step title="Click Crop">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+To start again, double-click the box: it goes back to the whole picture, or with a **Shape** chosen, to the largest box of that shape.
+
+## Keep a shape
+
+Choose a shape in **Shape** to hold the box to it, such as **9:16** for a phone or **1:1** for a square. The box becomes the largest of that shape that fits, where the box was. Dragging a corner then keeps the shape. **Free** lets you make any shape.
+
+## Move the box with keys
+
+Select the box and press the arrow keys to move it 2 pixels of the video, or 20 with <Keys>⇧</Keys> held. With a handle selected, the arrow keys move that edge instead.
+
+## Options
+
+<Options tool="crop-video" />
+
+## Good to know
+
+- Your original video is never changed. The new file has the original's name with `-cropped` on the end, such as `holiday-cropped.mp4`, and goes in your save folder. See Results{/* link: /docs/results */}.
+- The new file is always an MP4, with the video and its first sound track. Other sound tracks and subtitles aren't kept.
+- The box is never smaller than 16 pixels a side.
+- A video filmed on a phone held upright is cropped as you see it play, the right way up.
+
+## If something goes wrong
+
+### Drag the box's edges to choose what to keep.
+
+The box is still the whole picture, so there is nothing to cut away. Drag its edges in first.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+Offlane can't make a new picture from a video stored this way, so nothing is made.
+
+## See also
+
+- [Change Aspect Ratio](/docs/change-aspect-ratio), to give a video a new shape with bars or a crop.
+- [Resize Video](/docs/resize-video), to make the whole picture bigger or smaller.
+- Using a Tool{/* link: /docs/using-a-tool */}

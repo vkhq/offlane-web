@@ -1,0 +1,76 @@
+---
+title: Change Aspect Ratio
+description: Give a video a new shape, such as upright or square, with black bars or a crop.
+covers: [tool:change-aspect-ratio]
+---
+
+Change Aspect Ratio gives a video a new shape: upright for a phone, square, or wide. You choose whether to keep the whole picture with black bars round it, or fill the new shape and cut off what doesn't fit.
+
+<OpenInOffline id="tool:change-aspect-ratio" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:change-aspect-ratio" alt="Change Aspect Ratio with a wide video open in an upright frame, the part kept lit and the sides dimmed, and under it 608 × 1080 (cut from 1920 × 1080)." />
+
+Open it and add one video, as with any tool{/* link: /docs/using-a-tool */}. It works on one video at a time. It needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}.
+
+## Give a video a new shape
+
+<Steps>
+  <Step title="Choose a shape">
+    Choose one in **Aspect Ratio**, such as **9:16 Vertical** for a phone, **1:1 Square** or **16:9 Landscape**. Beside each, the menu says the size it comes to for this video.
+  </Step>
+  <Step title="Choose how it fits">
+    In **Fit**, choose **Fit with Bars** to keep all of the picture, with black bars where it doesn't reach the edges, or **Fill and Crop** to fill the new shape and cut off what is outside it.
+  </Step>
+  <Step title="Check it">
+    The video plays in its new shape. Under it, Offlane shows the new size and what was done, such as **bars above and below** or **cut from 1920 × 1080**.
+  </Step>
+  <Step title="Click Change Aspect Ratio">
+    Or press <Keys>⌘↵</Keys>.
+  </Step>
+</Steps>
+
+## Choose the part to keep
+
+With **Fill and Crop**, the part kept is lit and the rest is dimmed. Drag the lit part to choose what stays, such as a face at one side. Double-click it to put it back in the middle. With it selected, the arrow keys move it 2 pixels of the video, or 20 with <Keys>⇧</Keys> held.
+
+## Make it an exact size
+
+Choose **Custom** in **Aspect Ratio** and type a **Width** and **Height**, such as 1080 and 1920. The video is made that size exactly, made bigger or smaller as needed. Sides can be from 16 to 4096 pixels.
+
+## Options
+
+<Options tool="change-aspect-ratio" />
+
+## Good to know
+
+- With **Fit with Bars**, the new video's longest side is as long as the original's, up to 4096 pixels. With **Fill and Crop**, the part kept isn't made bigger, so it stays as sharp as the original.
+- With **Custom**, if the picture has to be made bigger than the original, the line under the video says **Upscaling: lower quality**.
+- Your original video is never changed. The new file has the original's name with the shape on the end, such as `holiday-9x16.mp4`, or with **Custom**, the size, such as `holiday-1080x1920.mp4`. It goes in your save folder. See Results{/* link: /docs/results */}.
+- The new file is always an MP4, with the video and its first sound track. Other sound tracks and subtitles aren't kept.
+- The launcher can do this too, with bars, as **Change to 9:16 with Bars** and the other shapes{/* link: /docs/tools-from-the-launcher */}.
+
+## If something goes wrong
+
+### Choose an aspect ratio first.
+
+**Aspect Ratio** is still **None**. Choose a shape.
+
+### It was already 9:16, so its shape is kept.
+
+The video was already the shape you chose.
+
+### Upscaled from 1280 × 720, so it may look softer.
+
+To make the size you asked for, the picture was made bigger than the original. Choose a smaller **Custom** size if it looks soft.
+
+### This video is in HEVC (H.265), which Offlane can’t convert yet.
+
+Offlane can't make a new picture from a video stored this way, so nothing is made.
+
+## See also
+
+- [Crop Video](/docs/crop-video), to cut away any part of the picture.
+- [Resize Video](/docs/resize-video), to change the size and keep the shape.
+- [Rotate Video](/docs/rotate-video)

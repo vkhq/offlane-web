@@ -1,0 +1,48 @@
+---
+title: Mute Video
+description: Take the sound out of a video, leaving the picture as it is.
+covers: [tool:mute-video]
+---
+
+Mute Video makes a copy of each video you give it with the sound taken out. The picture is copied as it is, so it takes seconds and looks exactly the same.
+
+<OpenInOffline id="tool:mute-video" />
+
+<Needs toolkit="media" />
+
+<Shot id="tool:mute-video" alt="Mute Video with two videos added, and the options bar showing Remove Subtitles off above the Mute 2 Videos button." />
+
+Open it and add your videos as with any tool{/* link: /docs/using-a-tool */}. It needs the Media toolkit: the programs Offlane uses for video and audio, downloaded once for every tool that uses them{/* link: /docs/toolkits */}.
+
+## Take the sound out
+
+Add one or more videos and click **Mute Video**, or press <Keys>⌘↵</Keys>. With several, the button says how many, such as **Mute 2 Videos**.
+
+Subtitles in the video are kept. To take them out too, turn on **Remove Subtitles** first.
+
+## Options
+
+<Options tool="mute-video" />
+
+## Good to know
+
+- Your original videos are never changed. Each new file has the original's name with `-muted` on the end, and is the same kind of file, such as `holiday-muted.mov` from `holiday.mov`. It goes in your save folder. See Results{/* link: /docs/results */}.
+- Every sound track is taken out, not only the first.
+- It works on any video Offlane can read, including HEVC video from an iPhone.
+- The launcher can run it too, as **Mute Video**{/* link: /docs/tools-from-the-launcher */}.
+
+## If something goes wrong
+
+### This video had no sound.
+
+The video was already silent. A copy is still made.
+
+### This file has no video to keep.
+
+The file holds sound only, with no picture. Use an audio tool on it instead.
+
+## See also
+
+- Replace Audio{/* link: /docs/replace-audio */}, to put other sound in its place.
+- Using a Tool{/* link: /docs/using-a-tool */}
+- Results{/* link: /docs/results */}
