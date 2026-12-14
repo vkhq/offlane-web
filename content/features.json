@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "core": "1.41.0",
-  "app": "1.10.0",
+  "core": "1.47.0",
+  "app": "1.11.0",
   "features": [
     {
       "id": "tool:add-backdrop",
@@ -840,6 +840,87 @@
         }
       ],
       "hash": "574827c77944"
+    },
+    {
+      "id": "tool:cut-by-words",
+      "kind": "tool",
+      "group": "video",
+      "name": "Cut by Words",
+      "description": "Cut a recording by striking out words in its transcript.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "cuts",
+          "label": "Cuts",
+          "kind": "plan",
+          "value": ""
+        },
+        {
+          "key": "subtitles",
+          "label": "Subtitles",
+          "kind": "select",
+          "value": "SRT",
+          "choices": [
+            "SRT",
+            "VTT",
+            "None"
+          ]
+        }
+      ],
+      "hash": "95f21960d5cb"
+    },
+    {
+      "id": "tool:cut-silences",
+      "kind": "tool",
+      "group": "video",
+      "name": "Cut Silences",
+      "description": "Shorten the pauses in a recording, and cut “um” and “uh”.",
+      "needs": [
+        "media"
+      ],
+      "options": [
+        {
+          "key": "shortest",
+          "label": "Shortest Pause",
+          "kind": "number",
+          "value": 0.5
+        },
+        {
+          "key": "leave",
+          "label": "Pause to Leave",
+          "kind": "number",
+          "value": 0.25
+        },
+        {
+          "key": "fillers",
+          "label": "Cut Um and Uh",
+          "kind": "toggle",
+          "value": false
+        },
+        {
+          "key": "fillersAbout",
+          "label": "Um and Uh",
+          "kind": "info",
+          "value": "Found by Whisper: macOS’s speech engine leaves them out."
+        },
+        {
+          "key": "language",
+          "label": "Language",
+          "kind": "select",
+          "value": "English",
+          "choices": [
+            "English",
+            "German",
+            "French",
+            "Spanish",
+            "Italian",
+            "Dutch"
+          ]
+        }
+      ],
+      "hash": "b7b70e2a2639"
     },
     {
       "id": "tool:delete-pages",
@@ -1998,6 +2079,12 @@
       "hash": "a57b213c52ff"
     },
     {
+      "id": "command:agenda",
+      "kind": "command",
+      "name": "Agenda",
+      "hash": "c574156885fb"
+    },
+    {
       "id": "command:automatic-backups",
       "kind": "command",
       "name": "Automatic Backups",
@@ -2080,6 +2167,12 @@
       "kind": "command",
       "name": "Clipboard History",
       "hash": "86faf2d5144b"
+    },
+    {
+      "id": "command:close-project",
+      "kind": "command",
+      "name": "Close Project",
+      "hash": "1750e59f3cd6"
     },
     {
       "id": "command:collect-copies",
@@ -2214,6 +2307,12 @@
       "hash": "0dc4f5ecca89"
     },
     {
+      "id": "command:new-project",
+      "kind": "command",
+      "name": "New Project",
+      "hash": "5132dd896da5"
+    },
+    {
       "id": "command:new-script",
       "kind": "command",
       "name": "New Script",
@@ -2292,6 +2391,18 @@
       "hash": "2847a0b06a51"
     },
     {
+      "id": "command:projects",
+      "kind": "command",
+      "name": "Projects",
+      "hash": "140fd5ac856b"
+    },
+    {
+      "id": "command:quick-add",
+      "kind": "command",
+      "name": "Quick Add",
+      "hash": "b4ddd46f52a8"
+    },
+    {
       "id": "command:quicklink-library",
       "kind": "command",
       "name": "Add Quicklink from Library",
@@ -2364,6 +2475,12 @@
       "hash": "493d9ac01c80"
     },
     {
+      "id": "command:save-as-project",
+      "kind": "command",
+      "name": "Save as Project",
+      "hash": "59f4eb3227fa"
+    },
+    {
       "id": "command:save-display-arrangement",
       "kind": "command",
       "name": "Save Display Arrangement",
@@ -2386,6 +2503,12 @@
       "kind": "command",
       "name": "Search Menu Items",
       "hash": "ff80a0e2bd5f"
+    },
+    {
+      "id": "command:search-recordings",
+      "kind": "command",
+      "name": "Search Recordings",
+      "hash": "14a209215b93"
     },
     {
       "id": "command:search-snippets",
@@ -2662,6 +2785,12 @@
       "kind": "command",
       "name": "Timers",
       "hash": "c32f7b5cb1e8"
+    },
+    {
+      "id": "command:today",
+      "kind": "command",
+      "name": "Today",
+      "hash": "ab523f4e9e7b"
     },
     {
       "id": "command:translate",
@@ -3074,6 +3203,34 @@
       "hash": "ccf2c4d62036"
     },
     {
+      "id": "card:certificate",
+      "kind": "card",
+      "name": "Certificate",
+      "phrases": [
+        "certificate {host}",
+        "certificate for {host}",
+        "certificate of {host}",
+        "cert {host}",
+        "ssl {host}",
+        "tls {host}",
+        "ssl certificate {host}",
+        "ssl certificate for {host}",
+        "{host} certificate",
+        "{host} ssl certificate",
+        "{host}'s certificate",
+        "when does {host} certificate expire",
+        "when does {host}'s certificate expire",
+        "certificate {host}:{port}",
+        "cert {host}:{port}",
+        "ssl {host}:{port}",
+        "tls {host}:{port}",
+        "certificate {host} port {port}",
+        "openssl s_client -connect {host}:{port}",
+        "openssl s_client {host}:{port}"
+      ],
+      "hash": "b9bb01a234c9"
+    },
+    {
       "id": "card:checksum",
       "kind": "card",
       "name": "Checksum",
@@ -3177,6 +3334,49 @@
       "hash": "577621f243fc"
     },
     {
+      "id": "card:extensions",
+      "kind": "card",
+      "name": "Extensions",
+      "phrases": [
+        "extensions",
+        "system extensions",
+        "my extensions",
+        "mac extensions",
+        "macos extensions",
+        "kernel extensions",
+        "kexts",
+        "network extensions",
+        "driver extensions",
+        "what is installed into macos",
+        "systemextensionsctl",
+        "systemextensionsctl list"
+      ],
+      "hash": "3bfb9295da14"
+    },
+    {
+      "id": "card:file-date",
+      "kind": "card",
+      "name": "Change Its Date",
+      "phrases": [
+        "change date",
+        "change its date",
+        "change the date",
+        "change file date",
+        "change date of file",
+        "change modified date",
+        "change date modified",
+        "set file date",
+        "touch file",
+        "change date to {date}",
+        "change its date to {date}",
+        "change the date to {date}",
+        "change file date to {date}",
+        "set date to {date}",
+        "set file date to {date}"
+      ],
+      "hash": "a8970356d3a3"
+    },
+    {
       "id": "card:file-switches",
       "kind": "card",
       "name": "Lock, Hide, Make Runnable",
@@ -3226,6 +3426,8 @@
         "finder is stuck",
         "finder frozen",
         "finder is frozen",
+        "finder broken",
+        "finder is broken",
         "fix dock",
         "fix the dock",
         "restart dock",
@@ -3237,6 +3439,8 @@
         "dock is stuck",
         "dock frozen",
         "dock is frozen",
+        "dock broken",
+        "dock is broken",
         "fix launchpad",
         "fix the launchpad",
         "restart launchpad",
@@ -3248,6 +3452,8 @@
         "launchpad is stuck",
         "launchpad frozen",
         "launchpad is frozen",
+        "launchpad broken",
+        "launchpad is broken",
         "fix mission control",
         "fix the mission control",
         "restart mission control",
@@ -3259,6 +3465,8 @@
         "mission control is stuck",
         "mission control frozen",
         "mission control is frozen",
+        "mission control broken",
+        "mission control is broken",
         "fix app switcher",
         "fix the app switcher",
         "restart app switcher",
@@ -3270,6 +3478,8 @@
         "app switcher is stuck",
         "app switcher frozen",
         "app switcher is frozen",
+        "app switcher broken",
+        "app switcher is broken",
         "fix menu bar",
         "fix the menu bar",
         "restart menu bar",
@@ -3281,6 +3491,8 @@
         "menu bar is stuck",
         "menu bar frozen",
         "menu bar is frozen",
+        "menu bar broken",
+        "menu bar is broken",
         "fix menubar",
         "fix the menubar",
         "restart menubar",
@@ -3292,6 +3504,8 @@
         "menubar is stuck",
         "menubar frozen",
         "menubar is frozen",
+        "menubar broken",
+        "menubar is broken",
         "fix control centre",
         "fix the control centre",
         "restart control centre",
@@ -3303,6 +3517,8 @@
         "control centre is stuck",
         "control centre frozen",
         "control centre is frozen",
+        "control centre broken",
+        "control centre is broken",
         "fix control center",
         "fix the control center",
         "restart control center",
@@ -3314,6 +3530,8 @@
         "control center is stuck",
         "control center frozen",
         "control center is frozen",
+        "control center broken",
+        "control center is broken",
         "fix copy paste",
         "fix the copy paste",
         "restart copy paste",
@@ -3325,6 +3543,8 @@
         "copy paste is stuck",
         "copy paste frozen",
         "copy paste is frozen",
+        "copy paste broken",
+        "copy paste is broken",
         "fix copy and paste",
         "fix the copy and paste",
         "restart copy and paste",
@@ -3336,6 +3556,8 @@
         "copy and paste is stuck",
         "copy and paste frozen",
         "copy and paste is frozen",
+        "copy and paste broken",
+        "copy and paste is broken",
         "fix clipboard",
         "fix the clipboard",
         "restart clipboard",
@@ -3347,6 +3569,8 @@
         "clipboard is stuck",
         "clipboard frozen",
         "clipboard is frozen",
+        "clipboard broken",
+        "clipboard is broken",
         "fix pasteboard",
         "fix the pasteboard",
         "restart pasteboard",
@@ -3358,6 +3582,8 @@
         "pasteboard is stuck",
         "pasteboard frozen",
         "pasteboard is frozen",
+        "pasteboard broken",
+        "pasteboard is broken",
         "fix airdrop",
         "fix the airdrop",
         "restart airdrop",
@@ -3369,6 +3595,8 @@
         "airdrop is stuck",
         "airdrop frozen",
         "airdrop is frozen",
+        "airdrop broken",
+        "airdrop is broken",
         "fix air drop",
         "fix the air drop",
         "restart air drop",
@@ -3380,6 +3608,8 @@
         "air drop is stuck",
         "air drop frozen",
         "air drop is frozen",
+        "air drop broken",
+        "air drop is broken",
         "fix handoff",
         "fix the handoff",
         "restart handoff",
@@ -3391,6 +3621,8 @@
         "handoff is stuck",
         "handoff frozen",
         "handoff is frozen",
+        "handoff broken",
+        "handoff is broken",
         "fix notifications",
         "fix the notifications",
         "restart notifications",
@@ -3402,6 +3634,8 @@
         "notifications is stuck",
         "notifications frozen",
         "notifications is frozen",
+        "notifications broken",
+        "notifications is broken",
         "fix notification centre",
         "fix the notification centre",
         "restart notification centre",
@@ -3413,6 +3647,8 @@
         "notification centre is stuck",
         "notification centre frozen",
         "notification centre is frozen",
+        "notification centre broken",
+        "notification centre is broken",
         "fix notification center",
         "fix the notification center",
         "restart notification center",
@@ -3424,6 +3660,8 @@
         "notification center is stuck",
         "notification center frozen",
         "notification center is frozen",
+        "notification center broken",
+        "notification center is broken",
         "fix icloud",
         "fix the icloud",
         "restart icloud",
@@ -3435,6 +3673,8 @@
         "icloud is stuck",
         "icloud frozen",
         "icloud is frozen",
+        "icloud broken",
+        "icloud is broken",
         "fix icloud drive",
         "fix the icloud drive",
         "restart icloud drive",
@@ -3446,6 +3686,8 @@
         "icloud drive is stuck",
         "icloud drive frozen",
         "icloud drive is frozen",
+        "icloud drive broken",
+        "icloud drive is broken",
         "fix icloud sync",
         "fix the icloud sync",
         "restart icloud sync",
@@ -3457,6 +3699,109 @@
         "icloud sync is stuck",
         "icloud sync frozen",
         "icloud sync is frozen",
+        "icloud sync broken",
+        "icloud sync is broken",
+        "fix quick look",
+        "fix the quick look",
+        "restart quick look",
+        "restart the quick look",
+        "relaunch quick look",
+        "quick look not working",
+        "quick look isn't working",
+        "quick look stuck",
+        "quick look is stuck",
+        "quick look frozen",
+        "quick look is frozen",
+        "quick look broken",
+        "quick look is broken",
+        "fix quicklook",
+        "fix the quicklook",
+        "restart quicklook",
+        "restart the quicklook",
+        "relaunch quicklook",
+        "quicklook not working",
+        "quicklook isn't working",
+        "quicklook stuck",
+        "quicklook is stuck",
+        "quicklook frozen",
+        "quicklook is frozen",
+        "quicklook broken",
+        "quicklook is broken",
+        "fix previews",
+        "fix the previews",
+        "restart previews",
+        "restart the previews",
+        "relaunch previews",
+        "previews not working",
+        "previews isn't working",
+        "previews stuck",
+        "previews is stuck",
+        "previews frozen",
+        "previews is frozen",
+        "previews broken",
+        "previews is broken",
+        "fix thumbnails",
+        "fix the thumbnails",
+        "restart thumbnails",
+        "restart the thumbnails",
+        "relaunch thumbnails",
+        "thumbnails not working",
+        "thumbnails isn't working",
+        "thumbnails stuck",
+        "thumbnails is stuck",
+        "thumbnails frozen",
+        "thumbnails is frozen",
+        "thumbnails broken",
+        "thumbnails is broken",
+        "refresh previews",
+        "refresh quick look",
+        "reset quick look",
+        "qlmanage -r",
+        "qlmanage -r cache",
+        "fix fonts",
+        "fix the fonts",
+        "restart fonts",
+        "restart the fonts",
+        "relaunch fonts",
+        "fonts not working",
+        "fonts isn't working",
+        "fonts stuck",
+        "fonts is stuck",
+        "fonts frozen",
+        "fonts is frozen",
+        "fonts broken",
+        "fonts is broken",
+        "fix font cache",
+        "fix the font cache",
+        "restart font cache",
+        "restart the font cache",
+        "relaunch font cache",
+        "font cache not working",
+        "font cache isn't working",
+        "font cache stuck",
+        "font cache is stuck",
+        "font cache frozen",
+        "font cache is frozen",
+        "font cache broken",
+        "font cache is broken",
+        "fix font caches",
+        "fix the font caches",
+        "restart font caches",
+        "restart the font caches",
+        "relaunch font caches",
+        "font caches not working",
+        "font caches isn't working",
+        "font caches stuck",
+        "font caches is stuck",
+        "font caches frozen",
+        "font caches is frozen",
+        "font caches broken",
+        "font caches is broken",
+        "refresh fonts",
+        "clear font cache",
+        "clear font caches",
+        "reset font cache",
+        "atsutil databases -removeuser",
         "fix sound",
         "fix the sound",
         "restart sound",
@@ -3468,6 +3813,8 @@
         "sound is stuck",
         "sound frozen",
         "sound is frozen",
+        "sound broken",
+        "sound is broken",
         "fix audio",
         "fix the audio",
         "restart audio",
@@ -3479,6 +3826,8 @@
         "audio is stuck",
         "audio frozen",
         "audio is frozen",
+        "audio broken",
+        "audio is broken",
         "fix speakers",
         "fix the speakers",
         "restart speakers",
@@ -3490,6 +3839,8 @@
         "speakers is stuck",
         "speakers frozen",
         "speakers is frozen",
+        "speakers broken",
+        "speakers is broken",
         "fix bluetooth",
         "fix the bluetooth",
         "restart bluetooth",
@@ -3501,6 +3852,8 @@
         "bluetooth is stuck",
         "bluetooth frozen",
         "bluetooth is frozen",
+        "bluetooth broken",
+        "bluetooth is broken",
         "fix camera",
         "fix the camera",
         "restart camera",
@@ -3512,6 +3865,8 @@
         "camera is stuck",
         "camera frozen",
         "camera is frozen",
+        "camera broken",
+        "camera is broken",
         "fix webcam",
         "fix the webcam",
         "restart webcam",
@@ -3522,9 +3877,11 @@
         "webcam stuck",
         "webcam is stuck",
         "webcam frozen",
-        "webcam is frozen"
+        "webcam is frozen",
+        "webcam broken",
+        "webcam is broken"
       ],
-      "hash": "0b2d9938ee22"
+      "hash": "702957bccf3a"
     },
     {
       "id": "card:free-port",
@@ -3885,6 +4242,33 @@
       "hash": "66542f67d3fd"
     },
     {
+      "id": "card:secure-input",
+      "kind": "card",
+      "name": "Why Don’t My Shortcuts Work?",
+      "phrases": [
+        "shortcuts not working",
+        "shortcuts are not working",
+        "shortcuts aren't working",
+        "shortcuts don't work",
+        "my shortcuts don't work",
+        "why don't my shortcuts work",
+        "why don't my shortcuts work?",
+        "keyboard shortcuts not working",
+        "keyboard shortcuts don't work",
+        "hotkeys not working",
+        "hotkeys don't work",
+        "why don't my hotkeys work",
+        "why don't my hotkeys work?",
+        "secure input",
+        "secure keyboard entry",
+        "secure input on",
+        "who is holding the keyboard",
+        "what's holding the keyboard",
+        "ioreg"
+      ],
+      "hash": "4b92c0f78a8f"
+    },
+    {
       "id": "card:security-check",
       "kind": "card",
       "name": "Security Check",
@@ -3946,6 +4330,28 @@
         "what's running in the background"
       ],
       "hash": "74075bb115d0"
+    },
+    {
+      "id": "card:sharing",
+      "kind": "card",
+      "name": "What I’m Sharing",
+      "phrases": [
+        "what i'm sharing",
+        "what am i sharing",
+        "what am i sharing?",
+        "what is shared",
+        "what's shared",
+        "file sharing",
+        "shared folders",
+        "my shared folders",
+        "sharing",
+        "who is connected",
+        "who's connected",
+        "who is connected to my mac",
+        "who's connected to my mac",
+        "sharing -l"
+      ],
+      "hash": "b80fc615b33e"
     },
     {
       "id": "card:sleep-later",
@@ -4017,6 +4423,29 @@
       "hash": "f5cbd8faab72"
     },
     {
+      "id": "card:split-join",
+      "kind": "card",
+      "name": "Split and Join",
+      "phrases": [
+        "split file",
+        "split a file",
+        "split this file",
+        "split a large file",
+        "split a big file",
+        "split into parts",
+        "split file into parts",
+        "join files",
+        "join parts",
+        "join these parts",
+        "join split file",
+        "join split files",
+        "join file parts",
+        "split and join",
+        "split or join"
+      ],
+      "hash": "28b48a2e64e3"
+    },
+    {
       "id": "card:ssh-key",
       "kind": "card",
       "name": "Copy My SSH Key",
@@ -4080,6 +4509,24 @@
         "time machine asks"
       ],
       "hash": "bed0bfa13f3b"
+    },
+    {
+      "id": "card:terminal-here",
+      "kind": "card",
+      "name": "Open Terminal Here",
+      "phrases": [
+        "terminal here",
+        "open terminal here",
+        "open a terminal here",
+        "new terminal here",
+        "terminal in this folder",
+        "open terminal in this folder",
+        "terminal in {name}",
+        "open terminal in {name}",
+        "open a terminal in {name}",
+        "cd {name}"
+      ],
+      "hash": "bd2a3b59bad2"
     },
     {
       "id": "card:timed-screenshot",
