@@ -10,14 +10,17 @@ import { pathToFileURL } from 'node:url';
 import type { Shot } from './types.ts';
 
 const ROOT = join(import.meta.dirname, '../..');
-const changed = readFileSync(0, 'utf8').split('\n').filter(Boolean);
+// Notes such as README.md change no picture.
+const changed = readFileSync(0, 'utf8')
+  .split('\n')
+  .filter((file) => file && !file.endsWith('.md'));
 
 // A shot file of its own; tools.ts holds every tool's shots, so a change
 // to it is treated as a change to all.
 const ownShotFile = /^shots\/(?!tools\.ts$)[^/]+\.ts$/;
 
 const ids: string[] = [];
-let all = changed.length === 0;
+let all = false;
 for (const file of changed) {
   if (!ownShotFile.test(file)) {
     all = true;
