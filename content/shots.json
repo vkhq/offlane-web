@@ -113,6 +113,12 @@
     "height": 680,
     "app": "1.11.0"
   },
+  "reshape-text": {
+    "file": "reshape-text.1877b2e4c5.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
   "scripts": {
     "file": "scripts.96afdcebed.webp",
     "width": 750,
@@ -727,6 +733,12 @@
   },
   "window-management": {
     "file": "window-management.26a532694b.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "work-session-start": {
+    "file": "work-session-start.a9462e0050.webp",
     "width": 750,
     "height": 475,
     "app": "1.11.0"
