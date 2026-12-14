@@ -169,11 +169,14 @@ export function inPage(action: Action): Answer {
       // rather than the whole page around it.
       const { exact, start } = matcher(action.words);
       const all = [...scope().querySelectorAll('h1, h2, h3, h4, h5, h6, legend, [role=heading], p, span, div')];
-      const found = all.find((element) => {
-        if (element.children.length > 0 && !/^H[1-6]$/.test(element.tagName)) return false;
-        const name = collapse((element as HTMLElement).innerText ?? '');
-        return exact(name) || start(name);
-      });
+      const found =
+        all.find((element) => {
+          if (element.children.length > 0 && !/^H[1-6]$/.test(element.tagName)) return false;
+          const name = collapse((element as HTMLElement).innerText ?? '');
+          return exact(name) || start(name);
+        }) ??
+        // Or a group of controls with these words as its label.
+        [...scope().querySelectorAll('[aria-label]')].find((element) => exact(element.getAttribute('aria-label') ?? ''));
       if (!found) return false;
       found.scrollIntoView({ block: 'start' });
       return true;

@@ -54,12 +54,13 @@ Steps are given `h`, and act on whichever window was opened last (the shot's own
 | `h.openSettings('launcher')` | Opens Settings at a group. |
 | `h.openLink('offlane://history')` | Follows an `offlane://` link. |
 | `h.openLauncher()` | Shows the launcher, empty. |
-| `h.run('clipboard-history')` | Runs a command or tool by its id, as `offlane://run/<id>` does. |
-| `h.press('Not Now')` | Presses what has these words on it, or this label; an exact match first, then one that starts with them. A pattern works too: `h.press(/^Save Snippet$/)`. |
+| `h.run('clipboard-history')` | Runs a command or tool by its id, as `offlane://run/<id>` does; `clipboard-history` stands for `command:clipboard-history`, and a tool's id for `tool:<id>`. |
+| `h.press('Not Now')` | Presses what has these words on it, or this label; an exact match first, then one that starts with them. A pattern works too: `h.press(/^Not Now$/)`. |
 | `h.turn('Keep Clipboard History', true)` | Turns the switch beside these words on or off. |
 | `h.type('5 km in miles')` | Types into the launcher's search field; `h.type('Tea', /^Name/)` types into the field with that label or placeholder. |
 | `h.keys('Meta+K')` | Presses keys: `Enter`, `Escape`, `ArrowDown`, `Meta+K` and so on. |
 | `h.waitFor('Show in Finder')`, `h.waitGone(...)` | Waits until words are shown, or gone; `{ timeout }` in milliseconds. |
+| `h.scrollTo('Colour Schemes')` | Scrolls the heading or line with these words to the top of what holds it. |
 | `h.shows(...)`, `h.wait(1000)` | Whether words are shown now; a plain wait, for when there are no words to wait for. |
 | `h.copy({ text })`, `h.copy({ picture: 'Harbour.jpg' })` | Puts text or a sample picture on the clipboard. |
 
