@@ -1,2 +1,1 @@
 recipe-editor
-folder-rules
