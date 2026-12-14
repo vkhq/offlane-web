@@ -1,4 +1,6 @@
 {
+  "card:look-up": "ef758c7af92e",
+  "card:reshape": "116342df718f",
   "command:about-launcher": "a57b213c52ff",
   "command:agenda": "c574156885fb",
   "command:automatic-backups": "6f84da663a4b",
@@ -35,6 +37,7 @@
   "command:projects": "140fd5ac856b",
   "command:quick-add": "b4ddd46f52a8",
   "command:quicklink-library": "2005c3757531",
+  "command:reshape-text": "6201d91a106b",
   "command:restore-backup": "79d8f1240f21",
   "command:restore-shelf": "5ed1c1898e0e",
   "command:save-as-project": "59f4eb3227fa",
@@ -49,6 +52,7 @@
   "command:stop-paste-in-order": "69d0aaed004e",
   "command:timers": "c32f7b5cb1e8",
   "command:today": "ab523f4e9e7b",
+  "command:translate": "f9f737e98841",
   "command:work-session": "bbd26053121e",
   "command:work-session-break": "56ea68a95645",
   "command:work-session-resume": "a04b1e100f32",

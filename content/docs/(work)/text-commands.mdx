@@ -1,0 +1,137 @@
+---
+title: Reshape, Translate and Look Up
+description: Change selected or copied text, translate it on your Mac, and look up a web address, from the launcher.
+covers: [command:reshape-text, card:reshape, command:translate, card:look-up]
+---
+
+Three commands in the [launcher](/docs/launcher) work on something you have selected, copied or typed, and give you the answer without leaving the app you are in:
+
+- **Reshape Text** changes text: capitals, lines, JSON, encodings and counts.
+- **Translate** translates text into another language, on your Mac.
+- **Look Up** asks the network about a web address: whether it answers, its addresses, and who registered it.
+
+<OpenInOffline id="command:reshape-text" />
+
+<Shot id="reshape-text" alt="Reshape Text in the launcher, with a list of reshapes such as UPPERCASE, Title Case, Sort Lines and Tidy JSON, and the result of the one selected shown beside it." />
+
+## Reshape text
+
+<Steps>
+  <Step title="Select some text, or copy it">
+    Reshape Text works on the text selected in the app in front. If nothing is selected, it uses the text on the clipboard.
+  </Step>
+  <Step title="Run Reshape Text">
+    The reshapes are listed, with the result of the one selected shown beside them. Type to find one.
+  </Step>
+  <Step title="Press ↵ to paste the result">
+    The result is pasted into the app you were in, so it takes the place of the text you selected. Press <Keys>⌘↵</Keys> to copy it instead.
+  </Step>
+</Steps>
+
+Reading the selection and pasting both need Accessibility, which you allow in Settings › Launcher. Without it, the text on the clipboard is used, and the result is copied for you to paste with <Keys>⌘V</Keys>. See [Permissions](/docs/permissions).
+
+The reshapes you used last are listed first, under **Used Lately**. A reshape that doesn’t fit the text, such as **Tidy JSON** on text that isn’t JSON, is dimmed, and the pane says why.
+
+<Warning>
+  <Keys>↵</Keys> pastes over what you selected, and that includes **Count Words**, whose result is the count. To keep your text, press <Keys>⌘↵</Keys> to copy the result instead, or undo in the app with <Keys>⌘Z</Keys>.
+</Warning>
+
+### The reshapes
+
+- **UPPERCASE**, **lowercase**, **Title Case** and **Sentence case** change the capitals. **Title Case** gives every word one capital, so “iPhone” becomes “Iphone”.
+- **Trim Spaces** takes the spaces off the start and end of each line, and blank lines off the start and end.
+- **Join Lines** puts every line on one, with a space between.
+- **Remove Blank Lines**, **Sort Lines**, **Remove Repeated Lines** and **Number Lines** work line by line. **Sort Lines** puts numbers in number order. **Remove Repeated Lines** keeps the first of each.
+- **Tidy JSON** sets JSON out with indents. **Compact JSON** puts it on one line.
+- **Encode for a Link** and **Decode from a Link** turn text into the form a web address uses, and back.
+- **Encode Base64** and **Decode Base64** do the same for Base64.
+- **Pull Out Links** and **Pull Out Email Addresses** list each web link or email address in the text once, one on each line.
+- **Count Words** gives the number of words, characters and lines.
+
+### Type what you want
+
+Type the reshape you want in the launcher, such as **sort lines**, **pretty json**, **remove duplicates**, **count words**, **base64** or **url decode**, and press <Keys>↵</Keys>. Reshape Text opens with that one first. **tidy the clipboard** opens it as it is.
+
+You can also reshape a copy in [Clipboard History](/docs/clipboard-history): press <Keys>⌘K</Keys> on it and choose **Reshape…**.
+
+## Translate text
+
+<Steps>
+  <Step title="Select the text, or type it">
+    Run **Translate**. Text you selected is put in the field. Otherwise, type or paste up to 5,000 characters.
+  </Step>
+  <Step title="Choose the language">
+    The language it is in is found for you. Press <Keys>⌘P</Keys> to choose the language under **To**. It starts at the language you translated into last, or your Mac’s first language.
+  </Step>
+  <Step title="Use the translation">
+    Press <Keys>↵</Keys>. If you started with selected text, this is **Replace Selection**, which pastes the translation over it. Otherwise it is **Paste**. Press <Keys>⌘↵</Keys> to copy the translation instead.
+  </Step>
+</Steps>
+
+Press <Keys>⌘K</Keys> for more:
+
+- **Swap Languages** translates the translation back the other way.
+- **Translate From…** sets the language the text is in, when it is short or wasn’t found. **Detect Language** goes back to finding it.
+- **Save as Command** keeps the pair of languages as a command of its own, such as **English to German**, that you can find by name and give a hotkey.
+
+Up to 50 pairs can be saved. To delete one, press <Keys>⌘K</Keys> on it and choose **Delete Command**.
+
+### Where it is translated
+
+Translation is done on your Mac, and nothing you translate is kept or sent. On macOS 26.4 or later, Offlane uses macOS’s own translation, with the languages added in System Settings › General › Language & Region › Translation Languages. Otherwise it uses a translation engine you download in the [Translate tool](/docs/translate). The launcher never downloads anything itself.
+
+## Look up a web address
+
+Type **ping**, **dig**, **look up**, **dns** or **whois** and a web address or an IP address in the launcher, such as `ping example.com`. Three rows are offered, the one you asked for first:
+
+- **Ping** and the address: whether it answers, and how fast.
+- **Look Up** and the address: its addresses, from DNS.
+- **Who Owns** and the address: who registered it, from whois.
+
+Press <Keys>↵</Keys> on a row to run it. Nothing is sent until you do. The answer opens as a page of text in the launcher. A lookup stops after 15 seconds.
+
+## Good to know
+
+- Reshape Text works on up to 1,000,000 characters. Text and results are never kept; only which reshapes you used last.
+- Reshape Text never uses text on the clipboard that a password manager marks as secret.
+- None of these commands has a hotkey to begin with. Give one a hotkey with <Keys>⌘K</Keys> and **Set Hotkey…**, as in [Aliases and Hotkeys](/docs/aliases-and-hotkeys).
+
+## If something goes wrong
+
+### Select or copy some text first.
+
+Nothing was selected, and there is no text on the clipboard. Select text, or copy it, and run Reshape Text again.
+
+### This is too long to reshape: 1,000,000 characters at most.
+
+Reshape a part of the text at a time.
+
+### Copied: press ⌘V. To paste at once, allow Accessibility in Settings
+
+Offlane isn’t allowed to paste for you, so it copied the result. Press <Keys>⌘V</Keys>, or allow Accessibility in Settings › Launcher.
+
+### Translation isn’t set up on this Mac yet. Open the Translate tool to set it up.
+
+Your Mac has no translation ready. Open the [Translate tool](/docs/translate) and download an engine, or on macOS 26.4 or later, add languages in System Settings › General › Language & Region › Translation Languages.
+
+### The language couldn’t be told.
+
+The text is too short to tell its language. Press <Keys>⌘K</Keys> and choose **Translate From…**.
+
+### The selected text is too long to translate here: 5,000 characters at most.
+
+Translate a shorter part, or use the [Translate tool](/docs/translate) on a document.
+
+### The lookup didn’t finish. Check that your Mac is online.
+
+The lookup took more than 15 seconds, or your Mac isn’t connected.
+
+### There was no answer
+
+The program gave nothing back. The address may not exist: check its spelling.
+
+## See also
+
+- [Clipboard History](/docs/clipboard-history)
+- [Translate](/docs/translate), for documents and subtitles.
+- [Permissions](/docs/permissions)
