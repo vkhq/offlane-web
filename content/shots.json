@@ -77,6 +77,12 @@
     "height": 475,
     "app": "1.11.0"
   },
+  "launcher-captures": {
+    "file": "launcher-captures.cdcd1ef02e.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
   "launcher-held-file": {
     "file": "launcher-held-file.fc6d4f6940.webp",
     "width": 750,
@@ -129,6 +135,12 @@
     "file": "settings-background.77cb071186.webp",
     "width": 1024,
     "height": 680,
+    "app": "1.11.0"
+  },
+  "settings-captures": {
+    "file": "settings-captures.75518517f1.webp",
+    "width": 660,
+    "height": 172,
     "app": "1.11.0"
   },
   "settings-keys-and-names": {
