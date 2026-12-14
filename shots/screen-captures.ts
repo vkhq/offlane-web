@@ -1,20 +1,8 @@
 import type { Shot } from './types';
 
-// The captures, for the Captures page: the launcher with “capture” typed,
-// listing Capture Area, Capture Window, Capture Screen, Capture Last Area
-// Again and Capture Scrolling Area; and the Captures section of Settings ›
-// Launcher, with Wait Before Capturing and Window Shadow.
+// The Captures section of Settings › Launcher, for the Captures page, with
+// Wait Before Capturing and Window Shadow.
 const shots: Shot[] = [
-  {
-    id: 'launcher-captures',
-    window: 'launcher',
-    async steps({ openLauncher, type, waitFor, pause }) {
-      await openLauncher();
-      await type('capture');
-      await waitFor('Capture Scrolling Area');
-      await pause(800);
-    },
-  },
   {
     id: 'settings-captures',
     window: 'main',
