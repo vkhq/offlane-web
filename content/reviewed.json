@@ -1,3 +1,14 @@
 {
-  "command:clipboard-history": "86faf2d5144b"
+  "command:about-launcher": "a57b213c52ff",
+  "command:clipboard-history": "86faf2d5144b",
+  "command:collect-copies": "bfd546b450f4",
+  "command:keep-open": "ba5073734aa5",
+  "command:paste-next-in-order": "6351477b8366",
+  "command:paste-plain-text": "9ca810c3bf04",
+  "command:stop-paste-in-order": "69d0aaed004e",
+  "tool:compress-video": "862570d90b89",
+  "tool:redact-pdf": "dcd60647bf0b",
+  "topic:launcher": "a2bc19886467",
+  "topic:settings-launcher": "c91217a62714",
+  "topic:walkthrough": "0a06f2c3f1f4"
 }
