@@ -5,7 +5,6 @@
   "command:clear-out-screenshots",
   "command:clear-work-history",
   "command:close-project",
-  "command:copy-screen-text",
   "command:dimmer-display",
   "command:dismiss-notifications",
   "command:edge-tray",

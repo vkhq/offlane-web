@@ -12,6 +12,7 @@
   "command:choose-file": "e1aaf55f5af6",
   "command:clipboard-history": "86faf2d5144b",
   "command:collect-copies": "bfd546b450f4",
+  "command:copy-screen-text": "19b20b928d34",
   "command:create-quicklink": "7eb8e1c04eb5",
   "command:create-quicklink-from-tab": "20042602317a",
   "command:create-snippet": "640813d9a8bc",

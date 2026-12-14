@@ -1,0 +1,83 @@
+---
+title: Text and Codes from the Screen
+description: Copy the text in any part of the screen, or read a QR code or barcode, without saving a picture.
+covers: [command:copy-screen-text]
+---
+
+**Copy Text from Screen** reads the words in a part of the screen you pick and copies them, so you can paste text from a picture, a video or anywhere else you can’t select it. If the part you pick has a QR code or a barcode in it, Offlane reads that too, and shows you what it says before anything is opened.
+
+<OpenInOffline id="command:copy-screen-text" />
+
+<Needs permission="screen-recording" />
+
+## Open it
+
+In the [launcher](/docs/launcher), run **Copy Text from Screen**. It has no hotkey to begin with; to give it one, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**. With a hotkey, you can use it from any app.
+
+If Offlane isn’t allowed in Screen Recording yet, the launcher shows one row, **Allow Screen Recording**, which says **Needed to read text on the screen**. Press <Keys>↵</Keys> on it, allow Offlane in System Settings, then run **Copy Text from Screen** again. Nothing is taken until you do.
+
+## Copy text
+
+<Steps>
+  <Step title="Run Copy Text from Screen">
+    The launcher goes, and the pointer becomes macOS’s own crosshair.
+  </Step>
+  <Step title="Drag over the text">
+    Let go, and Offlane reads it.
+  </Step>
+  <Step title="Paste it">
+    A note by the pointer says **Text Copied** and how many lines, such as **3 lines**. Paste it wherever you like.
+  </Step>
+</Steps>
+
+Press <Keys>Esc</Keys> while you pick to stop. Nothing is copied.
+
+If there is no text in the area, the note says **No Text Found**, and the clipboard is left as it was.
+
+## Read a QR code or a barcode
+
+Pick the area with the code in it, as above. Offlane reads QR codes, Aztec codes, Data Matrix codes, PDF417 codes and barcodes.
+
+- If the area holds one code and no text, and the code isn’t a web link, what it says is copied at once. The note says what kind it was, such as **QR Code Copied**.
+- Otherwise, the launcher shows **Found on Screen**, listing under **Code** or **Codes** each code it found, up to 20, and under **Text** the text beside them. Nothing is copied or opened until you choose. Select a row to see all of it on the right.
+
+On a row in **Found on Screen**:
+
+- For a web link, the row shows the whole address, and says which site it **Opens**, such as **QR Code · Opens example.com**. Press <Keys>↵</Keys> to **Open in Browser**, or <Keys>⌘↵</Keys> to **Copy to Clipboard**.
+- For anything else, press <Keys>↵</Keys> to copy it. The launcher says **Copied**.
+
+<Note>
+  A code is never opened by itself. Only a plain web address beginning with http:// or https:// can be opened, and only once you have seen it. A code with anything else in it, or an address over 2,048 characters, can only be copied.
+</Note>
+
+## Copy the text in a capture
+
+To read the text in a picture you have just taken, use **Copy Text** on its card, or <Keys>⇧⌘C</Keys>. See [Captures](/docs/captures#use-the-card).
+
+## Good to know
+
+- The picture of the area is deleted as soon as it has been read. Nothing of it is kept.
+- Text is read by macOS’s own engine, or by one you downloaded where macOS’s can’t be used.
+- Everything Offlane found is copied whole, even where a row shows only the start of it.
+- Only one area can be picked at a time.
+
+## If something goes wrong
+
+### Text Can’t Be Read Here
+
+The note adds **Download a text engine in Settings › Engines**. No engine on this Mac could read the text. Download one, as [Toolkits and Engines](/docs/toolkits#engines) shows, and try again.
+
+### No Text Found
+
+There was no text or code Offlane could read in the area. Pick a little more round the text, or zoom in on it first, then try again.
+
+### An area is being picked already
+
+Finish picking, or press <Keys>Esc</Keys>, then try again.
+
+## See also
+
+- [Captures](/docs/captures)
+- [Extract Text](/docs/extract-text), for the text in picture and PDF files.
+- [Clipboard History](/docs/clipboard-history)
+- [Permissions](/docs/permissions#screen-recording)
