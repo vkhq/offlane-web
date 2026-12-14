@@ -1,0 +1,83 @@
+---
+title: Links to Offlane
+description: The offlane:// addresses that open a page of Offlane, a tool with your files, or run something from the launcher.
+covers: []
+---
+
+Offlane opens links that start with `offlane://`. Put one on a web page, in a note, in a script, or in a shortcut, and opening it brings Offlane forward on the page it names. This page lists every kind of link Offlane takes.
+
+## Open a link
+
+Click it wherever links can be clicked, or open it from Terminal:
+
+```sh
+open 'offlane://history'
+```
+
+A link that isn’t one of those below opens nothing.
+
+## Open a page
+
+| Link | Opens |
+| --- | --- |
+| `offlane://` or `offlane://home` | Home |
+| `offlane://history` | History |
+| `offlane://settings` | Settings |
+| `offlane://settings/launcher` | Settings, on one of its groups |
+
+The groups are named as in these links: `preferences`, `toolkits`, `engines`, `connected-apps`, `background`, `storage`, `privacy`, `shortcuts`, `launcher`, `tweaks`, `keys-and-names`, `about`, `support` and `updates`.
+
+## Open a tool
+
+`offlane://compress-video` opens Compress Video in a new tab. Every tool’s link is `offlane://` and the tool’s id: the last part of the address of its page in this manual, such as `merge-pdfs` for [Merge PDFs](/docs/merge-pdfs). Record Screen can’t be opened this way.
+
+### Open a tool with files
+
+Add each file as `?file=` and its full path, joining more with `&file=`:
+
+```
+offlane://compress-video?file=/path/to/clip.mov&file=/path/to/talk.mov
+```
+
+- Write spaces and other characters a link can’t hold as a link writes them, such as `%20` for a space.
+- A link takes up to 50 files.
+- Each path must be whole, starting with `/`. A file that isn’t there, or a folder, is left out.
+- The files are added as if you had dropped them on the tool’s page. The tool doesn’t start: you choose its options and click its button, as you would in [Using a Tool](/docs/using-a-tool).
+- Create Archive and Extract Archive don’t take files this way: a link to them with files opens nothing. Link to them without files, then add the files on their page.
+
+A link with files for a tool that takes none, more than 50 files, or a path that doesn’t start with `/`, opens nothing.
+
+## Run something from the launcher
+
+`offlane://run/` and an id runs one of the [launcher’s](/docs/launcher) items, as its hotkey would, such as an app, a command, a setting, a quicklink, a script, a folder, a tool or one of your [recipes](/docs/recipes).
+
+You don’t need to work out the id. In the launcher, select the item, press <Keys>⌘K</Keys> and choose **Copy Deep Link**. Offlane says **Link copied**. For example:
+
+```
+offlane://run/command:system-sleep
+```
+
+- The launcher must be on, in Settings › Launcher. Otherwise the link runs nothing.
+- An item that asks to be chosen twice before it runs, such as **Shut Down**, **Restart** or **Empty Trash**, has no link. Nor do **Start Collecting** and **Paste Next in Order**.
+- A link names only the item. A tool or recipe run this way takes the files the launcher holds, or Finder’s selection if **Use Finder Selection** is on, or asks you to choose some. See [Tools from the Launcher](/docs/tools-from-the-launcher).
+- A recipe keeps its link when you rename it. A link to something that has been deleted runs nothing.
+
+<Warning>
+  A run link does what the item does, at once, as a hotkey would. Anything on your Mac can open a link, so open only links whose id you know.
+</Warning>
+
+## Add a colour scheme
+
+A launcher colour scheme can be shared as a link. Opening one asks **Add the Colour Scheme “…”?** first, and adds it only if you click **Add**. It isn’t used until you choose it. See [Colour Schemes](/docs/colour-schemes).
+
+## Good to know
+
+- Links open Offlane on this Mac only. A link to a file names its place on your Mac, so it won’t find the same file on another.
+- No link starts a tool on files by itself: links to tools open them, ready for you to start.
+- The Recipes page and Folder Rules have no link of their own. A recipe can be run by its link, as above.
+
+## See also
+
+- [Actions](/docs/launcher-actions)
+- [Aliases and Hotkeys](/docs/aliases-and-hotkeys)
+- [Using a Tool](/docs/using-a-tool)
