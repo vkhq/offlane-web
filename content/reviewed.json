@@ -1,7 +1,12 @@
 {
+  "card:timed-screenshot": "6bf489bbcb1c",
   "command:about-launcher": "a57b213c52ff",
   "command:automatic-backups": "6f84da663a4b",
   "command:calc-history": "da84f15c472a",
+  "command:capture-area": "cca91e734979",
+  "command:capture-last-area": "c26619ecd36b",
+  "command:capture-screen": "cef4ca2c3fe7",
+  "command:capture-window": "75bb23794192",
   "command:character-finder": "5ba121f18d84",
   "command:choose-file": "e1aaf55f5af6",
   "command:clipboard-history": "86faf2d5144b",
