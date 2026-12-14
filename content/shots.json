@@ -173,6 +173,18 @@
     "height": 475,
     "app": "1.11.0"
   },
+  "stay-awake": {
+    "file": "stay-awake.2ac6e627a1.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "system-commands": {
+    "file": "system-commands.b6ea15d457.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
   "timers": {
     "file": "timers.e8e6589163.webp",
     "width": 750,
@@ -726,7 +738,7 @@
     "app": "1.11.0"
   },
   "window-management": {
-    "file": "window-management.26a532694b.webp",
+    "file": "window-management.24e2759e2d.webp",
     "width": 750,
     "height": 475,
     "app": "1.11.0"
