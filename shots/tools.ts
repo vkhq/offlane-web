@@ -23,6 +23,8 @@ interface Recipe {
   noResult?: string;
   /** Why the tool's page can't be shown on the runner, if it can't; then neither shot is taken. */
   noPage?: string;
+  /** Toolkits it needs to show its files, beyond what its feature says. */
+  needs?: string[];
 }
 
 const PHOTOS = ['Hills at dusk.jpg', 'Harbour.jpg', 'Desk.jpg'];
@@ -40,7 +42,8 @@ const RECIPES: Record<string, Recipe> = {
   },
   'add-watermark': { files: ['Lease 2026.pdf'] },
   'batch-rename': { files: PHOTOS, noResult: 'it renames the sample files themselves, which the other shots open' },
-  'burn-in-subtitles': { files: [...VIDEO, 'Harbour walk.srt'] },
+  // It opens without the Media toolkit, but can't show its video then.
+  'burn-in-subtitles': { files: [...VIDEO, 'Harbour walk.srt'], needs: ['media'] },
   'change-aspect-ratio': { files: VIDEO },
   'change-speed': { files: VIDEO },
   'clean-up-audio': { files: ['Voice memo.m4a'] },
@@ -61,8 +64,7 @@ const RECIPES: Record<string, Recipe> = {
   'extract-audio': { files: VIDEO },
   'extract-pages': { files: ['Lease 2026.pdf'], noResult: 'a page has to be marked first, which is clearer shown by hand' },
   'extract-text': { files: ['Recipe card.jpg'] },
-  // Its pages are drawn a while after the window has otherwise settled.
-  'images-to-pdf': { files: PHOTOS, prepare: (h) => h.wait(8000) },
+  'images-to-pdf': { files: PHOTOS, noPage: 'its pages are still blank on the runner, however long it is given' },
   'mark-up-image': { files: ['Desk.jpg'] },
   'merge-pdfs': { files: ['Invoice 1042.pdf', 'Quarterly report.pdf'] },
   'merge-videos': { files: [...VIDEO, 'Hills at dusk.mp4'] },
@@ -76,7 +78,7 @@ const RECIPES: Record<string, Recipe> = {
   'remove-metadata': { files: ['Hills at dusk.jpg'] },
   'remove-password': { files: ['Lease 2026 (locked).pdf'], prepare: (h) => h.type('harbour', /password/i) },
   'remove-pdf-metadata': { files: ['Quarterly report.pdf'] },
-  'replace-audio': { files: [...VIDEO, 'Evening tune.m4a'] },
+  'replace-audio': { files: [...VIDEO, 'Evening tune.m4a'], needs: ['media'] },
   'resize-images': { files: PHOTOS },
   'resize-video': { files: VIDEO },
   'rotate-images': { files: PHOTOS },
@@ -138,7 +140,7 @@ const shots: Shot[] = features
     const recipe = RECIPES[tool] ?? { files: [] };
     // Only the Media toolkit can be installed on the runner; the others
     // are parts of macOS it has or hasn't.
-    const needs = feature.needs?.includes('media') ? ['media'] : [];
+    const needs = feature.needs?.includes('media') || recipe.needs?.includes('media') ? ['media'] : [];
     const open = async (helpers: Helpers) => {
       await helpers.openTool(tool, recipe.files);
       await recipe.prepare?.(helpers);

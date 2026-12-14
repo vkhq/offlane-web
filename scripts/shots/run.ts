@@ -190,27 +190,43 @@ async function startApp(first: (() => Promise<void>) | null = null): Promise<voi
 const installed = new Set<string>();
 
 /** Installs a toolkit, once, through a tool that needs it. */
+/** Toolkits that couldn't be installed, and why, so that each is tried once a run. */
+const notInstalled = new Map<string, string>();
+
 async function install(toolkit: string, helpers: Helpers): Promise<void> {
   if (installed.has(toolkit)) return;
+  const earlier = notInstalled.get(toolkit);
+  if (earlier) throw new Error(earlier);
   log(`installing the ${toolkit} toolkit`);
   // Settings › Toolkits lists each toolkit with an Install button while it
-  // isn't there. A tool's page is no guide, as some tools that use a
-  // toolkit open without it and only say so once run.
-  const notThere = /^Install$/m;
+  // isn't there, and Try Again when its download failed. A tool's page is
+  // no guide, as some tools that use a toolkit open without it.
+  const notThere = /^(Install|Try Again)$/m;
+  const failed = /^Try Again$/m;
   await helpers.openSettings('toolkits');
   await helpers.waitFor(/Toolkits are the programs/);
-  if (await helpers.shows(notThere)) {
-    await helpers.press(/^Install$/);
+  for (let attempt = 1; attempt <= 3 && (await helpers.shows(notThere)); attempt++) {
+    await helpers.press(/^(Install|Try Again)$/);
     await sleep(1500);
     if (await helpers.shows('Download and Install')) await helpers.press('Download and Install');
-    await helpers.waitGone(notThere, { timeout: 10 * 60_000 });
+    // Done, or failed again: either way the button stops saying Install.
+    await helpers.waitGone(/^Install$/m, { timeout: 10 * 60_000 }).catch(() => undefined);
+    await sleep(2000);
+    if (!(await helpers.shows(failed))) break;
+    log(`the ${toolkit} toolkit's download failed (try ${attempt} of 3)`);
+    await sleep(attempt * 10_000);
   }
   // Settings afresh, to see that it says so once loaded again.
   await reset();
   await helpers.openSettings('toolkits');
   await helpers.waitFor(/Toolkits are the programs/);
   await sleep(1500);
-  if (await helpers.shows(notThere)) throw new Error(`the ${toolkit} toolkit didn't install`);
+  if (await helpers.shows(notThere)) {
+    const why = `the ${toolkit} toolkit couldn't be installed: its download failed`;
+    notInstalled.set(toolkit, why);
+    await reset();
+    throw new Error(why);
+  }
   installed.add(toolkit);
   // The shot itself starts from Home, as every shot does.
   await reset();
@@ -294,13 +310,29 @@ function helpersFor(shot: Shot): Helpers {
       const item = id.includes(':') ? id : featureById.has(`tool:${id}`) ? `tool:${id}` : `command:${id}`;
       if (item.startsWith('tool:')) return helpers.openTool(item.slice('tool:'.length));
       // A command is run as a person runs it: by typing its name in the
-      // launcher and pressing Return. Links don't reach every command.
+      // launcher and choosing it. Links don't reach every command.
       const name = featureById.get(item)?.name;
       if (!name) throw new Error(`${item} isn't in content/features.json`);
       await helpers.openLauncher();
       await helpers.type(name);
-      await helpers.waitFor(name);
-      await helpers.keys('Enter');
+      // Its row is the one whose first line is its name: the first result
+      // for the words may be something else, such as a setting.
+      const page = await app.page('launcher');
+      await until(
+        () =>
+          page.evaluate((title) => {
+            const row = [...document.querySelectorAll('[role=option]')].find((option) => (option as HTMLElement).innerText.split('\n')[0].trim() === title);
+            if (!row) return false;
+            row.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+            (row as HTMLElement).click();
+            return true;
+          }, name),
+        10_000,
+        `${name} wasn't listed in the launcher`,
+      );
+      await sleep(500);
+      // A click chooses the row, and Return runs what is chosen.
+      await app.keys('launcher', 'Enter');
       await sleep(1500);
       await skipWalkthrough();
     },
@@ -399,7 +431,8 @@ async function settle(which: Which, shot: Shot): Promise<void> {
 function refusal(inspection: Inspection, shot: Shot, hidden: Hidden): string | null {
   const { text } = inspection;
   if (mentionsHidden(text, hidden)) return 'it shows a tool that is off until turned on';
-  if (inspection.dialogs.some((dialog) => FIRST_RUN.test(dialog)) && !shot.start) return 'it shows a first-run screen';
+  // By a dialog's title, its first line, since Settings mentions the same words.
+  if (inspection.dialogs.some((dialog) => FIRST_RUN.test(dialog.trim().split('\n')[0])) && !shot.start) return 'it shows a first-run screen';
   const home = homedir();
   const user = userInfo().username;
   if (text.includes(home) || new RegExp(`\\b${user}\\b`, 'i').test(text)) {

@@ -109,3 +109,10 @@ A link can't open these tools with files, so they are opened from Finder.
 
 1. Select `Hills at dusk.jpg`, `Harbour.jpg`, `Desk.jpg` and `Meeting notes.txt` in Finder, and drop them on Create Archive in Offlane's sidebar. Take `tool:create-archive`, with `--frame main`.
 2. Drop `Holiday photos.zip` on Extract Archive. Take `tool:extract-archive`, with `--frame main`.
+
+## tool:images-to-pdf
+
+On the runner its pages stay blank.
+
+1. Open `offlane://images-to-pdf?file=…` with `Hills at dusk.jpg`, `Harbour.jpg` and `Desk.jpg`, and wait for the three pages to show the pictures.
+2. Take `tool:images-to-pdf`, with `--frame main`.

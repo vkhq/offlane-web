@@ -8,7 +8,7 @@ const shot: Shot = {
     await h.run('create-snippet');
     await h.type('Home address', /^Name/i);
     await h.type('3 Harbour View, Westhaven', /^Text/i);
-    await h.type(';home', /^Keyword/i);
+    await h.type('addr', /^Keyword/i);
   },
 };
 

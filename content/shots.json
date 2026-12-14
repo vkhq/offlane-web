@@ -125,12 +125,6 @@
     "height": 679,
     "app": "1.11.0"
   },
-  "tool:burn-in-subtitles": {
-    "file": "tool-burn-in-subtitles.0a2b320d6f.webp",
-    "width": 1024,
-    "height": 679,
-    "app": "1.11.0"
-  },
   "tool:compress-images": {
     "file": "tool-compress-images.9ebbabe8f0.webp",
     "width": 1024,
@@ -175,12 +169,6 @@
   },
   "tool:extract-text": {
     "file": "tool-extract-text.d4d0a6734b.webp",
-    "width": 1024,
-    "height": 679,
-    "app": "1.11.0"
-  },
-  "tool:images-to-pdf": {
-    "file": "tool-images-to-pdf.01b53924e8.webp",
     "width": 1024,
     "height": 679,
     "app": "1.11.0"
@@ -241,12 +229,6 @@
   },
   "tool:remove-pdf-metadata": {
     "file": "tool-remove-pdf-metadata.7ff2f2f1b8.webp",
-    "width": 1024,
-    "height": 679,
-    "app": "1.11.0"
-  },
-  "tool:replace-audio": {
-    "file": "tool-replace-audio.bdece45c0c.webp",
     "width": 1024,
     "height": 679,
     "app": "1.11.0"

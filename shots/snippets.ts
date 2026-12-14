@@ -3,9 +3,9 @@ import type { Shot } from '../scripts/shots/types.ts';
 // Search Snippets with a few snippets saved, made through the app's own
 // Create Snippet form.
 const snippets = [
-  ['Home address', '3 Harbour View, Westhaven', ';home'],
-  ['Thanks', 'Thank you for getting in touch. I’ll reply properly by the end of the week.', ';ty'],
-  ['Meeting link', 'https://example.com/meet/garden-group', ';meet'],
+  ['Home address', '3 Harbour View, Westhaven', 'addr'],
+  ['Thanks', 'Thank you for getting in touch. I’ll reply properly by the end of the week.', 'ty'],
+  ['Meeting link', 'https://example.com/meet/garden-group', 'meet'],
 ];
 
 const shot: Shot = {
