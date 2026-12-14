@@ -1,3 +1,0 @@
-window-management
-stay-awake
-system-commands
