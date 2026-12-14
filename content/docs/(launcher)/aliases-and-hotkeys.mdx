@@ -4,7 +4,7 @@ description: Give anything in the launcher a short name or a key of its own, pin
 covers: [topic:aliases, topic:hotkeys, topic:pins]
 ---
 
-You can make the [launcher](/docs/launcher) fit the way you work. An alias is a short name you type to find something at once. A hotkey is a key that runs it from any app, without opening the launcher. A pin keeps it at the top of the empty launcher. You can also hide what you never use.
+You can make the [launcher](/docs/launcher) fit the way you work. An alias is a short name you type to find something at once. A hotkey is a key that runs it from any app, without opening the launcher. A pin keeps it near the top of the empty launcher. You can also hide what you never use.
 
 All four start from the same place: select the row in the launcher, press <Keys>⌘K</Keys> and choose from the list. More on that list in [Actions](/docs/launcher-actions).
 
@@ -28,7 +28,7 @@ An alias:
 
 - starts with a letter or a digit, and has single spaces between its words;
 - is up to 40 characters long;
-- can't be `o`, `f` or `a`, which already start a search of one kind of thing, such as **f** for files;
+- can't be `o`, `f` or `a`, or start with one of them and a space, as these already start a search of one kind of thing, such as **f** for files;
 - can't be the same as another alias, or as a snippet's keyword.
 
 To remove an alias, open **Set Alias…** again, empty the field and save. Offlane says **Alias removed**.
@@ -58,7 +58,7 @@ To remove a hotkey, open **Set Hotkey…** again, press <Keys>⌫</Keys> and sav
 
 Up to 20 things can have a hotkey, and up to 200 an alias or a hotkey. Commands that ask you to press <Keys>↵</Keys> twice, such as **Empty Trash** and **Restart**, can't have one.
 
-## Pin to the top
+## Pin what you use most
 
 Select a row and press <Keys>⌘⇧P</Keys>, or press <Keys>⌘K</Keys> and choose **Pin**. Offlane says **Pinned**. Pinned rows show under **Pinned** when the launcher opens with nothing typed, in the order you pinned them, and aren't listed again below.
 
@@ -68,7 +68,7 @@ To unpin, press <Keys>⌘⇧P</Keys> again, or choose **Unpin**.
 
 ### Pin what you do to a kind of file
 
-When you [hold a file in the launcher](/docs/tools-from-the-launcher), you can pin one of the things it offers to do. It is then pinned for that kind of file: Offlane says, for example, **Pinned for videos**, and it shows first whenever you hold a video. Up to five can be pinned for each kind.
+When you [hold a file in the launcher](/docs/tools-from-the-launcher), you can pin one of the things it offers to do. It is then pinned for that kind of file: Offlane says, for example, **Pinned for videos**, and it shows first in its section whenever you hold videos, before you type anything. Up to five can be pinned for each kind.
 
 ## Hide what you never use
 
@@ -76,7 +76,7 @@ Select a row, press <Keys>⌘K</Keys> and choose **Hide from Launcher**. For a c
 
 A hidden row isn't listed anywhere in the launcher, and its alias, hotkey and link stop working until you bring it back. Hiding a row also unpins it. You can hide one of the things the launcher offers to do with a held file in the same way.
 
-Offlane says **Hidden. ⌘Z undoes it; Settings › Launcher brings it back.** Press <Keys>⌘Z</Keys> straight away, with nothing typed, to bring it back at once.
+Offlane says **Hidden. ⌘Z undoes it; Settings › Launcher brings it back.**, or for a command **Disabled. ⌘Z undoes it; Settings › Launcher turns it back on.** Press <Keys>⌘Z</Keys> within 10 seconds, before you type anything else, to bring it back at once.
 
 Up to 200 things can be hidden.
 
