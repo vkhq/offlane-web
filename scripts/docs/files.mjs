@@ -17,6 +17,8 @@ export const FILES = {
   moved: 'content/moved.json',
   shots: 'content/shots.json',
   shotFiles: 'public/shots',
+  /** The home page's pictures, which it names by their ids in content/shots.json. */
+  siteShots: 'app/home.ts',
 };
 
 /** Reads a JSON file, or gives `fallback` if there is none. */

@@ -53,6 +53,11 @@
   --color-menu: #e6e5e0;
   --color-brand: #e5432a;
   --color-brand-soft: #fdebe7;
+  /* The brand's red a step deeper, for text and for a button with white
+     text: the brand's own red reads at only about 4:1 under white, and
+     this one at 5.3:1, above the 4.5:1 the site keeps to. The docs give it
+     a lighter value of their own in the dark (see docs.css). */
+  --color-brand-strong: #c7351d;
   /* A tool page's workflow: the status pills on the links between its
      steps, and the links themselves, the dark green of a success pill's
      text. */

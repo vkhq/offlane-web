@@ -46,8 +46,14 @@ export function shareMetadata(page: DocsPage): Metadata {
 const root = process.cwd();
 const fontFile = (weight: string) => readFile(join(root, `lib/docs/fonts/NotoSans-${weight}.ttf`));
 
-/** A page's share picture, as PNG. */
-export async function shareImage(title: string, place: readonly string[]): Promise<ArrayBuffer> {
+/** A page's share picture, as PNG. `place` is the line above the title, and
+ *  `name` the one at the foot, which says whose page it is: the docs' by
+ *  default, or the site's own for a page outside them. */
+export async function shareImage(
+  title: string,
+  place: readonly string[],
+  name = 'Offlane Docs',
+): Promise<ArrayBuffer> {
   'use cache';
   cacheLife('max');
   const [css, regular, semiBold] = await Promise.all([
@@ -94,7 +100,7 @@ export async function shareImage(title: string, place: readonly string[]): Promi
           }}
         >
           <div style={{ width: 22, height: 22, borderRadius: 11, background: colour.brand }} />
-          <div style={{ display: 'flex', fontWeight: 600 }}>Offlane Docs</div>
+          <div style={{ display: 'flex', fontWeight: 600 }}>{name}</div>
         </div>
       </div>
     ),

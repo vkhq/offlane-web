@@ -101,6 +101,8 @@ describe('docs:check', () => {
     expect(found(inputs({ shots: extra, shotFiles: ['tool:shrink-thing.abc.webp', 'other.webp'] }), { strict: true })).toEqual([
       'warning unused-shot content/shots.json',
     ]);
+    // A picture the home page shows is shown somewhere.
+    expect(found(inputs({ shots: extra, shotFiles: ['tool:shrink-thing.abc.webp', 'other.webp'], siteShots: ['other'] }))).toEqual([]);
   });
 
   it('names a broken link or section, and any link to /api', () => {

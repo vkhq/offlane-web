@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   // again, the files must be beside it.
   outputFileTracingIncludes: {
     "/docs/**": ["./content/docs/**/*", "./lib/docs/fonts/*", "./app/theme.css"],
+    // The home page's share picture is drawn the same way.
+    "/og": ["./lib/docs/fonts/*", "./app/theme.css"],
   },
   turbopack: {
     rules: {

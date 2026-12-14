@@ -11,14 +11,11 @@
    the system's setting, so that the switch wins. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The docs' red, for text and buttons. The brand's own red (--color-brand)
-   is too light to read as text on the canvas, or under white text, at the
-   4.5:1 the docs keep to, so these are a step deeper in the light and a
-   step lighter in the dark; the brand's red is kept for marks that aren't
-   text, such as the bar beside the current page. */
-@theme {
-  --color-brand-strong: #c7351d;
-}
+/* The docs' red for text and buttons is --color-brand-strong, from
+   theme.css, as the brand's own red (--color-brand) is too light to read as
+   text on the canvas, or under white text, at the 4.5:1 the docs keep to.
+   It is a step lighter in the dark, below. The brand's red is kept for marks
+   that aren't text, such as the bar beside the current page. */
 
 /* The framework's colours, drawn from the site's own tokens so the search
    dialog looks like the rest of the docs. Each follows its token, so the

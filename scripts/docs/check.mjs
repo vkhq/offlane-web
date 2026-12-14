@@ -37,6 +37,8 @@ import { FILES, parseArgs, readJson } from './files.mjs';
  * @property {{ features?: Readonly<Record<string, string>>, pages?: Readonly<Record<string, string>> }} moved
  * @property {Readonly<Record<string, { file: string }>>} shots
  * @property {readonly string[]} shotFiles the files in public/shots
+ * @property {readonly string[]} [siteShots] the pictures the site's own pages
+ *   show outside the docs, such as the home page's, by id
  */
 
 /** The kinds of problem that are only warnings without --strict. */
@@ -173,14 +175,15 @@ export function check(inputs, { strict = false } = {}) {
 }
 
 /**
- * Every <Shot> has its picture, and every picture is shown somewhere.
+ * Every <Shot> has its picture, and every picture is shown somewhere: on a
+ * page of the docs, or on one of the site's own pages, such as the home page.
  * Pictures are taken as pages are written, so one that no page shows yet is
  * only a warning.
  * @param {Inputs} inputs
  * @param {(kind: string, file: string, message: string, level?: Level) => void} add
  */
 function checkShots(inputs, add) {
-  const used = new Set(inputs.pages.flatMap((page) => page.shots));
+  const used = new Set([...inputs.pages.flatMap((page) => page.shots), ...(inputs.siteShots ?? [])]);
   const files = new Set(inputs.shotFiles);
   for (const page of inputs.pages) {
     for (const id of new Set(page.shots)) {
@@ -336,7 +339,16 @@ export function readInputs(/** @type {string} */ root) {
     moved: readJson(root, FILES.moved, {}),
     shots: readJson(root, FILES.shots, {}),
     shotFiles: existsSync(shotDir) ? readdirSync(shotDir).filter((name) => !name.startsWith('.')).sort() : [],
+    siteShots: readSiteShots(root),
   });
+}
+
+/** The pictures the site's own pages show, by id: each one the home page
+ *  names in a call to its picture(), such as picture('launcher-search', …). */
+function readSiteShots(/** @type {string} */ root) {
+  const file = join(root, FILES.siteShots);
+  if (!existsSync(file)) return [];
+  return [...readFileSync(file, 'utf8').matchAll(/\bpicture\(\s*'([^']+)'/g)].map(([, id]) => id);
 }
 
 /** How many of each kind of problem there are, as lines of a table. */
