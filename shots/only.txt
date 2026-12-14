@@ -1,3 +1,0 @@
-hidden-switches
-security-check
-top
