@@ -46,7 +46,7 @@ interface Feature {
   name: string;
   needs?: string[];
 }
-const features = (JSON.parse(readFileSync(join(ROOT, 'content/features.json'), 'utf8')) as { app: string; features: Feature[] });
+const features = JSON.parse(readFileSync(join(ROOT, 'content/features.json'), 'utf8')) as { app: string; core: string; features: Feature[] };
 const featureById = new Map(features.features.map((feature) => [feature.id, feature]));
 const APP_VERSION = args.app || features.app;
 
@@ -69,6 +69,9 @@ const NEEDS_INSTALL = /Install First|Download and Install/i;
 // Lower case words joined by hyphens; a tool's shots start with its feature
 // id's kind, as in tool:compress-video and tool:compress-video-result.
 const ID = /^(?:tool:)?[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** A shot's id as part of a file's name, with - for the colon, which some places refuse. */
+export const fileName = (id: string) => id.replace(/:/g, '-');
 
 async function loadShots(): Promise<Shot[]> {
   const folder = join(ROOT, 'shots');
@@ -307,6 +310,13 @@ async function reset(): Promise<void> {
     // A tab with unsaved changes asks first.
     await app.act('main', { do: 'press', words: { pattern: '^(Don[’\']t Save|Discard|Close Anyway)$', flags: 'i' } });
   }
+  // A dialog left open, such as a message, is closed.
+  for (let i = 0; i < 3 && (await app.inspect('main')).dialogs.length > 0; i++) {
+    await app.keys('main', 'Escape');
+    await sleep(500);
+    await app.act('main', { do: 'press', words: { pattern: '^(OK|Close|Done|Not Now|Cancel)$', flags: 'i' } });
+    await sleep(500);
+  }
   await app.open('offlane://home');
   await sleep(1500);
 }
@@ -334,7 +344,7 @@ async function settle(which: Which, shot: Shot): Promise<void> {
 function refusal(inspection: Inspection, shot: Shot, hidden: Hidden): string | null {
   const { text } = inspection;
   if (mentionsHidden(text, hidden)) return 'it shows a tool that is off until turned on';
-  if (FIRST_RUN.test(text) && !shot.start) return 'it shows a first-run screen';
+  if (inspection.dialogs.some((dialog) => FIRST_RUN.test(dialog)) && !shot.start) return 'it shows a first-run screen';
   const home = homedir();
   const user = userInfo().username;
   if (text.includes(home) || new RegExp(`\\b${user}\\b`, 'i').test(text) || text.includes('/Users/')) {
@@ -351,11 +361,11 @@ async function saveDebug(id: string, png: Buffer | null, inspection: Inspection 
   if (!args.debug) return;
   if (inspection) {
     const lines = [`busy: ${inspection.busy.join(', ') || 'nothing'}`, `errors: ${inspection.errors.join(' / ') || 'none'}`, '', inspection.text];
-    writeFileSync(join(DEBUG, `${id}.txt`), redact(lines.join('\n'), hidden));
+    writeFileSync(join(DEBUG, `${fileName(id)}.txt`), redact(lines.join('\n'), hidden));
   }
   // A picture showing a tool that is off until turned on isn't kept even here.
   if (png && !(inspection && mentionsHidden(inspection.text, hidden))) {
-    await sharp(png).resize({ width: 1024 }).jpeg({ quality: 70 }).toFile(join(DEBUG, `${id}.jpg`));
+    await sharp(png).resize({ width: 1024 }).jpeg({ quality: 70 }).toFile(join(DEBUG, `${fileName(id)}.jpg`));
   }
 }
 
@@ -408,7 +418,7 @@ async function take(shot: Shot, store: Store, hidden: Hidden, shown: Set<string>
     if (!shown.has(shot.id)) {
       const webp = await toWebp(framed);
       mkdirSync(join(REPORT, 'unshown'), { recursive: true });
-      writeFileSync(join(REPORT, 'unshown', `${shot.id.replace(':', '-')}.webp`), webp);
+      writeFileSync(join(REPORT, 'unshown', `${fileName(shot.id)}.webp`), webp);
       await saveDebug(shot.id, png, inspection, hidden);
       return { id: shot.id, status: 'unshown', reason: 'no page shows it yet, so it is in the report only', seconds: seconds(), picture: webp };
     }
@@ -469,7 +479,7 @@ async function main(): Promise<void> {
   const chosen = select(all, args.ids ?? '');
   log(`${chosen.length} of ${all.length} shot(s) asked for, on Offlane ${APP_VERSION}`);
 
-  const hidden = await findHidden();
+  const hidden = await findHidden(features.core);
   log(hidden.found);
   const toolIds = features.features.filter((feature) => feature.kind === 'tool').map((feature) => feature.id.slice('tool:'.length));
   log(`${toolIds.filter((id) => hidden.ids.has(id)).length} tool(s) in content/features.json are off until turned on`);

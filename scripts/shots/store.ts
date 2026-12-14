@@ -47,7 +47,9 @@ export class Store {
   /** Keeps a new picture for an id, removing the file it replaces. */
   put(id: string, webp: Buffer, size: { width: number; height: number }, app: string): Entry {
     const hash = createHash('sha256').update(webp).digest('hex').slice(0, 10);
-    const entry: Entry = { file: `${id}.${hash}.webp`, ...size, app };
+    // The colon in a tool's id is written as -, since some places refuse it
+    // in a file's name.
+    const entry: Entry = { file: `${id.replace(/:/g, '-')}.${hash}.webp`, ...size, app };
     writeFileSync(join(this.root, 'public/shots', entry.file), webp);
     const old = this.entries[id];
     if (old && old.file !== entry.file) {

@@ -23,6 +23,8 @@ export interface Inspection {
   busy: string[];
   /** Error messages shown. */
   errors: string[];
+  /** The text of each dialog shown over the page. */
+  dialogs: string[];
   /** The page has nothing to say: no words at all. */
   empty: boolean;
 }
@@ -155,9 +157,10 @@ export function inPage(action: Action): Answer {
       return true;
     }
     case 'shows': {
-      const text = collapse(document.body.innerText);
-      if ('pattern' in action.words) return new RegExp(action.words.pattern, action.words.flags).test(text);
-      return text.toLowerCase().includes(collapse(action.words.text).toLowerCase());
+      // A pattern is tried on the text line by line, as shown, so that ^
+      // and $ can mean a whole line; plain words on the text run together.
+      if ('pattern' in action.words) return new RegExp(action.words.pattern, action.words.flags).test(document.body.innerText);
+      return collapse(document.body.innerText).toLowerCase().includes(collapse(action.words.text).toLowerCase());
     }
     case 'closeTab': {
       // A tab's close button, in the tab bar along the top of the window.
@@ -209,6 +212,9 @@ export function inPage(action: Action): Answer {
         height: innerHeight,
         busy: [...busy],
         errors: [...errors],
+        dialogs: [...document.querySelectorAll('[role=dialog], [role=alertdialog], dialog[open]')]
+          .filter(shown)
+          .map((element) => (element as HTMLElement).innerText),
         empty: collapse(text).length === 0,
       };
     }

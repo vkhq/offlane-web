@@ -1,89 +1,66 @@
-import { execFile } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { join } from 'node:path';
-import { promisify } from 'node:util';
+import { gunzipSync } from 'node:zlib';
 
 // Some tools are off until a person turns them on: their manifest has
 // `enabledBy`. The docs leave them out entirely, so no picture may show
-// one. Their ids and names are read here from the installed app, held in
-// memory only, and never printed or written anywhere: a picture that
+// one. Their manifests are read here from the core's release package (each
+// tool's tools/<group>/<id>/manifest.ts), and their ids and names are held
+// in memory only and never printed or written anywhere: a picture that
 // shows one is refused without saying which.
-
-const run = promisify(execFile);
 
 export interface Hidden {
   ids: Set<string>;
   names: string[];
-  /** Where the manifests were found, for the log, with nothing that names a tool. */
+  /** What was read, for the log, with nothing that names a tool. */
   found: string;
 }
 
-const PLACES = ['/Applications/Offlane.app', join(homedir(), 'Library/Application Support/Offlane'), join(homedir(), 'Library/Application Support/offlane')];
-
-/** Every object in a JSON value that has an `enabledBy` key. */
-function withEnabledBy(value: unknown, into: Record<string, unknown>[] = []): Record<string, unknown>[] {
-  if (Array.isArray(value)) for (const item of value) withEnabledBy(item, into);
-  else if (value && typeof value === 'object') {
-    const record = value as Record<string, unknown>;
-    if ('enabledBy' in record) into.push(record);
-    for (const item of Object.values(record)) withEnabledBy(item, into);
-  }
-  return into;
-}
-
 /**
- * The text around each `"enabledBy"` in a file that isn't JSON, such as a
- * script bundle: the manifest it sits in is read from the nearest `id` and
- * `name` before it.
+ * Every file in a .tgz whose path matches, by its path. Plain tar: 512-byte
+ * headers, each followed by its file, with GNU and pax long names.
  */
-function fromText(text: string): { id?: string; name?: string }[] {
-  const found: { id?: string; name?: string }[] = [];
-  for (const match of text.matchAll(/["']?enabledBy["']?\s*:/g)) {
-    const before = text.slice(Math.max(0, match.index - 4000), match.index);
-    const ids = [...before.matchAll(/["']?id["']?\s*:\s*["']([a-z0-9-]+)["']/g)];
-    const names = [...before.matchAll(/["']?(?:name|title)["']?\s*:\s*["']([^"'\n]{2,60})["']/g)];
-    found.push({ id: ids.at(-1)?.[1], name: names.at(-1)?.[1] });
+function filesFromTgz(tgz: Buffer, wanted: RegExp): Map<string, string> {
+  const tar = gunzipSync(tgz);
+  const files = new Map<string, string>();
+  let longName: string | undefined;
+  for (let at = 0; at + 512 <= tar.length; ) {
+    const header = tar.subarray(at, at + 512);
+    if (header.every((byte) => byte === 0)) break;
+    const field = (start: number, length: number) => header.subarray(start, start + length).toString('utf8').replace(/\0[^]*$/, '');
+    const size = Number.parseInt(field(124, 12).trim() || '0', 8);
+    const type = field(156, 1);
+    const prefix = field(345, 155);
+    const name = longName ?? (prefix ? `${prefix}/${field(0, 100)}` : field(0, 100));
+    const body = tar.subarray(at + 512, at + 512 + size);
+    longName = undefined;
+    if (type === 'L') longName = body.toString('utf8').replace(/\0[^]*$/, '');
+    else if (type === 'x') longName = /\d+ path=([^\n]*)\n/.exec(body.toString('utf8'))?.[1];
+    else if ((type === '0' || type === '') && wanted.test(name)) files.set(name, body.toString('utf8'));
+    at += 512 + Math.ceil(size / 512) * 512;
   }
-  return found;
+  return files;
 }
 
-/** Finds the tools that are off until turned on, from the installed app. */
-export async function findHidden(): Promise<Hidden> {
+/** A manifest's own field, written as `key: 'value'`. */
+const field = (source: string, key: string) => new RegExp(`\\b${key}\\s*:\\s*(['"\`])(.+?)\\1`).exec(source)?.[2];
+
+/** Finds the tools that are off until turned on, from the core's release. */
+export async function findHidden(coreVersion: string): Promise<Hidden> {
+  const url = `https://github.com/vkhq/offlane-core/releases/download/v${coreVersion}/offlane-core-${coreVersion}.tgz`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`the core's release package couldn't be read (${response.status})`);
+  const manifests = filesFromTgz(Buffer.from(await response.arrayBuffer()), /^package\/tools\/[^/]+\/[^/]+\/manifest\.ts$/);
+  if (manifests.size === 0) throw new Error("the core's release package has no tools' manifests in it");
   const hidden: Hidden = { ids: new Set(), names: [], found: '' };
-  const files: string[] = [];
-  for (const place of PLACES) {
-    try {
-      statSync(place);
-    } catch {
-      continue;
-    }
-    // grep exits with 1 when nothing matches, which isn't a failure here.
-    const { stdout } = await run('grep', ['-rla', '--', '"enabledBy"', place], { maxBuffer: 1 << 24 }).catch(
-      (error: { stdout?: string }) => ({ stdout: error.stdout ?? '' }),
-    );
-    files.push(...stdout.split('\n').filter(Boolean));
+  for (const source of manifests.values()) {
+    if (!/\benabledBy\s*:/.test(source)) continue;
+    const id = field(source, 'id');
+    const name = field(source, 'name');
+    // A manifest that can't be read is a reason to stop, not to guess.
+    if (!id || !name) throw new Error("a manifest with enabledBy couldn't be read for its id and name");
+    hidden.ids.add(id);
+    hidden.names.push(name);
   }
-  for (const file of files) {
-    const text = readFileSync(file, 'utf8');
-    let entries: { id?: string; name?: string }[];
-    try {
-      entries = withEnabledBy(JSON.parse(text)).map((record) => ({
-        id: typeof record.id === 'string' ? record.id : undefined,
-        name: typeof record.name === 'string' ? record.name : typeof record.title === 'string' ? record.title : undefined,
-      }));
-    } catch {
-      entries = fromText(text);
-    }
-    for (const { id, name } of entries) {
-      if (id) hidden.ids.add(id);
-      if (name && !hidden.names.includes(name)) hidden.names.push(name);
-    }
-  }
-  // The log says where and how many, with the last two parts of each path
-  // (which may be a tool's folder and file) left out.
-  const places = [...new Set(files.map((file) => file.split('/').slice(0, -2).join('/').replace(homedir(), '~')))];
-  hidden.found = `${files.length} file(s) mention enabledBy, in ${places.join(', ') || 'no folder'}; ${hidden.ids.size} id(s) and ${hidden.names.length} name(s) read`;
+  hidden.found = `the core ${coreVersion} has ${manifests.size} tools, ${hidden.ids.size} of them off until turned on`;
   return hidden;
 }
 
