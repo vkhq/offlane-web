@@ -1,0 +1,106 @@
+---
+title: Finder Tweaks
+description: Move files with ⌘X and ⌘V, rename with F2, paste a picture as a file, and install an app from its disk image in one click.
+covers: [tweak:finder-keys, tweak:disk-image-installer]
+---
+
+These two tweaks change how Finder works. A tweak is a small change to how your Mac behaves, turned on in Settings › Tweaks; see [Tweaks](/docs/tweaks) for how to turn one on and off. They are listed under **Finder**.
+
+<Shot id="settings-tweaks-finder" alt="The Finder group in Settings › Tweaks: Disk Image Installer with its switch, and Finder Keys with its switch, what it needs, and its three settings ⌘X then ⌘V moves files, F2 renames, and ⌘V saves a copied picture as a file, each turned on." />
+
+<Feature id="tweak:finder-keys">
+
+## Finder Keys
+
+Gives Finder three keys it doesn’t have. Each has a switch of its own under the tweak, and all three are on to begin with.
+
+<Needs permission="input-monitoring, accessibility" />
+
+The keys work only while Finder is in front, and only when you aren’t typing: while you rename a file, or type in the search field or another box, every key does what it always does.
+
+### ⌘X then ⌘V moves files
+
+<Warning>
+  With this on, <Keys>⌘V</Keys> after <Keys>⌘X</Keys> moves the files: they leave the folder they were in.
+</Warning>
+
+<Steps>
+  <Step title="Select files and press ⌘X">
+    Offlane presses <Keys>⌘C</Keys> for you, so the files are copied to the clipboard. Nothing changes on screen.
+  </Step>
+  <Step title="Open the folder they go to, and press ⌘V">
+    Finder moves them there, as <Keys>⌥⌘V</Keys> does.
+  </Step>
+</Steps>
+
+The move happens once. After it, or if you switched to another app or pressed <Keys>⌘C</Keys> in between, <Keys>⌘V</Keys> pastes copies as usual.
+
+### F2 renames
+
+Press <Keys>F2</Keys> to rename the selected file or folder, as <Keys>↵</Keys> does in Finder.
+
+### ⌘V saves a copied picture as a file
+
+Copy a picture in any app, then press <Keys>⌘V</Keys> in a Finder window. Offlane saves it as a PNG file in the folder that window shows, or on the Desktop when the Desktop is selected, named with the date and time, such as “Pasted Picture 2026-12-14 at 18.30.05.png”. A name already taken gets a number, such as “… 2.png”. Nothing is ever replaced.
+
+The first time, macOS asks whether Offlane may control Finder, so that it can ask Finder which folder is open. If you don’t allow it, or the window shows no single folder, as in Recents or a search, or the clipboard holds files rather than a picture, <Keys>⌘V</Keys> does what it always does. Pictures larger than 100 MB aren’t saved.
+
+To give back one of these keys to Finder, turn off its switch. To give back all three, turn the tweak off.
+
+</Feature>
+
+<Feature id="tweak:disk-image-installer">
+
+## Disk Image Installer
+
+Many apps come as a disk image, a `.dmg` file that opens as a disk with the app inside, to be dragged to Applications. With this tweak on, opening one offers to do that for you. It needs no permission, but its offer is a notification, so Offlane must be allowed to show notifications. It works whether the launcher is on or off. The same switch is in Settings › Launcher, under **Finder**, as **Install Apps from Disk Images**.
+
+<Warning>
+  Once the app is in Applications, the disk image is ejected and the `.dmg` file is moved to the Trash. Replacing an app moves the copy already in Applications to the Trash, or deletes it for good if it can’t be moved there.
+</Warning>
+
+<Steps>
+  <Step title="Open the disk image">
+    If it holds one app, a notification says **Install** and the app’s name, such as “Install Notebook?”, and “Copies Notebook 2.1 to Applications. The disk image is then ejected and moved to the Trash.”
+  </Step>
+  <Step title="Click Install">
+    Offlane copies the app to Applications, ejects the disk image and moves the `.dmg` to the Trash. A notification says, for example, “Notebook Installed”. Click it to see the app in Finder.
+  </Step>
+</Steps>
+
+If an older version of the app is in Applications, the notification asks **Replace** instead, such as “Replace Notebook?”, with a **Replace** button. If that app is open, it says so, and Offlane asks the app to quit first, as <Keys>⌘Q</Keys> does, so it can ask you about unsaved work.
+
+Nothing is offered when:
+
+- the disk image has a licence agreement, an installer package, or no app or more than one app at its top;
+- the same version, or a newer one, is already in Applications, or a different app with the same name is;
+- the app is Offlane;
+- the disk image was already open when you turned the tweak on.
+
+The disk image is moved to the Trash only if it could be ejected. To drag apps to Applications yourself, as before, turn the tweak off. Offers already shown then do nothing when clicked.
+
+</Feature>
+
+## If something goes wrong
+
+### Notebook Wasn’t Replaced
+
+With “Notebook hasn’t quit. It may be asking about unsaved changes.” The app didn’t quit within 15 seconds, so nothing was replaced. Switch to it, answer what it asks and quit it, then eject the disk image and open it again.
+
+### It’s in Applications. The disk image couldn’t be ejected, so it was kept.
+
+The app was installed, but the disk image is still open, perhaps because a file on it is in use. Eject it in Finder, and move the `.dmg` to the Trash yourself if you like.
+
+### Notebook Wasn’t Installed
+
+Under it, Offlane says why: “It couldn’t be copied to Applications.”, “The disk image is no longer open.”, “The disk image has changed.”, or that this version, a newer one or a different app of that name is already in Applications. Nothing was changed in Applications.
+
+### ⌘V pastes the files instead of moving them
+
+The move only follows a <Keys>⌘X</Keys> in Finder with nothing in between. Press <Keys>⌘X</Keys> again on the files, then <Keys>⌘V</Keys>.
+
+## See also
+
+- [Tweaks](/docs/tweaks)
+- [Permissions](/docs/permissions#automation-finder)
+- [Settings](/docs/settings)
