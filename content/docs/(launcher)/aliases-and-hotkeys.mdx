@@ -1,0 +1,124 @@
+---
+title: Aliases, Hotkeys and Pins
+description: Give anything in the launcher a short name or a key of its own, pin what you use most to the top, and hide what you never use.
+covers: [topic:aliases, topic:hotkeys, topic:pins]
+---
+
+You can make the [launcher](/docs/launcher) fit the way you work. An alias is a short name you type to find something at once. A hotkey is a key that runs it from any app, without opening the launcher. A pin keeps it at the top of the empty launcher. You can also hide what you never use.
+
+All four start from the same place: select the row in the launcher, press <Keys>⌘K</Keys> and choose from the list. More on that list in [Actions](/docs/launcher-actions).
+
+## Give something an alias
+
+<Steps>
+  <Step title="Select it and press ⌘K">
+    An app, a tool, a command, a quicklink, a script, a folder or a pane of System Settings.
+  </Step>
+  <Step title="Choose Set Alias…">
+    The form **Alias for** the name opens.
+  </Step>
+  <Step title="Type the alias and click Save Alias">
+    Or press <Keys>↵</Keys>. Offlane says **Alias set to** your alias.
+  </Step>
+</Steps>
+
+From then on, typing exactly the alias puts that row first. The alias shows as a small tag on the row. Capitals don't matter.
+
+An alias:
+
+- starts with a letter or a digit, and has single spaces between its words;
+- is up to 40 characters long;
+- can't be `o`, `f` or `a`, which already start a search of one kind of thing, such as **f** for files;
+- can't be the same as another alias, or as a snippet's keyword.
+
+To remove an alias, open **Set Alias…** again, empty the field and save. Offlane says **Alias removed**.
+
+A quicklink's alias can be followed by words: typing the alias, a space and a search fills them into the link.
+
+## Give something a hotkey
+
+<Steps>
+  <Step title="Select it and press ⌘K">
+    The same kinds of row as for an alias.
+  </Step>
+  <Step title="Choose Set Hotkey…">
+    The form **Hotkey for** the name opens.
+  </Step>
+  <Step title="Press the keys you want">
+    Use at least one of <Keys>⌘</Keys>, <Keys>⌃</Keys> or <Keys>⌥</Keys> with another key. Press <Keys>⌫</Keys> to clear what you pressed.
+  </Step>
+  <Step title="Click Save Hotkey">
+    Or press <Keys>⌘↵</Keys>. Offlane says **Hotkey set**.
+  </Step>
+</Steps>
+
+The hotkey works in every app, without opening the launcher, while the launcher is turned on. For an app, **When Pressed** chooses what the hotkey does: **Open** it, **Show or Hide** it, which hides it if it is in front and otherwise opens it, or **Hide** it.
+
+To remove a hotkey, open **Set Hotkey…** again, press <Keys>⌫</Keys> and save. Offlane says **Hotkey removed**.
+
+Up to 20 things can have a hotkey, and up to 200 an alias or a hotkey. Commands that ask you to press <Keys>↵</Keys> twice, such as **Empty Trash** and **Restart**, can't have one.
+
+## Pin to the top
+
+Select a row and press <Keys>⌘⇧P</Keys>, or press <Keys>⌘K</Keys> and choose **Pin**. Offlane says **Pinned**. Pinned rows show under **Pinned** when the launcher opens with nothing typed, in the order you pinned them, and aren't listed again below.
+
+You can pin apps, tools, commands, folders, recipes and panes of System Settings. Up to five can be pinned. A sixth says **Up to 5 can be pinned. Unpin one first.**
+
+To unpin, press <Keys>⌘⇧P</Keys> again, or choose **Unpin**.
+
+### Pin what you do to a kind of file
+
+When you [hold a file in the launcher](/docs/tools-from-the-launcher), you can pin one of the things it offers to do. It is then pinned for that kind of file: Offlane says, for example, **Pinned for videos**, and it shows first whenever you hold a video. Up to five can be pinned for each kind.
+
+## Hide what you never use
+
+Select a row, press <Keys>⌘K</Keys> and choose **Hide from Launcher**. For a command, the action is **Disable Command**.
+
+A hidden row isn't listed anywhere in the launcher, and its alias, hotkey and link stop working until you bring it back. Hiding a row also unpins it. You can hide one of the things the launcher offers to do with a held file in the same way.
+
+Offlane says **Hidden. ⌘Z undoes it; Settings › Launcher brings it back.** Press <Keys>⌘Z</Keys> straight away, with nothing typed, to bring it back at once.
+
+Up to 200 things can be hidden.
+
+## See and change them all
+
+Settings › Launcher has a **Pinned and Hidden** section, with everything you have pinned or hidden:
+
+- **Pinned**, or **Pinned for** a kind of file, with **Unpin**.
+- **Hidden from the launcher**, with **Show**.
+- **Disabled: its hotkey and link are off too**, for a command, with **Enable**.
+
+Every alias and hotkey is listed in Settings › Keys and Names{/* link: /docs/keys-and-names */}, where you can change or remove them, and see any that clash with macOS or with each other. **Keys and Names** under **Aliases and Hotkeys** in Settings › Launcher opens it.
+
+## If something goes wrong
+
+### Something else has that alias
+
+Another row already has it. Choose another alias, or remove it from the other row first.
+
+### Use ⌘, ⌃ or ⌥ with another key
+
+A hotkey needs one of these keys held with another key.
+
+### Every app uses that one
+
+Shortcuts such as <Keys>⌘C</Keys>, <Keys>⌘V</Keys> and <Keys>⌘Tab</Keys> can't be hotkeys. Choose another.
+
+### Another app is using it, or macOS refused it
+
+Another app holds the same shortcut. Choose another, or change it in the other app.
+
+### 20 items can have a hotkey at most
+
+Remove a hotkey you don't use, in Settings › Keys and Names, then try again.
+
+### The hotkey does nothing
+
+The launcher may be off: turn on **Enable Launcher** in Settings › Launcher. A hidden or disabled row's hotkey doesn't work until you show or enable it again.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Actions](/docs/launcher-actions)
+- [Keyboard Shortcuts](/docs/keyboard-shortcuts)
+- Keys and Names{/* link: /docs/keys-and-names */}
