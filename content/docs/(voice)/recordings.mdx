@@ -4,7 +4,7 @@ description: Record your voice into a folder you choose, trim and split the reco
 covers: [topic:recordings, command:search-recordings]
 ---
 
-Recordings is a page in Offlane’s window for voice recordings. You choose a folder, record from the microphone into it, and trim, cut or split what you recorded. With Search Recordings on, you can type a word in the [launcher](/docs/launcher) and play a recording from the moment it was said.
+Recordings is a page in Offlane’s window where you record from the microphone into a folder you choose, then trim, cut or split what you recorded. With Search Recordings on, you can type a word in the [launcher](/docs/launcher) and play a recording from the moment it was said.
 
 <OpenInOffline id="command:search-recordings" />
 
@@ -34,6 +34,10 @@ The page lists every M4A file in the folder, the newest first, whichever app mad
 
 ## Make a recording
 
+<Warning>
+  Leaving the Recordings page, or switching to another tab, while you record throws the recording away, without asking.
+</Warning>
+
 <Steps>
   <Step title="Choose the microphone">
     Under **Ready to Record**, click **Microphone:** and choose one, or leave it at **System Default**.
@@ -46,9 +50,9 @@ The page lists every M4A file in the folder, the newest first, whichever app mad
   </Step>
 </Steps>
 
-The recording is saved in your folder at once, as an M4A file named after when it started, such as `Recording 2026-11-20 at 10.15.32.m4a`. If that name is taken, a number is added: `Recording 2026-11-20 at 10.15.32 2.m4a`.
+While you record, the sound is written to a temporary folder on your Mac. When you click **Stop**, it is saved in your folder as an M4A file named after when it started, such as `Recording 2026-11-20 at 10.15.32.m4a`. If that name is taken, a number is added: `Recording 2026-11-20 at 10.15.32 2.m4a`. Offlane deletes the temporary copy the next time it starts, once it is a day old.
 
-It is written to disk as you record. If Offlane closes before a recording is kept, the page asks the next time, such as **A recording from 10:42 wasn’t saved. Keep it?** Click **Keep** or **Delete**.
+If Offlane closes before a recording is kept, the page asks once, the next time, such as **A recording from 10:42 wasn’t saved. Keep it?** **Keep** saves it in your folder. **Delete** deletes it.
 
 ## Play and edit a recording
 
@@ -66,7 +70,7 @@ Editing never changes or deletes the recording you started from: each edit makes
 
 **Transcribe** opens the recording in the [Transcribe](/docs/transcribe) tool, to write down what was said.
 
-Offlane doesn’t delete recordings. To delete one, delete its file in Finder.
+Offlane never deletes a recording in your folder. To delete one, delete its file in Finder.
 
 ## Search what was said
 
@@ -98,16 +102,16 @@ To stop a recording being searched, press <Keys>⌘K</Keys> on one of its passag
 
 ## Good to know
 
-- Recording, editing and searching all happen on your Mac. Nothing is sent anywhere.
+- Recording, editing and searching all happen on your Mac. Nothing of your recordings or their words is sent anywhere.
 - The words searched are kept on this Mac only, encrypted with a key kept in your Keychain. They are never written beside your recordings.
 - Turning off **Search What Was Said** deletes all the words it kept. Turning off **Also Transcribe Recordings with No Transcript** deletes the words only it wrote down. Your recordings and their transcripts stay.
-- A recording that couldn’t be written down isn’t tried again until its file changes.
+- A recording in which no words were heard, for example before a speech engine was downloaded, isn’t heard again until its file changes.
 
 ## If something goes wrong
 
 ### Offlane isn’t allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone, then try again.
 
-Allow Offlane in System Settings › Privacy & Security › Microphone, then click **Record** again.
+Allow it there, then click **Record** again.
 
 ### The microphone is in use by another app.
 
