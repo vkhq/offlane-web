@@ -11,11 +11,11 @@ System commands lock, restart or tidy up your Mac. Each is a row in the [launche
 ## Open it
 
 - In the launcher, type the command’s name, such as **lock** or **empty trash**, and press <Keys>↵</Keys>. Other words work too: **reboot** finds **Restart**.
-- Give a command you use often a hotkey of its own: press <Keys>⌘K</Keys> on its row and choose **Set Hotkey…**. See [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys).
+- Give a command you use often a hotkey of its own: press <Keys>⌘K</Keys> on its row and choose **Set Hotkey…**. The commands that ask twice, below, can’t have one. See [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys).
 
 ## Commands that ask twice
 
-A few commands can’t be taken back, so the first <Keys>↵</Keys> only says what will happen, such as **Press ↵ again to restart**. Press <Keys>↵</Keys> again within 2 seconds to go ahead. To have 5 seconds instead, set **Time to Confirm** in Settings › Launcher.
+A few commands can’t be taken back, or restart Finder, so the first <Keys>↵</Keys> only says what will happen, such as **Press ↵ again to restart**. Press <Keys>↵</Keys> again within 2 seconds to go ahead. To have 5 seconds instead, set **Time to Confirm** in Settings › Launcher.
 
 These ask twice: **Restart**, **Shut Down**, **Log Out**, **Quit All Apps**, **Empty Trash** and **Toggle Desktop Icons**.
 
@@ -23,7 +23,7 @@ These ask twice: **Restart**, **Shut Down**, **Log Out**, **Quit All Apps**, **E
 
 | Command | What it does |
 | --- | --- |
-| **Lock Screen** | Turns your displays off at once. Your Mac’s own lock settings decide whether your password is asked for. |
+| **Lock Screen** | Turns your displays off at once. |
 | **Sleep** | Puts the Mac to sleep at once. |
 | **Start Screen Saver** | Starts the screen saver. |
 | **Restart** | Restarts the Mac. |
@@ -78,7 +78,7 @@ Run **Quit All Apps: Apps to Keep**. A form called **Apps Quit All Apps Keeps** 
   **Empty Trash** deletes what is in the Trash for good, and can’t be undone. Offlane counts it first and asks, for example **Press ↵ again to delete 12 items for good**. If there is nothing to delete, it says **The Trash is empty**.
 </Warning>
 
-**Eject All Disks** doesn’t ask first. It ejects the disks one at a time, then says **Ejected** and the disk’s name, or how many it ejected. If one is in use, it is left where it is and named in the message.
+**Eject All Disks** doesn’t ask first. It ejects the disks one at a time, then says **Ejected** and the disk’s name, or how many it ejected. If one can’t be ejected, it is left where it is and named in the message.
 
 ## Notifications and Wi-Fi
 
@@ -135,7 +135,7 @@ macOS hasn’t allowed Offlane to control System Events, which **Toggle Dark Mod
 
 ### Backup couldn’t be ejected; something may be using it
 
-The disk’s name comes first. Something still has a file open on that disk. Close it and try again.
+The disk’s name comes first. Close anything that may be using a file on that disk, and try again.
 
 ### The shortcut “Offlane Do Not Disturb On” didn’t run
 
