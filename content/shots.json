@@ -114,9 +114,9 @@
     "app": "1.11.0"
   },
   "recipe-editor": {
-    "file": "recipe-editor.bf93b61006.webp",
-    "width": 1024,
-    "height": 680,
+    "file": "recipe-editor.a7e849e8be.webp",
+    "width": 640,
+    "height": 466,
     "app": "1.11.0"
   },
   "recipes": {
