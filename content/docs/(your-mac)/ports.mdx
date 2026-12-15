@@ -28,7 +28,7 @@ Each port is a tile, three to a row: the port number, large, what listens on it,
 
 The tiles are grouped as **Your Servers**, **Apps** and **macOS**. In **Ports**, press <Keys>⌘P</Keys> to show **All** or one group. **Search Ports…** narrows the tiles by number, with or without a colon, or by name or folder.
 
-The pane on the right shows the selected tile: the programs that started it, the oldest first, and a line about it. Ending the one marked **Ends It** stops it for good.
+The pane on the right shows the selected tile: the programs that started it, the oldest first, and a line about it. The one marked **Ends It** is what **End What Starts It** ends.
 
 ## Open or copy a server
 
@@ -41,7 +41,7 @@ The pane on the right shows the selected tile: the programs that started it, the
 You can end only your own processes, never macOS’s, another user’s or Offlane’s. For yours, the foot of the launcher shows <Keys>⌘⌫</Keys> for the selected tile, as **End**. In the <Keys>⌘K</Keys> list it is **End Process**.
 
 <Warning>
-  Ending a server stops it and frees its port. It can’t be undone. **End** asks an app to quit, as <Keys>⌘Q</Keys> does, so it can offer to save. Any other process gets the usual signal to end, so it can tidy up. **Force End** stops it at once. If the tile is Docker, ending it stops every container.
+  Ending a server stops it. It can’t be undone. **End** asks an app to quit, as <Keys>⌘Q</Keys> does, so it can offer to save. Any other process gets the usual signal to end, so it can tidy up. **Force End** stops it at once. If the tile is Docker, ending it stops every container.
 </Warning>
 
 <Steps>
@@ -59,9 +59,9 @@ Once it has ended, the tile goes. If it is still running after three seconds, th
 
 ### When it comes back
 
-A file watcher or a package script may start a server again as soon as it ends. If the port is in use again two seconds after, the pane says, for example, **It came back: npm started it again**, and <Keys>⌘⌫</Keys> becomes **End What Starts It**. That ends the program marked **Ends It**, and the server with it. It is asked twice, like **End**.
+A file watcher or a package script may start a server again as soon as it ends. If the port is in use again two seconds after, the pane says, for example, **It came back: npm started it again**, and <Keys>⌘⌫</Keys> becomes **End What Starts It**, which ends the program marked **Ends It**, asked twice like **End**. If Offlane can’t tell what started it, the pane says **It came back: something started it again**.
 
-If the launcher has closed, a notification says so: **Port 3000 Is in Use Again**, or, for one that didn’t end, **node on port 3000 Is Still Running**.
+If Ports is no longer open, a notification says so: **Port 3000 Is in Use Again**, or, for one that didn’t end, **node on port 3000 Is Still Running**.
 
 ## Free a port
 
@@ -73,7 +73,7 @@ For **kill 3000**, **free 3000** or a pasted error, you get three rows:
 
 ## AirPlay Receiver
 
-macOS’s AirPlay Receiver listens on ports 5000 and 7000. Ending it doesn’t free them, as macOS starts it again, so its tile can’t be ended. <Keys>↵</Keys> (**Open Setting**) opens its setting in System Settings, to turn it off.
+macOS’s AirPlay Receiver listens on ports 5000 and 7000. Its tile can’t be ended: <Keys>↵</Keys> (**Open Setting**) opens its setting in System Settings, to turn it off.
 
 ## Keys
 
