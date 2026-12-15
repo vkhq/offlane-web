@@ -1,0 +1,122 @@
+---
+title: Window and Display Tweaks
+description: Switch between windows with ⌥Tab, snap a window by dragging it to an edge, fill the screen with the green button, quit an app with its last window, and keep your displays arranged.
+covers: [tweak:close-last-window-quits, tweak:window-cycler, tweak:fill-screen-green-button, tweak:dock-click-hides, tweak:edge-snap, tweak:display-layout-keeper]
+---
+
+These tweaks change how windows, apps and displays behave. A tweak is a small change to how your Mac behaves, turned on in Settings › Tweaks; see [Tweaks](/docs/tweaks) for how to turn one on and off. They are listed under **Windows** and **Displays**.
+
+Close Last Window Quits needs Accessibility, and Display Layout Keeper needs nothing. The other four need Input Monitoring, to notice the keys and clicks they act on, and Accessibility, to find and act on windows and the Dock.
+
+<Feature id="tweak:window-cycler">
+
+## Window Cycler
+
+Switch to any open window, of any app, from the keyboard.
+
+<Steps>
+  <Step title="Hold ⌥ and press Tab">
+    A list of your windows shows in the middle of the screen, the one you used last picked. Press <Keys>Tab</Keys> again to move on, and <Keys>⌥⇧Tab</Keys> to go back.
+  </Step>
+  <Step title="Let go of ⌥">
+    The picked window comes to the front, even if it was minimised or its app hidden.
+  </Step>
+</Steps>
+
+A quick <Keys>⌥Tab</Keys> goes straight back to the window you used last, without showing the list. Press <Keys>⌥Esc</Keys> to close the list without switching, or click a window in it to switch to that one.
+
+Windows are listed with the one you used most lately first, up to 50, each with its title and app, and a word such as **Minimised**, **Hidden**, **On another Space** or **Full Screen**. With Screen Recording allowed for Offlane, each shows a picture of the window; without it, the app’s icon, and windows on other Spaces may be left out. The tweak doesn’t ask for Screen Recording itself: allow it in Settings › Launcher › **Permissions**.
+
+**⌥&#96; cycles the front app’s windows** lets <Keys>⌥&#96;</Keys> and <Keys>⌥⇧&#96;</Keys> do the same with only the windows of the app in front. It is on to begin with.
+
+Turn the tweak off, and <Keys>⌥Tab</Keys> reaches the app in front as before.
+
+</Feature>
+
+<Feature id="tweak:edge-snap">
+
+## Drag to the Edge to Snap
+
+Drag a window by its title bar until the pointer touches an edge of the screen, and let go:
+
+| Drag to | The window |
+| --- | --- |
+| The top | Fills the screen. |
+| The left or right side | Takes that half. |
+| A corner | Takes that quarter. |
+
+While you drag, an outline shows where the window will go. Nothing happens at the bottom edge, other than its corners, or at an edge that touches another display. Hold <Keys>⌘</Keys> as you drag to leave the window where you drop it. Full-screen windows are left alone.
+
+The window keeps the gaps set in Settings › Launcher › **Window Layouts**: **Gap at Screen Edges** and **Gap Between Windows**.
+
+</Feature>
+
+<Feature id="tweak:fill-screen-green-button">
+
+## Fill Screen on the Green Button
+
+macOS’s green button, at the top left of a window, puts the window in full screen, on a Space of its own. With this tweak, a click on it makes the window fill the screen instead, leaving the menu bar, the Dock and the **Gap at Screen Edges** clear. Click it again to put the window back where it was, if you haven’t moved it since. If a window already fills the screen and Offlane didn’t put it there, the click does nothing.
+
+Hold <Keys>⌥</Keys> as you click for what macOS does. A window that is already in full screen, or that Offlane can’t move, gets macOS’s own button. To take back a click, move the pointer away from the button before you let go.
+
+</Feature>
+
+<Feature id="tweak:dock-click-hides">
+
+## Dock Click Hides
+
+Clicking the Dock icon of the app in front hides it, as <Keys>⌘H</Keys> does, when it has a window showing. Click the icon again to bring it back. Hold <Keys>⌥</Keys> as you click for what macOS does.
+
+While it is on, and the app in front has a window showing, holding down or dragging its Dock icon does nothing. Right-click the icon for its menu.
+
+</Feature>
+
+<Feature id="tweak:close-last-window-quits">
+
+## Close Last Window Quits
+
+<Warning>
+  With this on, closing an app’s last window quits the app.
+</Warning>
+
+When you close an app’s last window, and it still has none a moment later, Offlane asks the app to quit, as <Keys>⌘Q</Keys> does, so it can still ask you about unsaved work. A minimised window counts as a window. It works whether the launcher is on or off.
+
+Finder and Offlane never quit this way, nor do apps that have no Dock icon. To keep others open, open Settings › Launcher, and under **Apps and Notifications**, click **Add App…** beside **Apps That Stay Open**. Choose one from **Remove** to take it off the list, which can hold up to 100 apps.
+
+</Feature>
+
+<Feature id="tweak:display-layout-keeper">
+
+## Display Layout Keeper
+
+With more than one display, macOS sometimes puts them in another arrangement after sleep or a cable pulled out and in. This tweak, under **Displays**, remembers where each of your displays is as you turn it on, and puts them back that way after a change. It needs no permission, and works while the launcher is on.
+
+- They are put back only when the same displays are connected, at the same sizes, a couple of seconds after the change. A new display, or a missing one, leaves them as macOS has them.
+- Only where each display is placed is put back. Resolutions are never changed.
+- Putting them back changes the arrangement macOS keeps, as System Settings › Displays does.
+
+The launcher has two commands that do the same: **Save Display Arrangement** remembers the arrangement as it is now, replacing one already saved, and turns the tweak on. **Forget Display Arrangement** forgets it and turns the tweak off. To remember the displays as they are now while the tweak is on, run **Save Display Arrangement**. More on displays{/* link: /docs/displays */}.
+
+Turning the tweak off forgets the saved arrangement. Your displays stay as they are.
+
+</Feature>
+
+## If something goes wrong
+
+### Only one display is connected
+
+Display Layout Keeper has nothing to remember with one display. Connect the others, and turn it on again.
+
+### Displays can’t be arranged on this Mac
+
+Offlane can’t move displays on this Mac, so the tweak wasn’t turned on. If it says **The displays couldn’t be read** instead, try again in a moment.
+
+### An app quit that you wanted open
+
+Add it to **Apps That Stay Open** in Settings › Launcher, as in [Close Last Window Quits](#close-last-window-quits), then open it again.
+
+## See also
+
+- [Tweaks](/docs/tweaks)
+- [Permissions](/docs/permissions#screen-recording)
+- Window management{/* link: /docs/window-management */}

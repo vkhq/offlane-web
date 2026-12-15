@@ -167,6 +167,24 @@
     "height": 680,
     "app": "1.11.0"
   },
+  "settings-tweaks-button-mapper": {
+    "file": "settings-tweaks-button-mapper.2a402f42aa.webp",
+    "width": 660,
+    "height": 282,
+    "app": "1.11.0"
+  },
+  "settings-tweaks-finder": {
+    "file": "settings-tweaks-finder.0c6b31e97e.webp",
+    "width": 660,
+    "height": 294,
+    "app": "1.11.0"
+  },
+  "settings-tweaks-typed-expansions": {
+    "file": "settings-tweaks-typed-expansions.d83355fad6.webp",
+    "width": 660,
+    "height": 257,
+    "app": "1.11.0"
+  },
   "snippets": {
     "file": "snippets.68e683e59f.webp",
     "width": 750,

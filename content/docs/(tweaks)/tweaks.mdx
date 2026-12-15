@@ -1,0 +1,100 @@
+---
+title: Tweaks
+description: Turn on small changes to how your Mac behaves, see what each one needs from macOS, and turn it off again.
+covers: [topic:settings-tweaks, tweak:bluetooth-asleep]
+---
+
+A tweak is a small change to how your Mac behaves, such as a window filling the screen when you drag it to the top, or a mouse wheel scrolling the other way to your trackpad. Each tweak is off until you turn it on, in Settings › Tweaks, and each one can be turned off again at any time.
+
+<Shot id="settings-tweaks" alt="Settings open at Tweaks: a line saying what tweaks are, then the Everyday group with Bluetooth Off While Asleep and its switch, and the Clipboard group with Tidy Copied Links and Empty the Clipboard, whose settings Empty After and Empty as the Mac sleeps or locks are listed under it." />
+
+## Open it
+
+In Offlane’s window, press <Keys>⌘,</Keys> to open [Settings](/docs/settings), and choose **Tweaks** in the list on the left. You can also type a word such as “mouse” or “scroll” in Settings’ **Search** field.
+
+The tweaks are listed in groups: **Everyday**, **Clipboard**, **Keyboard**, **Mouse**, **Windows**, **Displays** and **Finder**. Each row has the tweak’s name, a sentence saying what it does, what it needs from macOS, and a switch.
+
+## Turn a tweak on
+
+<Steps>
+  <Step title="Turn on its switch">
+    The tweak is turned on at once. If it needs a permission that macOS hasn’t given Offlane, macOS is asked for it now, never before.
+  </Step>
+  <Step title="Allow what macOS asks for">
+    The first time, macOS asks you itself. Until each one is allowed, the row says what it is waiting for, as in “Turned on, and waiting for Input Monitoring to be allowed in System Settings.”, and has an **Open System Settings** button. Click it, and turn on the switch beside Offlane in the list that opens.
+  </Step>
+  <Step title="Go back to Offlane">
+    The pane looks again each time its window comes to the front, and the tweak starts as soon as it has everything it needs.
+  </Step>
+</Steps>
+
+A tweak’s settings, if it has any, are listed under it. A choice or a switch is saved as soon as you change it, and typed text when you leave the field or press <Keys>↵</Keys>.
+
+## Turn a tweak off
+
+Turn off its switch. The tweak stops at once, and your Mac behaves as macOS does on its own again: each tweak’s section says if there is anything more to it.
+
+If you take a permission away in System Settings, a tweak that needs it stops, but stays on. It starts again by itself once you allow the permission again.
+
+## What each tweak needs
+
+Most tweaks need two permissions. **Input Monitoring** lets Offlane notice the keys you press and the mouse buttons you click in any app. **Accessibility** lets it press keys, click, and move windows for you. Each row says which it needs and whether each is allowed, such as “Needs Input Monitoring (not allowed) and Accessibility (allowed).” [Permissions](/docs/permissions) says more about each one.
+
+| Tweak | Needs | Page |
+| --- | --- | --- |
+| Bluetooth Off While Asleep | Bluetooth | [Below](#bluetooth-off-while-asleep) |
+| Tidy Copied Links, Empty the Clipboard | Nothing, but Clipboard History on | [Keyboard and Clipboard](/docs/keyboard-and-clipboard-tweaks) |
+| Typed Expansions, Characters by Name | Input Monitoring and Accessibility, and the launcher on | [Keyboard and Clipboard](/docs/keyboard-and-clipboard-tweaks) |
+| Play Key Guard, Hold to Quit, Combo Key, Key Chatter Filter | Input Monitoring and Accessibility | [Keyboard and Clipboard](/docs/keyboard-and-clipboard-tweaks) |
+| Split Scroll Direction, Scroll Shaping, Button Mapper, Double-Click Filter | Input Monitoring and Accessibility | [Mouse](/docs/mouse-tweaks) |
+| Close Last Window Quits | Accessibility | [Windows and Displays](/docs/window-and-display-tweaks) |
+| Window Cycler, Fill Screen on the Green Button, Dock Click Hides, Drag to the Edge to Snap | Input Monitoring and Accessibility | [Windows and Displays](/docs/window-and-display-tweaks) |
+| Display Layout Keeper | Nothing | [Windows and Displays](/docs/window-and-display-tweaks) |
+| Disk Image Installer | Nothing | [Finder](/docs/finder-tweaks) |
+| Finder Keys | Input Monitoring and Accessibility | [Finder](/docs/finder-tweaks) |
+
+<Feature id="tweak:bluetooth-asleep">
+
+## Bluetooth Off While Asleep
+
+This tweak, under **Everyday**, turns Bluetooth off as your Mac goes to sleep, and back on as it wakes. It needs the Bluetooth permission, which macOS asks for when you turn the tweak on.
+
+<Needs permission="bluetooth" />
+
+- It acts when the Mac itself sleeps, not when only the display sleeps or the screen locks.
+- Bluetooth is turned off only if it is on. If it is already off as the Mac sleeps, it is left off, and it stays off when the Mac wakes.
+- As the Mac wakes, Bluetooth is turned back on only if this tweak turned it off. If you have turned it on yourself in the meantime, it is left alone.
+- While Bluetooth is off, your Bluetooth keyboard, mouse, headphones and other devices are not connected. They connect again once Bluetooth is back on.
+- If Bluetooth can’t be turned back on at once, Offlane tries three more times, waiting 2, 5 and 15 seconds before each, then stops trying.
+
+Turning the tweak off, or quitting Offlane, turns Bluetooth back on if this tweak had turned it off. To have Bluetooth stay on while your Mac sleeps, as macOS does, turn the tweak off.
+
+</Feature>
+
+## If something goes wrong
+
+### It stopped working, so it was turned off.
+
+The tweak ran into a problem it couldn’t get past, so Offlane stopped it and turned off its switch. Turn it on again to try once more.
+
+### Turned on, and waiting for Accessibility to be allowed in System Settings.
+
+The tweak is on, but macOS doesn’t allow everything it needs, so it isn’t running. Click **Open System Settings** and turn on the switch beside Offlane. The message names the permissions it is waiting for.
+
+### Your tweaks couldn’t be saved.
+
+Offlane couldn’t write down which tweaks are on, so nothing was changed. Try again; if it keeps happening, see [Troubleshooting](/docs/troubleshooting).
+
+### Bluetooth can’t be switched on this Mac
+
+Offlane couldn’t find the part of macOS it switches Bluetooth with, or macOS didn’t say whether Offlane may use Bluetooth, so the tweak wasn’t turned on.
+
+### Bluetooth is still off after the Mac wakes
+
+Turn it on in Control Centre. This can happen if Offlane quit, or Bluetooth didn’t answer, while the Mac was asleep.
+
+## See also
+
+- [Permissions](/docs/permissions)
+- [Settings](/docs/settings)
+- [Clipboard History](/docs/clipboard-history)

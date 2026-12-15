@@ -1,0 +1,129 @@
+---
+title: Mouse Tweaks
+description: Make a mouse wheel scroll its own way and evenly, give the extra mouse buttons something to do, and stop a worn button clicking twice.
+covers: [tweak:split-scroll, tweak:scroll-shaping, tweak:button-mapper, tweak:click-chatter-filter]
+---
+
+These four tweaks change how a mouse works on your Mac. A tweak is a small change to how your Mac behaves, turned on in Settings › Tweaks; see [Tweaks](/docs/tweaks) for how to turn one on and off. They are listed under **Mouse**.
+
+<Needs permission="input-monitoring, accessibility" />
+
+Each of them needs both permissions: Input Monitoring to notice what the mouse does, and Accessibility to change it or keep it from the app. macOS is asked for them when you turn the first one on.
+
+None of these tweaks changes a setting of macOS. They change what the mouse sends while they are on, so turning one off gives you back the mouse exactly as macOS has it.
+
+<Feature id="tweak:split-scroll">
+
+## Split Scroll Direction
+
+macOS has one scroll direction for everything: with natural scrolling on for your trackpad, a mouse wheel scrolls the natural way too. This tweak turns round the scrolling of a mouse wheel that moves in notches, and leaves the trackpad as it is.
+
+Turn it on, and the wheel scrolls the opposite way to your trackpad, whichever way natural scrolling is set in macOS. Scrolling sideways, with <Keys>⇧</Keys> held, is turned round too.
+
+A trackpad, and a mouse you scroll by touch rather than with a wheel, are left alone, because macOS reports their scrolling differently.
+
+It has no settings. To scroll as macOS does again, turn it off.
+
+</Feature>
+
+<Feature id="tweak:scroll-shaping">
+
+## Scroll Shaping
+
+A mouse wheel usually scrolls further the faster you turn it, and in jumps. Scroll Shaping changes that, for a wheel that moves in notches only. A trackpad, and a mouse you scroll by touch, are left as they are.
+
+Its settings:
+
+- **Style**: **Smooth** or **Even Steps**. It starts at **Smooth**.
+  - **Even Steps** makes every notch move the same number of lines, however fast the wheel turns.
+  - **Smooth** keeps the notch from the app and glides in its place, as a trackpad scrolls. A notch turned during a glide adds to it; a notch the other way starts a new one.
+- **Each Notch Moves**: **1 line**, **2 lines**, **3 lines**, **4 lines**, **5 lines**, **6 lines**, **8 lines** or **10 lines**. It starts at **3 lines**.
+- **Smooth Glide Lasts**: from **120 ms** to **300 ms**. It starts at **200 ms**. It only matters with **Smooth**.
+
+While you hold <Keys>⌘</Keys>, <Keys>⌃</Keys>, <Keys>⌥</Keys> or <Keys>⇧</Keys>, a notch doesn’t glide: apps read it as a step, to zoom or to scroll sideways, so it is made even instead.
+
+Scroll Shaping and Split Scroll Direction can be on together.
+
+</Feature>
+
+<Feature id="tweak:button-mapper">
+
+## Button Mapper
+
+Gives the middle button and the extra buttons on the side of a mouse something to do, and makes a mouse’s back and forward buttons work in every app. The left and right buttons can’t be changed.
+
+<Shot id="settings-tweaks-button-mapper" alt="Button Mapper in Settings › Tweaks, under Mouse: its switch, what it needs, and its settings Middle Button set to Leave As It Is, Back Button to Back, Forward Button to Forward, and Button 6 and Button 7 to Leave As It Is." />
+
+Under the tweak, each button has its own choice: **Middle Button**, **Back Button**, **Forward Button**, **Button 6** and **Button 7**. **Back Button** starts at **Back** and **Forward Button** at **Forward**; the others start at **Leave As It Is**. Choose:
+
+| Choose | What a click does |
+| --- | --- |
+| **Leave As It Is** | What the app does with it. Offlane doesn’t touch the button. |
+| **Back**, **Forward** | Goes back or forward in the app in front, by pressing its shortcut for you: <Keys>⌘[</Keys> and <Keys>⌘]</Keys> in most apps, and the right keys in a few that use others. |
+| **Mission Control** | Opens Mission Control. |
+| **Space to the Left**, **Space to the Right** | Moves to the next Space, as <Keys>⌃←</Keys> and <Keys>⌃→</Keys> do. |
+| **Press a Shortcut** | Presses a shortcut you choose. |
+| **Run a Command** | Runs one of the launcher’s commands. |
+
+A button set to anything but **Leave As It Is** is kept from the app: the app never sees it pressed. While you hold <Keys>⌘</Keys>, <Keys>⌃</Keys>, <Keys>⌥</Keys> or <Keys>⇧</Keys>, every button reaches the app as usual.
+
+### Give a button a shortcut
+
+Choose **Press a Shortcut**. A row named for the button’s shortcut, such as **Button 6 Shortcut**, shows under it. Click **Record Shortcut**, then press the shortcut. <Keys>Esc</Keys> stops without a change, and <Keys>⌫</Keys> clears it. Until a shortcut is chosen, the button is left to the app.
+
+### Give a button a command
+
+<Steps>
+  <Step title="Copy the command’s link">
+    In the [launcher](/docs/launcher), select the command, press <Keys>⌘K</Keys> and choose **Copy Deep Link**.
+  </Step>
+  <Step title="Choose Run a Command">
+    For the button you want. A row named for the button’s command, such as **Middle Button Command**, shows under it.
+  </Step>
+  <Step title="Paste the link">
+    Paste it in the field, then press <Keys>↵</Keys> or click elsewhere to save it.
+  </Step>
+</Steps>
+
+Commands run as their links do, so only those that have a link can be given to a button, and only while the launcher is on.
+
+### While you type a password
+
+When macOS keeps what you type private, as in a password field, a button set to **Back**, **Forward** or **Press a Shortcut** does nothing, so that no keys are typed into the field. **Mission Control**, the Spaces and commands still work.
+
+</Feature>
+
+<Feature id="tweak:click-chatter-filter">
+
+## Double-Click Filter
+
+A worn mouse button can bounce, so that one click reaches the app as two. This tweak ignores a press that comes too soon after the same button was let go of, and its release with it.
+
+Its settings:
+
+- **Ignore a Press Within**: **30 ms**, **50 ms**, **80 ms**, **100 ms** or **150 ms**. It starts at **80 ms**. If a click still comes through twice, choose a longer time; if a quick double-click of your own is lost, choose a shorter one.
+- **Buttons**: **Left Button**, or **Every Button** for the right, middle and extra buttons too. It starts at **Left Button**.
+
+A press it ignores never reaches the app, nor does a Button Mapper action for it.
+
+</Feature>
+
+## If something goes wrong
+
+### Offlane can’t press that shortcut. Choose one with ⌘, ⌃ or ⌥ and a letter, digit or named key.
+
+The shortcut you recorded for a button isn’t one Offlane can press. Record a different one.
+
+### That isn’t a command’s link. In the launcher, select the command and choose ⌘K › Copy Deep Link.
+
+What you pasted for a button’s command isn’t a link to a command. Copy the link as in [Give a button a command](#give-a-button-a-command).
+
+### The wheel still scrolls the same way as the trackpad
+
+Check that Split Scroll Direction is running: its row in Settings › Tweaks must not be waiting for a permission. A mouse you scroll by touch is left as macOS has it.
+
+## See also
+
+- [Tweaks](/docs/tweaks)
+- [Permissions](/docs/permissions#input-monitoring)
+- [The Launcher](/docs/launcher)
