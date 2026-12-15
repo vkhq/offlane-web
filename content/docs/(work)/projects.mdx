@@ -1,0 +1,123 @@
+---
+title: Projects
+description: Save the apps, documents, tabs and window places you use for one piece of work, and open them all again together.
+covers: [command:projects, command:new-project, command:save-as-project, command:close-project]
+---
+
+A project is a saved set of things to open together: apps, files and folders, web links, and where their windows go on the screen. Open a project and Offlane starts its apps, opens its files and links, and puts the windows back where they were. Close it and Offlane puts away what it started.
+
+Projects are kept and opened from the [launcher](/docs/launcher).
+
+<OpenInOffline id="command:save-as-project" />
+
+## Open it
+
+- In the launcher, run **Projects** to see every project, the open one first.
+- Type a project’s name in the launcher, or the name of one of its apps, and press <Keys>↵</Keys> to open it.
+- Give a project a hotkey: press <Keys>⌘K</Keys> on its row and choose **Set Hotkey…**. The hotkey opens it at once. See [Aliases and Hotkeys](/docs/aliases-and-hotkeys).
+
+Pinned projects are listed when the launcher opens with nothing typed. Press <Keys>⌘⇧P</Keys> on a project to pin it.
+
+## Save what is open as a project
+
+**Save as Project** makes a project from what is on your screen now. It opens, closes and quits nothing.
+
+<Steps>
+  <Step title="Arrange your work">
+    Open the apps, documents and tabs you want, and place their windows.
+  </Step>
+  <Step title="Run Save as Project">
+    The form lists the apps that are running, the documents their windows show, and your browsers’ tabs, each group with a note: **Apps to open**, **Documents to open**, **Tabs to open**. Everything is ticked.
+  </Step>
+  <Step title="Name it and untick what you don’t want">
+    Give it a **Name** of up to 60 characters. **Where the Windows Are** keeps the places of the windows.
+  </Step>
+  <Step title="Click Save Project">
+    Offlane says the project is saved.
+  </Step>
+</Steps>
+
+Finder and Offlane are never saved. Programs and scripts are never kept as files to open.
+
+### Documents and window places need Accessibility
+
+Without Accessibility, Save as Project can’t see windows or the documents in them, and says so under **Name**. Allow it as in [Permissions](/docs/permissions).
+
+### Tabs are read only once you allow it
+
+Tabs can be read from Safari, Google Chrome, Chromium, Microsoft Edge, Brave Browser and Vivaldi. While a browser is running that Offlane isn’t allowed to read, the form has **Allow Reading Tabs in** and the browser’s name, unticked. Tick it and save, then run **Save as Project** again to add that browser’s tabs. macOS asks whether Offlane may control the browser: allow it. Private windows of Chrome and the browsers like it are never read.
+
+To stop Offlane reading a browser’s tabs, turn it off in Settings › Launcher, under **Save as Project**.
+
+## Make a project of links
+
+Run **New Project** to make a project by hand. Give it a **Name**, and type the web addresses it opens under **Links**, one on each line, starting with `http://` or `https://`. Click **Save Project**.
+
+## Open a project
+
+Choose it in the launcher and press <Keys>↵</Keys>. Offlane:
+
+1. Starts the project’s apps that aren’t running. Apps that are running already are used as they are.
+2. Opens its files, and its links in the browser they were saved from, or your default browser.
+3. Waits up to 30 seconds in all for the apps’ windows, then puts them back in their places. A window that was on a display that isn’t connected goes on the nearest one.
+
+A notification says when the project is open, and names anything that couldn’t be opened. Files that were moved or renamed since are found again.
+
+Only one project is open at a time. Opening another closes the open one first, as **Close Project** does. While a project is open, the menu bar icon shows, and its menu has a **Project** section with the project’s name and **Close Project**. The project’s files and links show first in the launcher’s search.
+
+A link that opens a project, made with **Copy Deep Link**, asks first: press <Keys>↵</Keys> to open it.
+
+## Close a project
+
+Run **Close Project**, or choose it in the menu bar.
+
+<Warning>
+  Close Project asks each app the project names that opening it started to quit, as <Keys>⌘Q</Keys> would. That includes a browser saved with a link from **Save as Project**, with all its windows and tabs, even ones you opened since. Apps that were running before you opened the project are left alone, and so is a browser opened only for links typed into **New Project** or **Edit Project**. An app with unsaved work asks you to save first, and after 15 seconds Offlane names those still open.
+</Warning>
+
+Offlane forgets which project is open when it quits. After that, **Close Project** says **No project is open**, and puts nothing away.
+
+## Change or delete a project
+
+Press <Keys>⌘↵</Keys> on a project, or <Keys>⌘K</Keys> and choose **Edit Project**. You can change its name and links, and untick apps and files it shouldn’t open.
+
+To delete it, press <Keys>⌘K</Keys> and choose **Delete Project**.
+
+<Warning>
+  Deleting a project can’t be undone, except by restoring a [backup](/docs/backups). Offlane asks you to press <Keys>↵</Keys> a second time to be sure. The apps, files and links it opened are left as they are.
+</Warning>
+
+## Good to know
+
+- Up to 50 projects are kept, each with up to 30 apps, 100 files, 200 links and 60 windows.
+- Projects are kept on this Mac, encrypted, and are part of [backups](/docs/backups).
+- How long you have to press <Keys>↵</Keys> again is **Time to Confirm** in Settings › Launcher.
+- To put away everything that is open, not only a project, see [Shelved Session](/docs/shelved-session).
+
+## If something goes wrong
+
+### A window isn’t put back
+
+A notification says an app **didn’t show its windows in time**. Offlane waits 30 seconds in all for the apps’ windows. Open the project again once the app has started, or allow Accessibility in [Permissions](/docs/permissions).
+
+### There is one with that name already
+
+Two projects can’t have the same name, whatever their capitals. Choose another.
+
+### Use web addresses that start with http:// or https://, one on each line
+
+Each line under **Links** must be a full web address.
+
+### There can be 50 projects at most
+
+Delete a project you no longer use.
+
+### A project is opening
+
+Offlane is still opening a project, or closing one, which says **A project is closing**. Wait until its notification shows, then try again.
+
+## See also
+
+- [Shelved Session](/docs/shelved-session)
+- [Work Sessions](/docs/work-sessions)
+- [Permissions](/docs/permissions)
