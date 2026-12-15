@@ -1,0 +1,68 @@
+---
+title: Top-Edge Tray
+description: Keep a list of files to come back to, such as what a recipe made, and open, find or copy them from the launcher.
+covers: [command:edge-tray, command:clear-edge-tray]
+---
+
+The Top-Edge Tray is a list of files and folders kept for later. It keeps where each file is, never a copy, so nothing on your disk is moved or doubled. You see it in the [launcher](/docs/launcher), with the **Top-Edge Tray** command.
+
+<OpenInOffline id="command:edge-tray" />
+
+## Open it
+
+- In the launcher, run **Top-Edge Tray**. The files are listed under **In the Tray**, each with the name of the folder it is in.
+- Give it a hotkey: press <Keys>⌘K</Keys> on **Top-Edge Tray** and choose **Set Hotkey…**. It has none to begin with. See [Aliases and Hotkeys](/docs/aliases-and-hotkeys).
+
+Type in the search field to find a file in the tray by its name.
+
+## Put files in the tray
+
+A recipe can put the files it makes in the tray. In the recipe’s editor, below **Name Them**, tick **Put on the Top-Edge Tray**. Each time you run the recipe, what it made is added to the tray. More on recipes{/* link: /docs/recipes */}.
+
+A folder rule{/* link: /docs/folder-rules */} never puts its results in the tray: that is done only for runs you start yourself.
+
+The tray holds up to 100 files. A file that is in the tray already isn’t added twice.
+
+## Use a file in the tray
+
+Choose a file and press <Keys>↵</Keys> to open it, or <Keys>⌘↵</Keys> to show it in Finder. Press <Keys>⌘K</Keys> for everything else you can do with it: **Open**, **Reveal in Finder**, **Quick Look**, **Copy File**, **Copy Path**, **Copy Name** and **Move to Trash**. These work as they do for any file the launcher finds, as in [File Search](/docs/file-search).
+
+<Warning>
+  **Move to Trash** moves the file itself to the Trash, not only its place in the tray. Offlane asks you to choose it a second time to be sure.
+</Warning>
+
+## When files move
+
+Each time you open the tray, Offlane looks for each file. A file you have moved or renamed is found again where it is now. A file that can’t be found anywhere, because it was deleted, is taken out of the tray.
+
+## Clear the tray
+
+Run **Clear Top-Edge Tray**.
+
+<Warning>
+  Clearing empties the tray, and can’t be undone: Offlane forgets every file it held. The files themselves are left where they are. Offlane asks you to press <Keys>↵</Keys> a second time to be sure, and then says **Tray cleared**.
+</Warning>
+
+How long you have to press <Keys>↵</Keys> again is **Time to Confirm** in Settings › Launcher: **2 Seconds** to begin with, or **5 Seconds**.
+
+## Good to know
+
+- The tray is kept on this Mac only, encrypted with the launcher’s other data, until you clear it. Files aren’t taken out by age.
+- **Reset…** for the launcher in [Settings › Storage](/docs/storage-and-privacy) empties the tray too.
+- To put away the apps you have open, rather than files, see [Shelved Session](/docs/shelved-session).
+
+## If something goes wrong
+
+### The tray is empty
+
+**Clear Top-Edge Tray** has nothing to clear.
+
+### A file is gone from the tray
+
+It couldn’t be found when the tray was opened, most likely because it was deleted or emptied from the Trash. Find it with [File Search](/docs/file-search) if it still exists.
+
+## See also
+
+- [File Search](/docs/file-search)
+- [The Launcher](/docs/launcher)
+- [Shelved Session](/docs/shelved-session)
