@@ -1,6 +1,6 @@
 ---
 title: Manage Apps
-description: Quit apps and processes by name, close apps you’ve left idle, and see what runs in the background, and make an app ask again for the camera.
+description: Quit apps and processes by name, close apps you’ve left idle, see what runs in the background, and make an app ask again for the camera or microphone.
 covers: [card:kill, command:idle-app-closer, card:intel-apps, card:services, card:extensions, card:reset-permission]
 ---
 
@@ -20,10 +20,10 @@ Type **kill**, **killall**, **force quit** or **end process**, then a name, such
 
 <Steps>
   <Step title="Choose a row and press ↵">
-    For an app this is **Quit App**, and for anything else **End Process**. <Keys>⌘⌫</Keys> does the same. Offlane asks first, such as **Press again to end node**.
+    For an app this is **Quit App**, and for anything else **End Process**. Offlane asks first, such as **Press again to end node**.
   </Step>
   <Step title="Press it again">
-    Press the same key again within the **Time to Confirm** (2 seconds to begin with). Offlane says **Ending node…**, and the row goes once it has ended.
+    Press <Keys>↵</Keys> again within the **Time to Confirm** (2 seconds to begin with). Offlane says **Ending node…**, and the row goes once it has ended.
   </Step>
   <Step title="If it is still there">
     After 3 seconds, a process that hasn’t ended offers **Force Quit** or **Force End**. Choose it with <Keys>⌘K</Keys>. Since you have already asked twice, it goes at once.
@@ -54,7 +54,7 @@ Idle App Closer quits the apps you choose once they haven’t been in front for 
     **15 minutes**, **30 minutes**, **1 hour**, **2 hours**, **4 hours** or **8 hours**. It starts at **1 hour**.
   </Step>
   <Step title="Tick the apps and click Save">
-    Offlane says, for example, **Safari will be quit after 1 hour unused**.
+    If Offlane already has Accessibility, it says, for example, **Safari will be quit after 1 hour unused**. If not, it says **Idle App Closer needs Accessibility. Allow it in Settings › Launcher.**
   </Step>
 </Steps>
 
@@ -68,7 +68,7 @@ The apps are looked at once a minute, while the launcher is on. An app that does
 
 ## Find apps not built for Apple silicon
 
-Type **intel apps**, **rosetta** or **apps using rosetta**, and press <Keys>↵</Keys> on **Intel Apps**. It says **Looking at each app…** while it reads each app. Then it lists:
+Type **intel apps**, **rosetta** or **apps using rosetta**, and press <Keys>↵</Keys> on **Intel Apps**. It says **Looking at each app…** while it reads each app. On a Mac with an Intel chip, it says **This Mac has an Intel chip, so every app runs as it is**. On Apple silicon it lists:
 
 - **Intel Only**: apps that run through Rosetta, which macOS will stop offering.
 - **Won’t Open**: apps built for chips no Mac uses now.
@@ -84,14 +84,14 @@ Press <Keys>↵</Keys> to show an app in Finder, or press <Keys>⌘K</Keys> and 
 Type **background services**, **launch agents** or **what runs in the background**, and press <Keys>↵</Keys> on **Background Services**. The list, **Your Services**, shows what runs in the background for you. Each row says whether it is **Running**, **Waiting** or **Stopped**, and when it starts. Apple’s, Offlane’s own and those that run for every user of the Mac are never listed.
 
 <Warning>
-  Background Services does change your Mac. Stopping a running service ends it. A stopped service stays stopped until you next log in, when macOS starts it again. Its file is never changed.
+  Background Services does change your Mac. Stopping a running service ends it, and **Restart** ends it and starts it again. **Start** and **Run Now** run its program. A stopped service stays stopped until you next log in, when macOS loads it again. Its file is never changed.
 </Warning>
 
 - <Keys>↵</Keys> is **Stop** on a service that is running or waiting, and **Start** on one that is stopped.
 - <Keys>⌘K</Keys> has **Restart** for a running service, **Run Now** for a waiting one, **Show in Finder**, and **Copy Process ID** for one that runs.
 - **Put It Back** shows once you have changed a service. It puts it back as it was before Offlane first stopped or started it.
 
-Each change asks first. Stopping a running service, for example, asks **Press ↵ again to stop**, then the service’s name, **which ends it**. Press the same key again to go ahead.
+Each change asks first. Stopping a running service, for example, asks **Press ↵ again to stop postgresql, which ends it**. Press the same key again to go ahead.
 
 </Feature>
 
@@ -116,7 +116,7 @@ Reset a Permission forgets what you answered when an app asked to use the camera
     Such as **reset camera for facetime**, **reset mic** or **reset permission**. Press <Keys>↵</Keys> on **Reset Camera for facetime…** or **Reset Microphone…** to choose an app.
   </Step>
   <Step title="Choose the app">
-    The list shows up to five apps whose names hold what you typed, or every app if you typed no name. Under **All Apps** is **Reset Camera for Every App**, which makes every app ask again.
+    The list shows up to five apps whose names hold what you typed, or every app if you typed no name. Under **All Apps** is **Reset Camera for Every App**, which makes every app ask again. If no app has the name you typed, that heading says so, such as **No App Is Called facetime**.
   </Step>
   <Step title="Press ↵ twice">
     Offlane asks first, such as **Press ↵ again to reset camera for FaceTime**. Press <Keys>↵</Keys> again, and it says **FaceTime will ask for the camera again**.

@@ -76,7 +76,7 @@ Disk Tidy has three parts, chosen at the top of its window: **Clean Up**, **Dupl
 
 Nothing is deleted. Everything goes to the Trash, and you can take it back out in Finder until you empty it. The space comes back only once the Trash is emptied.
 
-Some rows have no tick and say why. Anything named for an app that is open now is kept, with **Kept: an app that’s open may be using it.** Backups are only listed: remove them in Finder, with the device’s Manage Backups.
+Some rows have no tick and say why. Caches and logs named for an app that is open now are kept, and so is everything in the Xcode and Simulator sections while Xcode or Simulator is open. These rows say **Kept: an app that’s open may be using it.** Backups are only listed: remove them in Finder, with the device’s Manage Backups.
 
 ### Empty the Trash
 
@@ -113,7 +113,7 @@ Click **Apps**. It has three sections:
 - **Left by Removed Apps**: settings, caches and data in your Library named for apps that are no longer on this Mac.
 - **Login Items**: what starts when you log in.
 
-Nothing in Unused Apps or Left by Removed Apps is ticked to begin with. In Login Items, only a file whose program is gone is ticked.
+Nothing in Unused Apps or Left by Removed Apps is ticked to begin with. In Login Items, only a file whose program is gone is ticked. Moving a login item to the Trash moves its file out of the LaunchAgents folder in your Library, so look before you click **Move to Trash…**.
 
 <Note>
   Moving an unused app to the Trash moves the app itself. An app that is open, or that you opened since the scan, is left where it is.
@@ -133,7 +133,7 @@ Login items that macOS keeps in System Settings are only listed. Remove them in 
 
 To see backups and the Trash, turn on Full Disk Access for Offlane. Click **Open System Settings** beside the message, then turn on Offlane in Privacy & Security › Full Disk Access. Nothing else in Disk Tidy needs it.
 
-### macOS hasn’t let Offlane look in Desktop
+### macOS hasn’t let Offlane look in Desktop.
 
 Allow it in System Settings › Privacy & Security › Files & Folders, then scan again.
 
