@@ -43,15 +43,15 @@ Most tweaks need two permissions. **Input Monitoring** lets Offlane notice the k
 | Tweak | Needs | Page |
 | --- | --- | --- |
 | Bluetooth Off While Asleep | Bluetooth | [Below](#bluetooth-off-while-asleep) |
-| Tidy Copied Links, Empty the Clipboard | Nothing, but Clipboard History on | Keyboard and Clipboard{/* link: /docs/keyboard-and-clipboard-tweaks */} |
-| Typed Expansions, Characters by Name | Input Monitoring and Accessibility, and the launcher on | Keyboard and Clipboard{/* link: /docs/keyboard-and-clipboard-tweaks */} |
-| Play Key Guard, Hold to Quit, Combo Key, Key Chatter Filter | Input Monitoring and Accessibility | Keyboard and Clipboard{/* link: /docs/keyboard-and-clipboard-tweaks */} |
-| Split Scroll Direction, Scroll Shaping, Button Mapper, Double-Click Filter | Input Monitoring and Accessibility | Mouse{/* link: /docs/mouse-tweaks */} |
-| Close Last Window Quits | Accessibility | Windows and Displays{/* link: /docs/window-and-display-tweaks */} |
-| Window Cycler, Fill Screen on the Green Button, Dock Click Hides, Drag to the Edge to Snap | Input Monitoring and Accessibility | Windows and Displays{/* link: /docs/window-and-display-tweaks */} |
-| Display Layout Keeper | Nothing | Windows and Displays{/* link: /docs/window-and-display-tweaks */} |
-| Disk Image Installer | Nothing | Finder{/* link: /docs/finder-tweaks */} |
-| Finder Keys | Input Monitoring and Accessibility | Finder{/* link: /docs/finder-tweaks */} |
+| Tidy Copied Links, Empty the Clipboard | Nothing, but Clipboard History on | [Keyboard and Clipboard](/docs/keyboard-and-clipboard-tweaks) |
+| Typed Expansions, Characters by Name | Input Monitoring and Accessibility, and the launcher on | [Keyboard and Clipboard](/docs/keyboard-and-clipboard-tweaks) |
+| Play Key Guard, Hold to Quit, Combo Key, Key Chatter Filter | Input Monitoring and Accessibility | [Keyboard and Clipboard](/docs/keyboard-and-clipboard-tweaks) |
+| Split Scroll Direction, Scroll Shaping, Button Mapper, Double-Click Filter | Input Monitoring and Accessibility | [Mouse](/docs/mouse-tweaks) |
+| Close Last Window Quits | Accessibility | [Windows and Displays](/docs/window-and-display-tweaks) |
+| Window Cycler, Fill Screen on the Green Button, Dock Click Hides, Drag to the Edge to Snap | Input Monitoring and Accessibility | [Windows and Displays](/docs/window-and-display-tweaks) |
+| Display Layout Keeper | Nothing | [Windows and Displays](/docs/window-and-display-tweaks) |
+| Disk Image Installer | Nothing | [Finder](/docs/finder-tweaks) |
+| Finder Keys | Input Monitoring and Accessibility | [Finder](/docs/finder-tweaks) |
 
 <Feature id="tweak:bluetooth-asleep">
 
@@ -65,7 +65,7 @@ This tweak, under **Everyday**, turns Bluetooth off as your Mac goes to sleep, a
 - Bluetooth is turned off only if it is on. If it is already off as the Mac sleeps, it is left off, and it stays off when the Mac wakes.
 - As the Mac wakes, Bluetooth is turned back on only if this tweak turned it off. If you have turned it on yourself in the meantime, it is left alone.
 - While Bluetooth is off, your Bluetooth keyboard, mouse, headphones and other devices are not connected. They connect again once Bluetooth is back on.
-- If Bluetooth can’t be turned back on at once, Offlane tries again 2, 5 and 15 seconds later, then stops trying.
+- If Bluetooth can’t be turned back on at once, Offlane tries three more times, waiting 2, 5 and 15 seconds before each, then stops trying.
 
 Turning the tweak off, or quitting Offlane, turns Bluetooth back on if this tweak had turned it off. To have Bluetooth stay on while your Mac sleeps, as macOS does, turn the tweak off.
 
