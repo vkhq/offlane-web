@@ -58,10 +58,10 @@ You can also reshape a copy in [Clipboard History](/docs/clipboard-history): pre
 
 <Steps>
   <Step title="Select the text, or type it">
-    Run **Translate**. Text you selected is put in the field. Otherwise, type or paste up to 5,000 characters.
+    Run **Translate**. Text you selected is put in the field, if Offlane is allowed Accessibility. Otherwise, type or paste up to 5,000 characters.
   </Step>
   <Step title="Choose the language">
-    The language it is in is found for you. Press <Keys>⌘P</Keys> to choose the language under **To**. It starts at the language you translated into last, or your Mac’s first language.
+    The language it is in is found for you. Press <Keys>⌘P</Keys> to choose the language under **To**. It starts at the language you last chose under **To**, or the first of your Mac’s languages that can be translated into.
   </Step>
   <Step title="Use the translation">
     Press <Keys>↵</Keys>. If you started with selected text, this is **Replace Selection**, which pastes the translation over it. Otherwise it is **Paste**. Press <Keys>⌘↵</Keys> to copy the translation instead.
@@ -74,11 +74,11 @@ Press <Keys>⌘K</Keys> for more:
 - **Translate From…** sets the language the text is in, when it is short or wasn’t found. **Detect Language** goes back to finding it.
 - **Save as Command** keeps the pair of languages as a command of its own, such as **English to German**, that you can find by name and give a hotkey.
 
-Up to 50 pairs can be saved. To delete one, press <Keys>⌘K</Keys> on it and choose **Delete Command**.
+Up to 50 pairs can be saved. To delete one, press <Keys>⌘K</Keys> on it and choose **Delete Command**, then press <Keys>↵</Keys> again to be sure. Its hotkey goes with it.
 
 ### Where it is translated
 
-Translation is done on your Mac, and nothing you translate is kept or sent. On macOS 26.4 or later, Offlane uses macOS’s own translation, with the languages added in System Settings › General › Language & Region › Translation Languages. Otherwise it uses a translation engine you download in the [Translate tool](/docs/translate). The launcher never downloads anything itself.
+Translation is done on your Mac, and nothing you translate is kept or sent. On macOS 26.4 or later, Offlane uses macOS’s own translation when you have added languages in System Settings › General › Language & Region › Translation Languages. Otherwise it uses a translation engine you have downloaded in the [Translate tool](/docs/translate). The launcher never downloads anything itself.
 
 ## Look up a web address
 
@@ -94,13 +94,13 @@ Press <Keys>↵</Keys> on a row to run it. Nothing is sent until you do. The ans
 
 - Reshape Text works on up to 1,000,000 characters. Text and results are never kept; only which reshapes you used last.
 - Reshape Text never uses text on the clipboard that a password manager marks as secret.
-- None of these commands has a hotkey to begin with. Give one a hotkey with <Keys>⌘K</Keys> and **Set Hotkey…**, as in [Aliases and Hotkeys](/docs/aliases-and-hotkeys).
+- None of these commands has a hotkey to begin with. Give **Reshape Text**, **Translate** or a saved pair of languages a hotkey with <Keys>⌘K</Keys> and **Set Hotkey…**, as in [Aliases and Hotkeys](/docs/aliases-and-hotkeys). Look Up’s rows can’t have one.
 
 ## If something goes wrong
 
 ### Select or copy some text first.
 
-Nothing was selected, and there is no text on the clipboard. Select text, or copy it, and run Reshape Text again.
+Nothing was selected, and there is no text on the clipboard, or what is on it is marked as secret. Select text, or copy it, and run Reshape Text again.
 
 ### This is too long to reshape: 1,000,000 characters at most.
 
@@ -114,7 +114,7 @@ Offlane isn’t allowed to paste for you, so it copied the result. Press <Keys>�
 
 Your Mac has no translation ready. Open the [Translate tool](/docs/translate) and download an engine, or on macOS 26.4 or later, add languages in System Settings › General › Language & Region › Translation Languages.
 
-### The language couldn’t be told.
+### The language couldn’t be told. Choose it with Translate From….
 
 The text is too short to tell its language. Press <Keys>⌘K</Keys> and choose **Translate From…**.
 
@@ -124,11 +124,11 @@ Translate a shorter part, or use the [Translate tool](/docs/translate) on a docu
 
 ### The lookup didn’t finish. Check that your Mac is online.
 
-The lookup took more than 15 seconds, or your Mac isn’t connected.
+The lookup took more than 15 seconds, or gave back too much to show. Check that your Mac is online and try again.
 
 ### There was no answer
 
-The program gave nothing back. The address may not exist: check its spelling.
+Nothing came back. The address may not exist, or your Mac may be offline: check the spelling and your connection.
 
 ## See also
 

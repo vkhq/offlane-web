@@ -4,9 +4,7 @@ description: Give a stretch of work a goal and a length, keep distracting apps a
 covers: [command:work-session, command:start-work-session, command:end-work-session, command:work-session-break, command:work-session-resume, command:new-work-list, command:clear-work-history]
 ---
 
-A work session is a stretch of time you set aside for one goal, such as “Write the report”. While it runs, the menu bar counts down to its end. You can choose a list of apps and sites to keep away until it is over, and each session you finish is kept in a history of the time you spent.
-
-Work sessions are run from the [launcher](/docs/launcher). Only one can run at a time.
+A work session is a stretch of time in the [launcher](/docs/launcher) for one goal, such as “Write the report”, that can keep a list of apps and sites away until it is over. Only one runs at a time.
 
 <OpenInOffline id="command:start-work-session" />
 
@@ -15,7 +13,7 @@ Work sessions are run from the [launcher](/docs/launcher). Only one can run at a
 ## Open it
 
 - In the launcher, run **Start Work Session** to start one, or **Work Sessions** to see the one running and the time you have kept.
-- While a session runs, click the Offlane icon in the menu bar. Its menu has a **Work Session** section with the goal, **Take a Break** and **End Work Session…**.
+- While a session runs, the menu bar icon’s menu has a **Work Session** section with **Take a Break** and **End Work Session…**.
 - Give any of these commands a hotkey: in the launcher, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**. See [Aliases and Hotkeys](/docs/aliases-and-hotkeys).
 
 ## Start a session
@@ -38,7 +36,7 @@ Work sessions are run from the [launcher](/docs/launcher). Only one can run at a
   </Step>
 </Steps>
 
-While the session runs, the menu bar icon shows the time left beside it, even if you have hidden the icon, and the menu has a row with your goal and the time left. Click that row to open **Work Sessions**.
+While the session runs, the menu bar icon shows the time left beside it, even if you have hidden the icon. Its menu has a row with your goal: click it to open **Work Sessions**.
 
 When the time is up, a notification says **Work Session Done** and how long you kept on your goal.
 
@@ -46,11 +44,11 @@ When the time is up, a notification says **Work Session Done** and how long you 
 
 Run **Take a Break**, or choose it in the menu bar. A break lasts 5 minutes, and Offlane says when it ends, such as **Break until 15:05**. The menu bar counts down the break instead, and nothing is kept away while it lasts.
 
-The session’s end moves later by the length of the break, so a break never eats into your work. When the break is over, a notification says **Break Over**. To go back sooner, run **End Break**: the session’s end moves back by the part of the break you didn’t use. A session can have up to 24 breaks.
+The session’s end moves later by the length of the break, so a break never eats into your work. When the break is over, a notification says **Break Over**. To go back sooner, run **End Break**: the session’s end comes earlier by the part of the break you didn’t use. A session can have up to 24 breaks.
 
 ## End a session early
 
-Run **End Work Session**. If there is time left, Offlane says how much and asks you to press <Keys>↵</Keys> again to end early. Then it says how long you kept on your goal. A session you end early is marked **(ended early)** in your history.
+Run **End Work Session**. If there is time left, Offlane says how much and asks you to press <Keys>↵</Keys> again to end early. Then it says how long you kept on your goal. A session you end early is marked **(ended early)** in the launcher’s history, and **ended early** in Settings.
 
 From the menu bar, **End Work Session…** asks **End the work session early?** Click **End Session** to end it, or **Keep Working** to go on.
 
@@ -93,13 +91,13 @@ How sites are matched:
 
 With **Allow Only These** and no sites on the list, sites are left alone.
 
-A list with the same name as one saved before takes its place. A session that is running keeps the list as it was when the session started.
+A list with the same name as one saved before, whatever its capitals, takes its place without asking. The new list has only the apps you ticked, from those running when you made it. A session that is running keeps the list as it was when the session started.
 
 ## See the time you kept
 
 Run **Work Sessions**. It shows the session running, with its goal, the list it keeps away, the time left and when it ends. Under that are the time you kept **Today**, in the **Last 7 Days** and **In All**, and your last 10 sessions.
 
-Settings › Launcher has a **Work Sessions** section with the same totals as **Time Kept**, your lists and your whole history.
+Settings › Launcher, under **Work Sessions**, has the same totals, your lists and your whole history.
 
 ## Delete lists and history
 
@@ -112,7 +110,7 @@ Settings › Launcher has a **Work Sessions** section with the same totals as **
 
 ## Good to know
 
-- Sessions, lists and history are kept on this Mac only.
+- Your lists and history are part of [backups](/docs/backups) and exports, but restoring one leaves the lists and history on this Mac as they are. The session running is never part of one.
 - A session keeps running if you quit Offlane, but apps and sites are only kept away while the launcher is on. A session that ended while Offlane was closed goes into the history when it starts again.
 - Up to 50 lists, each with up to 200 apps and 200 sites, and the last 2,000 sessions are kept.
 - How long you have to press <Keys>↵</Keys> again is **Time to Confirm** in Settings › Launcher: **2 Seconds** to begin with, or **5 Seconds**.
@@ -121,7 +119,7 @@ Settings › Launcher has a **Work Sessions** section with the same totals as **
 
 ### Work session until 15:30. Apps can’t be kept away on this Mac.
 
-The session runs and counts down, but Offlane can’t make apps quit on this Mac. Sites are still kept away.
+The session runs and counts down, but Offlane can’t make apps quit on this Mac.
 
 ### Allow Offlane to control Safari in System Settings › Privacy & Security › Automation to keep sites away.
 

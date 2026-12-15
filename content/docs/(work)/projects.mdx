@@ -27,10 +27,10 @@ Pinned projects are listed when the launcher opens with nothing typed. Press <Ke
     Open the apps, documents and tabs you want, and place their windows.
   </Step>
   <Step title="Run Save as Project">
-    The form lists the apps that are running, under **Apps to open**, the documents their windows show, under **Documents to open**, and your browsers’ tabs, under **Tabs to open**. Everything is ticked.
+    The form lists the apps that are running, the documents their windows show, and your browsers’ tabs, each group with a note: **Apps to open**, **Documents to open**, **Tabs to open**. Everything is ticked.
   </Step>
   <Step title="Name it and untick what you don’t want">
-    Give it a **Name** of up to 60 letters, digits and spaces. **Where the Windows Are** keeps the places of the windows.
+    Give it a **Name** of up to 60 characters. **Where the Windows Are** keeps the places of the windows.
   </Step>
   <Step title="Click Save Project">
     Offlane says the project is saved.
@@ -41,11 +41,11 @@ Finder and Offlane are never saved. Programs and scripts are never kept as files
 
 ### Documents and window places need Accessibility
 
-Without Accessibility, Save as Project can’t see windows or the documents in them, and says so above the form. Allow it as in [Permissions](/docs/permissions).
+Without Accessibility, Save as Project can’t see windows or the documents in them, and says so under **Name**. Allow it as in [Permissions](/docs/permissions).
 
 ### Tabs are read only once you allow it
 
-Tabs can be read from Safari, Google Chrome, Chromium, Microsoft Edge, Brave Browser and Vivaldi. The first time a browser is running, the form has **Allow Reading Tabs in** and the browser’s name, unticked. Tick it and save, then run **Save as Project** again to add that browser’s tabs. macOS asks whether Offlane may control the browser: allow it. Private windows are never read.
+Tabs can be read from Safari, Google Chrome, Chromium, Microsoft Edge, Brave Browser and Vivaldi. While a browser is running that Offlane isn’t allowed to read, the form has **Allow Reading Tabs in** and the browser’s name, unticked. Tick it and save, then run **Save as Project** again to add that browser’s tabs. macOS asks whether Offlane may control the browser: allow it. Private windows are never read.
 
 To stop Offlane reading a browser’s tabs, turn it off in Settings › Launcher, under **Save as Project**.
 
@@ -59,7 +59,7 @@ Choose it in the launcher and press <Keys>↵</Keys>. Offlane:
 
 1. Starts the project’s apps that aren’t running. Apps that are running already are used as they are.
 2. Opens its files, and its links in the browser they were saved from, or your default browser.
-3. Waits up to 30 seconds for each app’s windows, then puts them back in their places. A window that was on a display that isn’t connected goes on the nearest one.
+3. Waits up to 30 seconds in all for the apps’ windows, then puts them back in their places. A window that was on a display that isn’t connected goes on the nearest one.
 
 A notification says when the project is open, and names anything that couldn’t be opened. Files that were moved or renamed since are found again.
 
@@ -72,14 +72,14 @@ A link that opens a project, made with **Copy Deep Link**, asks first: press <Ke
 Run **Close Project**, or choose it in the menu bar.
 
 <Warning>
-  Close Project asks every app the project started to quit, as <Keys>⌘Q</Keys> would, including a browser it started, with all its tabs. Apps that were running before you opened the project are left alone. An app with unsaved work asks you to save first, and Offlane says which apps are still open.
+  Close Project asks each app the project names that opening it started to quit, as <Keys>⌘Q</Keys> would. That includes a browser saved with a link from **Save as Project**, with all its windows and tabs, even ones you opened since. Apps that were running before you opened the project are left alone, and so is a browser opened only for links typed into **New Project** or **Edit Project**. An app with unsaved work asks you to save first, and after 15 seconds Offlane names those still open.
 </Warning>
 
 Offlane forgets which project is open when it quits. After that, **Close Project** says **No project is open**, and puts nothing away.
 
 ## Change or delete a project
 
-Press <Keys>⌘K</Keys> on a project, or <Keys>⌘↵</Keys>, and choose **Edit Project**. You can change its name and links, and untick apps and files it shouldn’t open.
+Press <Keys>⌘↵</Keys> on a project, or <Keys>⌘K</Keys> and choose **Edit Project**. You can change its name and links, and untick apps and files it shouldn’t open.
 
 To delete it, press <Keys>⌘K</Keys> and choose **Delete Project**.
 
@@ -98,7 +98,7 @@ To delete it, press <Keys>⌘K</Keys> and choose **Delete Project**.
 
 ### A window isn’t put back
 
-A notification says an app **didn’t show its windows in time**. Offlane waits 30 seconds for each app. Open the project again once the app has started, or allow Accessibility in [Permissions](/docs/permissions).
+A notification says an app **didn’t show its windows in time**. Offlane waits 30 seconds in all for the apps’ windows. Open the project again once the app has started, or allow Accessibility in [Permissions](/docs/permissions).
 
 ### There is one with that name already
 
@@ -114,7 +114,7 @@ Delete a project you no longer use.
 
 ### A project is opening
 
-Offlane is still opening or closing a project. Wait until its notification shows, then try again.
+Offlane is still opening a project, or closing one, which says **A project is closing**. Wait until its notification shows, then try again.
 
 ## See also
 

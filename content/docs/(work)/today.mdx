@@ -4,11 +4,7 @@ description: See your day’s events, reminders and free time in one list, join 
 covers: [command:today, command:agenda, command:quick-add]
 ---
 
-Offlane reads the calendars and reminders on your Mac, the ones you see in Calendar and Reminders, and shows them in the [launcher](/docs/launcher). Three commands work with them:
-
-- **Today** lists what is on today: events, reminders that are due, and your free time.
-- **Agenda** lists your events for the next 7 days, and joins a call with one key.
-- **Quick Add** turns a line you type, such as “dentist friday 3pm”, into a reminder, an event or a note.
+Offlane reads the calendars and reminders on your Mac and shows them in the [launcher](/docs/launcher): **Today** lists your day, **Agenda** your next 7 days, and **Quick Add** turns a line such as “dentist friday 3pm” into a reminder, an event or a note.
 
 <OpenInOffline id="command:today" />
 
@@ -20,11 +16,9 @@ Offlane reads the calendars and reminders on your Mac, the ones you see in Calen
 
 ## Allow Calendar and Reminders
 
-Offlane reads nothing until you allow it, and macOS asks only when you choose to.
-
 <Steps>
   <Step title="Open Today or Agenda">
-    Until you have allowed it, the list shows **Allow Calendar**, and Today also shows **Allow Reminders**.
+    Until you have allowed it, the list shows **Allow Calendar**, and Today also shows **Allow Reminders**. Quick Add asks for Reminders the first time it adds one.
   </Step>
   <Step title="Press ↵ on the row">
     macOS asks whether Offlane may use your calendars, or your reminders. Click **Allow**. Offlane says **Calendar allowed** or **Reminders allowed**.
@@ -37,13 +31,13 @@ You can also allow Calendar in Settings › Launcher, under **Agenda**, with **A
 
 Run **Today**. It lists, under these headings:
 
+- **What Got Done**: from 17:00, what you ticked off, how long you focused and how many events you had.
 - **Focus**: the [work session](/docs/work-sessions) running, if there is one.
 - **Events**: today’s events, with their times.
 - **Reminders**: reminders due today, and late ones first, marked **Late**. Reminders with no date aren’t listed.
-- **Free Time**: gaps of 30 minutes or more between your events, from 08:00 to 20:00, such as **Free 14:00–15:30**.
-- **What Got Done**: from 17:00, what you ticked off, how long you focused and how many events you had.
+- **Free Time**: gaps of 30 minutes or more between your events from now on, up to 20:00, such as **Free 14:00–15:30**, or **Free Now until 15:30** for one that has begun.
 
-On a reminder, press <Keys>↵</Keys> to **Tick Off**, or <Keys>⌘K</Keys> for **Move to Tomorrow** or **Focus on This**. Ticking off and moving change the reminder in Reminders. **Focus on This** starts a work session named after the reminder, for 30 minutes or until your next event. On free time that has begun, **Focus on This** starts a session called **Focus Time** until the free time ends.
+On a reminder, press <Keys>↵</Keys> to **Tick Off**, or <Keys>⌘K</Keys> for **Move to Tomorrow** or **Focus on This**. Ticking off and moving change the reminder in Reminders. **Focus on This** starts a work session named after the reminder, for 30 minutes or until your next event, and never less than 5 minutes. On free time that has begun, with more than 5 minutes left, **Focus on This** starts a session called **Focus Time** until the free time ends.
 
 In Offlane’s window, after **Tick Off**, an **Undo** button brings the reminder back.
 
@@ -52,7 +46,7 @@ In Offlane’s window, after **Tick Off**, an **Undo** button brings the reminde
 Run **Agenda**. Your events for the next 7 days are listed by day, with the next one first under **Next**. Each shows its time or **All Day**, and where it is or the call it has. Events that start within a day show how long until they do, such as **in 5 min**.
 
 - On an event with a call, press <Keys>↵</Keys> to **Join Call**. Offlane opens calls from known services only, such as Zoom, Google Meet, Microsoft Teams, Webex and FaceTime.
-- Press <Keys>⌘↵</Keys> for **Record This Meeting**, which opens the meeting recorder{/* link: /docs/meetings */} without starting it.
+- **Record This Meeting** opens the meeting recorder{/* link: /docs/meetings */} without starting it. On an event with a call, press <Keys>⌘↵</Keys> for it; on one without, press <Keys>↵</Keys>.
 
 Your next event also shows in the launcher’s search when you type a word such as **next**, **meeting** or **join**, and with nothing typed when it starts within 15 minutes.
 
@@ -80,11 +74,9 @@ Quick Add reads days such as `tomorrow`, `friday`, `25 dec` or `in 3 days`, time
 
 If a browser was in front, **Add Reminder with This Page** adds a link to the page you were reading. If text was selected, **Add Reminder with Selected Text** adds it to the reminder’s notes.
 
-The first time you add a reminder, macOS asks whether Offlane may use your reminders.
-
 ### Undo it
 
-What you just added is listed under **Just Added**, as **Undo** and its title. Press <Keys>↵</Keys> on it, or <Keys>⌘Z</Keys> with nothing typed within 10 seconds. An undone event or reminder is deleted from Calendar or Reminders. An undone note goes to Pad’s bin.
+While Quick Add is still open, what you just added is listed under **Just Added**, as **Undo** and its title. Press <Keys>↵</Keys> on it. An undone event or reminder is deleted from Calendar or Reminders. An undone note goes to Pad’s bin. Once the launcher hides, the row is gone: delete the event or reminder in Calendar or Reminders yourself.
 
 ## Settings
 
@@ -93,13 +85,11 @@ These are in Settings › Launcher, under **Agenda**.
 - **Notify Me Before Each Event** shows a notification before each event, with **Join** where it has a call, and **Record This Meeting**. It is off to begin with.
 - **When** is how long before the event: from **1 Minute Before**, where it starts, to **15 Minutes Before**.
 - **Show the Next Event in the Menu Bar** shows the next event’s title and how long until it starts beside Offlane’s icon, when it is within six hours. It is off to begin with.
-- **Calendars Read** has a switch for each calendar. All are read to begin with, and so are calendars you add later.
+- **Calendars Read** has a switch for each calendar. All are read to begin with. While all are on, calendars you add later are read too; once you turn one off, new calendars are left out until you turn them on.
 
 ## Good to know
 
-- Offlane never changes an event, except to add or undo one with Quick Add. Reminders change only when you tick one off, move it, or add or undo one.
 - Quick Add puts events in your default calendar even if **Calendars Read** leaves that calendar out, so they may not show in Agenda.
-- All-day and declined events have no actions, and are never the next event.
 
 ## If something goes wrong
 
@@ -117,7 +107,7 @@ Turn on Offlane in System Settings › Privacy & Security › Reminders.
 
 ### There's no list of reminders by that name.
 
-No list in Reminders starts with the name after `#`. Check its spelling, or leave it out to use your default list.
+No list in Reminders has the name after `#`, and no single list starts with it. Check its spelling, or leave it out to use your default list.
 
 ### That doesn't say when.
 
@@ -125,7 +115,11 @@ An event needs a day or a time. Add one, or start the line with **todo:** to mak
 
 ### That couldn't be undone.
 
-The event or reminder may have been changed or deleted already. Undo also needs Offlane to be allowed full access to your calendars.
+Calendar or Reminders refused. Undoing an event needs Offlane to be allowed full access to your calendars, and undoing a reminder needs Reminders to be allowed.
+
+### That can’t be undone now.
+
+The event or reminder was deleted already, or it was added too long ago to undo here. Delete it in Calendar or Reminders yourself.
 
 ## See also
 
