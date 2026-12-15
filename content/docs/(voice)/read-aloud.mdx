@@ -1,0 +1,89 @@
+---
+title: Read Aloud
+description: Hear the text you selected or copied read by one of your Mac’s own voices, and pause it, stop it or change its speed from the menu bar.
+covers: [command:read-aloud, command:pause-reading, command:stop-reading, command:read-faster, command:read-slower, card:read-aloud]
+---
+
+Read Aloud reads text to you in one of the voices that come with macOS. It reads what you selected in the app in front, or, if nothing is selected, what is on the clipboard. While it reads, the menu bar icon’s menu lets you pause it, stop it, or make it faster or slower.
+
+<OpenInOffline id="command:read-aloud" />
+
+<Shot id="read-aloud" alt="The launcher with “read it aloud” typed, and the Read Aloud row chosen: What you selected, or else copied." />
+
+## Open it
+
+- In the [launcher](/docs/launcher), run **Read Aloud**.
+- In the launcher, type **read it aloud**, **read the clipboard** or **text to speech**. A row named **Read Aloud**, **What you selected, or else copied**, starts it.
+- In [Clipboard History](/docs/clipboard-history), press <Keys>⌘K</Keys> on a text or a link and choose **Read Aloud**. That copy is read.
+- When a tool has finished with a text result, such as a summary or a transcript, click **Read Aloud** under it. That text is read.
+- Give **Read Aloud** a hotkey of its own to start it from any app: in the launcher, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**. It has none to begin with. More on [hotkeys](/docs/aliases-and-hotkeys).
+
+## Read some text
+
+<Steps>
+  <Step title="Select the text">
+    Select it in any app. Or copy it, if the app doesn’t let Offlane see what is selected.
+  </Step>
+  <Step title="Run Read Aloud">
+    The launcher closes and the reading starts.
+  </Step>
+</Steps>
+
+Offlane asks the app in front what is selected. If the app doesn’t say, Offlane presses <Keys>⌘C</Keys> for you to copy it, then puts the clipboard back as it was. Doing either needs Accessibility, which you allow in Settings › Launcher. Without it, or in a password field, the clipboard is read instead. More on [permissions](/docs/permissions).
+
+One text is read at a time. Starting another stops the one before.
+
+## Pause, stop and change the speed
+
+While Offlane reads, the menu bar icon’s menu has a section, **Reading Aloud**, with the first words of the text and its speed, such as **1.25×**. Under them:
+
+- **Pause Reading** stops for now and keeps the place. It then says **Resume Reading**, which goes on from the start of the word it was at.
+- **Read Faster** and **Read Slower** change the speed one step, from the word it is at.
+- **Stop Reading** stops and forgets the text.
+
+The same are commands in the launcher: **Pause or Resume Reading**, **Read Faster**, **Read Slower** and **Stop Reading**. Give them hotkeys, as above, to use them without the launcher. Run while nothing is being read, they say **Nothing is being read**.
+
+The speeds are **0.75×**, **1×**, **1.25×**, **1.5×**, **1.75×** and **2×**. Reading starts at **1×**. Each change says the new speed, such as **Reading at 1.5×**. The speed you choose is kept for the next text. When Offlane restarts, it is back at **1×**. **Read Faster** is greyed at **2×** in the menu, and **Read Slower** at **0.75×**.
+
+## Which voice reads
+
+Offlane works out which language the text is in and picks a voice for it from those on your Mac. Among a language’s voices, one for the region you read it in comes first, such as British English if that is in your list of languages in System Settings, then the best sounding.
+
+If the language can’t be told, because the text is too short or mixed, it is read in a voice for the first of your Mac’s languages that has one, or else in the Mac’s own default voice.
+
+If the text is in a language no voice on your Mac speaks, nothing is read, and Offlane says so. Add a voice in System Settings › Accessibility › Spoken Content.
+
+## Good to know
+
+- The voices are the Mac’s own. The text is read on your Mac and isn’t sent anywhere.
+- Up to 200,000 characters are read at once. Of a longer text, only the first part is read. For a copied text or a tool’s result, Offlane then says **Reading the first part**.
+- Reading stops when a [meeting](/docs/meetings) starts being recorded, and when the launcher is turned off.
+
+## If something goes wrong
+
+### Select or copy some text first
+
+Nothing was selected, and the clipboard has no text. Select some text, or copy it, and run **Read Aloud** again.
+
+### There’s no Hindi voice on this Mac. Add one in System Settings › Accessibility › Spoken Content.
+
+The text is in a language no voice on your Mac speaks: here, Hindi. Add a voice for it in System Settings › Accessibility › Spoken Content, then try again.
+
+### Nothing is being read
+
+You ran **Pause or Resume Reading**, **Read Faster**, **Read Slower** or **Stop Reading** while nothing was being read.
+
+### Read Aloud Stopped
+
+A notification with this title means the Mac’s voice stopped before the end. The text under it says why. Run **Read Aloud** again.
+
+### This text can’t be read aloud.
+
+A tool’s text result couldn’t be read. Copy it with **Copy**, then run **Read Aloud** from the launcher.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Clipboard History](/docs/clipboard-history)
+- [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys)
+- [Permissions](/docs/permissions)
