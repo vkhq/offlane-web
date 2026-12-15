@@ -34,7 +34,7 @@ Offlane adds three actions to macOS’s Shortcuts app. Each takes files from the
 To set options, show the action’s **Options** (the arrow beside it in Shortcuts), and type one option to a line, as “Name: Value”. For Compress Video:
 
 ```
-Fit Under: 25 MB
+Fit Under: None
 Quality: 70
 ```
 
@@ -42,7 +42,7 @@ Quality: 70
 - For a choice, the value is one of its choices as they are written on the page.
 - For a switch, the value is **On** or **Off**.
 - For a number, the value is the number alone.
-- Options left out keep the tool’s own settings.
+- Options left out take their starting values, as on a tool’s page you haven’t changed.
 
 The action gives back the files the tool made. They go only to the shortcut, and nothing is left in your save folder.
 
@@ -59,8 +59,7 @@ A password, or a file chosen on the tool’s page, can’t be set this way.
 - One action takes up to 100 files.
 - Up to 16 Offlane actions can run at once, across all your shortcuts.
 - From macOS 14 on, Shortcuts shows how far an action has got.
-- **Get Text from File** gives back up to 512 KB of text. Text past that is left out.
-- A run started by a shortcut goes on if you stop the shortcut, though its results aren’t handed back.
+- If you stop the shortcut, Offlane stops the run too.
 
 ## If something goes wrong
 
@@ -84,7 +83,7 @@ Offlane stopped or restarted while the action ran. Run the shortcut again.
 
 ### Write each option as “Name: Value”.
 
-A line under **Options** has no colon. Write it as “Fit Under: 25 MB”.
+A line under **Options** has no colon between the name and the value. Write it as “Fit Under: 25 MB”.
 
 ### Compress Video has no option called “Speed”.
 
@@ -98,7 +97,7 @@ The value isn’t one of the option’s choices, here for Convert Video. Use one
 
 Type **On** or **Off** for a switch.
 
-### An action takes 100 files at most
+### An action takes 100 files at most.
 
 Give the action fewer files, and run it again for the rest.
 

@@ -20,7 +20,7 @@ Without **Use Finder Selection**, the recipe still runs, but Offlane asks you to
 
 <Steps>
   <Step title="Open the recipe">
-    Click **Recipes** in the sidebar of Offlane’s window, then the recipe. A new recipe must be saved first: until then the switch says **Save the recipe first.**
+    Click **Recipes** in the sidebar of Offlane’s window, then the recipe. A new recipe must be saved first: until then the switch is greyed out, and the note under it says **Save the recipe first.**
   </Step>
   <Step title="Turn on Show in Finder’s Menu">
     It is under **Finder**, below **Results**.
@@ -57,7 +57,8 @@ Turn off **Show in Finder’s Menu** in the recipe. It leaves Finder’s menu at
 
 ## Good to know
 
-- A recipe takes every file selected, or none. If one of them is of a kind its first step can’t take, Offlane says which, such as **Video for Email doesn’t take notes.txt**, and nothing runs.
+- A recipe takes every file selected, or none. If one of them is of a kind its first step can’t take, nothing runs.
+- If the launcher is holding files, the recipe runs on those, not on what is selected in Finder.
 - The Quick Action only names the recipe. It holds none of its steps or settings, so a change you save to the recipe is used the next time you run it from Finder.
 
 ## If something goes wrong
@@ -68,11 +69,11 @@ Turn on **Use Finder Selection** in Settings › Launcher, and let Offlane contr
 
 ### Nothing happens when you choose it
 
-The launcher is off. Turn on **Enable Launcher** in Settings › Launcher. Offlane must also be running: see [Background](/docs/background).
+The launcher is off. Turn on **Enable Launcher** in Settings › Launcher. If a file selected is of a kind the recipe’s first step can’t take, nothing runs either.
 
 ### The Quick Action couldn’t be made
 
-Offlane couldn’t add it to Finder’s menu. Turn the switch off and on again. If it still fails, see [Troubleshooting](/docs/troubleshooting).
+The note under the switch says this when Offlane couldn’t add the recipe to Finder’s menu. Turn the switch on again. If it still fails, see [Troubleshooting](/docs/troubleshooting).
 
 ## See also
 
