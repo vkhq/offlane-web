@@ -4,7 +4,7 @@ description: Record a meeting, your voice and the sound your Mac plays, with a t
 covers: [topic:meetings]
 ---
 
-Record Meeting records a meeting on your Mac: your voice through the microphone, and the other people as your Mac plays them, from any call app. While it records, it writes down what is said, line by line. When you stop, the recording and its transcript are saved in your [Recordings](/docs/recordings) folder.
+Record Meeting records a meeting on your Mac: your voice through the microphone, and the other people as your Mac plays them. While it records, it writes down what is said. When you stop, the recording and its transcript are saved in your [Recordings](/docs/recordings) folder.
 
 <Needs permission="microphone" />
 
@@ -18,7 +18,7 @@ Meetings are kept in the folder you choose for [Recordings](/docs/recordings#cho
 
 ## Open it
 
-Each of these opens the **Record Meeting** window. None of them starts recording: you do that in the window.
+Each opens the **Record Meeting** window without starting to record.
 
 - On the **Recordings** page in Offlane’s window, click **Record Meeting**. It is there once you have chosen a folder.
 - On the **Today** page{/* link: /docs/today */}, click **Record This Meeting** on an event from your calendar. It is offered for an event that hasn’t ended, isn’t all day and you haven’t declined.
@@ -37,7 +37,7 @@ Each of these opens the **Record Meeting** window. None of them starts recording
     The first time, macOS asks whether Offlane may use the microphone. Allow it.
   </Step>
   <Step title="Follow the transcript">
-    The clock counts up, and a level for **Me** and **Others** shows the sound coming in. The transcript fills in below as it is written, each line marked **Me** for your microphone or **Others** for the Mac’s sound.
+    The clock counts up. The transcript fills in below, each line marked **Me** for your microphone or **Others** for the Mac’s sound.
   </Step>
   <Step title="Click Stop">
     The window says **Writing down the last words…** while the transcript catches up, and **Saving the meeting…**, then **Saved “Meeting 2026-12-09 at 10.15.32” in Recordings, with its transcript beside it.** Click **Show in Recordings** to see it there.
@@ -51,10 +51,10 @@ Closing the window while it records stops the meeting and keeps it, as **Stop** 
 ### Throw a meeting away
 
 <Warning>
-  **Discard…** deletes the meeting you are recording, its recording and its transcript. It can’t be undone.
+  **Discard…**, while it records, deletes the meeting’s recording and transcript. It can’t be undone.
 </Warning>
 
-While it records, click **Discard…**. The window asks **Discard this meeting? Its recording and transcript are deleted.** Click **Discard** to delete it, or **Keep Recording** to go on.
+The window asks **Discard this meeting? Its recording and transcript are deleted.** Click **Discard**, or **Keep Recording** to go on.
 
 ## What is kept, and where
 
@@ -64,15 +64,15 @@ When you stop, up to three files are saved in your Recordings folder, named afte
 - `Meeting 2026-12-09 at 10.15.32.txt`, the transcript: the meeting’s name, then each line with its time and who said it, such as `[0:00:03] Me: Morning, everyone.` If nothing was heard, it says `Nothing was heard.`
 - `Meeting 2026-12-09 at 10.15.32.words.json`, the time of each word, so [Search Recordings](/docs/recordings#search-what-was-said) can play a recording from a word.
 
-If a name is taken, a number is added. Nothing is overwritten. Offlane never deletes these files: they stay until you delete them in Finder.
+If a name is taken, a number is added. Offlane never deletes these files.
 
 While it records, the sound is written to a temporary folder on your Mac every second. That copy is deleted by Offlane a day or more later, the next time it starts.
 
 ## The transcript
 
-The transcript is written on your Mac as you speak, in your Mac’s language where the engine knows it. It uses the speech engine chosen for Speak to Type{/* link: /docs/speak-to-type */} if that is ready, or else macOS’s own speech recognition on macOS 26 or later, or else a speech engine you have downloaded in Settings › Engines. The window says which while it records, such as **Recording. Transcript by macOS.**
+The transcript is written on your Mac as you speak, in your Mac’s language where the engine knows it. It uses macOS’s own speech recognition on macOS 26 or later, or else a speech engine you have downloaded in Settings › Engines. The window says which while it records, such as **Recording. Transcript by macOS.**
 
-If no engine can write it, the meeting is still recorded, and the window says no transcript is being written. Download a speech engine in Settings › Engines. More on [engines](/docs/toolkits#manage-engines).
+If no engine can write it, the meeting is still recorded without one. Download a speech engine in Settings › Engines: see [engines](/docs/toolkits#manage-engines).
 
 Nothing of the meeting leaves your Mac: not the sound, not the transcript.
 
@@ -82,12 +82,12 @@ Offlane can write notes from a meeting’s transcript: a summary, what was decid
 
 Once a meeting is saved with its transcript, click **Make Notes**. While Make Notes is off, the window says **Make Notes is turned off. Turn it on in Settings.** The notes are written on your Mac, and say **Made by a model on this Mac from the transcript. It can be wrong, so check it against the recording.** Then you can:
 
-- **Copy as Markdown**, to paste them elsewhere.
+- **Copy as Markdown**.
 - **Open in Pad**, to keep them as a page in Pad{/* link: /docs/pad */}.
 - **Add to Today’s Note**, to add them to the day’s note.
 - **Remind Me**, beside one point, to add it to Reminders.
 
-The notes themselves aren’t saved until you do one of those. Turning off **Make Notes from Recordings** forgets them.
+Until you do, the notes aren’t saved. Turning off **Make Notes from Recordings** forgets them.
 
 ## Good to know
 
@@ -111,11 +111,11 @@ Stop the meeting in the other **Record Meeting** window first.
 
 ### Some of what was said couldn’t be written down.
 
-Part of the transcript is missing. The recording has all of it: open it on the [Recordings](/docs/recordings) page and click **Transcribe** to write it down again.
+The recording has all of it: open it on the [Recordings](/docs/recordings) page and click **Transcribe**.
 
 ### There isn’t enough free space to keep recording.
 
-Your Mac’s disk is full. Make room, then record again.
+Make room on your Mac’s disk, then record again.
 
 ### The meeting wasn’t added to the library.
 
@@ -125,5 +125,4 @@ The recording couldn’t be put in your Recordings folder. The window offers **O
 
 - [Recordings](/docs/recordings)
 - [Transcribe](/docs/transcribe)
-- [Record Audio](/docs/record-audio)
 - [Toolkits and Engines](/docs/toolkits)
