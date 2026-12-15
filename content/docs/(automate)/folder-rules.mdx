@@ -1,0 +1,130 @@
+---
+title: Folder Rules
+description: Run a recipe on each file that arrives in a folder, such as compressing every large video saved to Downloads.
+covers: [topic:folder-rules]
+---
+
+A folder rule watches a folder and runs a [recipe](/docs/recipes) on each new file that arrives there. A recipe is a few saved steps you run on any file. A rule reads as one sentence: “When a video larger than 50 MB arrives in Downloads, run Video for Email and keep the original.”
+
+<Shot id="folder-rules" alt="A new folder rule on the Folder Rules tab: When a picture of any size arrives in Choose a Folder…, run Pictures for the Web and keep the original, with Only files named like under it and the whole sentence written out." />
+
+## Open it
+
+Click **Recipes** in the sidebar of Offlane’s window, then the **Folder Rules** tab. A rule runs a recipe, so make one first.
+
+## Make a rule
+
+<Steps>
+  <Step title="Click New Rule">
+    The editor shows the rule as a sentence, each part a choice.
+  </Step>
+  <Step title="Choose what it looks for">
+    After **When**, choose **any file**, **a video**, **a sound file**, **a picture**, **a PDF** or **another kind of file**. Then **of any size**, or **larger than** or **smaller than** a size you type, in **KB**, **MB** or **GB**.
+  </Step>
+  <Step title="Choose the folder">
+    Click **Choose a Folder…** and pick it. A rule looks only at files directly in that folder, not in folders inside it.
+  </Step>
+  <Step title="Choose the recipe">
+    Choose it in **Choose a Recipe…**. A recipe that can’t run now is greyed out.
+  </Step>
+  <Step title="Choose what happens to the original">
+    **keep the original**, **move the original to the Trash**, or **move the original to…** a folder you pick.
+  </Step>
+  <Step title="Click Save Rule">
+    It is kept, but off. See [Turn it on](#turn-it-on).
+  </Step>
+</Steps>
+
+To take only some files, type in **Only files named like**. Words alone match a name that holds them anywhere, such as `invoice`. With `*` or `?` the pattern must match the whole name: `*` stands for any letters and `?` for one, such as `scan-*.pdf`. Capitals don’t matter.
+
+Under the choices, the rule is written out in full.
+
+A rule saves its results where its recipe says. It doesn’t copy them, show them in Finder or put them on the Top-Edge Tray{/* link: /docs/top-edge-tray */}, even if the recipe says to: that is done only for runs you start.
+
+## See what it would do
+
+Once the folder and recipe are chosen, the editor lists the files in the folder now, under **In Downloads Now**. Each says **Would Run**, or why the rule would pass it over, such as **Its name doesn’t match** or **It’s smaller than 50 MB**.
+
+<Warning>
+  If the rule moves the original, to the Trash or to another folder, it does so to every file it runs on well: each new file once it is on, and each file you run it on with **Run on 2 Files**, on or off. Read the sentence and the list of files first.
+</Warning>
+
+A rule never takes these files by itself: it takes only files that arrive once it is on. To run it on some of them, save the rule. The files that say **Would Run** are ticked; untick any you want to leave, then click **Run on 2 Files**. Offlane says **Started on 2 files.**
+
+## Turn it on
+
+Click **Turn On** in the editor. It can be clicked once the list of files has shown. From then on, the rule’s row says **Watching**.
+
+To stop a rule, click **Turn Off** on its row or in the editor. To turn one on again, click **Turn On…** on its row: it opens the editor, so you see the files again first.
+
+## Follow the rules
+
+Each rule is listed on the tab as its sentence, with how it stands: **Off**, **Watching**, **Waiting**, **Folder Not There** or **Can’t Read Folder**. While it works, it says how far it is, such as **Running on 2 files, 3 waiting**.
+
+While a rule is at work, the menu bar icon’s menu shows **Folder Rules**, with a line for each such rule, such as “Downloads: Running on 2 files”.
+
+### Pause every rule
+
+Click **Pause All Rules** on the tab, or in the menu bar icon’s menu while it shows **Folder Rules**. Files that arrive while they are paused are taken when you click **Resume All Rules**.
+
+## Undo what a rule did
+
+Under **What Rules Did**, each file a rule ran on is listed, newest first: when, in which folder, what was saved and what became of the original, such as “Saved clip.mp4. The original went to the Trash.” A run you started from the list of files says **Run by Hand**.
+
+Click **Undo** beside one. Its results are moved to the Trash, unless they changed since. An original that was moved to another folder is put back, if it hasn’t changed since; if its name is taken there, it comes back as “clip (2).mp4”. An original that went to the Trash stays there: select it in the Trash and use **Put Back** in Finder.
+
+## Delete a rule
+
+Click **Delete** on its row, or **Delete Rule** in the editor, then **Delete**. What it did stays listed, with **Undo**.
+
+## Good to know
+
+- A file must stay unchanged for 5 seconds before a rule takes it. Files whose names show they are still being downloaded, such as ones ending in `.crdownload`, `.download` or `.part`, and hidden files, are passed over.
+- A rule never takes a file Offlane saved or moved, so it can’t run on its own results.
+- The original is moved only if its recipe ran well and saved something, and only if the file didn’t change while it ran. Otherwise it is kept.
+- A rule runs on 2 files at once, and the rest wait.
+- A rule stops itself after 5 failures in a row, or 200 files in an hour, and a notification says **Folder Rule Stopped**.
+- When Offlane starts again, or the Mac wakes, each rule looks at its folder again and takes the files that arrived meanwhile.
+- Rules watch folders in your home folder, or on another disk. Not your home folder itself, your Library, or a hidden folder.
+- You can keep up to 50 rules. The last 1,000 things they did are listed.
+- Rules work while Offlane’s window is closed, as long as Offlane is running. See [Background](/docs/background).
+
+## If something goes wrong
+
+### Its results would be saved in the folder it watches, and taken again.
+
+The recipe saves beside each original, or in the watched folder. Choose another folder under the recipe’s **Results**.
+
+### Its recipe doesn’t take any of the kinds it looks for
+
+Choose another recipe, or another kind of file.
+
+### It stopped after 5 failures in a row.
+
+See why under **What Rules Did**, fix the recipe or the files, then turn the rule on again.
+
+### It stopped after 200 files in an hour.
+
+Turn it on again when you are ready. Files already in the folder aren’t taken then: run it on them with **Run on 2 Files**.
+
+### Offlane isn’t allowed to read this folder.
+
+The rule’s row says **Can’t Read Folder**. Click **Open System Settings**. It opens Privacy & Security › Full Disk Access: turn Offlane on there. See [Permissions](/docs/permissions#folder-access).
+
+### Its folder isn’t there. It carries on once it is.
+
+The folder was moved, renamed or deleted. For a disk that isn’t connected, it says **Its disk isn’t connected. It carries on once it is.**
+
+### Its recipe was deleted. Choose another to turn it on again.
+
+Open the rule, choose another recipe and click **Turn On**.
+
+### Rules watch folders in your home folder or on a disk
+
+Choose another.
+
+## See also
+
+- [Recipes](/docs/recipes)
+- [Background](/docs/background)
+- [Permissions](/docs/permissions)

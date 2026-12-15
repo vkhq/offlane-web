@@ -1,0 +1,82 @@
+---
+title: Finder’s Right-Click Menu
+description: Put a recipe in Finder’s Quick Actions, so you can run it on the files you select there.
+covers: [topic:finder-menu]
+---
+
+You can put any of your [recipes](/docs/recipes) in Finder’s right-click menu. A recipe is a few saved steps you run on any file. Once it is there, select files in Finder, right-click them, and run the recipe from **Quick Actions**, without opening Offlane’s window.
+
+## Before you start
+
+Offlane learns which files you right-clicked by asking Finder what is selected. For that:
+
+- Turn on **Use Finder Selection** in Settings › Launcher. It is off to begin with.
+- The first time, macOS asks whether Offlane may control Finder. Allow it. See [Permissions](/docs/permissions#automation-finder).
+- The launcher must be on, as it is to begin with. See [The Launcher](/docs/launcher).
+
+Without **Use Finder Selection**, the recipe still runs, but Offlane asks you to choose the files again.
+
+## Put a recipe in the menu
+
+<Steps>
+  <Step title="Open the recipe">
+    Click **Recipes** in the sidebar of Offlane’s window, then the recipe. A new recipe must be saved first: until then the switch is greyed out, and the note under it says **Save the recipe first.**
+  </Step>
+  <Step title="Turn on Show in Finder’s Menu">
+    It is under **Finder**, below **Results**.
+  </Step>
+</Steps>
+
+The recipe shows in Finder’s menu at once, under its own name. Offlane adds it to the Quick Actions macOS keeps for your account.
+
+## Run it from Finder
+
+<Steps>
+  <Step title="Select the files in Finder">
+    Select one file or several. A selection with a folder in it isn’t taken: Offlane then asks you to choose the files.
+  </Step>
+  <Step title="Right-click them">
+    Or click with <Keys>⌃</Keys> held.
+  </Step>
+  <Step title="Choose Quick Actions, then the recipe">
+    The recipe runs on the selected files.
+  </Step>
+</Steps>
+
+If the recipe asks for an option each time, the [launcher](/docs/launcher) opens with a form for it first. Fill it in and press **Run Recipe**.
+
+Its results are saved where the recipe says.
+
+## Take it out of the menu
+
+Turn off **Show in Finder’s Menu** in the recipe. It leaves Finder’s menu at once.
+
+- Rename a recipe, and Finder’s menu shows its new name.
+- Delete a recipe, and it leaves Finder’s menu.
+- Offlane only ever changes or removes the Quick Actions it made for your recipes. One you made yourself, or changed, is left alone.
+
+## Good to know
+
+- A recipe takes every file selected, or none. If one of them is of a kind its first step can’t take, nothing runs.
+- If the launcher is holding files, the recipe runs on those, not on what is selected in Finder.
+- The Quick Action only names the recipe. It holds none of its steps or settings, so a change you save to the recipe is used the next time you run it from Finder.
+
+## If something goes wrong
+
+### Offlane asks you to choose the files
+
+Turn on **Use Finder Selection** in Settings › Launcher, and let Offlane control Finder in System Settings › Privacy & Security › Automation.
+
+### Nothing happens when you choose it
+
+The launcher is off. Turn on **Enable Launcher** in Settings › Launcher. If a file selected is of a kind the recipe’s first step can’t take, nothing runs either.
+
+### The Quick Action couldn’t be made
+
+The note under the switch says this when Offlane couldn’t add the recipe to Finder’s menu. Turn the switch on again. If it still fails, see [Troubleshooting](/docs/troubleshooting).
+
+## See also
+
+- [Recipes](/docs/recipes)
+- [Tools from the Launcher](/docs/tools-from-the-launcher)
+- [Permissions](/docs/permissions#automation-finder)

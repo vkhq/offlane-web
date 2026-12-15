@@ -1,0 +1,137 @@
+---
+title: Connected Apps
+description: Let an AI app on your Mac run the Offlane tools you choose, on files in the folders you choose, and take that access away again.
+covers: [topic:connected-apps, topic:settings-connected-apps]
+---
+
+An AI app you connect can run the Offlane tools you chose, on files in the folders you chose. You might ask it to compress the videos in a folder, or to read the text of a scanned PDF. You add each app in Settings, give it a key, and can take its access away at any time.
+
+<Shot id="settings-connected-apps" alt="Settings › Connected Apps with no apps added: the words on what a connected app can and can’t do, No AI Apps Yet, Add an AI App…, and Recent Activity with Nothing Yet." />
+
+## Open it
+
+Open Settings and choose **Connected Apps**.
+
+## What a connected app can do
+
+As Settings says: “An AI app you connect can run the tools you chose, on files in the folders you chose, even while Offlane’s window is closed. It never sees your History, your settings or the launcher.”
+
+Once connected, the app can:
+
+- List the tools you gave it, and run them on files in its folders.
+- Follow a run, and stop one it started.
+- Read back the text a run of **Transcribe**, **Extract Text**, **Summarize** or **Translate** made, up to 200 KB of it.
+- List your [recipes](/docs/recipes) that use only tools you gave it, and run one. A recipe is a few saved steps you run on any file. The app is shown each recipe’s name, its tools, the options it asks for each time, the kinds of file it takes, and why it can’t run, if it can’t; never the settings you saved in it, or where it saves. Its run saves where the app’s results go.
+
+It can’t:
+
+- Open a file outside the folders you gave it. Hidden files, your Library and folders that hold keys are never opened, even inside them.
+- Set a password, choose one of your saved signatures, or choose a file on a tool’s page.
+- Run a tool you didn’t tick, or one never offered to AI apps.
+
+## Add an app
+
+<Steps>
+  <Step title="Click Add an AI App…">
+    A sheet opens.
+  </Step>
+  <Step title="Give it a name">
+    Under **Name**, such as the app’s own. Each app you add needs a different name: its results are kept under it.
+  </Step>
+  <Step title="Choose its folders">
+    Click **Add Folder…** and pick a folder. Add as many as it needs. Click ✕ beside one to take it off.
+  </Step>
+  <Step title="Choose where its results go">
+    **In a Folder of Its Own**: a folder with the name you gave the app, inside a folder called Offlane in your save folder. Until you type a name, the sheet shows it as “Offlane › the app, in your download folder.” Or **Beside Each File**: in the same folder as the file it worked on.
+  </Step>
+  <Step title="Choose its tools">
+    Under **Tools**, turn each on or off. See [Which tools to give](#which-tools-to-give).
+  </Step>
+  <Step title="Click Add App">
+    The sheet **Connect** and the app’s name opens, with its key.
+  </Step>
+</Steps>
+
+## Connect the app
+
+<Warning>
+  The key is shown once. Offlane keeps only a fingerprint of it, so once the sheet closes, the key can’t be shown again. Copy what you need before you click **Done**.
+</Warning>
+
+The sheet has three things to copy, each with **Copy**:
+
+- **Key**: the key alone.
+- **Claude Desktop**: what goes in that app’s configuration file, under its Settings › Developer.
+- **Claude Code**: a command to paste in Terminal.
+
+Each holds the key in full. Offlane writes nothing into another app’s files: you paste it there yourself. When you copy with **Copy**, the copy is marked so that clipboard histories, Offlane’s own too, don’t keep it.
+
+Anyone who has the key can use Offlane as that app can. Keep it as you would a password.
+
+## Which tools to give
+
+Each tool reads files in the app’s folders and saves new ones. None changes or deletes your files unless its line says so.
+
+Most tools start on. These start off, and are yours to allow:
+
+- **Batch Rename**: “Renames your files in its folders, rather than making new ones.”
+- **Sign PDF**: “Fills in forms and places ticks. Never with your saved signatures.”
+- **Create Archive**, **Cut by Words** and **Mark Up Image**.
+
+**Add Password**, **Extract Archive**, **Make Easier to Follow**, **Record Audio** and **Remove Password** are never offered to AI apps.
+
+## See what apps did
+
+Each app is listed under **Connected Apps** with when it was last used, such as “Last used 10:42”, or **Not used yet**, then how many tools it has and in which folders. The names of its tools are under that.
+
+**Recent Activity** lists what the apps did lately, newest first, such as the app’s name and “Ran Compress Video”, with the files’ names and when. A request Offlane turned down says **Refused**, and one it couldn’t carry out says **Failed**.
+
+## Take access away
+
+### Revoke an app
+
+<Warning>
+  Revoking can’t be undone: the key never works again. To connect the app again, add it again.
+</Warning>
+
+Click **Revoke…** beside the app, then **Revoke**. It loses access at once. What it already made stays where it is.
+
+### Give it a new key
+
+If the key may have been seen by someone else, click **New Key…**, then **Make New Key**. The old key stops working at once. The sheet **New Key for** and the app’s name shows the new key, once: put it in the app’s setup in place of the old one.
+
+## Good to know
+
+- The app works with Offlane on your Mac: Offlane runs the tools here, on your files. What it hands the app is the tools it may use, with their options, the kinds of file they take and why one can’t run on this Mac; your recipes as above; how its runs stand, with the name of the file each worked on and any message it ended with; the names, places and sizes of the files they made; and text it asks to read back. What the app does with that is up to the app.
+- Offlane must be running, though its window can be closed. See [Background](/docs/background).
+- Recent Activity is kept for 31 days, and shows the last 50.
+
+## If something goes wrong
+
+The first of these shows in the sheet. The others are what the AI app is told when Offlane turns a file down, and Recent Activity marks the request **Refused**.
+
+### Another app already has that name.
+
+Give this one another name.
+
+### That file isn’t in a folder this app was given.
+
+The app asked for a file outside its folders. You can’t change an app’s folders: add the app again with the folders it needs, and revoke the old one.
+
+### Offlane never opens files there.
+
+The file is in your Library, in one of the hidden folders in your home folder that hold keys and settings (`.ssh`, `.gnupg`, `.aws` and `.config`), in the Mac’s keychains, or in Offlane’s own data. Offlane never opens these for an AI app.
+
+### Offlane doesn’t open hidden files.
+
+The file, or a folder it is in, is hidden.
+
+### The app can’t connect
+
+Check that Offlane is running, and that the key in the app’s setup is the latest one. If you made a new key, the old one no longer works.
+
+## See also
+
+- [Recipes](/docs/recipes)
+- [Background](/docs/background)
+- [Settings](/docs/settings)

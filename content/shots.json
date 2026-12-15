@@ -59,6 +59,12 @@
     "height": 475,
     "app": "1.11.0"
   },
+  "folder-rules": {
+    "file": "folder-rules.8f8ce167d4.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
   "history": {
     "file": "history.fde52da827.webp",
     "width": 1024,
@@ -107,6 +113,12 @@
     "height": 475,
     "app": "1.11.0"
   },
+  "recipe-editor": {
+    "file": "recipe-editor.a7e849e8be.webp",
+    "width": 640,
+    "height": 466,
+    "app": "1.11.0"
+  },
   "recipes": {
     "file": "recipes.a5ba1d0379.webp",
     "width": 1024,
@@ -127,6 +139,12 @@
   },
   "settings-background": {
     "file": "settings-background.77cb071186.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.11.0"
+  },
+  "settings-connected-apps": {
+    "file": "settings-connected-apps.16fd59342d.webp",
     "width": 1024,
     "height": 680,
     "app": "1.11.0"

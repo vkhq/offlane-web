@@ -98,14 +98,8 @@
   "command:work-session-break",
   "command:work-session-resume",
   "tool:record-screen",
-  "topic:connected-apps",
-  "topic:finder-menu",
-  "topic:folder-rules",
   "topic:meetings",
   "topic:pad",
-  "topic:recipes",
   "topic:recordings",
-  "topic:settings-connected-apps",
-  "topic:shortcuts-actions",
   "topic:speak-to-type"
 ]
