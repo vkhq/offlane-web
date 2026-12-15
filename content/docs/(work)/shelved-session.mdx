@@ -30,7 +30,7 @@ To keep a browser’s tabs, Offlane must be allowed to control it. The first tim
 ## Put everything away
 
 <Warning>
-  Shelve Everything asks every app with a Dock icon to quit, as <Keys>⌘Q</Keys> would. It never forces one. Finder and Offlane stay open. If something is already on the shelf, the new session takes its place, and the old one can’t be brought back.
+  Shelve Everything asks every app with a Dock icon to quit, as <Keys>⌘Q</Keys> would. It never forces one. Finder and Offlane stay open. Tabs that aren’t web pages or files, and private windows of Chrome and the browsers like it, aren’t kept, and close with their browser. If something is already on the shelf, the new session takes its place, and the old one can’t be brought back.
 </Warning>
 
 <Steps>
@@ -41,7 +41,7 @@ To keep a browser’s tabs, Offlane must be allowed to control it. The first tim
     If some apps have unsaved changes, Offlane lists them under **Apps with Unsaved Changes**, all unticked. Tick those you want to quit too: each asks you to save first. The rest stay open, and are shelved as they are. Click **Shelve Everything**.
   </Step>
   <Step title="Wait for the notification">
-    After 15 seconds, a notification says how many apps were shelved, and names any that are still open.
+    Within 15 seconds, a notification says how many apps were shelved, and names any that are still open.
   </Step>
 </Steps>
 
@@ -62,7 +62,7 @@ Run **Restore Shelved Session**. Offlane:
 3. Puts the windows back where they were. A window that was on a display that isn’t connected goes on the nearest one.
 4. Hides the apps that were hidden, and brings the app that was in front forward.
 
-Restoring quits nothing. A notification says how many apps were restored. When everything came back, the shelf is emptied. If an app couldn’t be opened, the shelf is kept, so you can try again.
+Restoring quits nothing. A notification says how many apps were restored. When every app opened, the shelf is emptied, even if some tabs weren’t reopened. If an app couldn’t be opened, the shelf is kept, so you can try again.
 
 ## Throw it away
 
@@ -74,8 +74,8 @@ Run **Forget Shelved Session**.
 
 ## Good to know
 
-- Up to 100 apps are shelved, and up to 50 windows and 2,000 tabs in all.
-- Only web pages and files are reopened as tabs.
+- Up to 100 apps are shelved, with up to 50 windows each, and up to 2,000 tabs in all.
+- The places of minimised and full-screen windows aren’t kept.
 - The shelf is kept on this Mac only, encrypted. It isn’t part of [backups](/docs/backups).
 - Apps without a Dock icon, such as those that live in the menu bar, are never shelved.
 - To keep a set of apps, files and tabs you open again and again, make a [project](/docs/projects) instead.
@@ -88,11 +88,11 @@ Allow Accessibility for Offlane, as in [Permissions](/docs/permissions), then ru
 
 ### Tabs weren’t reopened in Safari
 
-Offlane wasn’t allowed to control that browser. Turn on Offlane under it in System Settings › Privacy & Security › Automation.
+Offlane wasn’t allowed to control that browser. The shelf has been emptied, so those tabs can’t be reopened from it. Before you shelve again, turn on Offlane under that browser in System Settings › Privacy & Security › Automation.
 
 ### An app is still open
 
-The notification names apps that didn’t quit. One may be asking you to save, or may not have answered. Quit it yourself if you want to.
+The notification names every app still open: those you chose to leave open, a browser whose tabs couldn’t be read, and any that didn’t quit. One may be asking you to save, or may not have answered. Quit it yourself if you want to.
 
 ### Nothing is shelved
 
