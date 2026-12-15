@@ -56,21 +56,31 @@ Click **Pause** on the bar, and **Resume** to go on. The time stops while paused
 
 Click **Stop** on the bar or on the tool’s page, or run **Stop Recording** in the launcher. Give **Stop Recording** a hotkey to stop from any app.
 
+Stop it one of these ways. If you stop it from macOS’s own menu instead, or it stops by itself, the launcher doesn’t open, and you can’t get to the recording from Offlane: see [A recording that stopped by itself](#a-recording-that-stopped-by-itself).
+
 ## After you stop
 
-The launcher opens holding the recording, and asks **What do you want to do?**, with the tools that work on a video, such as **Trim Video**, **Compress Video** or **Video to GIF**. See [Tools from the Launcher](/docs/tools-from-the-launcher). Its **File** section has **Open**, **Reveal in Finder**, **Quick Look**, **Copy File** and **Copy Path**.
+When you stop it from Offlane, the launcher opens holding the recording, and asks **What do you want to do?**, with the tools that work on a video, such as **Trim Video**, **Compress Video** or **Video to GIF**. See [Tools from the Launcher](/docs/tools-from-the-launcher). Its **File** section has **Open**, **Reveal in Finder**, **Quick Look**, **Copy File** and **Copy Path**.
 
 <Warning>
   Offlane keeps each recording for 7 days, then deletes it. It can go sooner: past 500 captures and recordings, the oldest are deleted first. To keep one, choose **Copy File** and paste it into a folder in Finder.
 </Warning>
 
-What a tool makes from a recording is saved as any tool’s results are: see [Results](/docs/results#where-results-are-saved).
+<Warning>
+  If Settings › Launcher › **Save Results** is set to **Beside the Original**, what a tool makes from the recording is saved beside it, in Offlane’s own folder, out of sight, and is deleted with the recording. Before you run the tool, press <Keys>⌘K</Keys> on it and choose **Run and Save in the Save Folder**, or set **Save Results** to **In the Save Folder**.
+</Warning>
+
+Otherwise, what a tool makes from a recording goes to your save folder, as any tool’s results do: see [Results](/docs/results#where-results-are-saved).
 
 <Feature id="command:show-save-folder">
 
 To open your save folder, where Offlane’s tools put their results, run **Show Save Folder** in the launcher. The launcher goes, and the folder opens in Finder. Recordings themselves aren’t kept there.
 
 </Feature>
+
+### A recording that stopped by itself
+
+When a recording stops by itself, or is stopped from macOS’s own menu, the launcher doesn’t open. The recording is kept in Offlane’s own folder, but this version of Offlane has no way to open it again, and it is deleted after 7 days like any other. If Offlane quit while recording, the recording it finishes when it next opens is the same. To use a recording, stop it yourself with **Stop**, as above, and keep it from the launcher.
 
 ## Show clicks and shortcuts
 
@@ -134,7 +144,7 @@ Something went wrong as the recording began. Try again.
 
 ### The bar says why it stopped
 
-When a recording stops by itself, the bar says why for a moment, such as **What was being recorded went away. The recording so far is kept**, **The disk is nearly full. The recording so far is kept** or **Recordings stop after three hours. This one is kept**. In each case, what was recorded is kept.
+When a recording stops by itself, the bar says why for a moment, such as **What was being recorded went away. The recording so far is kept**, **The disk is nearly full. The recording so far is kept** or **Recordings stop after three hours. This one is kept**. In each case, what was recorded is kept, but the launcher doesn’t open with it: see [A recording that stopped by itself](#a-recording-that-stopped-by-itself).
 
 ## See also
 
