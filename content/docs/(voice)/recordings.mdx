@@ -31,7 +31,7 @@ Recordings has no folder to begin with. The page says **No folder yet**.
 
 To use another folder later, click **Change Folder…**. The recordings in the old folder stay where they are.
 
-The page lists every M4A file in the folder, the newest first, whichever app made it. Files in folders inside it, and other kinds of sound file, aren’t listed. Up to 50 are shown at first: click **Show More** for the rest.
+The page lists every M4A file in the folder, the newest first, whichever app made it. Files in folders inside it, and other kinds of sound file, aren’t listed. Up to 50 are shown at first: click **Show More** for 50 more.
 
 ## Make a recording
 
@@ -61,7 +61,7 @@ To choose a part, move the playhead to where it starts and click **Mark Start** 
 - **Cut Out** removes the part you chose, as a new file ending in `(Cut)`.
 - **Split at Playhead** makes two new files from the recording, ending in `(Part 1)` and `(Part 2)`.
 
-Editing never changes or deletes the recording you started from: each edit makes new files beside it. Editing needs the Media toolkit, the programs Offlane uses for video and audio, downloaded once. See [toolkits](/docs/toolkits).
+Editing never changes or deletes the recording you started from: each edit makes new files beside it. Drawing the waveform and editing need the Media toolkit, the programs Offlane uses for video and audio, downloaded once. See [toolkits](/docs/toolkits).
 
 **Rename** gives the recording a new name. Type it and press <Keys>↵</Keys>, or click **Cancel**. Offlane won’t use a name another recording in the folder already has.
 
@@ -81,10 +81,10 @@ Search Recordings finds a word said in your recordings and plays it from that mo
     Offlane reads the words of every recording that already has them, as described below.
   </Step>
   <Step title="In the launcher, run Search Recordings">
-    Type a word or two that were said. Each passage that has them is listed, with its recording and the moment, such as **Recording 2026-11-20 at 10.15.32 · 4:12**.
+    Type a word or two that were said. Each passage that has them is listed, with its recording and, where it is known, the moment, such as **Recording 2026-11-20 at 10.15.32 · 4:12**.
   </Step>
   <Step title="Choose a passage and press ↵">
-    **Play from Here** opens the recording and plays it from that moment.
+    **Play from Here** opens the recording and plays it from that moment. For a file you transcribed, its run opens in History instead.
   </Step>
 </Steps>
 
@@ -92,7 +92,7 @@ What is searched:
 
 - Recordings in your Recordings folder that have a transcript beside them, as a recorded [meeting](/docs/meetings) does.
 - Files you transcribed with the [Transcribe](/docs/transcribe) tool, while they are in [History](/docs/main-window#history).
-- With **Also Transcribe Recordings with No Transcript** turned on as well, the other recordings in your Recordings folder. Offlane listens to them one at a time and writes down what was said, which takes time and uses power while it runs. It uses macOS’s own speech recognition on macOS 26 or later, or else a speech engine you have downloaded in Settings › Engines, and it needs the Media toolkit. Only the first 8 hours of a recording are heard.
+- With **Also Transcribe Recordings with No Transcript** turned on as well, the other recordings in your Recordings folder. Offlane listens to them one at a time and writes down what was said, which takes time and uses power while it runs. It uses the speech engine chosen for Speak to Type{/* link: /docs/speak-to-type */} if that is ready, or else macOS’s own speech recognition on macOS 26 or later, or else a speech engine you have downloaded in Settings › Engines, and it needs the Media toolkit. Only the first 8 hours of a recording are heard.
 
 Each word you type matches the start of a word said, and accents don’t matter.
 
@@ -131,7 +131,7 @@ Offlane can’t open the folder you chose, for example because it was moved or d
 
 ### FFmpeg isn’t installed yet.
 
-Editing needs the Media toolkit. Install it in Settings › Toolkits.
+The waveform and editing need the Media toolkit. Install it in Settings › Toolkits.
 
 ### Another recording already has that name.
 
