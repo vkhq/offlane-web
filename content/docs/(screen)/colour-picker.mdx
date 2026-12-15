@@ -1,0 +1,79 @@
+---
+title: Colour Picker
+description: Pick a colour from anywhere on the screen, copy it as hex, and find the last ten again in any format.
+covers: [command:pick-colour, command:recent-colours]
+---
+
+**Pick Colour from Screen** shows a magnifier at the pointer. Click on any colour on the screen, in any app, and its hex code, such as `#e5432a`, is on the clipboard. **Recent Colours** keeps the last ten you picked, to copy again as hex, RGB, HSL, OKLCH or SwiftUI.
+
+<OpenInOffline id="command:pick-colour" />
+
+It needs no permission: the magnifier is macOS’s own, and only the colour you click is read.
+
+## Open it
+
+In the [launcher](/docs/launcher), run **Pick Colour from Screen** or **Recent Colours**. Neither has a hotkey to begin with; to give one a hotkey, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**.
+
+## Pick a colour
+
+<Steps>
+  <Step title="Run Pick Colour from Screen">
+    The launcher goes, and macOS’s magnifier follows the pointer.
+  </Step>
+  <Step title="Click the colour you want">
+    A note by the pointer says **Copied #e5432a**, with the colour you picked, and **Recent Colours has it in other formats**.
+  </Step>
+  <Step title="Paste it">
+    Paste the hex code wherever you need it.
+  </Step>
+</Steps>
+
+Press <Keys>Esc</Keys> to stop without picking. The clipboard and Recent Colours are left as they were.
+
+The colour is read as it shows on screen, in standard sRGB, whatever display it is on. It is always solid, with no transparency.
+
+## Find a colour again
+
+Run **Recent Colours**. It lists the last ten colours you picked under **Picked Lately**, the newest first, each with a swatch, its hex code, and its RGB below it. Until you pick one, the search field says **No colours picked yet**.
+
+Type part of a colour’s hex code or RGB value to find it.
+
+- <Keys>↵</Keys> copies it as hex (**Copy Answer**).
+- <Keys>⌘↵</Keys> copies it as RGB, such as `rgb(229, 67, 42)` (**Copy Calculation**).
+- <Keys>⌘K</Keys> lists every way to copy it: **Copy as Hex**, **Copy as RGB**, **Copy as HSL**, **Copy as OKLCH** and **Copy as SwiftUI**.
+
+Picking a colour that is in the list already moves it to the top rather than listing it twice. Past ten, the oldest goes.
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>↵</Keys> | Copies the colour as hex. |
+| <Keys>⌘↵</Keys> | Copies it as RGB. |
+| <Keys>⌘K</Keys> | Lists the other formats to copy it in. |
+
+## Good to know
+
+- Recent Colours is kept when Offlane quits.
+- **Reset Learning**, in Settings › Launcher, forgets the colours too.
+- The [calculator](/docs/calculator#colours) works with colours as well: type a hex code or `rgb(…)` in the launcher to convert it, mix two colours, or check how well one reads on another.
+
+## If something goes wrong
+
+### A colour is being picked already
+
+The magnifier is showing. Click a colour, or press <Keys>Esc</Keys>, then try again.
+
+### The colour magnifier couldn’t be shown
+
+macOS didn’t show its magnifier. Try again.
+
+### Colours can’t be picked on this Mac
+
+Offlane couldn’t reach macOS’s magnifier on this Mac. Quit Offlane and open it again; if it still says so, [ask for help](/docs/support).
+
+## See also
+
+- [Calculator](/docs/calculator)
+- [Captures](/docs/captures)
+- [Text and Codes from the Screen](/docs/text-from-screen)

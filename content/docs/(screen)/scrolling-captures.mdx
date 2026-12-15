@@ -1,0 +1,78 @@
+---
+title: Scrolling Captures
+description: Take a page that is longer than the screen as one tall picture, by scrolling it yourself or letting Offlane scroll it.
+covers: [command:capture-scrolling-area]
+---
+
+A scrolling capture is one long picture of something that doesn’t fit on the screen, such as a web page, a long chat or a document. You pick an area, then scroll what is in it. Offlane takes a picture each time the area changes and joins them into one.
+
+<OpenInOffline id="command:capture-scrolling-area" />
+
+<Needs permission="screen-recording" />
+
+## Open it
+
+In the [launcher](/docs/launcher), run **Capture Scrolling Area**. It has no hotkey to begin with; to give it one, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**.
+
+It needs Screen Recording, like every capture. Having Offlane do the scrolling needs Accessibility as well. [Permissions](/docs/permissions) says what each allows.
+
+## Take a scrolling capture
+
+<Steps>
+  <Step title="Run Capture Scrolling Area">
+    The launcher goes, and the screen is dimmed, as for **Capture Area**.
+  </Step>
+  <Step title="Drag over the part that scrolls">
+    Take the part that moves and little else, such as the page without the browser’s toolbar. The area is outlined, and a small bar shows below it, or above it where there is no room, or inside its bottom edge where there is room for neither, saying **Scroll the area, then Done**, with **Scroll for Me**, **Cancel** and **Done**.
+  </Step>
+  <Step title="Scroll down">
+    Scroll the area as you normally would. Your clicks and scrolls go through the outline to the app under it. A small preview at the top right of the screen shows the long picture growing.
+  </Step>
+  <Step title="Click Done">
+    Or press <Keys>↵</Keys>. The long picture is made, and its card shows, as for any [capture](/docs/captures).
+  </Step>
+</Steps>
+
+Press <Keys>Esc</Keys>, or click **Cancel**, to stop without keeping anything.
+
+If you chose a wait in Settings › Launcher › **Captures** › **Wait Before Capturing**, it comes after you pick the area and before the pictures start.
+
+## Let Offlane scroll
+
+Click **Scroll for Me** in the bar, and Offlane scrolls the area for you; the bar says **Scrolling…**. Click **Stop Scrolling** to take over, or **Done** to finish. When Offlane reaches the end of what scrolls, it finishes by itself.
+
+Scrolling for you needs Accessibility. If Offlane doesn’t have it, the bar says **Allow Accessibility first**, the preview says **Allow Offlane in Accessibility to let it scroll**, and macOS is asked once. You can go on scrolling yourself meanwhile.
+
+## Get a clean picture
+
+- Scroll down only. Scrolling back up adds nothing to the picture.
+- Scroll at an even pace. If you scroll too far at once for Offlane to tell where two pictures meet, it stops there and keeps what joined cleanly.
+- A bar that stays put at the top or bottom of the area, such as a page’s header, is in the picture once, not over and over.
+- Something that moves in place, such as a video playing, is not taken as scrolling.
+
+## Good to know
+
+- A scrolling capture finishes by itself after 10 minutes.
+- The longest picture is 40,000 pixels tall, which on a Retina display is 20,000 points of scrolling, and less for a very wide area. Past that, or after 2,000 pictures, Offlane stops and keeps what it has.
+- The area you pick here isn’t the one **Capture Last Area Again** takes. That is always the last area from **Capture Area**.
+- The pictures taken along the way are deleted as soon as the long one is made, or when you cancel.
+- The long picture is kept for 7 days like every other capture. Save it from its card to keep it.
+
+## If something goes wrong
+
+### The long picture ends early
+
+Offlane couldn’t be sure where two pictures met, so it stopped and kept the picture up to there. This happens when you scroll a long way at once, or where a page has rows that repeat. Try again and scroll more slowly, or use **Scroll for Me**. If the picture reached its largest, start again from where it stopped to take the rest.
+
+### Allow Accessibility first
+
+Offlane can’t scroll for you. Allow it in Accessibility, as [Permissions](/docs/permissions#accessibility) shows, or scroll yourself.
+
+### Nothing happens
+
+The capture couldn’t be taken, and no message says why. Check that Offlane is allowed in System Settings › Privacy & Security › Screen Recording, as [Permissions](/docs/permissions#screen-recording) shows, that no other capture is under way, and that your Mac has macOS 14 or later. Then try again.
+
+## See also
+
+- [Captures](/docs/captures), for the card and what you can do with the picture.
+- [Mark Up Image](/docs/mark-up-image)

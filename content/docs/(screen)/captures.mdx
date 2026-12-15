@@ -1,0 +1,142 @@
+---
+title: Captures
+description: Take a picture of an area, a window or the whole screen, then copy it, save it, mark it up or send it on from the card that follows.
+covers: [command:capture-area, command:capture-window, command:capture-screen, command:capture-last-area, card:timed-screenshot]
+---
+
+A capture is a picture of part of your screen. Offlane takes it at your display’s own sharpness, without its own windows or the pointer, and shows it on a small card where you can copy, save or send it on.
+
+<OpenInOffline id="command:capture-area" />
+
+<Needs macos="14" permission="screen-recording" />
+
+## Open it
+
+The captures are commands in the [launcher](/docs/launcher). Run one by typing its name:
+
+- **Capture Area**: drag out the part of the screen you want.
+- **Capture Window**: click a window.
+- **Capture Screen**: the whole screen the pointer is on.
+- **Capture Last Area Again**: the area you picked last time, with nothing to pick.
+
+None has a hotkey to begin with: to give one a hotkey, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**, as [Aliases and Hotkeys](/docs/aliases-and-hotkeys) shows.
+
+The first time, macOS asks you to allow Offlane in Screen Recording. Until you do, the capture commands take nothing.
+
+## Capture an area
+
+<Steps>
+  <Step title="Run Capture Area">
+    The launcher goes, and every screen is dimmed. The pointer is a crosshair.
+  </Step>
+  <Step title="Drag over what you want">
+    The area shows clear, with a white outline, on the screen you started on. A click, or a drag under 4 points wide or tall, isn’t taken: drag again.
+  </Step>
+  <Step title="Let go">
+    The picture is taken, and its card shows.
+  </Step>
+</Steps>
+
+Press <Keys>Esc</Keys> while you pick to stop without taking anything.
+
+The area is remembered as you let go: **Capture Last Area Again** takes it again without picking. Until you have picked one with **Capture Area**, it takes nothing.
+
+## Capture a window
+
+Run **Capture Window**, move the pointer over the window you want, so that it shows clear, and click it. Only the window is taken, even if another one is over part of it.
+
+The window keeps the shadow macOS draws round it, unless you turn off **Window Shadow** (see [Settings](#settings)).
+
+To open a menu or move the pointer before the picture is taken, set **Wait Before Capturing**, also in [Settings](#settings).
+
+<Feature id="card:timed-screenshot">
+
+## Screenshot in 5 Seconds
+
+For one picture of the whole screen after a wait, type **timed screenshot** or **screenshot in 10 seconds** in the launcher. The row says **Screenshot in 5 Seconds**, or the time you typed, from 1 to 60 seconds. Press <Keys>↵</Keys> on it, which says **Take Screenshot**.
+
+macOS takes this one. It gets no card, and goes straight into the folder where your Mac saves screenshots, named in the way macOS names its own, such as “Screenshot 2026-12-13 at 11.14.05.png”. A notification says **Screenshot Saved** when it is there, or **Screenshot Not Taken** if macOS didn’t save it. If you type more than 60 seconds, the row says **At most 60 seconds**, and 5 seconds are waited instead. It needs Screen Recording too: until Offlane is allowed, macOS is asked and nothing is taken.
+
+</Feature>
+
+## Use the card
+
+Each capture shows on a card in the bottom right corner. It goes after 8 seconds, but not while the pointer is on it or it has the keys. Up to 4 cards stack; a fifth takes the place of the oldest one not held that way.
+
+<Warning>
+  **Delete** deletes the capture at once, with no question, and it can’t be undone.
+</Warning>
+
+<Warning>
+  If Settings › Launcher › **Save Results** is set to **Beside the Original**, what **Mark Up**, **Send to a Tool** or **Run Recipe** makes is saved beside the capture, in Offlane’s own folder, and is deleted with it: on **Delete**, after 7 days, or once more than 500 are kept. Before you send a capture on, set **Save Results** to **In the Save Folder**, or save the capture and work on the saved copy. For one run, press <Keys>⌘K</Keys> on a tool in the launcher and choose **Run and Save in the Save Folder**.
+</Warning>
+
+Move the pointer onto a card to see its buttons:
+
+- **Copy** puts the picture on the clipboard as a file.
+- **Save** saves a copy in the folder where your Mac saves screenshots, which is the Desktop unless you changed it. It is named for when it was taken, such as “Capture 2026-12-13 at 14.05.32.png”, and nothing already there is written over. The card goes, and a note says **Saved to Desktop**, or the name of that folder.
+- **Mark Up** opens the picture in [Mark Up Image](/docs/mark-up-image).
+- **Pin on Top** keeps the picture over your other windows, as below.
+- **More** (**…**), or a right-click, lists **Copy Text**, which copies the words in the picture (the card says **Text Copied**, or **No text found**); **Send to a Tool**, which opens the launcher holding the picture with the [tools](/docs/tools-from-the-launcher) for it; **Run Recipe**, if you have recipes that take a picture (a recipe is a few saved steps you run on any file); and **Delete**.
+
+You can also drag the card into any app, as a file. The X at its top closes it; the capture is still kept.
+
+### Pin a picture on top
+
+**Pin on Top** turns the card into a picture that stays over every other window. Drag it to move it, and drag its edges to resize it. Its buttons copy, save, mark up and drag it, and **Unpin** puts it away. Up to 8 can be pinned at once.
+
+## Keys
+
+Click a card to give it the keys; <Keys>Tab</Keys> and <Keys>⇧Tab</Keys> move between cards.
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>⌘C</Keys> | Copies the picture. |
+| <Keys>⌘S</Keys> | Saves it. |
+| <Keys>⌘E</Keys> | Opens it in Mark Up Image. |
+| <Keys>⇧⌘C</Keys> | Copies the text in it. |
+| <Keys>⌘P</Keys> | Pins it on top. |
+| <Keys>⌘K</Keys> | Sends it to a tool. |
+| <Keys>⌘⌫</Keys> | Deletes it. |
+| <Keys>Esc</Keys> | Closes the card, or unpins a pinned picture. |
+
+## Settings
+
+These are in Settings › Launcher › **Captures**, for every capture taken from the launcher or by hotkey.
+
+<Shot id="settings-captures" alt="The Captures section of Settings › Launcher: Wait Before Capturing set to None, and Window Shadow turned on." />
+
+- **Wait Before Capturing**: **None**, **3 Seconds**, **5 Seconds** or **10 Seconds**. It starts at **None**. The wait comes after you pick the area or window.
+- **Window Shadow** keeps the shadow round a window that **Capture Window** takes. It is on to begin with.
+
+## Good to know
+
+- Captures are kept in Offlane’s own folder on this Mac for 7 days, and at most 500; past that, the oldest go first. A copy you saved stays where you saved it.
+- **Copy** and dragging hand over the capture Offlane keeps, not a separate copy. Paste or drop it before it is deleted.
+- Cards aren’t kept when Offlane quits; captures are.
+- Only one capture can be taken at a time.
+
+## If something goes wrong
+
+### A capture command does nothing
+
+No message says why. Check these, then try again:
+
+- Offlane is allowed in System Settings › Privacy & Security › Screen Recording, as [Permissions](/docs/permissions#screen-recording) shows.
+- For **Capture Last Area Again**, you have picked an area with **Capture Area** before.
+- No other capture is under way. Finish it, or press <Keys>Esc</Keys>.
+- Your Mac has macOS 14 or later.
+
+### The capture couldn’t be saved
+
+Check that the folder where your Mac saves screenshots is there, then try again.
+
+### The text couldn’t be read
+
+**Copy Text** failed. Try again, or open the picture in [Extract Text](/docs/extract-text).
+
+## See also
+
+- [Scrolling Captures](/docs/scrolling-captures), for a long page as one picture.
+- [Record the Screen](/docs/record-the-screen), for a video.
+- [Mark Up Image](/docs/mark-up-image)

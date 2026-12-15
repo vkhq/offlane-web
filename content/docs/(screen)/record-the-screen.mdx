@@ -1,0 +1,147 @@
+---
+title: Record the Screen
+description: Record an area, a window or the whole screen as a video, with your Mac’s sound, your voice and your camera if you like.
+covers: [command:record-area, command:record-window, command:record-screen, command:pause-recording, command:stop-recording, command:show-save-folder]
+---
+
+Offlane records part of your screen, or all of it, as a video. A bar at the top of the screen shows the time and lets you pause and stop.
+
+<OpenInOffline id="command:record-area" />
+
+<Needs macos="15" permission="screen-recording" />
+
+<Shot id="tool:record-screen" alt="Record Screen in Offlane’s window, saying Ready to record, with switches for The Mac’s Sound, Microphone, Camera and Note Shortcuts, and the buttons Record Area, Record Window and Record Screen." />
+
+## Open it
+
+Start it either way:
+
+- In the [launcher](/docs/launcher), run **Record Area**, **Record Window** or **Record Screen**. None has a hotkey to begin with; to give one a hotkey, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**.
+- In Offlane’s window, open the [Record Screen](/docs/record-screen) tool and click one of the same three buttons. There you choose the sound and the camera.
+
+The first time, macOS asks you to allow Offlane in Screen Recording. Until you do, nothing is recorded, and the tool’s page says **Allow Offlane in Screen Recording, then try again**.
+
+## Choose the sound and the camera
+
+These switches are on the Record Screen tool’s page, and are kept for every recording after, however it is started:
+
+- **The Mac’s Sound**: what your Mac plays. On to begin with.
+- **Microphone**: your voice. Off to begin with.
+- **Camera**: you, in a round bubble in a corner. Off to begin with.
+- **Note Shortcuts**: the shortcuts you press, such as <Keys>⌘C</Keys>, not what you type, to show on the recording later. Off to begin with.
+
+macOS asks the first time you record with the microphone or the camera.
+
+## Record
+
+<Steps>
+  <Step title="Choose what to record">
+    **Record Area**: the screen is dimmed; drag over the part to record. **Record Window**: click the window to record. **Record Screen**: the whole screen the pointer is on, with nothing to pick. Press <Keys>Esc</Keys> while you pick to give up.
+  </Step>
+  <Step title="Do what you want to show">
+    The bar at the top of the screen counts the time. It stays over every app and Space, but is never in the recording, nor are Offlane’s other windows. Drag it where you like; it stays there for the next recording, until Offlane quits.
+  </Step>
+  <Step title="Click Stop">
+    The bar says **Saving…** while the recording is made into one file. Then the launcher opens holding it.
+  </Step>
+</Steps>
+
+## Pause and resume
+
+Click **Pause** on the bar, and **Resume** to go on. The time stops while paused, and the paused part isn’t in the video. You can also run **Pause or Resume Recording** in the launcher, or give it a hotkey. A recording can be paused up to 99 times.
+
+## Stop
+
+Click **Stop** on the bar or on the tool’s page, or run **Stop Recording** in the launcher. Give **Stop Recording** a hotkey to stop from any app.
+
+A recording stopped from macOS’s own menu, or that stops by itself, can’t be reached from Offlane: see [A recording that stopped by itself](#a-recording-that-stopped-by-itself).
+
+## After you stop
+
+When you stop it from Offlane, the launcher opens holding the recording, and asks **What do you want to do?**, with the [tools](/docs/tools-from-the-launcher) that work on a video, such as **Trim Video** or **Compress Video**. Its **File** section has **Open**, **Reveal in Finder**, **Quick Look**, **Copy File** and **Copy Path**.
+
+<Warning>
+  Offlane keeps each recording for 7 days, then deletes it. It can go sooner: past 500 captures and recordings, the oldest are deleted first. To keep one, choose **Copy File** and paste it into a folder in Finder.
+</Warning>
+
+<Warning>
+  If Settings › Launcher › **Save Results** is set to **Beside the Original**, what a tool makes from the recording is saved beside it, in Offlane’s own folder, and is deleted with the recording. Before you run the tool, press <Keys>⌘K</Keys> on it and choose **Run and Save in the Save Folder**, or set **Save Results** to **In the Save Folder**.
+</Warning>
+
+Otherwise, what a tool makes from a recording goes to your save folder, as any tool’s results do: see [Results](/docs/results#where-results-are-saved).
+
+<Feature id="command:show-save-folder">
+
+To open your save folder, where Offlane’s tools put their results, run **Show Save Folder** in the launcher. The launcher goes, and the folder opens in Finder. Recordings themselves aren’t kept there.
+
+</Feature>
+
+### A recording that stopped by itself
+
+When a recording stops by itself, is stopped from macOS’s own menu, or is finished when Offlane opens after quitting during it, the launcher doesn’t open. The recording is kept in Offlane’s own folder, but this version of Offlane has no way to open it, and it is deleted after 7 days. To use a recording, stop it with **Stop**, as above, and keep it from the launcher.
+
+## Show clicks and shortcuts
+
+As it records, Offlane notes where the pointer goes and each click. With **Note Shortcuts** on, it notes the shortcuts you press too, if Offlane is allowed in Accessibility; it never asks for it while you record. Open the recording in [Make Easier to Follow](/docs/easier-to-follow) to show them in a copy of the video.
+
+## Good to know
+
+- A recording stops by itself after 3 hours. What was recorded is kept.
+- Recording needs 1 GB free on your disk to start. Below that while recording, the bar says **The disk is nearly full**, and below 300 MB the recording stops and is kept.
+- If the window you are recording closes, or the screen is unplugged, the recording stops and is kept.
+- Recordings are named for when they began, such as “Recording 2026-12-13 at 14.05.32.mov”.
+
+## If something goes wrong
+
+These messages show on the Record Screen tool’s page. A recording command run from the launcher or by hotkey that can’t start shows nothing: start it from the tool’s page to see why.
+
+### Allow Offlane in Screen Recording, then try again
+
+Allow Offlane in System Settings › Privacy & Security › Screen Recording, as [Permissions](/docs/permissions#screen-recording) shows, then try again.
+
+### Allow Offlane in Microphone, then try again
+
+Allow it as [Permissions](/docs/permissions#microphone) shows, or turn **Microphone** off.
+
+### Allow Offlane in Camera, then try again
+
+The same, for **Camera**. See [Permissions](/docs/permissions#camera).
+
+### Recording the screen needs macOS 15 or later
+
+The tool’s page says so in place of its buttons.
+
+### The disk is too full to record
+
+Make at least 1 GB free, then try again.
+
+### A recording is under way already
+
+Only one recording can be made at a time, and not while a [capture](/docs/captures) is being taken. Finish the one under way first.
+
+### A recording can be paused at most 99 times
+
+Stop this recording and start another.
+
+### Shortcuts aren’t being noted. Allow Offlane in Accessibility to show them next time
+
+The recording goes on without them. Allow Offlane in Accessibility, as [Permissions](/docs/permissions#accessibility) shows, before the next one.
+
+### Nothing was recorded
+
+The recording ended before anything was written, so there is nothing to keep.
+
+### The recording couldn’t be started
+
+Something went wrong as the recording began. Try again.
+
+### The bar says why it stopped
+
+When a recording stops by itself, the bar says why for a moment, such as **What was being recorded went away. The recording so far is kept** or **Recordings stop after three hours. This one is kept**. The launcher doesn’t open with it: see [A recording that stopped by itself](#a-recording-that-stopped-by-itself).
+
+## See also
+
+- [Record Screen](/docs/record-screen), the tool.
+- [Captures](/docs/captures), for a still picture.
+- [Make Easier to Follow](/docs/easier-to-follow)
+- [Results](/docs/results), for the save folder.
