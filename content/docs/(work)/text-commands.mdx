@@ -1,6 +1,6 @@
 ---
 title: Reshape, Translate and Look Up
-description: Change selected or copied text, translate it on your Mac, and look up a web address, from the launcher.
+description: Change selected or copied text, translate it on your Mac, and look up a site or an address, from the launcher.
 covers: [command:reshape-text, card:reshape, command:translate, card:look-up]
 ---
 
@@ -8,7 +8,7 @@ Three commands in the [launcher](/docs/launcher) work on something you have sele
 
 - **Reshape Text** changes text: capitals, lines, JSON, encodings and counts.
 - **Translate** translates text into another language, on your Mac.
-- **Look Up** asks the network about a web address: whether it answers, its addresses, and who registered it.
+- **Look Up** asks the network about a site’s name or an IP address: whether it answers, its addresses, and who registered it.
 
 <OpenInOffline id="command:reshape-text" />
 
@@ -78,17 +78,17 @@ Up to 50 pairs can be saved. To delete one, press <Keys>⌘K</Keys> on it and ch
 
 ### Where it is translated
 
-Translation is done on your Mac, and nothing you translate is kept or sent. On macOS 26.4 or later, Offlane uses macOS’s own translation when you have added languages in System Settings › General › Language & Region › Translation Languages. Otherwise it uses a translation engine you have downloaded in the [Translate tool](/docs/translate). The launcher never downloads anything itself.
+Translation is done on your Mac, and nothing you translate is kept or sent. On macOS 26.4 or later, Offlane uses macOS’s own translation, between the languages added in System Settings › General › Language & Region › Translation Languages; if one isn’t added, it says which to add. On an older Mac, it uses a translation engine you have downloaded in the [Translate tool](/docs/translate). The launcher never downloads anything itself.
 
-## Look up a web address
+## Look up a site or an address
 
-Type **ping**, **dig**, **look up**, **dns** or **whois** and a web address or an IP address in the launcher, such as `ping example.com`. Three rows are offered, the one you asked for first:
+Type **ping**, **dig**, **look up**, **dns** or **whois** and a site’s name or an IP address in the launcher, not a whole link, such as `ping example.com`. Three rows are offered, the one you asked for first:
 
 - **Ping** and the address: whether it answers, and how fast.
-- **Look Up** and the address: its addresses, from DNS.
+- **Look Up** and the address: its IPv4 addresses, or for an IP address its name, from your Mac’s DNS servers.
 - **Who Owns** and the address: who registered it, from whois.
 
-Press <Keys>↵</Keys> on a row to run it. Nothing is sent until you do. The answer opens as a page of text in the launcher. A lookup stops after 15 seconds.
+Press <Keys>↵</Keys> on a row to run it. Nothing is sent until you do. Then only the name or address you typed is sent: Ping sends four pings to it, Look Up asks your Mac’s DNS servers, and Who Owns asks whois servers. The answer opens as a page of text in the launcher. A lookup stops after 15 seconds.
 
 ## Good to know
 
@@ -108,15 +108,15 @@ Reshape a part of the text at a time.
 
 ### Copied: press ⌘V. To paste at once, allow Accessibility in Settings
 
-Offlane isn’t allowed to paste for you, so it copied the result. Press <Keys>⌘V</Keys>, or allow Accessibility in Settings › Launcher.
+Offlane couldn’t paste for you, because it isn’t allowed Accessibility or a password field has the keyboard, so it copied the result. Press <Keys>⌘V</Keys>, or allow Accessibility in Settings › Launcher.
 
 ### Translation isn’t set up on this Mac yet. Open the Translate tool to set it up.
 
-Your Mac has no translation ready. Open the [Translate tool](/docs/translate) and download an engine, or on macOS 26.4 or later, add languages in System Settings › General › Language & Region › Translation Languages.
+Your Mac has no translation ready. On macOS before 26.4, open the [Translate tool](/docs/translate) and download an engine and its languages.
 
 ### The language couldn’t be told. Choose it with Translate From….
 
-The text is too short to tell its language. Press <Keys>⌘K</Keys> and choose **Translate From…**.
+Offlane couldn’t find the text’s language, and none could be assumed. Press <Keys>⌘K</Keys> and choose **Translate From…**.
 
 ### The selected text is too long to translate here: 5,000 characters at most.
 
