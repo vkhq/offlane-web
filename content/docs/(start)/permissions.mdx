@@ -10,7 +10,7 @@ macOS asks you before an app may do certain things, such as paste into another a
 
 Settings › Launcher has a **Permissions** section with the five the launcher uses: **Accessibility**, **Automation: Finder**, **Automation: System Events**, **Bluetooth** and **Screen Recording**. Each row says what it is for and where it stands: **Allowed**, **Not Allowed**, **Not Asked Yet** or **Unknown**.
 
-Settings › Tweaks says beside each tweak what it needs, such as “Needs Input Monitoring (not allowed) and Accessibility (allowed).” A tweak is a small change to how your Mac behaves, which you turn on there.
+Settings › Tweaks says beside each tweak what it needs, such as “Needs Input Monitoring (not allowed) and Accessibility (allowed).” A [tweak](/docs/tweaks) is a small change to how your Mac behaves, which you turn on there.
 
 ## Allow a permission
 
@@ -37,10 +37,10 @@ Open System Settings, choose **Privacy & Security**, then the permission, and tu
 Lets Offlane act in other apps for you. It is used to:
 
 - Paste what you pick in Clipboard History, Snippets, Characters and Translate into the app you are in.
-- Search the menus of the app in front, with **Search Menu Items**.
-- Switch to, close and move windows from the launcher, and dismiss notifications.
+- Search the menus of the app in front, with [**Search Menu Items**](/docs/menu-search).
+- Switch to, close and [move windows](/docs/window-management) from the launcher, and dismiss notifications.
 - Run most tweaks, such as Drag to the Edge to Snap and Close Last Window Quits.
-- Note the keys you press in a screen recording, and scroll a page for a scrolling capture.
+- Note the keys you press in a screen recording, and scroll a page for a [scrolling capture](/docs/scrolling-captures).
 
 Without it, what you pick is copied rather than pasted, and Offlane says **Copied: press ⌘V. To paste at once, allow Accessibility in Settings**. Features that can’t work without it say so, such as **Allow Accessibility in Settings › Launcher first**.
 
@@ -52,15 +52,15 @@ Lets Offlane notice the keys and mouse buttons you press in any app. Most tweaks
 
 ## Screen Recording
 
-Lets Offlane see what is on the screen. It is used to capture and record the screen, and to show pictures of your windows, and the names of those on other Spaces, in Window List and in the Window Cycler tweak. Without it, the capture and recording commands say **Allow Offlane in Screen Recording, then try again**, and Window List shows a row, **Show Pictures of Windows**, to allow it.
+Lets Offlane see what is on the screen. It is used to [capture](/docs/captures) and [record](/docs/record-the-screen) the screen, and to show pictures of your windows, and the names of those on other Spaces, in [Window List](/docs/window-layouts) and in the Window Cycler tweak. Without it, the capture and recording commands take nothing, the [Record Screen](/docs/record-screen) tool’s page says **Allow Offlane in Screen Recording, then try again**, and Window List shows a row, **Show Pictures of Windows**, to allow it.
 
 ## Camera
 
-Lets a screen recording show you in a round bubble in a corner, when you turn on its **Camera** option. macOS asks the first time. If you said no, the recording says **Allow Offlane in Camera, then try again**.
+Lets a screen recording show you in a round bubble in a corner, when you turn on its **Camera** option. macOS asks the first time. If you said no, the Record Screen tool’s page says **Allow Offlane in Camera, then try again**.
 
 ## Microphone
 
-Lets Offlane record your voice: in Record Audio, in a screen recording with its **Microphone** option on, in meetings and for Speak to Type. macOS asks the first time. If you said no, a screen recording says **Allow Offlane in Microphone, then try again**.
+Lets Offlane record your voice: in Record Audio, in a screen recording with its **Microphone** option on, in [meetings](/docs/meetings) and for Speak to Type. macOS asks the first time. If you said no, the Record Screen tool’s page says **Allow Offlane in Microphone, then try again** for a screen recording.
 
 ## System Audio Recording
 
@@ -72,7 +72,7 @@ Lets the calculator work out a travel time from where you are, when you type onl
 
 ## Calendar
 
-Lets Offlane read your events and add new ones. It is used by the **Today** page in Offlane’s window, by **Today** and **Agenda** in the launcher, by **Quick Add** to add an event, and by Settings › Launcher › **Agenda**, which can notify you before each event and show the next one in the menu bar.
+Lets Offlane read your events and add new ones. It is used by the **Today** page in Offlane’s window, by [**Today** and **Agenda**](/docs/today) in the launcher, by **Quick Add** to add an event, and by Settings › Launcher › **Agenda**, which can notify you before each event and show the next one in the menu bar.
 
 To let macOS ask, click **Allow Calendar** in Settings › Launcher › **Agenda**, or on the Today page. Settings › Launcher › **Agenda** says where it stands, such as **Calendar Allowed** or **Calendar Not Allowed**. If macOS has let Offlane add events but not read them, it says **Calendar: Adding Only**.
 
@@ -82,7 +82,7 @@ Lets Offlane read your reminders and add new ones. The **Today** page and **Toda
 
 ## Bluetooth
 
-Lets the tweak **Bluetooth Off While Asleep** turn Bluetooth off as your Mac sleeps and back on as it wakes. Nothing else uses it.
+Lets the tweak [**Bluetooth Off While Asleep**](/docs/tweaks#bluetooth-off-while-asleep) turn Bluetooth off as your Mac sleeps and back on as it wakes. Nothing else uses it.
 
 ## Automation: Finder
 
@@ -90,13 +90,13 @@ Lets Offlane ask Finder which files you have selected, so the launcher can use t
 
 ## Automation: System Events
 
-Lets the launcher’s system commands work: **Toggle Dark Mode**, **Toggle Automatic Dark Mode**, **Restart**, **Shut Down**, **Log Out**, **Hide All Apps**, **Quit All Apps**, **Quit All Apps: Apps to Keep** and **Stay Awake While an App Runs**. Without it, the launcher shows **Allow Offlane to control System Events** under **Permission Needed**. Choose it to open System Settings.
+Lets the launcher’s [system commands](/docs/system-commands) work: **Toggle Dark Mode**, **Toggle Automatic Dark Mode**, **Restart**, **Shut Down**, **Log Out**, **Hide All Apps**, **Quit All Apps**, **Quit All Apps: Apps to Keep** and **Stay Awake While an App Runs**. Without it, the launcher shows **Allow Offlane to control System Events** under **Permission Needed**. Choose it to open System Settings.
 
 ## Full Disk Access
 
 Lets Offlane list the files in every folder, so the launcher can find any of them by name. The first time you search your files, the launcher offers **Allow Full Disk Access**, **Home Folder Only** or **Not Now**. Without it, some folders aren’t listed: once you have started searching your files, Settings › Launcher shows **Full Disk Access: Off. Some folders aren’t listed.** with **Open Privacy Settings** beside it. If you take back access Offlane had, it says **Full Disk Access is off, so some folders aren’t listed.** instead.
 
-Disk Tidy needs it only to look at your device backups and the Trash.
+[Disk Tidy](/docs/disk-tidy) needs it only to look at your device backups and the Trash.
 
 ## Folder access
 

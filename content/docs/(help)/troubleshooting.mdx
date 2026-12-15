@@ -52,7 +52,15 @@ Open Settings › Launcher and look at **Permissions**. Each row shows what macO
 
 To see every permission at once, run **Permission Check** in the launcher, then **Permission Check Results**. [Permissions](/docs/permissions#check-every-permission) says more.
 
-For the camera or the microphone, **Reset a Permission** in the launcher makes macOS ask again. Type **reset microphone for Offlane**, choose Offlane, and press <Keys>↵</Keys> twice to confirm.
+For the camera or the microphone, [**Reset a Permission**](/docs/manage-apps#make-an-app-ask-again-for-the-camera-or-microphone) in the launcher makes macOS ask again. Type **reset microphone for Offlane**, choose Offlane, and press <Keys>↵</Keys> twice to confirm.
+
+### A capture or a screen recording does nothing
+
+A capture or a recording run from the launcher or by a hotkey says nothing when it can’t start. Most often, Offlane isn’t allowed in [Screen Recording](/docs/permissions#screen-recording) yet: allow it, then try again. [Captures](/docs/captures#a-capture-command-does-nothing) and [Record the Screen](/docs/record-the-screen#if-something-goes-wrong) list the other reasons.
+
+### A tweak is turned on but does nothing
+
+Look at it in Settings › Tweaks. A tweak waiting for a permission says so, such as **Turned on, and waiting for Accessibility to be allowed in System Settings.** Click **Open System Settings** and turn on the switch beside Offlane. [Tweaks](/docs/tweaks#if-something-goes-wrong) says what its other messages mean.
 
 ### macOS doesn’t ask
 
@@ -62,7 +70,7 @@ It asks only once. After that, you change your answer in System Settings › Pri
 
 ### The Mac’s own sound couldn’t be recorded. Choose Microphone, then try again.
 
-You chose **System Audio** or **Both**, and no sound of the Mac’s came. Offlane needs the [System Audio Recording](/docs/permissions#system-audio-recording) permission for this. Allow it in System Settings › Privacy & Security, then try again. [Record Audio](/docs/record-audio#if-something-goes-wrong) has the microphone’s messages too.
+You chose **System Audio** or **Both**, and no sound of the Mac’s came. Offlane needs the [System Audio Recording](/docs/permissions#system-audio-recording) permission for this. Allow it in System Settings › Privacy & Security, then try again. [Record Audio](/docs/record-audio#if-something-goes-wrong), [Meetings](/docs/meetings#if-something-goes-wrong) and [Recordings](/docs/recordings#if-something-goes-wrong) have the microphone’s messages too.
 
 ### Offlane isn’t allowed to use the microphone.
 
@@ -104,7 +112,7 @@ If you chose to save beside the original and Offlane can’t write in that folde
 
 ### There isn’t enough free space to save it.
 
-Your Mac’s disk is nearly full. Free some space, then run the tool again. Settings › [Storage](/docs/storage-and-privacy) shows what Offlane itself keeps, and what you can clear.
+Your Mac’s disk is nearly full. Free some space, then run the tool again. [Disk Tidy](/docs/disk-tidy) finds the folders that take the most, and moves caches, copies and unused apps to the Trash. Settings › [Storage](/docs/storage-and-privacy) shows what Offlane itself keeps, and what you can clear.
 
 ### Offlane isn’t allowed to save in the save folder.
 
