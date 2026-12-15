@@ -193,7 +193,7 @@ export function proseOfCode(source, name) {
       const parts = [node.head, ...node.templateSpans.map((span) => span.literal)];
       const to = givenTo(node);
       const text = parts.map((part) => part.text).join(' ');
-      if ((to !== undefined && WORD_NAMES.has(to)) || (to !== 'className' && isSentence(text.trim() ? text : ''))) {
+      if ((to !== undefined && WORD_NAMES.has(to)) || (to !== 'className' && isSentence(text))) {
         for (const part of parts) keep(prose, source, part.getStart(file), part.getEnd());
       }
       // The expressions inside may have words of their own.
