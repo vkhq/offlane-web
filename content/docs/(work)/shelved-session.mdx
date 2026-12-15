@@ -35,7 +35,7 @@ To keep a browser’s tabs, Offlane must be allowed to control it. The first tim
 
 <Steps>
   <Step title="Run Shelve Everything">
-    Offlane says how many apps it will quit, and asks you to press <Keys>↵</Keys> again to be sure.
+    Offlane says how many apps it will quit, or names the one app, and asks you to press <Keys>↵</Keys> again to be sure.
   </Step>
   <Step title="Press ↵ again">
     If some apps have unsaved changes, Offlane lists them under **Apps with Unsaved Changes**, all unticked. Tick those you want to quit too: each asks you to save first. The rest stay open, and are shelved as they are. Click **Shelve Everything**.
@@ -58,7 +58,7 @@ Run **Shelved Session**. It shows when the session was shelved, how many apps, w
 Run **Restore Shelved Session**. Offlane:
 
 1. Opens each app on the shelf that isn’t running.
-2. Reopens the tabs each browser didn’t reopen by itself, and selects the tab that was in front.
+2. Reopens the tabs each browser didn’t reopen by itself, and selects the tab that was in front where it can.
 3. Puts the windows back where they were. A window that was on a display that isn’t connected goes on the nearest one.
 4. Hides the apps that were hidden, and brings the app that was in front forward.
 
@@ -74,9 +74,9 @@ Run **Forget Shelved Session**.
 
 ## Good to know
 
-- Up to 100 apps are shelved, with up to 50 windows each, and up to 2,000 tabs in all.
-- The places of minimised and full-screen windows aren’t kept.
-- The shelf is kept on this Mac only, encrypted. It isn’t part of [backups](/docs/backups).
+- Up to 100 apps are shelved, with up to 50 windows each and 200 in all, and up to 2,000 tabs in all.
+- Minimised and full-screen windows aren’t kept.
+- The shelf is kept on this Mac only, encrypted. It isn’t part of [backups](/docs/backups). **Reset…** for the launcher in [Settings › Storage](/docs/storage-and-privacy) deletes it too.
 - Apps without a Dock icon, such as those that live in the menu bar, are never shelved.
 - To keep a set of apps, files and tabs you open again and again, make a [project](/docs/projects) instead.
 
@@ -88,11 +88,11 @@ Allow Accessibility for Offlane, as in [Permissions](/docs/permissions), then ru
 
 ### Tabs weren’t reopened in Safari
 
-Offlane wasn’t allowed to control that browser. The shelf has been emptied, so those tabs can’t be reopened from it. Before you shelve again, turn on Offlane under that browser in System Settings › Privacy & Security › Automation.
+Offlane couldn’t control that browser: it wasn’t allowed, or it didn’t answer. If every app opened, the shelf has been emptied, so those tabs can’t be reopened from it. Before you shelve again, turn on Offlane under that browser in System Settings › Privacy & Security › Automation.
 
 ### An app is still open
 
-The notification names every app still open: those you chose to leave open, a browser whose tabs couldn’t be read, and any that didn’t quit. One may be asking you to save, or may not have answered. Quit it yourself if you want to.
+The notification names the apps still open, or with four or more, the first two and how many more: those you chose to leave open, a browser whose tabs couldn’t be read, and any that didn’t quit. One may be asking you to save, or may not have answered. Quit it yourself if you want to.
 
 ### Nothing is shelved
 

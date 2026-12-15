@@ -17,23 +17,23 @@ Type in the search field to find a file in the tray by its name.
 
 ## Put files in the tray
 
-A recipe can put the files it makes in the tray. In the recipe’s editor, below **Name Them**, tick **Put on the Top-Edge Tray**. Each time you run the recipe, what it made is added to the tray. More on recipes{/* link: /docs/recipes */}.
+A recipe can put the files it makes in the tray. In the recipe’s editor, below **Name Them**, tick **Put on the Top-Edge Tray**. Each time the recipe finishes, what it made is added to the tray. A run you stop adds nothing. More on recipes{/* link: /docs/recipes */}.
 
 A folder rule{/* link: /docs/folder-rules */} never puts its results in the tray: that is done only for runs you start yourself.
 
-The tray holds up to 100 files. A file that is in the tray already isn’t added twice.
+The tray holds up to 100 files. Once it is full, new files aren’t added until you make room: nothing already in it is taken out. A file that is in the tray already, even moved, isn’t added twice.
 
 ## Use a file in the tray
 
 Choose a file and press <Keys>↵</Keys> to open it, or <Keys>⌘↵</Keys> to show it in Finder. Press <Keys>⌘K</Keys> for everything else you can do with it: **Open**, **Reveal in Finder**, **Quick Look**, **Copy File**, **Copy Path**, **Copy Name** and **Move to Trash**. These work as they do for any file the launcher finds, as in [File Search](/docs/file-search).
 
 <Warning>
-  **Move to Trash** moves the file itself to the Trash, not only its place in the tray. Offlane asks you to choose it a second time to be sure.
+  **Move to Trash** moves the file itself to the Trash. Offlane asks you to choose it a second time to be sure.
 </Warning>
 
 ## When files move
 
-Each time you open the tray, Offlane looks for each file. A file you have moved or renamed is found again where it is now. A file that can’t be found anywhere, because it was deleted, is taken out of the tray.
+Each time you open the tray, or files are added to it, Offlane looks for each file. A file you have moved or renamed is usually found again where it is now. A file that can’t be found anywhere, because it was deleted, is taken out of the tray.
 
 ## Clear the tray
 
