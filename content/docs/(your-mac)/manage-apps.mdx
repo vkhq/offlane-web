@@ -80,14 +80,14 @@ Type **intel apps**, **rosetta** or **apps using rosetta**, and press <Keys>↵<
 Type **background services**, **launch agents** or **what runs in the background**, and press <Keys>↵</Keys> on **Background Services**. **Your Services** lists what runs in the background for you. Each row says whether it is **Running**, **Waiting** or **Stopped**, and when it starts. Apple’s, Offlane’s own and those that run for every user of the Mac are never listed.
 
 <Warning>
-  Background Services does change your Mac. Stopping a running service ends it, and **Restart** ends it and starts it again. **Start** and **Run Now** run its program. A stopped service stays stopped until you next log in, when macOS loads it again. Its file is never changed.
+  Background Services does change your Mac. Stopping a running service ends it, and **Restart** ends it and starts it again. **Start** loads it, which runs its program if it starts at login or is kept running. **Run Now** runs its program. A stopped service stays stopped until you next log in, when macOS loads it again. Its file is never changed.
 </Warning>
 
 - <Keys>↵</Keys> is **Stop** on a service that is running or waiting, and **Start** on one that is stopped.
 - <Keys>⌘K</Keys> has **Restart** for a running service, **Run Now** for a waiting one, **Show in Finder**, and **Copy Process ID** for one that runs.
 - **Put It Back** shows once you have changed a service. It puts it back as it was before Offlane first stopped or started it.
 
-Each change asks first, such as **Press ↵ again to stop**, the service’s name, and **which ends it**. Press the same key again to go ahead.
+Each change asks first, such as **Press ↵ again to stop postgresql, which ends it**. Press the same key again to go ahead.
 
 </Feature>
 
@@ -95,7 +95,7 @@ Each change asks first, such as **Press ↵ again to stop**, the service’s nam
 
 ## See what has installed itself into macOS
 
-Type **extensions**, **system extensions** or **kernel extensions**, and press <Keys>↵</Keys> on **Extensions**. It lists the extensions apps have installed into macOS, by kind, such as **Network**, **Drivers** and **Security**. Each says which app it came with and whether it is **On**, **Off**, **Allowed, not running** or **Waiting for you to allow it**.
+Type **extensions**, **system extensions** or **kernel extensions**, and press <Keys>↵</Keys> on **Extensions**. It lists the extensions apps have installed into macOS, by kind, such as **Network**, **Drivers** and **Security**. Each says which app it came with and whether it is **On**, **Off**, **Allowed, not running**, **Waiting for you to allow it**, **Stopped** or **Removed when the Mac restarts**.
 
 Extensions changes nothing. Press <Keys>↵</Keys> on a row to open **Login Items & Extensions** in System Settings, where you allow an extension or turn it off. <Keys>⌘K</Keys> has **Copy Bundle ID**.
 
