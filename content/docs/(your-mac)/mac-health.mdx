@@ -4,7 +4,7 @@ description: Find out why your Mac is slow, what crashed, how its battery, prote
 covers: [card:slow, card:crashed, card:battery, card:security-check, card:software-updates, card:back-up-now, card:mac-details, card:uptime, card:fix, card:printer, card:secure-input]
 ---
 
-These are answers to everyday questions about your Mac, each a row in the [launcher](/docs/launcher), the search window Offlane opens with a hotkey.
+These answer everyday questions about your Mac, each a row in the [launcher](/docs/launcher), the search window Offlane opens with a hotkey.
 
 ## Open it
 
@@ -14,7 +14,7 @@ In the launcher, type a phrase such as **my mac is slow**, **what crashed**, **b
 
 ## My Mac Is Slow
 
-Choose **My Mac Is Slow**. Offlane reads the processor, memory, the startup disk, heat and how long the Mac has been on, and says what is wrong in one sentence. **What Was Measured** has a row for each that could be read, wrong ones first. The processor counts as busy at 80%, memory as nearly full at 90%, and the startup disk as nearly full below 10 GB or 5% free.
+Choose **My Mac Is Slow**. Offlane reads the processor, memory, the startup disk, heat and how long the Mac has been on, and says what is wrong in one sentence. **What Was Measured** has a row for the processor, memory and the startup disk, and for heat and uptime where they could be read, wrong ones first. A row that couldn’t be read says **Couldn’t be read**. The processor counts as busy at 80%, memory as nearly full at 90%, and the startup disk as nearly full below 10 GB or 5% free.
 
 Press <Keys>↵</Keys> on a row to open what helps: **Open Top**, **Open Disk Tidy** or **Open Activity Board**. After 30 days on, the **Uptime** row says **A restart may help** and offers **Restart Your Mac**.
 
@@ -58,7 +58,7 @@ Choose **Security Check** to read whether **FileVault**, the **Firewall**, **Gat
 
 Choose **Software Updates** to ask Apple what macOS has waiting to install. It says **Looking for updates… This can take a minute.** Each update shows its version where its name doesn’t already say it, its size, and **Needs a restart** if it needs one.
 
-Nothing is installed from here. Press <Keys>↵</Keys> to **Open Software Update** in System Settings, and install from there.
+Nothing is installed from here. Press <Keys>↵</Keys> to **Open Software Update** in System Settings to install.
 
 </Feature>
 
@@ -100,13 +100,13 @@ Fix Something restarts a part of macOS that is stuck. Type **fix something** for
 
 - Under **Restart**: **Finder**, **Dock**, **Menu Bar**, **Copy and Paste**, **AirDrop**, **Notifications** and **iCloud Drive**. Offlane ends the part and macOS starts it again: at once, or for **Copy and Paste**, **AirDrop** and **iCloud Drive**, when it is next needed.
 - Under **Refresh**: **Previews**, which clears the previews of files so they are made again, and **Fonts**, which clears the fonts’ caches.
-- Under **Needs an Administrator**: **Sound**, **Bluetooth** and **Camera**. These open their settings instead.
+- Under **Needs an Administrator**: **Sound**, **Bluetooth** and **Camera**. These open their settings instead, also when you name them.
 
 <Warning>
   Restarting **Finder** stops a copy under way. Restarting **Copy and Paste** empties what is copied. Offlane asks first, such as **Press ↵ again to restart Finder**. A refresh is asked for twice in the same way.
 </Warning>
 
-Then it says how it went, such as **Finder restarted**.
+It then says how it went, such as **Finder restarted**.
 
 </Feature>
 
@@ -128,30 +128,30 @@ Jobs sent by someone else are dimmed. A paused printer’s row opens Printers & 
 
 ## Why Don’t My Shortcuts Work?
 
-While an app has a password field open, macOS keeps keys from every other app, so their shortcuts stop working. Choose **Why Don’t My Shortcuts Work?** to see which app it is, such as **Mail Is Holding the Keyboard**. Close its password field, or use **Show App**.
+While an app has a password field open, macOS keeps keys from every other app, so their shortcuts stop working. Choose **Why Don’t My Shortcuts Work?** to see which app it is, such as **Mail Is Holding the Keyboard**. Close its password field, or, if it is an app, use **Show App**.
 
 <Warning>
   **Quit App**, from <Keys>⌘K</Keys>, quits that app. Offlane asks **Press again to end Mail** first. If it is still running, **Force Quit** is offered, and ends it at once without asking again, so work not saved in it may be lost.
 </Warning>
 
-If the holder can’t be quit from Offlane, such as a part of macOS, there is no **Quit App**: close the password field it shows. If nothing is holding the keyboard, the list says so and offers **Keyboard Shortcuts** and **Accessibility** in System Settings.
+If the holder can’t be quit from Offlane, such as a part of macOS, there is no **Quit App**: close the password field it shows. If nothing is holding the keyboard, the list says **Nothing Is Holding the Keyboard**. Either way it offers **Keyboard Shortcuts** and **Accessibility** in System Settings.
 
 </Feature>
 
 ## Good to know
 
 - Restarting, cancelling, starting a backup and quitting work only from a press in the launcher, never from a link, a hotkey or a script.
-- Security Check, Software Updates, What Crashed, Battery, Mac Details and Uptime only read. They change nothing on your Mac.
+- Security Check, Software Updates, What Crashed, Battery, Mac Details and Uptime only read, and change nothing.
 
 ## If something goes wrong
 
 ### Updates couldn’t be checked. Check that your Mac is online.
 
-Software Updates needs to reach Apple. Connect to the internet and try again.
+Software Updates needs to reach Apple. Connect and try again.
 
 ### Finder didn’t come back. Restarting your Mac will bring it back
 
-The part was ended, and macOS hadn’t started it again within three seconds. Wait a moment, or restart your Mac.
+macOS hadn’t started the part again within three seconds of its end. Wait a moment, or restart your Mac.
 
 ### A job couldn’t be cancelled. It may be printing already.
 
@@ -159,7 +159,7 @@ The job was still in the queue when Offlane looked again.
 
 ### The backup couldn’t be started
 
-Time Machine didn’t take the request. Choose **Time Machine Settings** to check how it is set up.
+Choose **Time Machine Settings** to check how it is set up.
 
 ## See also
 

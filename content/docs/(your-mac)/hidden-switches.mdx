@@ -82,9 +82,11 @@ Turning a switch off also puts back what was there before, if that wasn’t the 
 
 <OpenInOffline id="command:system-hidden-files" />
 
-Run **Toggle Hidden Files** in the launcher to show the files Finder normally hides, such as those whose names start with a dot. Run it again to hide them.
+<Warning>
+  **Toggle Hidden Files** restarts Finder at once, so that it shows the change, without asking first. Let any copy in Finder finish before you run it.
+</Warning>
 
-This command restarts Finder at once, so that it shows the change. It doesn’t ask first, so let any copy in Finder finish before you run it.
+Run **Toggle Hidden Files** in the launcher to show the files Finder normally hides, such as those whose names start with a dot. Run it again to hide them.
 
 </Feature>
 
@@ -106,7 +108,7 @@ macOS didn’t keep the change. The row shows the switch as it is now, and what 
 
 ### … is set in another way, so it’s left as it is
 
-The setting holds a value that isn’t one of the switch’s own, or there is nothing to put back. Offlane doesn’t touch it.
+The setting holds a value of a kind Offlane doesn’t write, or it couldn’t be read. Offlane doesn’t touch it.
 
 ### … was changed meanwhile
 
