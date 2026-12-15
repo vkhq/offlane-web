@@ -1,0 +1,152 @@
+---
+title: Window Management
+description: Put the window you are using in half, a third, a quarter or a sixth of the screen, give it a size, move it to another display, and put it back.
+covers: [command:window-left-half, command:window-right-half, command:window-top-half, command:window-bottom-half, command:window-centre-half, command:window-left-third, command:window-centre-third, command:window-right-third, command:window-left-two-thirds, command:window-right-two-thirds, command:window-top-third, command:window-middle-third, command:window-bottom-third, command:window-top-two-thirds, command:window-bottom-two-thirds, command:window-top-left-quarter, command:window-top-right-quarter, command:window-bottom-left-quarter, command:window-bottom-right-quarter, command:window-first-fourth, command:window-second-fourth, command:window-third-fourth, command:window-last-fourth, command:window-left-three-fourths, command:window-right-three-fourths, command:window-top-left-sixth, command:window-top-centre-sixth, command:window-top-right-sixth, command:window-bottom-left-sixth, command:window-bottom-centre-sixth, command:window-bottom-right-sixth, command:window-fill, command:window-centre, command:window-reasonable-size, command:window-fill-height, command:window-fill-width, command:window-smaller, command:window-larger, command:window-next-display, command:window-previous-display, command:window-restore, command:window-exact-size, command:window-grid]
+---
+
+Offlane’s window commands move and resize the window you are using: into half of the screen, a third, a quarter or a sixth, to another display, or to a size you type. They are commands in the [launcher](/docs/launcher), so you run them from any app.
+
+<Needs permission="accessibility" />
+
+<Shot id="window-management" alt="The launcher with “half” typed: Left Half, Right Half, Top Half, Bottom Half and Centre Half listed under Results as Offlane commands." />
+
+## Open it
+
+<Steps>
+  <Step title="Click in the window you want to move">
+    The commands work on the window in front.
+  </Step>
+  <Step title="Open the launcher and type the command’s name">
+    Such as **left half**. You can also type a fraction such as **1/3**, or a word such as **window**, **layout**, **resize** or **tile**, to list them.
+  </Step>
+  <Step title="Press ↵">
+    The launcher closes and the window moves.
+  </Step>
+</Steps>
+
+For the ones you use most, give each a hotkey: in the launcher, press <Keys>⌘K</Keys> on the command and choose **Set Hotkey…**. None has one to begin with. See [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys).
+
+The first time you run one, macOS asks you to allow Offlane Accessibility, and the window isn’t moved. Allow it, then run the command again. See [Permissions](/docs/permissions#accessibility).
+
+## Put a window in part of the screen
+
+Each command puts the window in a fixed part of its display, below the menu bar and clear of the Dock.
+
+| Part | Commands |
+| --- | --- |
+| Halves | **Left Half**, **Right Half**, **Top Half**, **Bottom Half**, and **Centre Half**, the middle half of the width |
+| Thirds across | **Left Third**, **Centre Third**, **Right Third**, **Left Two-Thirds**, **Right Two-Thirds** |
+| Thirds down | **Top Third**, **Middle Third**, **Bottom Third**, **Top Two-Thirds**, **Bottom Two-Thirds** |
+| Quarters | **Top Left Quarter**, **Top Right Quarter**, **Bottom Left Quarter**, **Bottom Right Quarter** |
+| Fourths across | **First Fourth**, **Second Fourth**, **Third Fourth**, **Last Fourth**, **Left Three-Fourths**, **Right Three-Fourths** |
+| Sixths | **Top Left Sixth**, **Top Centre Sixth**, **Top Right Sixth**, **Bottom Left Sixth**, **Bottom Centre Sixth**, **Bottom Right Sixth** |
+| All of it | **Fill Screen** |
+
+Run **Left Half**, **Right Half**, **Top Half** or **Bottom Half** again on the same window, and it takes two thirds at that edge, then one third, then the half again. This only follows on while the window is where the last command left it.
+
+A window whose size can’t be changed keeps its size, and goes to the middle of where it would have gone.
+
+## Change its size
+
+- **Fill Height** makes the window as tall as the screen, keeping its width. **Fill Width** makes it as wide, keeping its height.
+- **Centre Window** moves it to the middle, at the size it is.
+- **Reasonable Size** gives it 60% of the screen’s width and 70% of its height, but no less than 1024 by 640 points where the screen has room, in the middle.
+- **Make Window Larger** and **Make Window Smaller** grow or shrink it about its middle, each time by a tenth of the screen’s width and height. Smaller stops at a quarter of the screen.
+
+## Give it an exact size
+
+<Steps>
+  <Step title="Run Exact Window Size…">
+    A form opens, with **Width** and **Height** filled in with the window’s size now, in points.
+  </Step>
+  <Step title="Type the size you want">
+    Each must be a whole number from 50 to 16384.
+  </Step>
+  <Step title="Choose a Position">
+    **Where It Is** to leave it where it is, which is where it starts, or **Centre**, **Top Left**, **Top Right**, **Bottom Left**, **Bottom Right** or **At X and Y**. For **At X and Y**, type **X** and **Y**: points from the top left of the display, below the menu bar.
+  </Step>
+  <Step title="Click Resize Window">
+    A size larger than the screen is made to fit it.
+  </Step>
+</Steps>
+
+## Move it to another display
+
+**Move to Next Display** and **Move to Previous Display** move the window to the display beside the one it is on, going left to right, and top to bottom where one display is above another. From the last display, next goes round to the first. The window takes the same place on the other display, scaled to its size.
+
+With one display, Offlane says **There is only one display**.
+
+## Place it on a grid
+
+Run **Place Window on Grid** to cut the window’s display into 6 columns and 4 rows, drawn over it. The cells the window covers now are marked, and the grid says **Drag across the cells, or use ←↑↓→ and ⇧ to grow. ↵ places the window; Esc leaves it.**
+
+Drag across the cells you want, and the window takes them when you let go. Or use the keys below, then press <Keys>↵</Keys>.
+
+## Put it back
+
+**Restore Window** puts the window back where it was before Offlane last moved it. Run it again to go further back, up to ten places. Offlane remembers this for the last 32 windows it moved, until it quits or the launcher is turned off.
+
+If you have moved the window by hand since, it stays where you put it, and Offlane says **There is nowhere to put this window back to**.
+
+## Keys
+
+On the grid:
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>←</Keys> <Keys>↑</Keys> <Keys>↓</Keys> <Keys>→</Keys> | Move the marked cells by one. |
+| <Keys>⇧</Keys> with an arrow | Grows or shrinks the marked cells. |
+| <Keys>↵</Keys> | Puts the window there. |
+| <Keys>Esc</Keys> | Leaves the window where it was. |
+
+## Settings
+
+These are in Settings › Launcher, under **Window Layouts**. Both start at **None**, and go up to **32 Points**.
+
+- **Gap Between Windows** leaves space between windows placed side by side, such as two halves.
+- **Gap at Screen Edges** leaves space between a placed window and the edges of the display, below the menu bar and beside the Dock.
+
+The gaps are kept by every command on this page that places the window in front, [your own window commands](/docs/window-layouts) too, and by the grid. **Exact Window Size…** keeps them unless you choose **At X and Y**. **Restore Window** and saved layouts don’t use them.
+
+## Good to know
+
+- Some apps only take certain sizes. If one leaves its window hanging off the screen, Offlane moves it back inside, at the size the app chose.
+- To lay out a window that isn’t in front, find it with **Search Windows**. To save where every window is, or make a command with a part of the screen of your own, see [Window List and Layouts](/docs/window-layouts).
+- A tweak, a small change to how your Mac behaves that you turn on in Settings › Tweaks, can also place a window when you drag it to an edge of the screen, or fill the screen when you click its green button. See Window and Display Tweaks{/* link: /docs/window-and-display-tweaks */}.
+
+## If something goes wrong
+
+### Moving windows needs Accessibility. Allow it in Settings › Launcher.
+
+Offlane isn’t allowed to move windows. Allow Accessibility in Settings › Launcher › **Permissions**, then run the command again.
+
+### There is no window to move
+
+No window was in front when the command ran. Click in the window first.
+
+### A window in full screen can’t be moved
+
+Leave full screen, then run the command again.
+
+### That window couldn’t be moved
+
+The app didn’t let its window be moved. Try again, or move it by hand.
+
+### There is only one display
+
+**Move to Next Display** and **Move to Previous Display** need a second display.
+
+### The window in front has changed. Try again.
+
+Another window came to the front while **Exact Window Size…** was open. Click in the window you want and run it again.
+
+### Use a whole number of points, from 50 to 16384
+
+**Exact Window Size…** takes a width and height from 50 to 16384 points, with no decimals.
+
+## See also
+
+- [Window List and Layouts](/docs/window-layouts)
+- [Displays](/docs/displays)
+- [The Launcher](/docs/launcher)
+- [Permissions](/docs/permissions)

@@ -1,0 +1,113 @@
+---
+title: Sound
+description: Turn the volume up or down, switch where sound plays, and mute every microphone at once.
+covers: [command:system-volume-up, command:system-volume-down, command:system-mute, command:next-output, command:sound-outputs, command:mute-microphones, command:unmute-microphones]
+---
+
+Offlane’s sound commands change the volume, move sound from one output to another, such as from your speakers to your headphones, and mute every microphone on your Mac with one key. You run them from the [launcher](/docs/launcher): type a few letters of the name and press <Keys>↵</Keys>.
+
+<OpenInOffline id="command:sound-outputs" />
+
+## Open them
+
+- In the launcher, type the command’s name, such as **Volume Up** or **Next Output**, and press <Keys>↵</Keys>.
+- Give a command a hotkey, so you can use it from any app: in the launcher, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**. None of them has one to begin with. See [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys).
+
+## Change the volume
+
+- **Volume Up** and **Volume Down** change the volume of the output sound plays through by a sixteenth of the full range, as the volume keys on your keyboard do. Offlane then says the new volume, such as **Volume 56%**.
+- **Toggle Mute** mutes that output, or unmutes it if it is muted, and says **Muted** or **Unmuted**.
+
+Some outputs have no volume the Mac can change. Then Offlane says **This output’s volume can’t be changed here**: use the output’s own buttons.
+
+## Switch where sound plays
+
+Run **Next Output** to send sound to the next output. A note at the bottom of the screen shows its name for a moment, with **Sound Output** under it.
+
+To begin with, Next Output goes through every output that is connected, in order of their names, and back to the first. To go through only some of them, choose them in **Sound Outputs**.
+
+<Steps>
+  <Step title="Run Sound Outputs">
+    A form opens in the launcher, listing your outputs. Those you chose before come first, then the rest by name. One you chose that isn’t connected now is listed as its name followed by **(Not Connected)**.
+  </Step>
+  <Step title="Tick the outputs to go through">
+    Next Output goes through the ticked outputs in the order the form lists them. With none ticked, it goes through every output.
+  </Step>
+  <Step title="Click Save">
+    Or press <Keys>⌘↵</Keys>. Offlane says what you chose, such as **Next Output goes through 2 outputs**.
+  </Step>
+</Steps>
+
+An output you ticked that isn’t connected is passed over until it is connected again. With only one output ticked, Next Output always goes to that one.
+
+## Turn the speakers down when headphones go
+
+When headphones are unplugged or disconnect, sound moves back to your speakers, and can be loud. **Sound Outputs** can set the speakers to a quiet volume as soon as that happens.
+
+In the form, choose from **When Headphones Disconnect**:
+
+- **Leave the Volume**, as it starts.
+- **Set Speakers to Mute**, **Set Speakers to 10%**, **Set Speakers to 25%** or **Set Speakers to 50%**.
+
+Then click **Save**.
+
+Offlane counts headphones in the Mac’s own socket, outputs that say they are headphones, and anything on Bluetooth as headphones. The speakers are set only when the headphones sound was playing through have gone. Moving sound away from headphones that are still connected, with **Next Output** or in System Settings, leaves the volume alone.
+
+## Mute every microphone
+
+Run **Mute All Microphones** to mute every microphone connected to your Mac. A note at the bottom of the screen says **Microphones Muted**, and a red **Mic Off** shows beside Offlane’s icon in the menu bar for as long as they are muted.
+
+Any microphone you connect while they are muted is muted too, as soon as Offlane sees it. A microphone that has no mute of its own is turned down to nothing instead.
+
+To unmute them, do any of these:
+
+- Run **Unmute All Microphones**.
+- Run **Mute All Microphones** again. With a hotkey, the same key mutes and unmutes.
+- Click Offlane’s icon in the menu bar and choose **Unmute All Microphones**, under **Microphones Muted**.
+
+Each microphone is put back as it was before you muted it, so one that was already muted stays muted. The note says **Microphones On** and **Each is as it was before**. A microphone that isn’t connected when you unmute is put back when it is connected again.
+
+<Note>
+  Offlane watches for new microphones only while the [launcher](/docs/launcher) is on. If you turn off **Enable Launcher** in Settings › Launcher, every microphone is put back as it was first. If you quit Offlane while they are muted, they stay muted, and Offlane goes on watching when it starts again.
+</Note>
+
+## Good to know
+
+- Offlane keeps the outputs you chose and the speakers’ volume until you change them in **Sound Outputs**.
+- Muting the microphones changes them for every app, not only for Offlane.
+
+## If something goes wrong
+
+### There’s no sound output to switch to
+
+No output is connected. Connect speakers or headphones and try again.
+
+### None of the outputs chosen is connected
+
+Next Output goes through only the outputs ticked in **Sound Outputs**, and none of them is there now. Connect one, or run **Sound Outputs** and tick others, or none to go through every output.
+
+### macOS didn’t switch the sound output
+
+The Mac didn’t take the output Offlane chose. Try again, or choose the output in System Settings › Sound.
+
+### There are no sound outputs
+
+**Sound Outputs** found no outputs, and none chosen before. Connect speakers or headphones first.
+
+### This output’s volume can’t be changed here
+
+The output sound plays through keeps its own volume. Use its own buttons, or move sound to another output.
+
+### A microphone can’t be muted
+
+If the note says something like **USB Microphone can’t be muted**, or **2 microphones can’t be muted**, those microphones have neither a mute nor a volume the Mac can change. They can still hear you: unplug them, or turn them off themselves.
+
+### The microphones aren’t muted
+
+You ran **Unmute All Microphones** while they weren’t muted by Offlane. There is nothing to put back.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys), to give these commands keys of their own.
+- [System Commands](/docs/system-commands), for the other commands that control your Mac.

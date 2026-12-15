@@ -1,0 +1,89 @@
+---
+title: Displays
+description: Put your displays to sleep at once, and have the displays you arranged put back where they were when macOS moves them.
+covers: [command:system-sleep-displays, command:save-display-arrangement, command:forget-display-arrangement]
+---
+
+These commands look after your Mac’s displays. **Sleep Displays** turns them off at once, while the Mac keeps running. **Save Display Arrangement** remembers where each of your displays is, so that when macOS moves them about, Offlane puts them back. **Forget Display Arrangement** stops that.
+
+<OpenInOffline id="command:save-display-arrangement" />
+
+## Open them
+
+They are commands in the [launcher](/docs/launcher).
+
+- Open the launcher, type part of a command’s name, such as **sleep displays** or **display arrangement**, and press <Keys>↵</Keys>.
+- Give one a hotkey: in the launcher, press <Keys>⌘K</Keys> on it and choose **Set Hotkey…**. None of them has one to begin with. See [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys).
+
+## Put your displays to sleep
+
+Run **Sleep Displays**. The launcher closes first, then your displays go to sleep. Unlike **Sleep**, it doesn’t put the Mac itself to sleep.
+
+To put the whole Mac to sleep, restart it or shut it down, use the commands on [System Commands](/docs/system-commands). **Lock Screen** does the same as **Sleep Displays**.
+
+## Keep your displays where you put them
+
+With two or more displays, macOS sometimes forgets how you arranged them, and puts one on the wrong side of another. Save the arrangement once, and Offlane puts it back each time that happens.
+
+<Steps>
+  <Step title="Arrange your displays">
+    Set them out as you want them in System Settings › Displays, with every display you use connected.
+  </Step>
+  <Step title="Run Save Display Arrangement">
+    Offlane remembers where each display is and how big it is, and says **Display arrangement saved**.
+  </Step>
+</Steps>
+
+From then on, whenever the displays change, Offlane waits 2 seconds for them to settle, then looks at them. If the same displays are connected, each at the size it had, and they are arranged differently, it moves them back to where you saved them.
+
+Offlane leaves the displays as they are when:
+
+- Other displays are connected than those you saved, or more or fewer of them.
+- A display is at another size than it had, for example after you changed its resolution.
+- They are already where you saved them.
+- macOS wouldn’t take the arrangement the last time Offlane put it back. Offlane doesn’t try again until the displays are arranged some other way.
+
+The arrangement is only put back while the launcher is on. If the displays changed while it was off, they are put back at their next change, not as soon as the launcher starts.
+
+<Note>
+  While an arrangement is saved, Offlane also puts the displays back after you move them yourself in System Settings. To arrange them another way, set them out as you want and run **Save Display Arrangement** again. The new arrangement takes the place of the old one.
+</Note>
+
+## Stop keeping the arrangement
+
+Run **Forget Display Arrangement**. Offlane forgets what you saved, stops watching the displays, and says **Display arrangement forgotten**. Your displays stay where they are now.
+
+## Good to know
+
+- Only one arrangement is kept. Saving again replaces it.
+- Each display is known by the id macOS gives it, not by its name.
+- The arrangement is kept on this Mac.
+- Turning the launcher off in Settings › Launcher with **Enable Launcher** stops the displays being put back, but keeps what you saved for when you turn it on again.
+
+## If something goes wrong
+
+### Only one display is connected
+
+**Save Display Arrangement** needs at least two displays. Connect the others and run it again.
+
+### The displays couldn’t be read
+
+macOS didn’t give Offlane a list of the displays it could use. Wait a moment, for example after connecting a display, and try again.
+
+### Displays can’t be arranged on this Mac
+
+The part of Offlane that moves displays isn’t working on this Mac, so nothing is saved or moved.
+
+### No display arrangement is saved
+
+You ran **Forget Display Arrangement** with nothing saved. There is nothing to do.
+
+### The displays aren’t put back
+
+Check that the launcher is on, and that the same displays are connected at the same sizes as when you saved. If you changed a display’s resolution since, arrange the displays and run **Save Display Arrangement** again.
+
+## See also
+
+- [System Commands](/docs/system-commands), to sleep, lock or restart the Mac.
+- [Window Management](/docs/window-management), to move windows from one display to another.
+- [The Launcher](/docs/launcher)

@@ -1,0 +1,140 @@
+---
+title: Stay Awake
+description: Keep your Mac from sleeping for a while or until an app quits, see what else keeps it awake, and put it to sleep later.
+covers: [command:system-stay-awake, command:system-stay-awake-15m, command:system-stay-awake-1h, command:system-stay-awake-3h, command:system-stay-awake-app, command:system-stay-awake-stop, card:dont-sleep, card:awake-why, card:sleep-later, card:why-wake]
+---
+
+Stay Awake keeps your Mac from going to sleep, with its screen on, for as long as you ask: for a set time, until you stop it, or while an app or a command runs. It is all done from the [launcher](/docs/launcher), by running a command or by typing what you want in plain words, such as `awake 2h` or `sleep in 30 min`.
+
+<OpenInOffline id="command:system-stay-awake" />
+
+<Shot id="stay-awake" alt="The launcher with “don’t sleep” typed: Don’t Sleep’s dial at For 2 Hours, with its stops from 15m to ∞, Until Something Finishes… under it, and the Stay Awake commands listed below." />
+
+## Keep the Mac awake
+
+Run one of these in the launcher:
+
+- **Stay Awake**: until you stop it.
+- **Stay Awake for 15 Minutes**
+- **Stay Awake for 1 Hour**
+- **Stay Awake for 3 Hours**
+
+Offlane says how long, such as **The Mac stays awake until 15:42**. While it lasts, the menu bar icon’s menu shows it, below **Open Launcher** and any timers, as **Staying Awake Until 15:42**, **Staying Awake While Safari Runs** for an app, or **Staying Awake** when it has no end.
+
+Only one keeps the Mac awake at a time. Starting another takes the place of the one before.
+
+## Choose any length
+
+Type `don't sleep`, `awake`, `no sleep` or `caffeinate` in the launcher, with a time if you like: `awake 45m`, `stay awake for 2 hours`, `don't sleep until 6pm`, `don't sleep forever`. The **Don’t Sleep** row shows a dial.
+
+<Steps>
+  <Step title="Choose how long">
+    The dial’s stops are 15 and 30 minutes, 1 hour, 90 minutes, 2, 4 and 8 hours, and **For Eternity**, which lasts until you stop it. With no time typed, it starts at 2 hours; a time you typed is put among the stops and chosen. Press <Keys>←</Keys> or <Keys>→</Keys> to move it. The row says when it would end, such as **Until 18:00**.
+  </Step>
+  <Step title="Start it">
+    Press <Keys>↵</Keys> to keep the Mac and its screen awake. Press <Keys>⌘↵</Keys>, **Screen May Turn Off**, to keep the Mac awake but let the screen sleep as it usually would.
+  </Step>
+</Steps>
+
+While the Mac is kept awake, the list starts with **Let the Mac Sleep Again**.
+
+## Stay awake while an app runs
+
+Run **Stay Awake While an App Runs**, choose the **App** from those open, and click **Stay Awake**. The Mac may sleep again once that app quits. Offlane says **The Mac stays awake while Safari runs**, with the app’s name.
+
+This reads which apps are open, so it needs **Automation: System Events**. The first time, macOS asks you to allow it. See [Permissions](/docs/permissions).
+
+## Stay awake until a command finishes
+
+Type `don't sleep` with no time, and choose **Until Something Finishes…**. A list opens with **Commands**, the ones running in your terminal windows, newest first, and the **Apps** that are open. Choose one and press <Keys>↵</Keys>: **Don’t Sleep Until It Ends**, or **Don’t Sleep Until It Quits** for an app. The Mac stays awake until it is done, then may sleep again.
+
+## Stop staying awake
+
+Any of these lets the Mac sleep again:
+
+- Run **Stop Staying Awake** in the launcher.
+- In the menu bar icon’s menu, open the **Staying Awake** line and choose **Stop Staying Awake**.
+- Type `don't sleep` and choose **Let the Mac Sleep Again**.
+
+Offlane says **The Mac may sleep again**. Quitting Offlane ends it too.
+
+## See what keeps your Mac awake
+
+Type `what's keeping my mac awake` or `why won't my mac sleep`, and run **What’s Keeping My Mac Awake**. It lists each app or process holding the Mac awake now, and for how long, such as **Keeps the screen on · for 12 min**. Those of macOS, and of other people signed in to this Mac, are listed under **macOS**; the rest under **Apps and Processes**. Offlane’s own shows as **Don’t Sleep**.
+
+<Warning>
+  Ending a process can lose its unsaved work. Offlane asks you to press a second time to be sure.
+</Warning>
+
+Choose one and press <Keys>↵</Keys> to end it: **Quit App** for an app, **End Process** for anything else. On **Don’t Sleep**, it is **Let the Mac Sleep Again**. Those under **macOS**, and Offlane’s own processes, can’t be ended here; <Keys>↵</Keys> copies their process ID.
+
+## Put the Mac to sleep later
+
+Type when, such as `sleep in 30 min`, `sleep at 23:00`, `shut down in 1 hour` or `shut down at 6pm`. The row says what it will do, such as **Sleep in 30 Minutes** or **Shut Down at 18:00**.
+
+<Warning>
+  Shutting down closes every app. Save your work before the time comes.
+</Warning>
+
+<Steps>
+  <Step title="Press ↵">
+    Offlane asks first: **Press ↵ again to put the Mac to sleep at 18:00**, or **Press ↵ again to shut down the Mac at 18:00**.
+  </Step>
+  <Step title="Press ↵ again">
+    It is set: **The Mac will sleep at 18:00. Cancel it in Timers.**
+  </Step>
+</Steps>
+
+Only one is set at a time: setting another takes the place of the first, and its row says so. It is listed under [Timers](/docs/timers), as **Sleep** or **Shut Down**, where you cancel it.
+
+If the Mac was asleep, or Offlane wasn’t running, when the time came, it isn’t done later. A notification says **Sleep Later Skipped** or **Shut Down Later Skipped** instead.
+
+## Find out why your Mac woke
+
+Type `why did my mac wake` or `what woke my mac`, and run **Why Did My Mac Wake?**. Offlane reads macOS’s power log, which takes a few seconds, then lists each time the Mac woke in the last day, by day, newest first. Each says when and why, such as **The lid was opened**, **It was plugged in** or **macOS woke it to do its upkeep**, and whether it **Woke up** or **Woke briefly, screen off**. Press <Keys>↵</Keys> to copy one.
+
+## Good to know
+
+- Staying awake doesn’t change your Mac’s own sleep settings. It ends when its time is up, when the app or command quits, or when you stop it, and nothing is left behind.
+- The foot of the launcher shows the terminal command the Don’t Sleep dial stands for at the time chosen, such as `caffeinate -di -t 7200`.
+- Sleep Later can only be set by pressing <Keys>↵</Keys> in the launcher, not from a hotkey or a link.
+
+## If something goes wrong
+
+### The Mac isn’t being kept awake
+
+You ran **Stop Staying Awake** when nothing was keeping the Mac awake.
+
+### Allow Offlane to control System Events
+
+**Stay Awake While an App Runs** couldn’t read the open apps. Allow **Automation: System Events** for Offlane, as in [Permissions](/docs/permissions).
+
+### That app has quit
+
+The app you chose quit before you clicked **Stay Awake**. Choose another.
+
+### Nothing is running to wait for
+
+**Until Something Finishes…** found no command in a terminal window and no app open.
+
+### That has ended already
+
+The command you chose finished while the list was open.
+
+### Nothing is keeping your Mac awake
+
+No app or process is holding the Mac awake, so it can sleep as usual.
+
+### Your Mac didn’t wake in the last day
+
+The power log has no wakes in the last 24 hours.
+
+### The power log couldn’t be read
+
+Try **Why Did My Mac Wake?** again in a moment.
+
+## See also
+
+- [Timers](/docs/timers), where Sleep Later is listed and cancelled.
+- [System Commands](/docs/system-commands), to sleep, restart or shut down now.
+- [Displays](/docs/displays), to put the screens to sleep.

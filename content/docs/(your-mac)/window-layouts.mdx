@@ -1,0 +1,163 @@
+---
+title: Window List and Layouts
+description: Find any open window by its name and switch to it, put all your windows back where you saved them, and make window commands of your own.
+covers: [command:search-windows, command:window-save-layout, command:window-new-command]
+---
+
+Window List finds any open window by typing a few letters of its title or its app, and switches to it. A saved layout puts a whole set of windows back where they were, in one go. A window command of your own puts the window in front in a part of the screen you choose. All three work from the [launcher](/docs/launcher).
+
+<Needs permission="accessibility" />
+
+## Search your open windows
+
+<OpenInOffline id="command:search-windows" />
+
+<Steps>
+  <Step title="Run Search Windows">
+    In the launcher, type **search windows** and press <Keys>↵</Keys>. **Windows** opens, listing every open window by when you last used it. The window you are in comes second, so the first one, and <Keys>↵</Keys>, takes you back to the window you were in before.
+  </Step>
+  <Step title="Type part of its name">
+    Type words from the window’s title or its app’s name. Under each window is its app, and where it is when it isn’t on screen: **Minimised**, **Hidden**, **On another Space** or **Full Screen**.
+  </Step>
+  <Step title="Press ↵">
+    Offlane brings the window to the front.
+  </Step>
+</Steps>
+
+Offlane’s own windows, and those of apps with no icon in the Dock, aren’t listed. Nothing about them is kept once the launcher closes but the order you last used them in, and that only until you quit Offlane or turn the launcher off.
+
+### Pictures of your windows
+
+With Screen Recording allowed as well as Accessibility, the list becomes a grid of pictures of the windows, three to a row. Without it, the list ends with a row, **Show Pictures of Windows**, while nothing is typed. Choose it to allow Screen Recording. It also lets Window List show the names of windows on other Spaces. See [Permissions](/docs/permissions#screen-recording).
+
+### Do more with a window
+
+Press <Keys>⌘K</Keys> on a window to see:
+
+- **Switch to Window**, as <Keys>↵</Keys> does.
+- **Close Window**, which closes the window. The list stays open, so you can close another.
+- **Minimise Window**.
+- **Move to Display…**: a list of your other displays, such as **Display 2 (1920 × 1080)**, the one with the menu bar marked **Main**. Choose one and press <Keys>↵</Keys> to move the window there, to the same part of it.
+- **Lay Out Window…**: the halves, thirds, quarters and other places of [Window Management](/docs/window-management), to search. Choose one and press <Keys>↵</Keys> to move the window to that part of its display. The gaps you set in Settings › Launcher aren’t used here, and **Restore Window** can’t put it back.
+
+A window in full screen can’t be moved.
+
+## Save a window layout
+
+A layout keeps where every open window is now. Using it later puts each window back where it was saved.
+
+<OpenInOffline id="command:window-save-layout" />
+
+<Steps>
+  <Step title="Arrange your windows">
+    Put the windows where you want them. Minimised windows and windows in full screen aren’t kept.
+  </Step>
+  <Step title="Run Save Window Layout…">
+    The form says **Every window open now is kept, with where it is. A layout with the same name is replaced.**
+  </Step>
+  <Step title="Give it a name">
+    Type a name in **Name**, such as Writing, and press <Keys>↵</Keys> or click **Save Layout**.
+  </Step>
+</Steps>
+
+If a layout already has that name, the new one replaces it, keeping its alias and hotkey. Offlane says **Saved “Writing”: find it by name, and give it a hotkey with ⌘K**, or **Replaced** in place of **Saved**.
+
+### Use a layout
+
+Type the layout’s name, or the name of one of its apps, in the launcher. Layouts are listed as **Window Layout**. Press <Keys>↵</Keys> (**Apply Layout**). Each saved window goes back to its place.
+
+- A saved window is matched with an open window of the same app, the one whose title is closest first. If no title is close, a window of that app that is left over is used instead.
+- Apps with no window open are left alone.
+- A place that is on no display now, because a display was taken away, is moved onto the display nearest to it.
+
+Each window moved can be put back where it was with [**Restore Window**](/docs/window-management#put-it-back), once it is in front.
+
+## Make a window command of your own
+
+A window command of your own puts the window in front in a part of its display that you choose, such as the left two-fifths.
+
+<OpenInOffline id="command:window-new-command" />
+
+<Steps>
+  <Step title="Run Create Window Command…">
+    A form opens with **Name**, **Left**, **Top**, **Width** and **Height**.
+  </Step>
+  <Step title="Name it">
+    Type a name in **Name**, such as Left Two-Fifths. No other window command of yours may have the same name.
+  </Step>
+  <Step title="Say which part of the display">
+    Each of **Left**, **Top**, **Width** and **Height** is a fraction of the display, measured from its top left, written as 1/3, 40% or 0.25. They start at **0**, **0**, **1/2** and **1**: the left half.
+  </Step>
+  <Step title="Click Create Command">
+    Or press <Keys>↵</Keys>. Offlane says **Created “Left Two-Fifths”: find it by name, and give it a hotkey with ⌘K**.
+  </Step>
+</Steps>
+
+To use it, go to the window you want to move, open the launcher, type the command’s name and press <Keys>↵</Keys>. Your commands are listed as **Window Layouts**, beside Offlane’s own. A window that can’t be resized keeps its size.
+
+## Give one a hotkey, or delete it
+
+Press <Keys>⌘K</Keys> on a layout or a command of yours for **Set Alias…** and **Set Hotkey…**, as in [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys).
+
+<Warning>
+  **Delete Layout** and **Delete Command**, in the same list, delete it with its alias and hotkey, and can’t be undone. Offlane asks you to press <Keys>↵</Keys> a second time to be sure.
+</Warning>
+
+## Good to know
+
+- You can keep up to 30 layouts, each with up to 40 windows, and up to 50 window commands of your own.
+- A name can be up to 60 letters.
+- Layouts and commands are kept on this Mac.
+
+## If something goes wrong
+
+### Moving windows needs Accessibility. Allow it in Settings › Launcher.
+
+Saving or using a layout, and your own commands, need Accessibility. Allow it as in [Permissions](/docs/permissions#accessibility). In Window List, the first row is **Allow Accessibility** until you do, and doing something to a window says **Allow Accessibility in Settings › Launcher first**.
+
+### No windows are open
+
+Window List found no window to list.
+
+### Couldn’t Switch to Window
+
+The window has closed since the list opened, or its app didn’t let it be brought to the front.
+
+### Couldn’t Move Window
+
+The window has closed, is on another Space, or its app didn’t let it be moved.
+
+### There is only one display
+
+**Move to Display…** needs a second display.
+
+### There are no windows open to save
+
+Open the windows you want in the layout first. Minimised windows and those in full screen don’t count.
+
+### None of this layout’s apps has a window open
+
+Open the apps whose windows the layout keeps, then use it again.
+
+### There is one with that name already
+
+Another window command of yours has that name. Choose another.
+
+### Use a fraction such as 1/3, 33% or 0.5
+
+What is in that field isn’t a fraction from 0 to 1. **Width** and **Height** must also be more than 0: otherwise Offlane says **Use more than 0**.
+
+### The left and the width come to more than the display
+
+The part would go past the right edge. Make **Left** or **Width** smaller. **Top** and **Height** are checked the same way.
+
+### There can be 30 layouts at most
+
+Delete a layout you no longer use, or save over one by giving the same name. Commands of your own say **There can be 50 window commands at most**.
+
+## See also
+
+- [Window Management](/docs/window-management), for the halves, thirds and grid.
+- [Displays](/docs/displays)
+- [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys)
+- [Permissions](/docs/permissions)

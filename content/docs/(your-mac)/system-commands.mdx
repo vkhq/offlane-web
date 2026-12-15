@@ -1,0 +1,157 @@
+---
+title: System Commands
+description: Lock, sleep or restart your Mac, quit every app, empty the Trash, switch dark mode and more, from the launcher.
+covers: [command:system-lock, command:system-sleep, command:system-restart, command:system-shut-down, command:system-log-out, command:system-quit-all, command:system-quit-all-keep, command:system-hide-all, command:system-show-desktop, command:system-screen-saver, command:system-empty-trash, command:system-eject, command:system-desktop-icons, command:system-dark-mode, command:system-auto-dark, command:system-wifi, command:system-dnd-on, command:system-dnd-off, command:dismiss-notifications, command:wipe-down-lock]
+---
+
+System commands lock, restart or tidy up your Mac. Each is a row in the [launcher](/docs/launcher): type part of its name and press <Keys>↵</Keys>.
+
+<Shot id="system-commands" alt="The launcher with “quit all” typed: Quit All Apps and Quit All Apps: Apps to Keep listed under Results as Offlane commands." />
+
+## Open it
+
+- In the launcher, type the command’s name, such as **lock** or **empty trash**, and press <Keys>↵</Keys>. Other words work too: **reboot** finds **Restart**.
+- Give a command you use often a hotkey of its own: press <Keys>⌘K</Keys> on its row and choose **Set Hotkey…**. The commands that ask twice, below, can’t have one. See [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys).
+
+## Commands that ask twice
+
+A few commands can’t be taken back, or restart Finder, so the first <Keys>↵</Keys> only says what will happen, such as **Press ↵ again to restart**. Press <Keys>↵</Keys> again within 2 seconds to go ahead. To have 5 seconds instead, set **Time to Confirm** in Settings › Launcher.
+
+These ask twice: **Restart**, **Shut Down**, **Log Out**, **Quit All Apps**, **Empty Trash** and **Toggle Desktop Icons**.
+
+## Lock, sleep and end the session
+
+| Command | What it does |
+| --- | --- |
+| **Lock Screen** | Turns your displays off at once. |
+| **Sleep** | Puts the Mac to sleep at once. |
+| **Start Screen Saver** | Starts the screen saver. |
+| **Restart** | Restarts the Mac. |
+| **Shut Down** | Shuts the Mac down. |
+| **Log Out** | Logs you out. |
+
+<Warning>
+  **Restart**, **Shut Down** and **Log Out** quit Offlane first, then end your session a moment later. Save your work in other apps before the second <Keys>↵</Keys>.
+</Warning>
+
+## Apps and windows
+
+| Command | What it does |
+| --- | --- |
+| **Quit All Apps** | Quits every open app, except Finder, Offlane and the apps you keep. |
+| **Quit All Apps: Apps to Keep** | Chooses the apps **Quit All Apps** leaves open. |
+| **Hide All Apps** | Hides every app’s windows. |
+| **Show Desktop** | Moves every window aside to show the desktop. |
+
+### Quit every app
+
+<Warning>
+  **Quit All Apps** quits each app as if you had quit it yourself. An app with unsaved changes may ask what to do with them first.
+</Warning>
+
+Offlane counts the apps first and asks, for example **Press ↵ again to quit 6 apps**. Only apps with windows of their own are quit, not those that run in the background.
+
+### Choose apps to keep
+
+Run **Quit All Apps: Apps to Keep**. A form called **Apps Quit All Apps Keeps** lists the apps you keep already, then the apps open now. Tick the ones to leave open and click **Save**. Offlane says, for example, **Quit All Apps keeps Finder and 2 apps**. Finder is always kept, so it isn’t in the list.
+
+## Appearance
+
+| Command | What it does |
+| --- | --- |
+| **Toggle Dark Mode** | Switches between light and dark mode. |
+| **Toggle Automatic Dark Mode** | Turns dark mode on at sunset and off at sunrise, or stops doing so. |
+| **Toggle Desktop Icons** | Hides or shows the files on your desktop. |
+
+**Toggle Automatic Dark Mode** works out sunrise and sunset from the Mac’s time zone. It sets the right mode at once, and says when it next changes, such as **Dark mode follows the sun: dark from 19:42**. Run it again to stop; it says **Dark mode no longer follows the sun** and leaves the mode as it is. If you use **Toggle Dark Mode** meanwhile, the next sunrise or sunset sets it again.
+
+**Toggle Desktop Icons** only changes what the desktop shows: your files stay in the Desktop folder. It restarts Finder to do it, so it asks twice: **Press ↵ again to hide desktop icons, which restarts Finder**.
+
+## Finder and disks
+
+| Command | What it does |
+| --- | --- |
+| **Empty Trash** | Deletes everything in the Trash. |
+| **Eject All Disks** | Ejects every external disk and disk image you can see in Finder. |
+
+<Warning>
+  **Empty Trash** deletes what is in the Trash for good, and can’t be undone. Offlane counts it first and asks, for example **Press ↵ again to delete 12 items for good**. If there is nothing to delete, it says **The Trash is empty**.
+</Warning>
+
+**Eject All Disks** doesn’t ask first. It ejects the disks one at a time, then says **Ejected** and the disk’s name, or how many it ejected. If one can’t be ejected, it is left where it is and named in the message.
+
+## Notifications and Wi-Fi
+
+| Command | What it does |
+| --- | --- |
+| **Toggle Wi-Fi** | Turns Wi-Fi off, or on. It says **Wi-Fi is off** or **Wi-Fi is on**. |
+| **Do Not Disturb On**, **Do Not Disturb Off** | Turn Do Not Disturb on or off. |
+| **Dismiss All Notifications** | Closes every notification on screen. |
+
+### Set up Do Not Disturb
+
+Offlane turns Do Not Disturb on and off through two shortcuts in the Shortcuts app, which you add once. Until you do, the command shows how.
+
+<Steps>
+  <Step title="Make a shortcut that turns it on">
+    Open **Shortcuts** and make a new shortcut. Add the action **Set Focus**, set it to turn **Do Not Disturb** **On**, and name it **Offlane Do Not Disturb On**.
+  </Step>
+  <Step title="Make one that turns it off">
+    Make a second the same way that turns it **Off**, named **Offlane Do Not Disturb Off**.
+  </Step>
+  <Step title="Run the command again">
+    It now turns Do Not Disturb on or off and says so.
+  </Step>
+</Steps>
+
+### Dismiss notifications
+
+**Dismiss All Notifications** is off until you turn it on, and needs Accessibility.
+
+<Steps>
+  <Step title="Turn it on">
+    In Settings › Launcher, under **Apps and Notifications**, turn on **Dismiss All Notifications**. If Accessibility isn’t allowed yet, the row says so and offers **Open System Settings**.
+  </Step>
+  <Step title="Run Dismiss All Notifications">
+    The launcher closes, and Offlane presses each notification’s own close button, a group’s **Clear All** first, up to 60 presses in one go. If there are none, it says **No notifications to dismiss**.
+  </Step>
+</Steps>
+
+It works with macOS in English only, and says so where it can’t.
+
+## Wipe-Down Lock
+
+**Wipe-Down Lock** stops every key from reaching your apps and macOS for 2 minutes, so you can wipe the keyboard clean without typing anything. **Keyboard Locked** shows over every display, with the time left. The mouse and trackpad still work: click **Unlock** to end it sooner. It needs Input Monitoring and Accessibility, and macOS asks for them the first time.
+
+## If something goes wrong
+
+### Allow Offlane to control System Events
+
+macOS hasn’t allowed Offlane to control System Events, which **Toggle Dark Mode**, **Toggle Automatic Dark Mode**, **Restart**, **Shut Down**, **Log Out**, **Hide All Apps** and both **Quit All Apps** commands need. The row shows in the launcher under **Permission Needed**: choose it to open System Settings, and allow it. **Empty Trash** needs Finder in the same way, and says **Allow Offlane to control Finder**. See [Permissions](/docs/permissions#automation-system-events).
+
+### This Mac’s time zone doesn’t say where the sun rises
+
+**Toggle Automatic Dark Mode** works out where you are from the time zone, and this one, such as UTC, names no place. Set a time zone named after a city in System Settings › General › Date & Time.
+
+### Backup couldn’t be ejected; something may be using it
+
+The disk’s name comes first. Close anything that may be using a file on that disk, and try again.
+
+### The shortcut “Offlane Do Not Disturb On” didn’t run
+
+Open the shortcut in Shortcuts and check that it runs there.
+
+### Notifications can’t be dismissed on this version of macOS, or in this language
+
+Offlane didn’t recognise how Notification Center lays out its notifications, so it pressed nothing.
+
+### Offlane needs Input Monitoring and Accessibility to lock the keyboard. Allow both in System Settings, then try again.
+
+Allow both, as in [Permissions](/docs/permissions), then run **Wipe-Down Lock** again.
+
+## See also
+
+- [Permissions](/docs/permissions)
+- [Aliases, Hotkeys and Pins](/docs/aliases-and-hotkeys)
+- [Stay Awake](/docs/stay-awake), for keeping the Mac from sleeping.
+- [Sound](/docs/sound), for the volume and mute commands.
