@@ -14,7 +14,7 @@ In the launcher, type a phrase such as **my mac is slow**, **what crashed**, **b
 
 ## My Mac Is Slow
 
-Choose **My Mac Is Slow**. Offlane reads the processor, memory, the startup disk, heat and how long the Mac has been on, and says what is wrong in one sentence. **What Was Measured** has a row for each, wrong ones first. The processor counts as busy at 80%, memory as nearly full at 90%, and the startup disk as nearly full below 10 GB or 5% free.
+Choose **My Mac Is Slow**. Offlane reads the processor, memory, the startup disk, heat and how long the Mac has been on, and says what is wrong in one sentence. **What Was Measured** has a row for each that could be read, wrong ones first. The processor counts as busy at 80%, memory as nearly full at 90%, and the startup disk as nearly full below 10 GB or 5% free.
 
 Press <Keys>↵</Keys> on a row to open what helps: **Open Top**, **Open Disk Tidy** or **Open Activity Board**. After 30 days on, the **Uptime** row says **A restart may help** and offers **Restart Your Mac**.
 
@@ -38,7 +38,7 @@ The list is made from the names of the reports macOS keeps in ~/Library/Logs/Dia
 
 ## Battery
 
-The first row shows the charge and what the battery is doing, such as **Charging, full in 1:05**. Press <Keys>↵</Keys> to copy it. Choose **Battery Health** to see its **Condition**, **Maximum Capacity** and **Cycle Count**. A Mac with no battery shows no rows.
+One row shows the charge, with what the battery is doing under it, such as **Charging, full in 1:05**. Press <Keys>↵</Keys> on it to copy the charge. Choose **Battery Health** to see its **Condition**, **Maximum Capacity** and **Cycle Count**. A Mac with no battery shows no rows.
 
 </Feature>
 
@@ -56,7 +56,7 @@ Choose **Security Check** to read whether **FileVault**, the **Firewall**, **Gat
 
 ## Software Updates
 
-Choose **Software Updates** to ask Apple what macOS has waiting to install. It says **Looking for updates… This can take a minute.** Each update shows its version, its size and, if so, **Needs a restart**.
+Choose **Software Updates** to ask Apple what macOS has waiting to install. It says **Looking for updates… This can take a minute.** Each update shows its version where its name doesn’t already say it, its size, and **Needs a restart** if it needs one.
 
 Nothing is installed from here. Press <Keys>↵</Keys> to **Open Software Update** in System Settings, and install from there.
 
@@ -98,7 +98,7 @@ One row says how long the Mac has been on since it last started, such as **Up 3 
 
 Fix Something restarts a part of macOS that is stuck. Type **fix something** for the whole list, or name the part, such as **restart dock** or **copy paste not working**, to put it first.
 
-- Under **Restart**: **Finder**, **Dock**, **Menu Bar**, **Copy and Paste**, **AirDrop**, **Notifications** and **iCloud Drive**. Offlane ends the part and macOS starts it again.
+- Under **Restart**: **Finder**, **Dock**, **Menu Bar**, **Copy and Paste**, **AirDrop**, **Notifications** and **iCloud Drive**. Offlane ends the part and macOS starts it again: at once, or for **Copy and Paste**, **AirDrop** and **iCloud Drive**, when it is next needed.
 - Under **Refresh**: **Previews**, which clears the previews of files so they are made again, and **Fonts**, which clears the fonts’ caches.
 - Under **Needs an Administrator**: **Sound**, **Bluetooth** and **Camera**. These open their settings instead.
 
@@ -131,10 +131,10 @@ Jobs sent by someone else are dimmed. A paused printer’s row opens Printers & 
 While an app has a password field open, macOS keeps keys from every other app, so their shortcuts stop working. Choose **Why Don’t My Shortcuts Work?** to see which app it is, such as **Mail Is Holding the Keyboard**. Close its password field, or use **Show App**.
 
 <Warning>
-  **Quit App** quits that app. Offlane asks **Press again to end Mail** first. If it is still running, **Force Quit** is offered, and ends it at once without asking again, so work not saved in it may be lost.
+  **Quit App**, from <Keys>⌘K</Keys>, quits that app. Offlane asks **Press again to end Mail** first. If it is still running, **Force Quit** is offered, and ends it at once without asking again, so work not saved in it may be lost.
 </Warning>
 
-If the holder is part of macOS, there is no **Quit App**: close the password field it shows. If nothing is holding the keyboard, the list says so and offers **Keyboard Shortcuts** and **Accessibility** in System Settings.
+If the holder can’t be quit from Offlane, such as a part of macOS, there is no **Quit App**: close the password field it shows. If nothing is holding the keyboard, the list says so and offers **Keyboard Shortcuts** and **Accessibility** in System Settings.
 
 </Feature>
 
@@ -151,7 +151,7 @@ Software Updates needs to reach Apple. Connect to the internet and try again.
 
 ### Finder didn’t come back. Restarting your Mac will bring it back
 
-The part was ended but macOS hasn’t started it again. Restart your Mac.
+The part was ended, and macOS hadn’t started it again within three seconds. Wait a moment, or restart your Mac.
 
 ### A job couldn’t be cancelled. It may be printing already.
 
