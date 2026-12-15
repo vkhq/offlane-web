@@ -17,11 +17,11 @@ The captures are commands in the [launcher](/docs/launcher). Run one by typing i
 - **Capture Area**: drag out the part of the screen you want.
 - **Capture Window**: click a window.
 - **Capture Screen**: the whole screen the pointer is on.
-- **Capture Last Area Again**: the area you picked last time, at once.
+- **Capture Last Area Again**: the area you picked last time, with nothing to pick.
 
 None has a hotkey to begin with. To give one a hotkey, press <Keys>⌘K</Keys> on it in the launcher and choose **Set Hotkey…**. See [Aliases and Hotkeys](/docs/aliases-and-hotkeys).
 
-The first time, macOS asks you to allow Offlane in Screen Recording. Until you do, the commands say **Allow Offlane in Screen Recording, then try again**.
+The first time, macOS asks you to allow Offlane in Screen Recording. Until you do, the capture commands take nothing.
 
 ## Capture an area
 
@@ -30,7 +30,7 @@ The first time, macOS asks you to allow Offlane in Screen Recording. Until you d
     The launcher goes, and every screen is dimmed. The pointer is a crosshair.
   </Step>
   <Step title="Drag over what you want">
-    The area you drag is shown clear, with a white outline. An area stays on the screen you started on. A click, or a drag smaller than 4 points each way, isn’t taken: drag again.
+    The area you drag is shown clear, with a white outline. An area stays on the screen you started on. A click, or a drag less than 4 points wide or tall, isn’t taken: drag again.
   </Step>
   <Step title="Let go">
     The picture is taken, and its card shows.
@@ -39,7 +39,7 @@ The first time, macOS asks you to allow Offlane in Screen Recording. Until you d
 
 Press <Keys>Esc</Keys> while you pick to stop without taking anything.
 
-The area is remembered as soon as you let go. Run **Capture Last Area Again** to take the same area again without picking it, such as to show a change. Until you have picked an area once, it says **No area has been captured yet**.
+The area is remembered as soon as you let go. Run **Capture Last Area Again** to take the same area again without picking it, such as to show a change. Until you have picked an area with **Capture Area** once, it takes nothing.
 
 ## Capture a window
 
@@ -49,7 +49,7 @@ The window keeps the shadow macOS draws round it. To take it without, turn off *
 
 ## Capture the whole screen
 
-Run **Capture Screen**. The screen the pointer is on is taken at once, with nothing to pick.
+Run **Capture Screen**. The screen the pointer is on is taken with nothing to pick.
 
 ## Wait before the picture is taken
 
@@ -67,7 +67,7 @@ This one is different from the other captures: macOS takes it, it gets no card, 
 
 ## Use the card
 
-Each capture shows on a card in the bottom right corner. The card goes by itself after 8 seconds, but stays while the pointer is on it, and goes 8 seconds after the pointer leaves. Up to 4 cards stack, the newest at the bottom; a fifth takes the place of the oldest one the pointer isn’t on.
+Each capture shows on a card in the bottom right corner. The card goes by itself after 8 seconds, but stays while the pointer is on it or it has the keys, and goes 8 seconds after they leave. Up to 4 cards stack, the newest at the bottom; a fifth takes the place of the oldest one that isn’t held that way.
 
 <Warning>
   **Delete** deletes the capture at once, with no question, and it can’t be undone. A copy you saved stays where you saved it.
@@ -75,8 +75,8 @@ Each capture shows on a card in the bottom right corner. The card goes by itself
 
 Move the pointer onto a card to see its buttons:
 
-- **Copy** puts the picture on the clipboard, so you can paste it into any app.
-- **Save** saves a copy in the folder where your Mac saves screenshots, which is the Desktop unless you changed it. It is named for when it was taken, such as “Capture 2026-12-13 at 14.05.32.png”, and nothing already there is written over. The card says **Saved to Desktop**, or the name of that folder.
+- **Copy** puts the picture on the clipboard as a file, so you can paste it into any app.
+- **Save** saves a copy in the folder where your Mac saves screenshots, which is the Desktop unless you changed it. It is named for when it was taken, such as “Capture 2026-12-13 at 14.05.32.png”, and nothing already there is written over. The card goes, and a note says **Saved to Desktop**, or the name of that folder.
 - **Mark Up** opens the picture in [Mark Up Image](/docs/mark-up-image).
 - **Pin on Top** keeps the picture over your other windows, as below.
 - **More** (**…**) has **Copy Text**, **Send to a Tool**, **Run Recipe** and **Delete**. Right-clicking the card shows the same list.
@@ -116,32 +116,23 @@ These are in Settings › Launcher, under **Captures**, and are used for every c
 ## Good to know
 
 - Captures are kept in Offlane’s own folder on this Mac. Each is deleted after 7 days; a copy you saved stays where you saved it. At most 500 are kept; past that, the oldest go first.
+- **Copy** and dragging hand over the capture Offlane keeps, not a separate copy. Paste or drop it before it is deleted.
 - A copied or dragged capture is named for when it was taken, never for the window or app it shows.
 - Cards aren’t kept when Offlane quits. The captures are.
 - Only one capture can be taken at a time.
+- Captures need macOS 14 Sonoma or later.
 - For a capture of a page longer than the screen, see [Scrolling Captures](/docs/scrolling-captures).
 
 ## If something goes wrong
 
-### Allow Offlane in Screen Recording, then try again
+### A capture command does nothing
 
-macOS hasn’t let Offlane see the screen. Allow it in System Settings › Privacy & Security › Screen Recording, as [Permissions](/docs/permissions#screen-recording) shows, then run the command again.
+The capture couldn’t be taken, and no message says why. Check these, then run it again:
 
-### No area has been captured yet
-
-**Capture Last Area Again** has nothing to take. Run **Capture Area** once first.
-
-### A capture is under way already
-
-Finish or cancel the one you started, with <Keys>Esc</Keys>, then try again.
-
-### Captures need macOS 14 or later
-
-Capture Area and the others need macOS 14 Sonoma or later.
-
-### The capture couldn’t be taken
-
-Something stopped the picture, such as the window closing or the screen being unplugged. Try again.
+- Offlane is allowed in System Settings › Privacy & Security › Screen Recording, as [Permissions](/docs/permissions#screen-recording) shows.
+- For **Capture Last Area Again**, you have picked an area with **Capture Area** before.
+- No other capture is under way. Finish it, or press <Keys>Esc</Keys>.
+- Your Mac has macOS 14 or later.
 
 ### The capture couldn’t be saved
 

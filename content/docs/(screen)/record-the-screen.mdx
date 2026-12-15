@@ -4,7 +4,7 @@ description: Record an area, a window or the whole screen as a video, with your 
 covers: [command:record-area, command:record-window, command:record-screen, command:pause-recording, command:stop-recording, command:show-save-folder]
 ---
 
-Offlane records part of your screen, or all of it, as a video. A small bar at the top of the screen shows the time and lets you pause and stop. When you stop, the [launcher](/docs/launcher) opens holding the recording, with the tools that can work on it.
+Offlane records part of your screen, or all of it, as a video. A small bar at the top of the screen shows the time and lets you pause and stop. When you stop it, the [launcher](/docs/launcher) opens holding the recording, with the tools that can work on it.
 
 <OpenInOffline id="command:record-area" />
 
@@ -28,7 +28,7 @@ These switches are on the Record Screen tool’s page, and are kept for every re
 - **The Mac’s Sound**: what your Mac plays. On to begin with.
 - **Microphone**: your voice. Off to begin with.
 - **Camera**: you, in a round bubble in a corner. Off to begin with.
-- **Note Shortcuts**: the keys you press, to show them on the recording later. Off to begin with.
+- **Note Shortcuts**: the shortcuts you press, such as <Keys>⌘C</Keys>, but not what you type, to show them on the recording later. Off to begin with.
 
 macOS asks the first time you record with the microphone or the camera.
 
@@ -50,7 +50,7 @@ Only one recording can be made at a time, and not while a [capture](/docs/captur
 
 ## Pause and resume
 
-Click **Pause** on the bar, and **Resume** to go on. The time stops while paused, and the paused part isn’t in the video. You can also run **Pause or Resume Recording** in the launcher, or give it a hotkey: it says **Pausing** or **Resuming**. A recording can be paused up to 99 times.
+Click **Pause** on the bar, and **Resume** to go on. The time stops while paused, and the paused part isn’t in the video. You can also run **Pause or Resume Recording** in the launcher, or give it a hotkey. A recording can be paused up to 99 times.
 
 ## Stop
 
@@ -58,17 +58,17 @@ Click **Stop** on the bar or on the tool’s page, or run **Stop Recording** in 
 
 ## After you stop
 
-The launcher opens holding the recording, and asks **What do you want to do?**, with the tools that work on a video, such as **Trim Video**, **Compress Video** or **Video to GIF**. See [Tools from the Launcher](/docs/tools-from-the-launcher). Its **File** section has **Open**, **Reveal in Finder**, **Quick Look** and **Copy File**.
+The launcher opens holding the recording, and asks **What do you want to do?**, with the tools that work on a video, such as **Trim Video**, **Compress Video** or **Video to GIF**. See [Tools from the Launcher](/docs/tools-from-the-launcher). Its **File** section has **Open**, **Reveal in Finder**, **Quick Look**, **Copy File** and **Copy Path**.
 
 <Warning>
-  Offlane keeps each recording for 7 days, then deletes it. To keep one, choose **Copy File** and paste it into a folder in Finder.
+  Offlane keeps each recording for 7 days, then deletes it. It can go sooner: past 500 captures and recordings, the oldest are deleted first. To keep one, choose **Copy File** and paste it into a folder in Finder.
 </Warning>
 
 What a tool makes from a recording is saved as any tool’s results are: see [Results](/docs/results#where-results-are-saved).
 
 <Feature id="command:show-save-folder">
 
-To open your save folder, where Offlane’s tools put their results, run **Show Save Folder** in the launcher. The launcher goes, and the folder opens in Finder.
+To open your save folder, where Offlane’s tools put their results, run **Show Save Folder** in the launcher. The launcher goes, and the folder opens in Finder. Recordings themselves aren’t kept there.
 
 </Feature>
 
@@ -85,6 +85,8 @@ As it records, Offlane notes where the pointer goes and each click. With **Note 
 - Recordings are named for when they began, such as “Recording 2026-12-13 at 14.05.32.mov”.
 
 ## If something goes wrong
+
+These messages show on the Record Screen tool’s page. A recording command run from the launcher or by hotkey that can’t start shows nothing: start it from the tool’s page to see why.
 
 ### Allow Offlane in Screen Recording, then try again
 

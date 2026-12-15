@@ -23,7 +23,7 @@ It needs Screen Recording, like every capture. Having Offlane do the scrolling n
     The launcher goes, and the screen is dimmed, as for **Capture Area**.
   </Step>
   <Step title="Drag over the part that scrolls">
-    Take the part that moves and little else, such as the page without the browser’s toolbar. The area is outlined, and a small bar shows beside it saying **Scroll the area, then Done**, with **Scroll for Me**, **Cancel** and **Done**.
+    Take the part that moves and little else, such as the page without the browser’s toolbar. The area is outlined, and a small bar shows below it, or above it where there is no room, saying **Scroll the area, then Done**, with **Scroll for Me**, **Cancel** and **Done**.
   </Step>
   <Step title="Scroll down">
     Scroll the area as you normally would. Your clicks and scrolls go through the outline to the app under it. A small preview at the top right of the screen shows the long picture growing.
@@ -53,36 +53,24 @@ Scrolling for you needs Accessibility. If Offlane doesn’t have it, the bar say
 ## Good to know
 
 - A scrolling capture finishes by itself after 10 minutes.
-- The longest picture is 40,000 pixels tall, which on a Retina display is 20,000 points of scrolling, and less for a very wide area. Past that, Offlane stops and keeps what it has.
+- The longest picture is 40,000 pixels tall, which on a Retina display is 20,000 points of scrolling, and less for a very wide area. Past that, or after 2,000 pictures, Offlane stops and keeps what it has.
 - The area you pick here isn’t the one **Capture Last Area Again** takes. That is always the last area from **Capture Area**.
 - The pictures taken along the way are deleted as soon as the long one is made, or when you cancel.
 - The long picture is kept for 7 days like every other capture. Save it from its card to keep it.
 
 ## If something goes wrong
 
-### Kept what joined cleanly. Scroll more slowly to take more
+### The long picture ends early
 
-Offlane couldn’t be sure where two pictures met, so it stopped and kept the picture up to there. This happens when you scroll a long way at once, or where a page has rows that repeat. Try again and scroll more slowly, or use **Scroll for Me**.
-
-### Kept as much as one picture can hold
-
-The picture reached its largest. Everything up to there is kept. To take the rest, start again from where it stopped.
-
-### Allow Offlane in Screen Recording, then try again
-
-Allow Offlane in System Settings › Privacy & Security › Screen Recording, then run it again.
+Offlane couldn’t be sure where two pictures met, so it stopped and kept the picture up to there. This happens when you scroll a long way at once, or where a page has rows that repeat. Try again and scroll more slowly, or use **Scroll for Me**. If the picture reached its largest, start again from where it stopped to take the rest.
 
 ### Allow Accessibility first
 
 Offlane can’t scroll for you. Allow it in Accessibility, as [Permissions](/docs/permissions#accessibility) shows, or scroll yourself.
 
-### Captures need macOS 14 or later
+### Nothing happens
 
-Scrolling captures need macOS 14 Sonoma or later.
-
-### The capture couldn’t be taken
-
-Something went wrong while the pictures were taken or joined, such as the screen being unplugged. Try again.
+The capture couldn’t be taken, and no message says why. Check that Offlane is allowed in System Settings › Privacy & Security › Screen Recording, as [Permissions](/docs/permissions#screen-recording) shows, that no other capture is under way, and that your Mac has macOS 14 or later. Then try again.
 
 ## See also
 
