@@ -123,6 +123,7 @@ Before you push:
 
 ```sh
 npm run docs:check     # every feature on a page, every link and picture
+npm run docs:spell     # British spelling
 npm run lint
 npx tsc --noEmit
 npm test
@@ -130,6 +131,12 @@ npm run build
 ```
 
 `docs:check` lists features no page covers and pictures not yet taken as warnings; the checks on GitHub run it with `--strict`, which makes them errors. A feature whose page is still to be written is listed in `content/page-coming.json`; take it out when its page is added. A picture no page shows is always a warning, and everything else is always an error. Once a page has been followed in the app, run `npm run docs:reviewed -- <id>` for each feature it covers, or `npm run docs:reviewed -- --page <name>`.
+
+`docs:spell` checks the spelling of every page, and of the home page's words in `app/page.tsx` and `app/home.ts`, against a British English dictionary with -ise endings, so "color", "center" and "organize" are mistakes. It reads a page's title and description, its text, and the `alt`, `caption` and `title` of its blocks. It leaves out code, addresses, file names, ids, `<Keys>` and every other attribute. Each word it doesn't know is listed with its file, line and column, and the check fails.
+
+Correct a real mistake. If the word is one of ours (a name in Offlane, a macOS term, a file format, something people type in the launcher), or one the app writes another way, such as **Organize PDF**, add it to `content/words.txt`: one word to a line, in its place in the order, ignoring capitals. Write it in small letters if it may also start a sentence or be written in capitals; write it with its capitals if it is right only so, which keeps **Organize** from allowing "organize" in our own sentences. Words quoted from the app stay as the app has them. The check says if the list is out of order.
+
+A name the list shouldn't hold, such as another maker's app that the app itself names, is marked where it is instead: `{/* name */}` straight before it leaves that one word out.
 
 Then look at the page in a browser at 1280, 768 and 375 pixels wide, light and dark. Nothing should scroll sideways. Keep those pictures out of the repository.
 

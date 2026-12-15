@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "docs:check": "node scripts/docs/check.mjs",
+    "docs:spell": "node scripts/docs/spell.mjs",
     "docs:sync": "node scripts/docs/sync.mjs",
     "docs:reviewed": "node scripts/docs/reviewed.mjs",
     "secrets": "gitleaks dir . --redact --no-banner --verbose",
@@ -36,12 +37,14 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dictionary-en-gb": "3.0.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "playwright-core": "1.65.1",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "typo-js": "2.0.0",
     "vitest": "4.1.12"
   }
 }
