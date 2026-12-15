@@ -1,0 +1,162 @@
+---
+title: Network
+description: Check your addresses, your connection, what is shared and who is nearby, and make QR codes, from the launcher.
+covers: [card:my-ip, command:system-speed-test, card:network-use, card:nearby, card:vpn, card:sharing, card:servers, card:ssh-key, card:is-down, card:certificate, command:wifi-qr-code, command:show-qr-code]
+---
+
+These answer questions about your Mac’s network, and make QR codes. They live in the [launcher](/docs/launcher).
+
+## Open it
+
+Most are command cards: type a phrase in the launcher and press <Keys>↵</Keys> on the row that appears. **Speed Test**, **Make Wi-Fi QR Code** and **Show as QR Code** are commands: type part of their name and press <Keys>↵</Keys>.
+
+Apart from your local addresses, nothing is read or sent until you run a row.
+
+<Feature id="card:my-ip">
+
+## My IP Address
+
+Type **ip**, **my ip** or **what’s my ip**. A row shows each of your Mac’s IPv4 addresses on its own network, marked **Local IP Address, on your network**. <Keys>↵</Keys> copies one.
+
+The row **Public IP Address** is the address the internet sees. Only when you run that row does Offlane ask a website for it, over a secure connection, and copy the answer. The answer is kept for a minute. Type **public ip** to have this row first.
+
+</Feature>
+
+<Feature id="command:system-speed-test">
+
+## Speed Test
+
+<OpenInOffline id="command:system-speed-test" />
+
+Run **Speed Test** to start macOS’s own test of your connection, which sends data over the internet. It is stopped after 90 seconds. The launcher says **Testing the connection: a notification will say how it went**, or **A speed test is already running** if one is. The notification, **Connection Test**, gives the download and upload speeds, such as “245 Mbps down, 20 Mbps up”.
+
+</Feature>
+
+<Feature id="card:network-use">
+
+## Apps Using the Network
+
+Type **network use**, **what’s using my internet** or **nettop**, then run **Apps Using the Network**. A live list shows how much each app receives (↓) and sends (↑) a second, the busiest first, read again every two seconds or so while the list is open. Only amounts are read, never what was sent or where. <Keys>↵</Keys> copies the app’s process ID.
+
+</Feature>
+
+<Feature id="card:nearby">
+
+## Devices Nearby
+
+Type **devices on my network**, **who’s on my wifi** or **arp**, then run **Devices Nearby**. It lists the devices on your network that your Mac has spoken to lately, by name and address. To find the names, your Mac asks your network for them. A device with no name shows as **Unknown Device**. <Keys>↵</Keys> copies its address. **Open in Browser**, in <Keys>⌘K</Keys>, opens it in your browser over a plain connection, such as a router’s page. Only then is the device itself contacted.
+
+</Feature>
+
+<Feature id="card:vpn">
+
+## VPN
+
+Type **vpn**, **connect vpn** or **vpn off**, then run **VPN**. It lists the VPNs set up on your Mac, each with its kind and whether it is connected, such as **Connected** or **Not connected**.
+
+<Warning>
+  Pressing <Keys>↵</Keys> on a VPN connects it, or disconnects it if it is connected or connecting. Offlane asks you to press <Keys>↵</Keys> a second time to be sure.
+</Warning>
+
+The list then follows the VPN as it changes. **VPN Settings** at the foot opens the VPN pane of System Settings.
+
+</Feature>
+
+<Feature id="card:sharing">
+
+## What I’m Sharing
+
+Type **file sharing**, **shared folders** or **who is connected**, then run **What I’m Sharing**. The first row says **File Sharing Is On** or **File Sharing Is Off**. While it is on, the row also says how many folders are shared and how many computers are connected. Each folder listed for sharing then says how, such as **Others can change it, with a password**. While File Sharing is off, each says **Would be shared, if File Sharing were on**.
+
+Nothing is changed. <Keys>↵</Keys> opens a folder. **Open Sharing Settings**, <Keys>↵</Keys> on the first row or in <Keys>⌘K</Keys> on a folder, opens the Sharing pane of System Settings.
+
+</Feature>
+
+<Feature id="card:servers">
+
+## Servers I Know
+
+Type **ssh** or **my servers**, then run **Servers I Know**. It lists the servers named in `~/.ssh/config`, with each one’s address, user and port. Names with `*`, `?` or `!` in them, and files your settings pull in with Include, are left out.
+
+<Keys>↵</Keys> opens the server in Terminal by its name, so your settings for it apply. **Copy Command**, in <Keys>⌘K</Keys>, copies `ssh` and its name.
+
+Type **ssh** and a server’s name, such as **ssh staging**, to get **Open staging in Terminal**. It opens only a server your settings name; otherwise you get the list.
+
+</Feature>
+
+<Feature id="card:ssh-key">
+
+## Copy My SSH Key
+
+Type **ssh key** or **public key**, then run **Copy My SSH Key**. It copies your public key. Only files ending in `.pub` in `~/.ssh` are read, and only one whose whole text is a public key is copied. A private key is never copied, whatever its file is called.
+
+If you have more than one key, they are listed, the newest kind first, and <Keys>↵</Keys> copies the one you choose.
+
+</Feature>
+
+<Feature id="card:is-down">
+
+## Is It Down?
+
+Type a phrase such as **is example.com down**, then run **Is example.com Down?**. Only that site is contacted, at its secure address, and only its headers are asked for. It says whether it answered and how fast, or whether the problem is your own connection, such as **example.com Is Up** or **You’re Offline**. It waits up to 10 seconds; an answer slower than 3 seconds is called slow.
+
+</Feature>
+
+<Feature id="card:certificate">
+
+## Certificate
+
+Type **certificate** and a site’s address, such as **certificate example.com**, or add a port: **ssl example.com:8443**. Port 443 is used if you give none. Running the row contacts only that site. The page says who issued its certificate, who it is for, its **From** and **Until** dates and the other names it covers. What is wrong is said first, such as **It has run out**. If nothing else is wrong and it runs out within 14 days, the page says so.
+
+</Feature>
+
+<Feature id="command:wifi-qr-code">
+
+## Make Wi-Fi QR Code
+
+<OpenInOffline id="command:wifi-qr-code" />
+
+Run **Make Wi-Fi QR Code** to make a code a phone’s camera can join your network with. Fill in **Network Name**, **Password**, **Security** (**WPA, WPA2 or WPA3**, **WEP** or **None**) and **Hidden Network**, then click **Show QR Code**.
+
+The code holds the password, so its text is never shown or copied, but a copied or saved picture holds it too. It is kept in memory only until you make another code or turn the launcher off. <Keys>↵</Keys> copies the picture; <Keys>⌘↵</Keys> (**Save as PNG**) saves it in your save folder as **QR Code**.
+
+</Feature>
+
+<Feature id="command:show-qr-code">
+
+## Show as QR Code
+
+<OpenInOffline id="command:show-qr-code" />
+
+Run **Show as QR Code** to show text or a link as a code. It takes the selected text first, else the address of the page in your browser, else what you copied. With none of these, type it under **Text or Link** and click **Show QR Code**. **Show as QR Code** is also in <Keys>⌘K</Keys> for a text or link in [Clipboard History](/docs/clipboard-history), and for a [quicklink](/docs/quicklinks) that takes nothing typed.
+
+<Keys>↵</Keys> copies the picture, <Keys>⌘↵</Keys> saves it as a PNG in your save folder, named **QR Code** (**QR Code 2** if that is taken), and shows it in Finder; **Copy Text** copies the text.
+
+</Feature>
+
+## If something goes wrong
+
+### The public address couldn’t be found. Check that your Mac is online.
+
+The website didn’t answer with an address within 3 seconds, or your Mac is offline.
+
+### Connection Test Failed
+
+The speed test couldn’t finish. Check that your Mac is online.
+
+### A VPN can only be connected from the launcher
+
+A VPN is connected or disconnected only by pressing <Keys>↵</Keys> in the launcher’s VPN list.
+
+### There is no public SSH key in your .ssh folder
+
+Make a key first.
+
+### Too long for a QR code
+
+A code holds up to 2,331 bytes of text.
+
+## See also
+
+- [Clipboard History](/docs/clipboard-history)
+- [Quicklinks](/docs/quicklinks)

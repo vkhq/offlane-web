@@ -65,6 +65,12 @@
     "height": 680,
     "app": "1.11.0"
   },
+  "hidden-switches": {
+    "file": "hidden-switches.f883be1db4.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
   "history": {
     "file": "history.fde52da827.webp",
     "width": 1024,
@@ -139,6 +145,12 @@
   },
   "scripts": {
     "file": "scripts.96afdcebed.webp",
+    "width": 750,
+    "height": 475,
+    "app": "1.11.0"
+  },
+  "security-check": {
+    "file": "security-check.8f7659700a.webp",
     "width": 750,
     "height": 475,
     "app": "1.11.0"
@@ -783,6 +795,12 @@
     "file": "tool-video-to-gif-result.525661e6e1.webp",
     "width": 1024,
     "height": 680,
+    "app": "1.11.0"
+  },
+  "top": {
+    "file": "top.77fa2b78c3.webp",
+    "width": 750,
+    "height": 475,
     "app": "1.11.0"
   },
   "using-a-tool": {

@@ -1,0 +1,84 @@
+---
+title: Activity Board
+description: See graphs of what your Mac’s processor, memory, power, network, disk and battery are doing, live or over the last day.
+covers: [command:system-activity-board]
+---
+
+The Activity Board is a window of graphs: how busy the processor and graphics processor are, how much memory is in use, the power each part draws, the network, the disk and the battery. It also lists the apps using the most, and the battery’s health. It only shows what it reads. Nothing on it quits or changes anything.
+
+<OpenInOffline id="command:system-activity-board" />
+
+## Open it
+
+- In the [launcher](/docs/launcher), the search window Offlane opens with a hotkey, type **activity board**, or a word such as **system monitor** or **performance**, and run **Activity Board**. The launcher closes and the window opens.
+- In the launcher, type **top** or **cpu** and choose the row **Activity Board**, under **Top**.
+- In [Top](/docs/top), press <Keys>↵</Keys> on a row that is a process, not an app, or on the block called **Others**.
+- If you show a gauge in the menu bar (Settings › Launcher, **Menu Bar Gauges**), click it and choose **Open Activity Board**.
+- In Settings › Launcher, under **Activity Board**, click **Open** beside **Open Activity Board**.
+
+There is one Activity Board window at a time. Opening it again brings that window to the front.
+
+## Read the graphs
+
+At the top right, **Live** shows the last five minutes, read every two seconds. **Last 24 Hours** shows the day, a reading a minute. Beside the window’s title, **Heat** says how warm the Mac runs: **Normal**, **Warm**, **Hot, and slowed down to cool** or **Very hot, and slowed down hard to cool**.
+
+Each graph has its name, what it says now, and a line under it:
+
+- **CPU**: how busy the processor is, then its user and system shares, such as **User 12%, system 5%**.
+- **GPU**: the share of time the graphics processor spent busy.
+- **Memory**: the share in use, then how much is in use of the whole and how much is cached.
+- **Power**: what the Mac draws in total, in watts, with the **CPU**, **GPU**, **Neural Engine** and **memory** apart. The graph draws **Total** and **GPU**.
+- **Network**: what comes in (↓) and goes out (↑) each second.
+- **Disk**: what is read and written each second, and the free space on the startup disk.
+- **Battery**: the charge, and **Charging**, **On power**, or **On battery,** then the time left. A Mac without a battery has no Battery graph.
+
+A graph that shows **–** with **Not available on this Mac** has nothing this Mac can read for it.
+
+## See what uses the most
+
+Under the graphs, **Using the Most** has three lists, **CPU**, **Memory** and **Energy**, each with up to 10 apps, the most first. An app and its helpers count as one. The processor is shown as a share of one core, so an app can go past 100%, such as **150%**. A list with nothing in it says **Nothing measured yet**. **CPU** and **Energy** are worked out from two readings, so they fill in after **Memory**.
+
+To quit an app that uses too much, use [Top](/docs/top).
+
+## Check the battery
+
+On a Mac with a battery, **Battery Health** lists:
+
+- **Condition**: **Normal**, or **Worn: it holds much less than it did new** when it holds less than four fifths of what it held new.
+- **Holds**: how much of its first capacity it holds now.
+- **Capacity**: the same in mAh, such as **4382 of 5103 mAh**.
+- **Cycle Count** and **Temperature**.
+
+Anything the battery doesn’t report says **Not available**.
+
+## Settings
+
+In Settings › Launcher, under **Activity Board**:
+
+- **Keep a Day of History** keeps a reading each minute for the last 24 hours, for **Last 24 Hours**. It is on to begin with. The history is kept in memory alone, never on disk, and goes when Offlane’s background part stops. Turning it off, or turning off the launcher, lets go of what was kept.
+
+## Good to know
+
+- The board is read only while the launcher is on, and only while the window is in sight. With the window hidden or in the Dock, nothing is read for it.
+- The history is read once a minute while the launcher is on and **Keep a Day of History** is on, whether the window is open or not.
+- If the Mac slept, the day’s graphs show a gap rather than a line across it.
+
+## If something goes wrong
+
+### Nothing has been read. The Activity Board reads this Mac while the launcher is on: turn it on in Settings › Launcher.
+
+Turn on **Enable Launcher** in Settings › Launcher.
+
+### The readings have stopped. They carry on while the launcher is on.
+
+The launcher was turned off while the board was open. Turn it on again in Settings › Launcher.
+
+### No history yet. A reading is kept each minute while the launcher is on and Keep a Day of History is on in Settings › Launcher.
+
+**Last 24 Hours** has nothing to draw yet. Check that **Keep a Day of History** is on, then wait a few minutes.
+
+## See also
+
+- [Top](/docs/top), to see each app and quit one.
+- [Mac Health](/docs/mac-health), for why your Mac is slow.
+- [The Launcher](/docs/launcher)

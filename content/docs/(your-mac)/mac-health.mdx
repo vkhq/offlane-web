@@ -1,0 +1,169 @@
+---
+title: Mac Health
+description: Find out why your Mac is slow, what crashed, how its battery, protections, updates and backup are doing, and restart a stuck part of macOS.
+covers: [card:slow, card:crashed, card:battery, card:security-check, card:software-updates, card:back-up-now, card:mac-details, card:uptime, card:fix, card:printer, card:secure-input]
+---
+
+These answer everyday questions about your Mac, each a row in the [launcher](/docs/launcher), the search window Offlane opens with a hotkey.
+
+## Open it
+
+In the launcher, type a phrase such as **my mac is slow**, **what crashed**, **battery**, **security check**, **software update**, **time machine**, **about this mac**, **uptime**, **fix finder**, **printer stuck** or **shortcuts not working**, then choose the row. Most rows read nothing until you choose them. The footer shows the terminal command a row stands for.
+
+<Feature id="card:slow">
+
+## My Mac Is Slow
+
+Choose **My Mac Is Slow**. Offlane reads the processor, memory, the startup disk, heat and how long the Mac has been on, and says what is wrong in one sentence. **What Was Measured** has a row for the processor, memory and the startup disk, and for heat and uptime where they could be read, wrong ones first. A row that couldn’t be read says **Couldn’t be read**. The processor counts as busy at 80%, memory as nearly full at 90%, and the startup disk as nearly full below 10 GB or 5% free.
+
+Press <Keys>↵</Keys> on a row to open what helps: **Open Top**, **Open Disk Tidy** or **Open Activity Board**. After 30 days on, the **Uptime** row says **A restart may help** and offers **Restart Your Mac**.
+
+<Warning>
+  **Restart Your Mac** restarts your Mac. Offlane asks **Press ↵ again to restart** first, then quits, and the Mac restarts. Save your work before you press it again.
+</Warning>
+
+</Feature>
+
+<Feature id="card:crashed">
+
+## What Crashed
+
+Choose **What Crashed** to list the apps that crashed, stopped answering or used too much in the last month, newest first, up to 50. Each row says what happened and when, such as **Crashed today at 16:20**. When memory ran low, the row is named **Your Mac**.
+
+The list is made from the names of the reports macOS keeps in ~/Library/Logs/DiagnosticReports. Nothing inside a report is read. Press <Keys>↵</Keys> to open a report, or <Keys>⌘K</Keys> and **Show in Finder**.
+
+</Feature>
+
+<Feature id="card:battery">
+
+## Battery
+
+One row shows the charge, with what the battery is doing under it, such as **Charging, full in 1:05**. Press <Keys>↵</Keys> on it to copy the charge. Choose **Battery Health** to see its **Condition**, **Maximum Capacity** and **Cycle Count**. A Mac with no battery shows no rows.
+
+</Feature>
+
+<Feature id="card:security-check">
+
+## Security Check
+
+<Shot id="security-check" alt="Security Check in the launcher: a sentence saying which protections are off, then FileVault, Firewall, Gatekeeper and System Integrity Protection under Protections, each On or Off." />
+
+Choose **Security Check** to read whether **FileVault**, the **Firewall**, **Gatekeeper** and **System Integrity Protection** are on. A sentence at the top says which are off, such as **Firewall is off**, or **Every protection is on**. Nothing is changed. Press <Keys>↵</Keys> on a row to open its setting. System Integrity Protection is changed only from macOS Recovery, so it has no setting to open.
+
+</Feature>
+
+<Feature id="card:software-updates">
+
+## Software Updates
+
+Choose **Software Updates** to ask Apple what macOS has waiting to install. It says **Looking for updates… This can take a minute.** Each update shows its version where its name doesn’t already say it, its size, and **Needs a restart** if it needs one.
+
+Nothing is installed from here. Press <Keys>↵</Keys> to **Open Software Update** in System Settings to install.
+
+</Feature>
+
+<Feature id="card:back-up-now">
+
+## Back Up Now
+
+Choose **Back Up Now** to see whether Time Machine is backing up, how far it has got and the disk it backs up to. The row is read again every two seconds while it shows.
+
+<Warning>
+  Pressing <Keys>↵</Keys> on the backup row starts a backup, or stops the one under way. Offlane asks first: **Press ↵ again to back up now** or **Press ↵ again to stop the backup**.
+</Warning>
+
+With no backup disk set up, the row says **No backup disk is set up** and does nothing. Choose **Time Machine Settings** to pick a disk.
+
+</Feature>
+
+<Feature id="card:mac-details">
+
+## Mac Details
+
+The rows show your macOS version, its chip and its memory. Press <Keys>↵</Keys> on one to copy it. Choose **All Details…** for its **Model**, **Model Identifier**, **Model Number**, **Serial Number** and more.
+
+</Feature>
+
+<Feature id="card:uptime">
+
+## Uptime
+
+One row says how long the Mac has been on since it last started, such as **Up 3 hours 12 minutes**, and when that was. Press <Keys>↵</Keys> to copy it.
+
+</Feature>
+
+<Feature id="card:fix">
+
+## Fix Something
+
+Fix Something restarts a part of macOS that is stuck. Type **fix something** for the whole list, or name the part, such as **restart dock** or **copy paste not working**, to put it first.
+
+- Under **Restart**: **Finder**, **Dock**, **Menu Bar**, **Copy and Paste**, **AirDrop**, **Notifications** and **iCloud Drive**. Offlane ends the part and macOS starts it again: at once, or for **Copy and Paste**, **AirDrop** and **iCloud Drive**, when it is next needed.
+- Under **Refresh**: **Previews**, which clears the previews of files so they are made again, and **Fonts**, which clears the fonts’ caches.
+- Under **Needs an Administrator**: **Sound**, **Bluetooth** and **Camera**. These open their settings instead, also when you name them.
+
+<Warning>
+  Restarting **Finder** stops a copy under way. Restarting **Copy and Paste** empties what is copied. Offlane asks first, such as **Press ↵ again to restart Finder**. A refresh is asked for twice in the same way.
+</Warning>
+
+It then says how it went, such as **Finder restarted**.
+
+</Feature>
+
+<Feature id="card:printer">
+
+## Stuck Printer
+
+Choose **Stuck Printer** to list the jobs **Waiting to Print** and any printer that is **Paused**.
+
+<Warning>
+  You can cancel only your own jobs. Press <Keys>↵</Keys> on one, and again when asked **Press ↵ again to cancel job 12 on Office Printer**. With more than one of yours, **Cancel All My Jobs** cancels them all, asked twice too.
+</Warning>
+
+Jobs sent by someone else are dimmed. A paused printer’s row opens Printers & Scanners, as resuming it needs an administrator.
+
+</Feature>
+
+<Feature id="card:secure-input">
+
+## Why Don’t My Shortcuts Work?
+
+While an app has a password field open, macOS keeps keys from every other app, so their shortcuts stop working. Choose **Why Don’t My Shortcuts Work?** to see which app it is, such as **Mail Is Holding the Keyboard**. Close its password field, or, if it is an app, use **Show App**.
+
+<Warning>
+  **Quit App**, from <Keys>⌘K</Keys>, quits that app. Offlane asks **Press again to end Mail** first. If it is still running, **Force Quit** is offered, and ends it at once without asking again, so work not saved in it may be lost.
+</Warning>
+
+If the holder can’t be quit from Offlane, such as a part of macOS, there is no **Quit App**: close the password field it shows. If nothing is holding the keyboard, the list says **Nothing Is Holding the Keyboard**. Either way it offers **Keyboard Shortcuts** and **Accessibility** in System Settings.
+
+</Feature>
+
+## Good to know
+
+- Restarting, cancelling, starting a backup and quitting work only from a press in the launcher, never from a link, a hotkey or a script.
+- Security Check, Software Updates, What Crashed, Battery, Mac Details and Uptime only read, and change nothing.
+
+## If something goes wrong
+
+### Updates couldn’t be checked. Check that your Mac is online.
+
+Software Updates needs to reach Apple. Connect and try again.
+
+### Finder didn’t come back. Restarting your Mac will bring it back
+
+macOS hadn’t started the part again within three seconds of its end. Wait a moment, or restart your Mac.
+
+### A job couldn’t be cancelled. It may be printing already.
+
+The job was still in the queue when Offlane looked again.
+
+### The backup couldn’t be started
+
+Choose **Time Machine Settings** to check how it is set up.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Top](/docs/top), to see what uses the processor.
+- [Disk Tidy](/docs/disk-tidy), to free room on the startup disk.
+- [Permissions](/docs/permissions)

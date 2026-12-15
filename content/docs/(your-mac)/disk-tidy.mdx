@@ -1,0 +1,152 @@
+---
+title: Disk Tidy
+description: See how much space is free, find the folders that take the most, and move caches, copies and unused apps to the Trash.
+covers: [command:system-disk-tidy, card:disk-space, card:big-folders]
+---
+
+Disk Tidy is a window that finds space you can win back: caches, logs, old downloads, copies of files, apps you no longer open and what removed apps left behind. Two cards in the [launcher](/docs/launcher) say how much space is free and which folders are biggest.
+
+<OpenInOffline id="command:system-disk-tidy" />
+
+## Open it
+
+- In the launcher, run **Disk Tidy**.
+- Press <Keys>↵</Keys> on the free space answer, below.
+- Open Settings › Launcher, and click **Open** beside **Open Disk Tidy**.
+
+<Feature id="card:disk-space">
+
+## See how much space is free
+
+Type **disk space**, **free space**, **storage** or **df** in the launcher. A row shows the space free on the startup disk, such as **120 GB free**, with the disk’s size and how much is used. Press <Keys>↵</Keys> to open Disk Tidy, or choose **Copy Answer** in <Keys>⌘K</Keys>.
+
+</Feature>
+
+<Feature id="card:big-folders">
+
+## Find the biggest folders
+
+Type **big folders**, **folder sizes** or **du** in the launcher, and press <Keys>↵</Keys> on **Biggest Folders**. **Biggest Folders in Your Home Folder** opens, with a bar for each folder. Folders are measured in turn, so the biggest rise to the top as they are found. Loose files are added up as **Files Here**.
+
+- Press <Keys>↵</Keys> on a folder to open it and see its own folders by size.
+- Choose **Reveal in Finder** in <Keys>⌘K</Keys> to show it in Finder. On **Files Here**, <Keys>↵</Keys> does this.
+
+Biggest Folders only reads sizes. It never moves or deletes anything.
+
+Some folders say **Open to measure** in place of a size. macOS asks you before an app may read these, such as Desktop, Documents and iCloud Drive. Open one to see the folders in it measured. A size that starts **At least** leaves out parts macOS keeps private, such as iCloud Drive in your Library.
+
+</Feature>
+
+## Clean up caches, logs and old downloads
+
+Disk Tidy has three parts, chosen at the top of its window: **Clean Up**, **Duplicates** and **Apps**. Each is scanned only when you ask.
+
+**Clean Up** looks in your home folder for:
+
+| Section | How sure Offlane is |
+| --- | --- |
+| **App Caches** | Safe to remove |
+| **Logs** | Safe to remove |
+| **Xcode Build Output** | Safe to remove |
+| **Device Support Files** | Usually safe to remove |
+| **Simulator Caches** | Safe to remove |
+| **Xcode Archives** | Look before removing |
+| **Package Caches** | Usually safe to remove |
+| **iPhone and iPad Backups** | Look before removing |
+| **Old Downloads** | Look before removing |
+| **Trash** | Safe to remove |
+
+<Steps>
+  <Step title="Choose how old a download must be">
+    **Downloads Older Than** is **30 Days**, **3 Months**, **6 Months** or **1 Year**. It starts at **3 Months**.
+  </Step>
+  <Step title="Click Scan">
+    It says **Scanning. This can take a few minutes.** Then each section lists what it found, the biggest first.
+  </Step>
+  <Step title="Check the ticks">
+    Only rows in sections marked **Safe to remove** are ticked to begin with. Tick or untick each row, or use **Tick All** and **Untick All** on a section. The bar at the foot adds up what is ticked.
+  </Step>
+  <Step title="Move to Trash">
+    Click **Move to Trash…**. Offlane asks, for example **Move 12 items (1.4 GB) to the Trash?**. Click **Move to Trash** again to go ahead, or **Cancel**.
+  </Step>
+</Steps>
+
+Nothing is deleted: everything goes to the Trash, where you can take it back until you empty it. The space comes back only then.
+
+Some rows have no tick and say why. Caches and logs named for an app that is open now are kept, and so is everything in **Xcode Build Output**, **Device Support Files** and **Xcode Archives** while Xcode is open, and in **Simulator Caches** while Xcode or Simulator is open. These rows say **Kept: an app that’s open may be using it.** Backups are only listed: remove them in Finder, with the device’s Manage Backups.
+
+### Empty the Trash
+
+<Warning>
+  Emptying the Trash deletes what is in it for good, not only what Disk Tidy moved there.
+</Warning>
+
+The **Trash** section has an **Empty Trash…** button. Offlane asks **Empty the Trash? What is in it can’t be brought back.** Click **Empty Trash** again to empty it. Finder does the emptying, so macOS may ask whether Offlane may control Finder.
+
+## Find copies and similar pictures
+
+<Steps>
+  <Step title="Click Duplicates, then choose where to look">
+    Tick any of **Desktop**, **Documents**, **Downloads**, **Pictures**, **Movies** and **Music**. All are ticked to begin with.
+  </Step>
+  <Step title="Choose the smallest size">
+    **Files From** is **10 KB**, **100 KB**, **1.0 MB** or **10 MB**. It starts at **1.0 MB**. Untick **Similar Pictures** to look for exact copies only.
+  </Step>
+  <Step title="Click Scan, then check the ticks">
+    Each group lists the file suggested to keep first. In **Duplicate Files**, the other copies are ticked. In **Similar Pictures**, nothing is ticked, as a picture may hold something the others don’t.
+  </Step>
+  <Step title="Move to Trash">
+    Click **Move to Trash…** and confirm, as in Clean Up.
+  </Step>
+</Steps>
+
+One file of each group always stays. If you tick every file in a group, it says **Keep at least one of these**, and nothing can be moved until you untick one.
+
+## Remove unused apps and what removed apps left
+
+Click **Apps**. It has three sections:
+
+- **Unused Apps**: apps in Applications not opened or added within the time in **Unused For**: **3 Months**, **6 Months**, **1 Year** or **2 Years**. It starts at **6 Months**. Apps that came with macOS are never listed.
+- **Left by Removed Apps**: settings, caches and data in your Library named for apps that are no longer on this Mac.
+- **Login Items**: what starts when you log in.
+
+Nothing in Unused Apps or Left by Removed Apps is ticked to begin with. In Login Items, only a file whose program is gone is ticked. Moving a login item to the Trash moves its file out of the LaunchAgents folder in your Library, so look before you click **Move to Trash…**.
+
+<Warning>
+  Moving an unused app to the Trash moves the app itself. An app that is open, or that you opened since the scan, is left where it is.
+</Warning>
+
+Login items that macOS keeps in System Settings are only listed. Remove them in System Settings › General › Login Items.
+
+## Good to know
+
+- Just before anything goes, it is looked at again. Anything an app has started using, and any download or copy changed since the scan, stays where it is. Offlane then says how many couldn’t be moved.
+- HEIC pictures aren’t compared by how they look. Libraries that apps manage, such as Photos and Music, are never looked inside.
+
+## If something goes wrong
+
+### macOS keeps your device backups and the Trash private.
+
+Click **Open System Settings** beside the message and turn on Offlane under Full Disk Access. Nothing else in Disk Tidy needs it.
+
+### macOS hasn’t let Offlane look in Desktop.
+
+Allow it in System Settings › Privacy & Security › Files & Folders, then scan again.
+
+### To list the apps that open at login, allow Offlane to control System Events in System Settings › Privacy & Security › Automation.
+
+Allow it there, then scan again.
+
+### macOS hasn’t kept a record of which apps are opened, so unused ones can’t be told. Spotlight may be turned off.
+
+Scan again later.
+
+### Offlane isn’t allowed to control Finder
+
+The Trash couldn’t be emptied. Allow Offlane to control Finder in System Settings › Privacy & Security › Automation, or empty the Trash in Finder.
+
+## See also
+
+- [Permissions](/docs/permissions), for Full Disk Access and Automation.
+- [Mac Health](/docs/mac-health)
+- [Manage Apps](/docs/manage-apps)

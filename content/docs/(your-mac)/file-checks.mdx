@@ -1,0 +1,163 @@
+---
+title: File Checks
+description: Check, compare and change a file from the launcher, from its checksum and where it came from to its date, its lock and what has it open.
+covers: [card:checksum, card:same-files, card:came-from, card:whats-using, card:file-date, card:file-switches, card:split-join, card:terminal-here, card:uuid]
+---
+
+File Checks are small commands for a file: check it, compare it, change it, or open Terminal in its folder. Each is a card in the [launcher](/docs/launcher), the search field that opens over any app with <Keys>⌥Space</Keys>, or the hotkey you chose.
+
+## Open it
+
+Type a phrase in the launcher, such as **checksum**, **compare files**, **where from**, **what’s using this**, **change date**, **lock file**, **split file**, **terminal here** or **uuid**. The card’s rows show at the top, under its name. Where a row stands for a terminal command, the footer shows it.
+
+Where a card needs a file and you aren’t holding one in the launcher, its row opens a window for you to choose one. Nothing in a file is read until you press <Keys>↵</Keys> on a row.
+
+<Feature id="card:checksum">
+
+## Checksum
+
+Run **Checksum of a File…** to work out a file’s SHA-256.
+
+- Type the hash after the phrase, as in **sha256** followed by the hash, and Offlane says whether the file matches, such as **report.dmg matches the SHA-256 you typed**.
+- With nothing typed, it looks at what you copied. If that is short, 400 characters at most, and holds one SHA-256, the file is compared with it.
+- With nothing to compare, the hash is copied: **SHA-256 of report.dmg copied:** and its first and last eight digits.
+
+If they differ, Offlane says so and shows the start and end of the file’s own.
+
+</Feature>
+
+<Feature id="card:same-files">
+
+## Are These the Same?
+
+Run **Compare Two Files…** and choose both files.
+
+Offlane says **They’re the Same** when they hold exactly the same bytes, or **They Differ**. If both are text, up to 1 MB and 2,000 lines each, it lists the lines that differ: `-` for the first file’s, `+` for the second’s.
+
+</Feature>
+
+<Feature id="card:came-from">
+
+## Where Did This Come From?
+
+macOS can note the address a download came from. Run **Where Did a File Come From…** to see what was noted: up to four addresses, the first marked **Downloaded from** and the next **Found on this page**.
+
+Press <Keys>↵</Keys> on a web address to **Open in Browser**. **Copy Address** is in <Keys>⌘K</Keys>. For any other address, <Keys>↵</Keys> copies it.
+
+</Feature>
+
+<Feature id="card:whats-using">
+
+## What’s Using This
+
+This lists the apps and processes that have a file, a folder or a disk open, which helps when a disk won’t eject. Run **What’s Using a File or Folder…** and choose one, or **What’s Using a Disk…** to pick from the disks other than your Mac’s own.
+
+<Warning>
+  From this list you can quit an app or end a process. An app is asked to quit, so it can offer to save. Any other process is told to end. Press <Keys>↵</Keys> on a row, then again when the launcher says **Press again to end …**. If it is still running a few seconds later, <Keys>⌘K</Keys> offers **Force Quit** or **Force End**, which acts at once.
+</Warning>
+
+Processes that are part of macOS, another user’s, or Offlane’s own are never ended: <Keys>↵</Keys> copies their process ID instead. See also [Top](/docs/top).
+
+</Feature>
+
+<Feature id="card:file-date">
+
+## Change Its Date
+
+This changes when a file says it was last changed: its modified date. It works on a file only, not a folder or a link.
+
+<Steps>
+  <Step title="Open the list">
+    Run **Change a File’s Date…**. Type a day after the phrase to be offered it too, as in **change date to 25 dec** or **change date to yesterday**. A day without a year is taken as the last one, and the file keeps its time of day.
+  </Step>
+  <Step title="Choose the new date">
+    Each row shows the date now and the new one. Choose **Now**, or the day you typed.
+  </Step>
+  <Step title="Press ↵ twice">
+    The launcher asks **Press ↵ again to set its date to …**. Once set, it says **… now says it was changed …**.
+  </Step>
+</Steps>
+
+Until the launcher closes, **Put It Back** sets the date the file had before.
+
+</Feature>
+
+<Feature id="card:file-switches">
+
+## Lock, Hide, Make Runnable
+
+Run **Lock, Hide or Make Runnable…**. Each file is listed with its switches, as they are now:
+
+- **Locked**: nothing can change, rename or delete it until it is unlocked.
+- **Hidden in Finder**: Finder doesn’t show it, unless hidden files are shown.
+- **Runnable**: it can be run as a program or a script. Offered for a file only, not a folder.
+
+Each change is asked twice. Press <Keys>↵</Keys> for **Turn On** or **Turn Off**, then again when the launcher says, for example, **Press ↵ again to lock notes.txt**. Offlane then says **notes.txt is now locked**, or that it couldn’t be changed.
+
+</Feature>
+
+<Feature id="card:split-join">
+
+## Split and Join
+
+Split cuts a file over 10 MB into parts. Join puts the parts back together.
+
+<Warning>
+  Keep the launcher open while it runs. Closing the launcher stops it, and the parts or file made so far are deleted.
+</Warning>
+
+- **Split**: run **Split or Join a File…** and choose a file over 10 MB. Choose **In Parts of 25 MB**, **In Parts of 100 MB** or **In Parts of 1 GB**. A size the file is no bigger than is dimmed. The parts are written beside the file, named `film.mov.part001`, `film.mov.part002` and on. The original file is kept as it is.
+- **Join**: run **Split or Join a File…** and choose the first part, ending `.part001`. Every part is joined, in order, into one file beside them, with the original name. The parts are kept.
+
+Each is asked twice, such as **Press ↵ again to split film.mov into 4 parts**. Nothing is ever written over: a part, or the joined file, that is there already stops it.
+
+When it has finished, **Split into 4 parts** or **Joined into film.mov** shows, with **Show in Finder**.
+
+</Feature>
+
+<Feature id="card:terminal-here">
+
+## Open Terminal Here
+
+**Open Terminal Here** opens in the folder Finder shows, or in the one item selected in it (for a file, its folder), when **Use Finder Selection** is on in Settings › Launcher and Finder is in front. Otherwise it asks you to choose a folder, or a file to use its folder.
+
+Type a folder’s name after the phrase, as in **terminal in projects** or **cd projects**, to be offered up to five folders of that name: a standard folder such as Downloads first, then others file search knows, the most lately changed first. If none is found, **Open Terminal in a Folder…** asks you to choose.
+
+</Feature>
+
+<Feature id="card:uuid">
+
+## New UUID
+
+Type **uuid** or **guid**. The row shows a new random UUID, in capitals. Press <Keys>↵</Keys> to copy it. It stays the same until you copy it, and then the next one is different.
+
+</Feature>
+
+## Settings
+
+- **Time to Confirm**, in Settings › Launcher, is how long you have to press <Keys>↵</Keys> the second time: **2 Seconds** or **5 Seconds**.
+- **Use Finder Selection**, in the same place, lets **Open Terminal Here** use the folder Finder shows. It also needs [Automation for Finder](/docs/permissions#automation-finder).
+
+## If something goes wrong
+
+### Only a file over 10 MB can be split
+
+The file you chose is too small, or isn’t a first part. Choose a larger file, or the part ending `.part001`.
+
+### There isn’t room on the disk for the parts
+
+The disk needs room for the whole file again, with some to spare. When joining, the message ends **for the file** instead.
+
+### Nothing of yours has it open
+
+Other users’ apps and processes can’t be seen.
+
+### … is locked, so it couldn’t be changed
+
+Turn off **Locked** first, then hide it or make it runnable.
+
+## See also
+
+- [The Launcher](/docs/launcher)
+- [Tools from the Launcher](/docs/tools-from-the-launcher)
+- [Permissions](/docs/permissions)

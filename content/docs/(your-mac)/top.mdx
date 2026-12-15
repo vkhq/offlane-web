@@ -1,0 +1,120 @@
+---
+title: Top
+description: See which apps use your Mac’s processor, memory and energy right now, and quit, pause or slow down one that uses too much.
+covers: [card:top]
+---
+
+Top shows every app on your Mac by what it uses, live. To begin with it is a map: each app is a block, its size the memory it uses and its colour how busy it keeps the processor. An app and its helpers count as one. From Top you can bring an app to the front, quit it, or pause or slow it down.
+
+<Shot id="top" alt="Top in the launcher as a map: a block for each app, sized by its memory and coloured by how busy it keeps the processor, each with its memory and processor use, Others with 22 more, and Map at the top right." />
+
+## Open it
+
+In the [launcher](/docs/launcher), the search window Offlane opens with a hotkey, type **top**, **cpu**, **memory** or **what’s slowing my mac**. Two rows show:
+
+- **Top**, **What each app uses, live**, opens Top in the launcher.
+- **Activity Board**, **Graphs and history, in a window**, opens the [Activity Board](/docs/activity-board): the same readings as graphs, with a day of history.
+
+While Top is open it shows **Reading what each app uses…** until the first reading is in. It is read again every two seconds, and only while it is open. The footer shows the terminal command the view stands for.
+
+## Read the map
+
+Each block says the app’s name, then its memory and its processor use, such as **1.2 GB · 35%**. The processor is a share of one core, so it can go past 100%, such as **150%**. A block is at its hottest colour once an app uses a whole core.
+
+The map has room for the 40 apps that use the most memory. Blocks too small to read are joined into one called **Others**, which says how many it holds, such as **12 more**. Press <Keys>↵</Keys> on **Others** to open the [Activity Board](/docs/activity-board).
+
+Type a name in **Search Apps…** to find an app, even one the map has no room for.
+
+## Sort by what each app uses
+
+Press <Keys>⌘P</Keys> to choose what Top shows:
+
+- **Map**: the blocks, as above.
+- **By Processor**, **By Memory** or **By Energy**: a list of up to 100 rows, the most first, with a bar behind each row. A row shows the processor, the memory, and how many processes the app is, such as **3 processes**. **By Energy** puts the watts first, in place of the memory, and lists only apps with energy use measured.
+- **All Processes**: every process on its own row, not joined into apps.
+
+A row that belongs to macOS says **Part of macOS** in place of the count.
+
+After you type, open <Keys>⌘K</Keys>, or press <Keys>↵</Keys> or <Keys>⌘⌫</Keys>, the order stays as it is for three seconds, so a row doesn’t move under your next key.
+
+## Bring an app to the front
+
+Choose an app and press <Keys>↵</Keys> (**Show App**). The launcher closes and the app comes to the front. On a row that is a process, not an app, <Keys>↵</Keys> opens the [Activity Board](/docs/activity-board) instead.
+
+## Quit an app or end a process
+
+You can quit only your own apps and processes, never macOS’s, another user’s or Offlane’s. For yours, the foot of the launcher shows <Keys>⌘⌫</Keys> for the selected block or row, as **Quit** for an app or **End** for a process. In the <Keys>⌘K</Keys> list it is **Quit App** or **End Process**.
+
+<Warning>
+  **Quit** asks the app to quit, as <Keys>⌘Q</Keys> does, so it can offer to save your work. **End** sends a process the usual signal to end. **Force Quit** and **Force End** stop it at once, without a chance to save. None of these can be undone: you open the app again yourself.
+</Warning>
+
+<Steps>
+  <Step title="Choose the app and press ⌘⌫">
+    The row says what it is about to do, such as **Press again to end Safari**.
+  </Step>
+  <Step title="Press ⌘⌫ again">
+    Press it within the **Time to Confirm** (two seconds to begin with). Offlane says **Ending Safari…**. If you wait longer, nothing happens.
+  </Step>
+</Steps>
+
+If the app is still there after three seconds, its row says **Didn’t quit** (or **Didn’t end**). Look at the app first. To stop it anyway, choose **Force Quit** (**Force End** for a process) in <Keys>⌘K</Keys>: one press ends it. Chosen before that, it is asked twice.
+
+## Pause or slow down an app
+
+Press <Keys>⌘K</Keys> on an app or process of your own for these:
+
+- **Slow Down** gives the app only the processor time nothing else wants. **Back to Full Speed** undoes it.
+- **Pause** freezes the app and its helpers until you choose **Resume**. A paused app does nothing at all, not even save.
+
+Slow Down and Pause are asked twice, with **Press again to slow Safari down** or **Press again to pause Safari until you resume it**. Resume and Back to Full Speed act at once. The row says **Paused** or **Slowed down**.
+
+Offlane lets go of everything it paused or slowed when its background part stops, and again when it next starts. An app that is paused is woken before it is asked to quit.
+
+## More actions
+
+<Keys>⌘K</Keys> also has **Open Activity Board**, **Copy Process ID**, and **Don’t Sleep Until It Quits** (**Don’t Sleep Until It Ends** for a process), which keeps the Mac awake until it has ended. More in Stay Awake{/* link: /docs/stay-awake */}.
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>↵</Keys> | Brings the app to the front, or opens the Activity Board. |
+| <Keys>⌘⌫</Keys> | Quits the app, or ends the process, asked twice. |
+| <Keys>⌘P</Keys> | Chooses the map or a list. |
+| <Keys>⌘K</Keys> | Lists everything you can do with it. |
+
+## Settings
+
+**Time to Confirm** in Settings › Launcher sets how long you have for the second press: **2 Seconds** or **5 Seconds**.
+
+## Good to know
+
+- Your own processes are measured from the same reading as the Activity Board. macOS’s and other users’ come from a list of every process, which has no energy use.
+- Only a process’s program name and its app are read, never what it was started with.
+- Quitting, ending, pausing and slowing down work only when you press the keys in the launcher. A link, a hotkey or a script can’t do them.
+
+## If something goes wrong
+
+### That can’t be ended here
+
+The row is macOS’s, another user’s or Offlane’s.
+
+### That process has ended already
+
+It ended between the reading and your press.
+
+### That process couldn’t be ended
+
+Offlane couldn’t ask it to end. Quit the app from its own menu, or try **Force Quit**.
+
+### That can’t be paused or slowed down here
+
+Only your own apps and processes can be paused or slowed down.
+
+## See also
+
+- [Activity Board](/docs/activity-board)
+- [Ports](/docs/ports), to free a port a server holds.
+- [Mac Health](/docs/mac-health), for why your Mac is slow.
+- [Actions](/docs/launcher-actions)

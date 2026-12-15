@@ -1,0 +1,153 @@
+---
+title: Manage Apps
+description: Quit apps and processes by name, close apps you’ve left idle, see what runs in the background, and make an app ask again for the camera or microphone.
+covers: [card:kill, command:idle-app-closer, card:intel-apps, card:services, card:extensions, card:reset-permission]
+---
+
+These are ways to look after the apps on your Mac from the [launcher](/docs/launcher). Most are cards: type a phrase, such as **kill node** or **background services**, and press <Keys>↵</Keys> on the row that shows to open its list. The footer shows the terminal command a row stands for.
+
+<Feature id="card:kill">
+
+## Quit an app or end a process by name
+
+Type **kill**, **killall**, **force quit** or **end process**, then a name, such as **force quit Safari** or **kill node**. Press <Keys>↵</Keys> on **Find “node”**. A list opens of everything running with that name, under **Apps and Processes**.
+
+<Warning>
+  Quitting asks an app to quit, as <Keys>⌘Q</Keys> does, so it can offer to save your work. Any other process is told to end in the usual way, so it can close tidily. Force Quit and Force End stop it at once, with no chance to save.
+</Warning>
+
+<Steps>
+  <Step title="Choose a row and press ↵">
+    For an app this is **Quit App**, and for anything else **End Process**. Offlane asks first, such as **Press again to end node**.
+  </Step>
+  <Step title="Press it again">
+    Press <Keys>↵</Keys> again within the **Time to Confirm** (2 seconds to begin with). Offlane says **Ending node…**, and the row goes once it has ended.
+  </Step>
+  <Step title="If it is still there">
+    After 3 seconds, a process that hasn’t ended offers **Force Quit** or **Force End**. Choose it with <Keys>⌘K</Keys>. Since you have already asked twice, it goes at once.
+  </Step>
+</Steps>
+
+Processes that are part of macOS or another user’s are listed under **macOS and Other Users**. They, and Offlane’s own, can’t be ended here. They offer only **Copy Process ID**, which every row has under <Keys>⌘K</Keys>.
+
+</Feature>
+
+<Feature id="command:idle-app-closer">
+
+## Quit apps you’ve left idle
+
+<OpenInOffline id="command:idle-app-closer" />
+
+<Warning>
+  Idle App Closer quits the apps you choose by itself, once they haven’t been in front for a while. Each is asked to quit, as <Keys>⌘Q</Keys> does. An app playing sound counts as in use, and one with unsaved changes is left open. Where Offlane can’t tell either, the app is left open too.
+</Warning>
+
+<Steps>
+  <Step title="Run Idle App Closer in the launcher">
+    A form opens. Its list of apps has those you chose before, then those open now, so open an app first to choose it. Finder and Offlane are never listed.
+  </Step>
+  <Step title="Choose Quit After">
+    **15 minutes**, **30 minutes**, **1 hour**, **2 hours**, **4 hours** or **8 hours**. It starts at **1 hour**.
+  </Step>
+  <Step title="Tick the apps and click Save">
+    If Offlane already has Accessibility, it says, for example, **Safari will be quit after 1 hour unused**. If not, it says **Idle App Closer needs Accessibility. Allow it in Settings › Launcher.**
+  </Step>
+</Steps>
+
+Idle App Closer needs Accessibility, a macOS permission, to see unsaved changes. Without it, nothing is quit. Allow it in Settings › Launcher, under **Permissions**. More on [permissions](/docs/permissions).
+
+The apps are looked at once a minute, while the launcher is on. An app that doesn’t quit, because it asked you something first, gets its full time again. To turn it off, untick every app and click **Save**. Offlane says **Idle App Closer is off**.
+
+</Feature>
+
+<Feature id="card:intel-apps">
+
+## Find apps not built for Apple silicon
+
+Type **intel apps**, **rosetta** or **apps using rosetta**, and press <Keys>↵</Keys> on **Intel Apps**. It says **Looking at each app…** first. On a Mac with an Intel chip, it says **This Mac has an Intel chip, so every app runs as it is**. On Apple silicon it lists:
+
+- **Intel Only**: apps that run through Rosetta, which macOS will stop offering.
+- **Won’t Open**: apps built for chips no Mac uses now.
+
+<Keys>↵</Keys> shows an app in Finder; **Open App** is in <Keys>⌘K</Keys>. Intel Apps changes nothing. Apps in the System folder, and any app that can’t be read, are left out.
+
+</Feature>
+
+<Feature id="card:services">
+
+## See and stop what runs in the background
+
+Type **background services**, **launch agents** or **what runs in the background**, and press <Keys>↵</Keys> on **Background Services**. **Your Services** lists what runs in the background for you. Each row says whether it is **Running**, **Waiting** or **Stopped**, and when it starts. Apple’s, Offlane’s own and those that run for every user of the Mac are never listed.
+
+<Warning>
+  Background Services does change your Mac. Stopping a running service ends it, and **Restart** ends it and starts it again. **Start** loads it, which runs its program if it starts at login or is kept running. **Run Now** runs its program. A stopped service stays stopped until you next log in, when macOS loads it again. Its file is never changed.
+</Warning>
+
+- <Keys>↵</Keys> is **Stop** on a service that is running or waiting, and **Start** on one that is stopped.
+- <Keys>⌘K</Keys> has **Restart** for a running service, **Run Now** for a waiting one, **Show in Finder**, and **Copy Process ID** for one that runs.
+- **Put It Back** shows once you have changed a service. It puts it back as it was before Offlane first stopped or started it.
+
+Each change asks first, such as **Press ↵ again to stop postgresql, which ends it**. Press the same key again to go ahead.
+
+</Feature>
+
+<Feature id="card:extensions">
+
+## See what has installed itself into macOS
+
+Type **extensions**, **system extensions** or **kernel extensions**, and press <Keys>↵</Keys> on **Extensions**. It lists the extensions apps have installed into macOS, by kind, such as **Network**, **Drivers** and **Security**. Each says which app it came with and whether it is **On**, **Off**, **Allowed, not running**, **Waiting for you to allow it**, **Stopped** or **Removed when the Mac restarts**.
+
+Extensions changes nothing. Press <Keys>↵</Keys> on a row to open **Login Items & Extensions** in System Settings, where you allow an extension or turn it off. <Keys>⌘K</Keys> has **Copy Bundle ID**.
+
+</Feature>
+
+<Feature id="card:reset-permission">
+
+## Make an app ask again for the camera or microphone
+
+Reset a Permission forgets what you answered when an app asked for the camera or the microphone, so it must ask you again.
+
+<Steps>
+  <Step title="Type what to reset">
+    Such as **reset camera for facetime**, **reset mic** or **reset permission**. Press <Keys>↵</Keys> on **Reset Camera for facetime…** or **Reset Microphone…** to choose an app.
+  </Step>
+  <Step title="Choose the app">
+    The list shows up to five apps whose names hold what you typed, or every app if you typed no name. Under **All Apps** is **Reset Camera for Every App**, which makes every app ask again. If no app has the name you typed, that heading says so, such as **No App Is Called facetime**.
+  </Step>
+  <Step title="Press ↵ twice">
+    Offlane asks first, such as **Press ↵ again to reset camera for FaceTime**. Press <Keys>↵</Keys> again, and it says **FaceTime will ask for the camera again**.
+  </Step>
+</Steps>
+
+Screen Recording isn’t reset here. Its row, **Screen Recording Settings**, opens that part of Privacy & Security in System Settings.
+
+</Feature>
+
+## Settings
+
+**Time to Confirm**, in Settings › Launcher, is how long you have for the second press: **2 Seconds**, to begin with, or **5 Seconds**.
+
+## If something goes wrong
+
+### Nothing called node is running
+
+Check the spelling.
+
+### That process couldn’t be ended
+
+Offlane couldn’t ask it to end, and it is still running. Try again, or quit it from the app itself.
+
+### There are no apps open to choose from
+
+Open the app you want Idle App Closer to quit, then run it again.
+
+### The camera permission couldn’t be reset
+
+Try again, or change it in System Settings › Privacy & Security.
+
+## See also
+
+- [Permissions](/docs/permissions)
+- [Top](/docs/top), for what is using your Mac now.
+- [Ports](/docs/ports), to end what holds a port.
+- [Disk Tidy](/docs/disk-tidy), to remove apps you no longer use.

@@ -1,0 +1,124 @@
+---
+title: Ports
+description: See every server listening on your Mac, find what is on one port, and free a port that something else holds.
+covers: [card:ports, card:port, card:free-port]
+---
+
+A port is the number a server listens on, such as 3000 in `localhost:3000`. Ports shows what listens on your Mac, so you can open it in the browser, copy its address, or end it to free its port.
+
+## Open it
+
+In the [launcher](/docs/launcher), the search window Offlane opens with a hotkey, type one of these and run the row:
+
+- **ports**, **servers**, **localhost** or **open ports**, for **Ports**: **Every server listening on this Mac**.
+- **port 3000**, **:3000** or **who’s on 3000**, for **Port 3000**: **What is listening on it**. If nothing is, Offlane says **Nothing is listening on port 3000**.
+- **kill 3000**, **free 3000** or **free port 3000**, for **Free Port 3000**.
+
+You can also paste a server’s error whole, such as `Error: listen EADDRINUSE: address already in use :::3000`, for the same rows as **free 3000**.
+
+Nothing is read while you type: the list is read when you run a row, then every three seconds until it closes. The footer shows the terminal command for the selected tile.
+
+## Read the switchboard
+
+Each port is a tile, three to a row: the port number, large, what listens on it, and the folder it runs in and for how long, such as **my-site · 12 min**. Its dot says who can reach it:
+
+- **This Mac only**: nothing else can reach it.
+- **Open to your network**: other devices can reach it too.
+- **Part of macOS**: macOS’s own, another user’s, or one whose process isn’t known.
+
+The tiles are grouped as **Your Servers**, **Apps** and **macOS**. In **Ports**, press <Keys>⌘P</Keys> to show **All** or one group. **Search Ports…** narrows the tiles by number, with or without a colon, or by name or folder.
+
+The pane on the right shows the selected tile: the programs that started it, the oldest first, and a line about it. The one marked **Ends It** is what **End What Starts It** ends.
+
+## Open or copy a server
+
+- <Keys>↵</Keys> opens the tile in your browser at `http://localhost:3000`, and the launcher closes.
+- <Keys>⌘C</Keys> copies that address. Offlane says **Address copied**.
+- <Keys>⌘K</Keys> also has **Copy Process ID**, and **Don’t Sleep Until It Ends**, which keeps the Mac awake until the server stops. More in Stay Awake{/* link: /docs/stay-awake */}.
+
+## End what is on a port
+
+You can end only your own processes, never macOS’s, another user’s or Offlane’s. For yours, the foot of the launcher shows <Keys>⌘⌫</Keys> for the selected tile, as **End**. In the <Keys>⌘K</Keys> list it is **End Process**.
+
+<Warning>
+  Ending a server stops it. It can’t be undone. **End** asks an app to quit, as <Keys>⌘Q</Keys> does, so it can offer to save. Any other process gets the usual signal to end, so it can tidy up. **Force End** stops it at once. If the tile is Docker, ending it stops every container.
+</Warning>
+
+<Steps>
+  <Step title="Choose the tile and press ⌘⌫">
+    The tile asks first, such as **Press again to end node on port 3000**.
+  </Step>
+  <Step title="Press ⌘⌫ again">
+    Press it within the **Time to Confirm**. Offlane says **Ending node on port 3000…**. If you wait longer, nothing is ended.
+  </Step>
+</Steps>
+
+Right before it acts, Offlane reads the process again, and ends nothing if it has gone or its number now belongs to another.
+
+Once it has ended, the tile goes. If it is still running after three seconds, the pane says **It is still running: Force End ends it at once**, and <Keys>⌘⌫</Keys> becomes **Force End**. One press then ends it.
+
+### When it comes back
+
+A file watcher or a package script may start a server again as soon as it ends. If the port is in use again two seconds after, the pane says, for example, **It came back: npm started it again**, and <Keys>⌘⌫</Keys> becomes **End What Starts It**, which ends the program marked **Ends It**, asked twice like **End**. If Offlane can’t tell what started it, the pane says **It came back: something started it again**.
+
+If Ports is no longer open, a notification says so: **Port 3000 Is in Use Again**, or, for one that didn’t end, **node on port 3000 Is Still Running**.
+
+## Free a port
+
+For **kill 3000**, **free 3000** or a pasted error, you get three rows:
+
+- **Free Port 3000**, **Ends what is using it, asked twice**. It opens the port’s tile with **End** on <Keys>↵</Keys>: press <Keys>↵</Keys> twice.
+- **See What’s on Port 3000**, **It may be the server you want**. It opens the tile as **port 3000** does.
+- **Use Port 3001 Instead**, **Copies PORT=3001**. Nothing is ended. If 3001 is taken, it copies the next free port, such as **Copied PORT=3002: 3001 is in use too**.
+
+## AirPlay Receiver
+
+macOS’s AirPlay Receiver listens on ports 5000 and 7000. Its tile can’t be ended: <Keys>↵</Keys> (**Open Setting**) opens its setting in System Settings, to turn it off.
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| <Keys>↵</Keys> | Opens it in the browser, or in **Free Port**, ends it. |
+| <Keys>⌘⌫</Keys> | **End**, or **Force End** or **End What Starts It** when offered. |
+| <Keys>⌘C</Keys> | Copies its address. |
+| <Keys>⌘P</Keys> | In **Ports**, shows all or one group. |
+| <Keys>⌘K</Keys> | Lists every action for it. |
+
+## Settings
+
+**Time to Confirm** in Settings › Launcher sets how long you have for the second press: **2 Seconds**, to begin with, or **5 Seconds**.
+
+## Good to know
+
+- Only ports listening for TCP connections are listed, and only a process’s name, its script’s file name and its folder’s name are shown.
+- A server listening at several addresses on one port is one tile.
+- Only keys pressed in the launcher end anything, never a link, a hotkey or a script.
+
+## If something goes wrong
+
+### The ports couldn’t be read
+
+Run the row again.
+
+### That process has ended already
+
+It stopped between the reading and your press.
+
+### That process couldn’t be ended
+
+Offlane couldn’t ask it to end. Stop it from where you started it.
+
+### macOS’s own processes can’t be ended here
+
+The port belongs to macOS. The same goes for **Another user’s process can’t be ended here** and **Offlane can’t end itself**.
+
+### There is no free port after it
+
+Every port above it is taken. Choose a lower one.
+
+## See also
+
+- [Top](/docs/top), to quit an app that uses too much.
+- [Network](/docs/network)
+- [Actions](/docs/launcher-actions)
