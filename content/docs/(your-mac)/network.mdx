@@ -8,7 +8,7 @@ These commands answer questions about your Mac’s network, and make QR codes. T
 
 ## Open it
 
-Most are command cards: type a phrase in the launcher and a row appears. Press <Keys>↵</Keys> to run the row. A card’s footer shows the terminal command it stands for.
+Most are command cards: type a phrase in the launcher and a row appears. Press <Keys>↵</Keys> to run the row. Most cards’ footers show the terminal command they stand for.
 
 **Speed Test**, **Make Wi-Fi QR Code** and **Show as QR Code** are commands: type part of their name and press <Keys>↵</Keys>.
 
@@ -18,7 +18,7 @@ Apart from your local addresses, nothing is read or sent until you run a row.
 
 ## My IP Address
 
-Type **ip**, **my ip** or **what’s my ip**. A row shows each of your Mac’s addresses on its own network, marked **Local IP Address, on your network**. These are read on your Mac, and <Keys>↵</Keys> copies one.
+Type **ip**, **my ip** or **what’s my ip**. A row shows each of your Mac’s IPv4 addresses on its own network, marked **Local IP Address, on your network**. These are read on your Mac, and <Keys>↵</Keys> copies one.
 
 The row **Public IP Address** is the address the internet sees. It is asked only when you run that row: Offlane asks a website that answers with the address it sees, over a secure connection, and copies the answer. The answer is kept for a minute. Type **public ip** to have this row first.
 
@@ -30,7 +30,7 @@ The row **Public IP Address** is the address the internet sees. It is asked only
 
 <OpenInOffline id="command:system-speed-test" />
 
-Run **Speed Test** to start macOS’s own test of your connection’s speed. The test moves data over the internet to measure, and is stopped if it takes more than 90 seconds. The launcher says **Testing the connection: a notification will say how it went**. The notification, **Connection Test**, gives the download and upload speeds, such as “245 Mbps down, 20 Mbps up”.
+Run **Speed Test** to start macOS’s own test of your connection’s speed. The test moves data over the internet to measure, and is stopped if it takes more than 90 seconds. The launcher says **Testing the connection: a notification will say how it went**, or **A speed test is already running** if one is. The notification, **Connection Test**, gives the download and upload speeds, such as “245 Mbps down, 20 Mbps up”.
 
 </Feature>
 
@@ -46,7 +46,7 @@ Type **network use**, **what’s using my internet** or **nettop**, then run **A
 
 ## Devices Nearby
 
-Type **devices on my network**, **who’s on my wifi** or **arp**, then run **Devices Nearby**. It lists the devices on your network that your Mac has spoken to lately, by name and address. A device with no name shows as **Unknown Device**. <Keys>↵</Keys> copies its address. **Open in Browser**, in <Keys>⌘K</Keys>, opens the device’s address in your browser. Only then is the device contacted. This helps with a router or a printer.
+Type **devices on my network**, **who’s on my wifi** or **arp**, then run **Devices Nearby**. It lists the devices on your network that your Mac has spoken to lately, by name and address. To find the names, your Mac asks your network for them. A device with no name shows as **Unknown Device**. <Keys>↵</Keys> copies its address. **Open in Browser**, in <Keys>⌘K</Keys>, opens the device’s address in your browser, over a plain connection, not a secure one. Only then is the device itself contacted. This helps with a router or a printer.
 
 </Feature>
 
@@ -54,10 +54,10 @@ Type **devices on my network**, **who’s on my wifi** or **arp**, then run **De
 
 ## VPN
 
-Type **vpn**, **connect vpn** or **vpn off**, then run **VPN**. The list shows the VPNs set up on your Mac, each with **Connected** or **Not connected** and its kind.
+Type **vpn**, **connect vpn** or **vpn off**, then run **VPN**. The list shows the VPNs set up on your Mac, each with whether it is connected, such as **Connected** or **Not connected**, and its kind.
 
 <Warning>
-  Pressing <Keys>↵</Keys> on a VPN connects it, or disconnects it if it is connected. Offlane asks you to press <Keys>↵</Keys> a second time to be sure.
+  Pressing <Keys>↵</Keys> on a VPN connects it, or disconnects it if it is connected or connecting. Offlane asks you to press <Keys>↵</Keys> a second time to be sure.
 </Warning>
 
 After that the list follows the VPN as it connects or disconnects. **VPN Settings** at the foot opens the VPN pane of System Settings, to add or change one.
@@ -78,7 +78,7 @@ Nothing is changed. <Keys>↵</Keys> opens the folder, and **Open Sharing Settin
 
 ## Servers I Know
 
-Type **ssh** or **my servers**, then run **Servers I Know**. It lists the servers named in your SSH settings file, `~/.ssh/config`, with the address, user and port each has. Only those are read.
+Type **ssh** or **my servers**, then run **Servers I Know**. It lists the servers named in your SSH settings file, `~/.ssh/config`, with the address, user and port each has. Only those are read. Names with `*` or `?` in them, and files your settings pull in with Include, are left out.
 
 <Keys>↵</Keys> opens the server in Terminal by its name, so your settings for it apply. **Copy Command** copies `ssh` and its name.
 
@@ -90,7 +90,7 @@ Type **ssh** and a server’s name, such as **ssh staging**, to get **Open stagi
 
 ## Copy My SSH Key
 
-Type **ssh key**, **copy my ssh key** or **public key**, then run **Copy My SSH Key**. It copies your public key, to paste into a site that asks for it. Only a file ending in `.pub` in `~/.ssh` whose whole text is a public key is ever read. A private key is never read or copied, whatever its file is called.
+Type **ssh key**, **copy my ssh key** or **public key**, then run **Copy My SSH Key**. It copies your public key, to paste into a site that asks for it. Only files ending in `.pub` in `~/.ssh` are read, and only one whose whole text is a public key is copied. A private key is never copied, whatever its file is called.
 
 If you have more than one key, they are listed, the newest kind first, and <Keys>↵</Keys> copies the one you choose.
 
@@ -108,7 +108,7 @@ Type a phrase such as **is example.com down**, then run **Is example.com Down?**
 
 ## Certificate
 
-Type **certificate** and a site’s address, such as **certificate example.com**, or add a port: **ssl example.com:8443**. Port 443 is used if you give none. When you run the row, only that site is contacted. The page says who issued its certificate, who it is for, its **From** and **Until** dates, the days left, and the other names it covers. What is wrong is said first, such as **It has run out**. If it runs out within 14 days, the page says so.
+Type **certificate** and a site’s address, such as **certificate example.com**, or add a port: **ssl example.com:8443**. Port 443 is used if you give none. When you run the row, only that site is contacted. The page says who issued its certificate, who it is for, its **From** and **Until** dates, the days left, and the other names it covers. What is wrong is said first, such as **It has run out**. If nothing else is wrong and it runs out within 14 days, the page says so.
 
 </Feature>
 
@@ -130,7 +130,7 @@ The code holds the password, so its text is never shown or copied. It is kept in
 
 <OpenInOffline id="command:show-qr-code" />
 
-Run **Show as QR Code** to show text or a link as a code. It takes the selected text first, else the address of the page in your browser, else what you copied. With none of these, type it under **Text or Link** and click **Show QR Code**. **Show as QR Code** is also in <Keys>⌘K</Keys> for a copy in [Clipboard History](/docs/clipboard-history) and for a [quicklink](/docs/quicklinks).
+Run **Show as QR Code** to show text or a link as a code. It takes the selected text first, else the address of the page in your browser, else what you copied. With none of these, type it under **Text or Link** and click **Show QR Code**. **Show as QR Code** is also in <Keys>⌘K</Keys> for a text or link in [Clipboard History](/docs/clipboard-history), and for a [quicklink](/docs/quicklinks) that takes nothing typed.
 
 <Keys>↵</Keys> copies the picture, <Keys>⌘↵</Keys> saves it as a PNG in your save folder, named **QR Code**, and **Copy Text** copies the text.
 
@@ -140,7 +140,7 @@ Run **Show as QR Code** to show text or a link as a code. It takes the selected 
 
 ### The public address couldn’t be found. Check that your Mac is online.
 
-The website didn’t answer within 3 seconds, or your Mac is offline.
+The website didn’t answer with an address within 3 seconds, or your Mac is offline.
 
 ### Connection Test Failed
 
@@ -148,7 +148,7 @@ The speed test couldn’t finish. Check that your Mac is online.
 
 ### A VPN can only be connected from the launcher
 
-Connecting a VPN only works by pressing <Keys>↵</Keys> in the launcher’s VPN list.
+Connecting or disconnecting a VPN only works by pressing <Keys>↵</Keys> in the launcher’s VPN list, not from a link, a hotkey or a script.
 
 ### There is no public SSH key in your .ssh folder
 
