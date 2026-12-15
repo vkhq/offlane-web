@@ -4,13 +4,11 @@ description: Check your addresses, your connection, what is shared and who is ne
 covers: [card:my-ip, command:system-speed-test, card:network-use, card:nearby, card:vpn, card:sharing, card:servers, card:ssh-key, card:is-down, card:certificate, command:wifi-qr-code, command:show-qr-code]
 ---
 
-These commands answer questions about your Mac’s network, and make QR codes. They live in the [launcher](/docs/launcher), the search field that opens over any app when you press <Keys>⌥Space</Keys>.
+These answer questions about your Mac’s network, and make QR codes. They live in the [launcher](/docs/launcher).
 
 ## Open it
 
-Most are command cards: type a phrase in the launcher and a row appears. Press <Keys>↵</Keys> to run the row. Most cards’ footers show the terminal command they stand for.
-
-**Speed Test**, **Make Wi-Fi QR Code** and **Show as QR Code** are commands: type part of their name and press <Keys>↵</Keys>.
+Most are command cards: type a phrase in the launcher and press <Keys>↵</Keys> on the row that appears. **Speed Test**, **Make Wi-Fi QR Code** and **Show as QR Code** are commands: type part of their name and press <Keys>↵</Keys>.
 
 Apart from your local addresses, nothing is read or sent until you run a row.
 
@@ -18,9 +16,9 @@ Apart from your local addresses, nothing is read or sent until you run a row.
 
 ## My IP Address
 
-Type **ip**, **my ip** or **what’s my ip**. A row shows each of your Mac’s IPv4 addresses on its own network, marked **Local IP Address, on your network**. These are read on your Mac, and <Keys>↵</Keys> copies one.
+Type **ip**, **my ip** or **what’s my ip**. A row shows each of your Mac’s IPv4 addresses on its own network, marked **Local IP Address, on your network**. <Keys>↵</Keys> copies one.
 
-The row **Public IP Address** is the address the internet sees. It is asked only when you run that row: Offlane asks a website that answers with the address it sees, over a secure connection, and copies the answer. The answer is kept for a minute. Type **public ip** to have this row first.
+The row **Public IP Address** is the address the internet sees. Only when you run that row does Offlane ask a website for it, over a secure connection, and copy the answer. The answer is kept for a minute. Type **public ip** to have this row first.
 
 </Feature>
 
@@ -30,7 +28,7 @@ The row **Public IP Address** is the address the internet sees. It is asked only
 
 <OpenInOffline id="command:system-speed-test" />
 
-Run **Speed Test** to start macOS’s own test of your connection’s speed. The test moves data over the internet to measure, and is stopped if it takes more than 90 seconds. The launcher says **Testing the connection: a notification will say how it went**, or **A speed test is already running** if one is. The notification, **Connection Test**, gives the download and upload speeds, such as “245 Mbps down, 20 Mbps up”.
+Run **Speed Test** to start macOS’s own test of your connection, which sends data over the internet. It is stopped after 90 seconds. The launcher says **Testing the connection: a notification will say how it went**, or **A speed test is already running** if one is. The notification, **Connection Test**, gives the download and upload speeds, such as “245 Mbps down, 20 Mbps up”.
 
 </Feature>
 
@@ -38,7 +36,7 @@ Run **Speed Test** to start macOS’s own test of your connection’s speed. The
 
 ## Apps Using the Network
 
-Type **network use**, **what’s using my internet** or **nettop**, then run **Apps Using the Network**. A live list shows how much each app receives (↓) and sends (↑) a second, the busiest first, read again every two seconds or so while the list is open. An app and its helpers count as one. Only amounts are read, never what was sent or where. <Keys>↵</Keys> copies the app’s process ID.
+Type **network use**, **what’s using my internet** or **nettop**, then run **Apps Using the Network**. A live list shows how much each app receives (↓) and sends (↑) a second, the busiest first, read again every two seconds or so while the list is open. Only amounts are read, never what was sent or where. <Keys>↵</Keys> copies the app’s process ID.
 
 </Feature>
 
@@ -46,7 +44,7 @@ Type **network use**, **what’s using my internet** or **nettop**, then run **A
 
 ## Devices Nearby
 
-Type **devices on my network**, **who’s on my wifi** or **arp**, then run **Devices Nearby**. It lists the devices on your network that your Mac has spoken to lately, by name and address. To find the names, your Mac asks your network for them. A device with no name shows as **Unknown Device**. <Keys>↵</Keys> copies its address. **Open in Browser**, in <Keys>⌘K</Keys>, opens the device’s address in your browser, over a plain connection, not a secure one. Only then is the device itself contacted. This helps with a router or a printer.
+Type **devices on my network**, **who’s on my wifi** or **arp**, then run **Devices Nearby**. It lists the devices on your network that your Mac has spoken to lately, by name and address. To find the names, your Mac asks your network for them. A device with no name shows as **Unknown Device**. <Keys>↵</Keys> copies its address. **Open in Browser**, in <Keys>⌘K</Keys>, opens it in your browser over a plain connection, such as a router’s page. Only then is the device itself contacted.
 
 </Feature>
 
@@ -54,13 +52,13 @@ Type **devices on my network**, **who’s on my wifi** or **arp**, then run **De
 
 ## VPN
 
-Type **vpn**, **connect vpn** or **vpn off**, then run **VPN**. The list shows the VPNs set up on your Mac, each with whether it is connected, such as **Connected** or **Not connected**, and its kind.
+Type **vpn**, **connect vpn** or **vpn off**, then run **VPN**. It lists the VPNs set up on your Mac, each with its kind and whether it is connected, such as **Connected** or **Not connected**.
 
 <Warning>
   Pressing <Keys>↵</Keys> on a VPN connects it, or disconnects it if it is connected or connecting. Offlane asks you to press <Keys>↵</Keys> a second time to be sure.
 </Warning>
 
-After that the list follows the VPN as it connects or disconnects. **VPN Settings** at the foot opens the VPN pane of System Settings, to add or change one.
+The list then follows the VPN as it changes. **VPN Settings** at the foot opens the VPN pane of System Settings.
 
 </Feature>
 
@@ -78,7 +76,7 @@ Nothing is changed. <Keys>↵</Keys> opens the folder, and **Open Sharing Settin
 
 ## Servers I Know
 
-Type **ssh** or **my servers**, then run **Servers I Know**. It lists the servers named in your SSH settings file, `~/.ssh/config`, with the address, user and port each has. Only those are read. Names with `*` or `?` in them, and files your settings pull in with Include, are left out.
+Type **ssh** or **my servers**, then run **Servers I Know**. It lists the servers named in `~/.ssh/config`, with each one’s address, user and port. Names with `*` or `?` in them, and files your settings pull in with Include, are left out.
 
 <Keys>↵</Keys> opens the server in Terminal by its name, so your settings for it apply. **Copy Command** copies `ssh` and its name.
 
@@ -90,7 +88,7 @@ Type **ssh** and a server’s name, such as **ssh staging**, to get **Open stagi
 
 ## Copy My SSH Key
 
-Type **ssh key**, **copy my ssh key** or **public key**, then run **Copy My SSH Key**. It copies your public key, to paste into a site that asks for it. Only files ending in `.pub` in `~/.ssh` are read, and only one whose whole text is a public key is copied. A private key is never copied, whatever its file is called.
+Type **ssh key** or **public key**, then run **Copy My SSH Key**. It copies your public key. Only files ending in `.pub` in `~/.ssh` are read, and only one whose whole text is a public key is copied. A private key is never copied, whatever its file is called.
 
 If you have more than one key, they are listed, the newest kind first, and <Keys>↵</Keys> copies the one you choose.
 
@@ -100,7 +98,7 @@ If you have more than one key, they are listed, the newest kind first, and <Keys
 
 ## Is It Down?
 
-Type a phrase such as **is example.com down**, then run **Is example.com Down?**. Only that site is contacted, at its secure address, and only its headers are asked for. The page then says whether it answered, how fast, and whether the problem is the site or your own connection, such as **example.com Is Up** or **You’re Offline**. It waits up to 10 seconds, and an answer slower than 3 seconds is called slow.
+Type a phrase such as **is example.com down**, then run **Is example.com Down?**. Only that site is contacted, at its secure address, and only its headers are asked for. It says whether it answered and how fast, or whether the problem is your own connection, such as **example.com Is Up** or **You’re Offline**. It waits up to 10 seconds; an answer slower than 3 seconds is called slow.
 
 </Feature>
 
@@ -108,7 +106,7 @@ Type a phrase such as **is example.com down**, then run **Is example.com Down?**
 
 ## Certificate
 
-Type **certificate** and a site’s address, such as **certificate example.com**, or add a port: **ssl example.com:8443**. Port 443 is used if you give none. When you run the row, only that site is contacted. The page says who issued its certificate, who it is for, its **From** and **Until** dates, the days left, and the other names it covers. What is wrong is said first, such as **It has run out**. If nothing else is wrong and it runs out within 14 days, the page says so.
+Type **certificate** and a site’s address, such as **certificate example.com**, or add a port: **ssl example.com:8443**. Port 443 is used if you give none. Running the row contacts only that site. The page says who issued its certificate, who it is for, its **From** and **Until** dates and the other names it covers. What is wrong is said first, such as **It has run out**. If nothing else is wrong and it runs out within 14 days, the page says so.
 
 </Feature>
 
@@ -148,11 +146,11 @@ The speed test couldn’t finish. Check that your Mac is online.
 
 ### A VPN can only be connected from the launcher
 
-Connecting or disconnecting a VPN only works by pressing <Keys>↵</Keys> in the launcher’s VPN list, not from a link, a hotkey or a script.
+A VPN is connected or disconnected only by pressing <Keys>↵</Keys> in the launcher’s VPN list.
 
 ### There is no public SSH key in your .ssh folder
 
-No `.pub` file in `~/.ssh` holds a public key. Make a key first.
+Make a key first.
 
 ### Too long for a QR code
 
@@ -160,6 +158,5 @@ A code holds up to 2,331 bytes of text.
 
 ## See also
 
-- [The Launcher](/docs/launcher)
 - [Clipboard History](/docs/clipboard-history)
 - [Quicklinks](/docs/quicklinks)

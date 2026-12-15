@@ -4,23 +4,21 @@ description: See how much space is free, find the folders that take the most, an
 covers: [command:system-disk-tidy, card:disk-space, card:big-folders]
 ---
 
-Disk Tidy is a window that finds space you can win back: caches, logs, old downloads, copies of files, apps you no longer open and what removed apps left behind. Two cards in the [launcher](/docs/launcher), the search field you open with <Keys>⌥Space</Keys>, tell you how much space is free and which folders are biggest.
+Disk Tidy is a window that finds space you can win back: caches, logs, old downloads, copies of files, apps you no longer open and what removed apps left behind. Two cards in the [launcher](/docs/launcher) say how much space is free and which folders are biggest.
 
 <OpenInOffline id="command:system-disk-tidy" />
 
 ## Open it
 
 - In the launcher, run **Disk Tidy**.
-- In the launcher, type **disk space**, **free space** or **storage**, and press <Keys>↵</Keys> on the answer.
+- Press <Keys>↵</Keys> on the free space answer, below.
 - Open Settings › Launcher, and click **Open** beside **Open Disk Tidy**.
 
 <Feature id="card:disk-space">
 
 ## See how much space is free
 
-Type **disk space**, **free space**, **how much space is left** or **df** in the launcher. A card shows the space free on the startup disk, such as **120 GB free**, and under it the disk’s size and how much of it is used.
-
-Press <Keys>↵</Keys> to open Disk Tidy. To copy the answer, press <Keys>⌘K</Keys> and choose **Copy Answer**.
+Type **disk space**, **free space**, **storage** or **df** in the launcher. A row shows the space free on the startup disk, such as **120 GB free**, with the disk’s size and how much is used. Press <Keys>↵</Keys> to open Disk Tidy, or choose **Copy Answer** in <Keys>⌘K</Keys>.
 
 </Feature>
 
@@ -28,15 +26,14 @@ Press <Keys>↵</Keys> to open Disk Tidy. To copy the answer, press <Keys>⌘K</
 
 ## Find the biggest folders
 
-Type **big folders**, **folder sizes**, **what’s taking up space** or **du** in the launcher, and press <Keys>↵</Keys> on **Biggest Folders**. A list called **Biggest Folders in Your Home Folder** opens at once, with a bar for each folder. Each folder is measured in turn, so the biggest rise to the top as they are found. Loose files are added up together, as **Files Here**.
+Type **big folders**, **folder sizes** or **du** in the launcher, and press <Keys>↵</Keys> on **Biggest Folders**. **Biggest Folders in Your Home Folder** opens, with a bar for each folder. Folders are measured in turn, so the biggest rise to the top as they are found. Loose files are added up as **Files Here**.
 
 - Press <Keys>↵</Keys> on a folder to open it and see its own folders by size.
-- Press <Keys>⌘K</Keys> on a folder and choose **Reveal in Finder** to show it in Finder. On **Files Here**, <Keys>↵</Keys> does this.
-- Type to narrow the list to folders whose names hold what you typed.
+- Choose **Reveal in Finder** in <Keys>⌘K</Keys> to show it in Finder. On **Files Here**, <Keys>↵</Keys> does this.
 
 Biggest Folders only reads sizes. It never moves or deletes anything.
 
-Some folders say **Open to measure** in place of a size. These are folders macOS asks you about before an app may read them, such as Desktop, Documents and iCloud Drive. They are measured once you open one. A size that starts **At least** leaves out parts macOS keeps private, such as iCloud Drive in your Library.
+Some folders say **Open to measure** in place of a size. macOS asks you before an app may read these, such as Desktop, Documents and iCloud Drive. Open one to measure it. A size that starts **At least** leaves out parts macOS keeps private, such as iCloud Drive in your Library.
 
 </Feature>
 
@@ -74,7 +71,7 @@ Disk Tidy has three parts, chosen at the top of its window: **Clean Up**, **Dupl
   </Step>
 </Steps>
 
-Nothing is deleted. Everything goes to the Trash, and you can take it back out in Finder until you empty it. The space comes back only once the Trash is emptied.
+Nothing is deleted: everything goes to the Trash, where you can take it back until you empty it. The space comes back only then.
 
 Some rows have no tick and say why. Caches and logs named for an app that is open now are kept, and so is everything in the Xcode and Simulator sections while Xcode or Simulator is open. These rows say **Kept: an app that’s open may be using it.** Backups are only listed: remove them in Finder, with the device’s Manage Backups.
 
@@ -96,7 +93,7 @@ The **Trash** section has an **Empty Trash…** button. Offlane asks **Empty the
     **Files From** is **10 KB**, **100 KB**, **1.0 MB** or **10 MB**. It starts at **1.0 MB**. Untick **Similar Pictures** to look for exact copies only.
   </Step>
   <Step title="Click Scan, then check the ticks">
-    Each group shows its files, with the one suggested to keep first. In **Duplicate Files**, the other copies are ticked to begin with. In **Similar Pictures**, nothing is ticked, as a picture may hold something the others don’t.
+    Each group lists the file suggested to keep first. In **Duplicate Files**, the other copies are ticked. In **Similar Pictures**, nothing is ticked, as a picture may hold something the others don’t.
   </Step>
   <Step title="Move to Trash">
     Click **Move to Trash…** and confirm, as in Clean Up.
@@ -124,14 +121,13 @@ Login items that macOS keeps in System Settings are only listed. Remove them in 
 ## Good to know
 
 - Just before anything goes, it is looked at again. Anything an app has started using, and any download or copy changed since the scan, stays where it is. Offlane then says how many couldn’t be moved.
-- A size that starts **At least** couldn’t all be counted.
 - HEIC pictures aren’t compared by how they look. Libraries that apps manage, such as Photos and Music, are never looked inside.
 
 ## If something goes wrong
 
 ### macOS keeps your device backups and the Trash private.
 
-To see backups and the Trash, turn on Full Disk Access for Offlane. Click **Open System Settings** beside the message, then turn on Offlane in Privacy & Security › Full Disk Access. Nothing else in Disk Tidy needs it.
+Click **Open System Settings** beside the message and turn on Offlane under Full Disk Access. Nothing else in Disk Tidy needs it.
 
 ### macOS hasn’t let Offlane look in Desktop.
 
@@ -143,7 +139,7 @@ Allow it there, then scan again.
 
 ### macOS hasn’t kept a record of which apps are opened, so unused ones can’t be told. Spotlight may be turned off.
 
-Unused apps are found from the record Spotlight keeps of when each app was last opened. Turn Spotlight back on for your startup disk, then scan again.
+Turn Spotlight back on for your startup disk, then scan again.
 
 ### Offlane isn’t allowed to control Finder
 
@@ -152,6 +148,5 @@ The Trash couldn’t be emptied. Allow Offlane to control Finder in System Setti
 ## See also
 
 - [Permissions](/docs/permissions), for Full Disk Access and Automation.
-- [Mac Health](/docs/mac-health).
-- [Manage Apps](/docs/manage-apps).
-- [The Launcher](/docs/launcher)
+- [Mac Health](/docs/mac-health)
+- [Manage Apps](/docs/manage-apps)

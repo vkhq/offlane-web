@@ -4,15 +4,13 @@ description: Quit apps and processes by name, close apps you’ve left idle, see
 covers: [card:kill, command:idle-app-closer, card:intel-apps, card:services, card:extensions, card:reset-permission]
 ---
 
-These are a few ways to look after the apps on your Mac from the [launcher](/docs/launcher), the search field you open with <Keys>⌥Space</Keys>. Most are cards: you type a phrase, such as **kill node** or **background services**, and a row shows. Press <Keys>↵</Keys> on the row to open its list.
-
-A row’s footer shows the terminal command it stands for.
+These are ways to look after the apps on your Mac from the [launcher](/docs/launcher). Most are cards: type a phrase, such as **kill node** or **background services**, and press <Keys>↵</Keys> on the row that shows to open its list. The footer shows the terminal command a row stands for.
 
 <Feature id="card:kill">
 
 ## Quit an app or end a process by name
 
-Type **kill**, **killall**, **force quit** or **end process**, then a name, such as **force quit Safari** or **kill node**. Press <Keys>↵</Keys> on **Find “node”**. A list opens of everything running with that name, under **Apps and Processes**, with what each is, where it runs and for how long.
+Type **kill**, **killall**, **force quit** or **end process**, then a name, such as **force quit Safari** or **kill node**. Press <Keys>↵</Keys> on **Find “node”**. A list opens of everything running with that name, under **Apps and Processes**.
 
 <Warning>
   Quitting asks an app to quit, as <Keys>⌘Q</Keys> does, so it can offer to save your work. Any other process is told to end in the usual way, so it can close tidily. Force Quit and Force End stop it at once, with no chance to save.
@@ -40,10 +38,8 @@ Processes that are part of macOS or another user’s are listed under **macOS an
 
 <OpenInOffline id="command:idle-app-closer" />
 
-Idle App Closer quits the apps you choose once they haven’t been in front for a while.
-
 <Warning>
-  Once it is on, Offlane quits these apps by itself, without asking you each time. Each app is asked to quit, as <Keys>⌘Q</Keys> does. An app playing sound counts as in use, and one with unsaved changes is left open. Where Offlane can’t tell either, the app is left open too.
+  Idle App Closer quits the apps you choose by itself, once they haven’t been in front for a while. Each is asked to quit, as <Keys>⌘Q</Keys> does. An app playing sound counts as in use, and one with unsaved changes is left open. Where Offlane can’t tell either, the app is left open too.
 </Warning>
 
 <Steps>
@@ -58,7 +54,7 @@ Idle App Closer quits the apps you choose once they haven’t been in front for 
   </Step>
 </Steps>
 
-Idle App Closer needs Accessibility, a macOS permission, to see unsaved changes. Without it, nothing is quit. The first time you save, macOS asks for it. After that, allow it in Settings › Launcher, under **Permissions**. More on [permissions](/docs/permissions).
+Idle App Closer needs Accessibility, a macOS permission, to see unsaved changes. Without it, nothing is quit. Allow it in Settings › Launcher, under **Permissions**. More on [permissions](/docs/permissions).
 
 The apps are looked at once a minute, while the launcher is on. An app that doesn’t quit, because it asked you something first, gets its full time again. To turn it off, untick every app and click **Save**. Offlane says **Idle App Closer is off**.
 
@@ -68,12 +64,12 @@ The apps are looked at once a minute, while the launcher is on. An app that does
 
 ## Find apps not built for Apple silicon
 
-Type **intel apps**, **rosetta** or **apps using rosetta**, and press <Keys>↵</Keys> on **Intel Apps**. It says **Looking at each app…** while it reads each app. On a Mac with an Intel chip, it says **This Mac has an Intel chip, so every app runs as it is**. On Apple silicon it lists:
+Type **intel apps**, **rosetta** or **apps using rosetta**, and press <Keys>↵</Keys> on **Intel Apps**. It says **Looking at each app…** first. On a Mac with an Intel chip, it says **This Mac has an Intel chip, so every app runs as it is**. On Apple silicon it lists:
 
 - **Intel Only**: apps that run through Rosetta, which macOS will stop offering.
 - **Won’t Open**: apps built for chips no Mac uses now.
 
-Press <Keys>↵</Keys> to show an app in Finder, or press <Keys>⌘K</Keys> and choose **Open App**. Intel Apps changes nothing. Apps in the System folder, and any app that can’t be read, are left out.
+<Keys>↵</Keys> shows an app in Finder; **Open App** is in <Keys>⌘K</Keys>. Intel Apps changes nothing. Apps in the System folder, and any app that can’t be read, are left out.
 
 </Feature>
 
@@ -81,7 +77,7 @@ Press <Keys>↵</Keys> to show an app in Finder, or press <Keys>⌘K</Keys> and 
 
 ## See and stop what runs in the background
 
-Type **background services**, **launch agents** or **what runs in the background**, and press <Keys>↵</Keys> on **Background Services**. The list, **Your Services**, shows what runs in the background for you. Each row says whether it is **Running**, **Waiting** or **Stopped**, and when it starts. Apple’s, Offlane’s own and those that run for every user of the Mac are never listed.
+Type **background services**, **launch agents** or **what runs in the background**, and press <Keys>↵</Keys> on **Background Services**. **Your Services** lists what runs in the background for you. Each row says whether it is **Running**, **Waiting** or **Stopped**, and when it starts. Apple’s, Offlane’s own and those that run for every user of the Mac are never listed.
 
 <Warning>
   Background Services does change your Mac. Stopping a running service ends it, and **Restart** ends it and starts it again. **Start** and **Run Now** run its program. A stopped service stays stopped until you next log in, when macOS loads it again. Its file is never changed.
@@ -91,7 +87,7 @@ Type **background services**, **launch agents** or **what runs in the background
 - <Keys>⌘K</Keys> has **Restart** for a running service, **Run Now** for a waiting one, **Show in Finder**, and **Copy Process ID** for one that runs.
 - **Put It Back** shows once you have changed a service. It puts it back as it was before Offlane first stopped or started it.
 
-Each change asks first. Stopping a running service, for example, asks **Press ↵ again to stop postgresql, which ends it**. Press the same key again to go ahead.
+Each change asks first, such as **Press ↵ again to stop**, the service’s name, and **which ends it**. Press the same key again to go ahead.
 
 </Feature>
 
@@ -109,7 +105,7 @@ Extensions changes nothing. Press <Keys>↵</Keys> on a row to open **Login Item
 
 ## Make an app ask again for the camera or microphone
 
-Reset a Permission forgets what you answered when an app asked to use the camera or the microphone. The app must ask you again the next time it wants it.
+Reset a Permission forgets what you answered when an app asked for the camera or the microphone, so it must ask you again.
 
 <Steps>
   <Step title="Type what to reset">
@@ -123,27 +119,23 @@ Reset a Permission forgets what you answered when an app asked to use the camera
   </Step>
 </Steps>
 
-Screen Recording is kept by macOS for every user at once, so resetting it may need an administrator. Its row, **Screen Recording Settings**, opens that part of Privacy & Security in System Settings instead.
+Screen Recording isn’t reset here. Its row, **Screen Recording Settings**, opens that part of Privacy & Security in System Settings.
 
 </Feature>
 
 ## Settings
 
-**Time to Confirm**, in Settings › Launcher under **Files and Results**, is how long you have to press a second time for something that asks twice: **2 Seconds** or **5 Seconds**. It starts at **2 Seconds**.
+**Time to Confirm**, in Settings › Launcher, is how long you have for the second press: **2 Seconds**, to begin with, or **5 Seconds**.
 
 ## If something goes wrong
 
 ### Nothing called node is running
 
-Check the spelling, or try part of the name.
+Check the spelling.
 
 ### That process couldn’t be ended
 
 Offlane couldn’t ask it to end, and it is still running. Try again, or quit it from the app itself.
-
-### Idle App Closer needs Accessibility. Allow it in Settings › Launcher.
-
-Nothing is quit until you do. Allow Accessibility in Settings › Launcher, under **Permissions**.
 
 ### There are no apps open to choose from
 
@@ -151,7 +143,7 @@ Open the app you want Idle App Closer to quit, then run it again.
 
 ### The camera permission couldn’t be reset
 
-Try again. You can also change the permission in System Settings › Privacy & Security.
+Try again, or change it in System Settings › Privacy & Security.
 
 ## See also
 
