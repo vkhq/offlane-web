@@ -4,7 +4,7 @@ description: The offlane:// addresses that open a page of Offlane, a tool with y
 covers: []
 ---
 
-Offlane opens links that start with `offlane://`. Put one on a web page, in a note, in a script, or in a shortcut, and opening it brings Offlane forward on the page it names. This page lists every kind of link Offlane takes.
+Offlane opens links that start with `offlane://`. Put one on a web page, in a note, in a script, or in a shortcut, and opening it opens the part of Offlane it names, or runs the launcher item it names. This page lists the links you can use.
 
 ## Open a link
 
@@ -13,8 +13,6 @@ Click it wherever links can be clicked, or open it from Terminal:
 ```sh
 open 'offlane://history'
 ```
-
-A link that isn’t one of those below opens nothing.
 
 ## Open a page
 
@@ -25,7 +23,7 @@ A link that isn’t one of those below opens nothing.
 | `offlane://settings` | Settings |
 | `offlane://settings/launcher` | Settings, on one of its groups |
 
-The groups are named as in these links: `preferences`, `toolkits`, `engines`, `connected-apps`, `background`, `storage`, `privacy`, `shortcuts`, `launcher`, `tweaks`, `keys-and-names`, `about`, `support` and `updates`.
+The groups are named as in these links: `preferences`, `toolkits`, `engines`, `connected-apps`, `background`, `storage`, `privacy`, `shortcuts`, `launcher`, `tweaks`, `keys-and-names`, `about`, `support`, `updates` and `changelog`. A link to a group that isn’t there opens Settings on its first group.
 
 ## Open a tool
 
@@ -39,7 +37,7 @@ Add each file as `?file=` and its full path, joining more with `&file=`:
 offlane://compress-video?file=/path/to/clip.mov&file=/path/to/talk.mov
 ```
 
-- Write spaces and other characters a link can’t hold as a link writes them, such as `%20` for a space.
+- Write spaces and other characters a link can’t hold as a link writes them, such as `%20` for a space and `%2B` for `+`.
 - A link takes up to 50 files.
 - Each path must be whole, starting with `/`. A file that isn’t there, or a folder, is left out.
 - The files are added as if you had dropped them on the tool’s page. The tool doesn’t start: you choose its options and click its button, as you would in [Using a Tool](/docs/using-a-tool).
@@ -59,7 +57,8 @@ offlane://run/command:system-sleep
 
 - The launcher must be on, in Settings › Launcher. Otherwise the link runs nothing.
 - An item that asks to be chosen twice before it runs, such as **Shut Down**, **Restart** or **Empty Trash**, has no link. Nor do **Start Collecting** and **Paste Next in Order**.
-- A link names only the item. A tool or recipe run this way takes the files the launcher holds, or Finder’s selection if **Use Finder Selection** is on, or asks you to choose some. See [Tools from the Launcher](/docs/tools-from-the-launcher).
+- A link names only the item. A recipe run this way takes the files the launcher holds, or Finder’s selection if **Use Finder Selection** is on, or asks you to choose some. A tool takes Finder’s selection if **Use Finder Selection** is on and the tool can work on it; otherwise its page opens with no files. See [Tools from the Launcher](/docs/tools-from-the-launcher).
+- An item you turned off or hid in Settings › Launcher runs nothing from its link.
 - A recipe keeps its link when you rename it. A link to something that has been deleted runs nothing.
 
 <Warning>

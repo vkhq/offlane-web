@@ -21,7 +21,7 @@ Once connected, the app can:
 - List the tools you gave it, and run them on files in its folders.
 - Follow a run, and stop one it started.
 - Read back the text a run of **Transcribe**, **Extract Text**, **Summarize** or **Translate** made, up to 200 KB of it.
-- List your [recipes](/docs/recipes) that use only tools you gave it, and run one. A recipe is a few saved steps you run on any file. The app is shown each recipe’s name, its tools, and the options it asks for each time; never the settings you saved in it, or where it saves. Its run saves where the app’s results go.
+- List your [recipes](/docs/recipes) that use only tools you gave it, and run one. A recipe is a few saved steps you run on any file. The app is shown each recipe’s name, its tools, the options it asks for each time, the kinds of file it takes, and why it can’t run, if it can’t; never the settings you saved in it, or where it saves. Its run saves where the app’s results go.
 
 It can’t:
 
@@ -42,7 +42,7 @@ It can’t:
     Click **Add Folder…** and pick a folder. Add as many as it needs. Click ✕ beside one to take it off.
   </Step>
   <Step title="Choose where its results go">
-    **In a Folder of Its Own**: a folder named after the app, inside a folder called Offlane in your save folder, as the sheet shows it: “Offlane › Claude Desktop, in your download folder.” Or **Beside Each File**: in the same folder as the file it worked on.
+    **In a Folder of Its Own**: a folder with the name you gave the app, inside a folder called Offlane in your save folder. Until you type a name, the sheet shows it as “Offlane › the app, in your download folder.” Or **Beside Each File**: in the same folder as the file it worked on.
   </Step>
   <Step title="Choose its tools">
     Under **Tools**, turn each on or off. See [Which tools to give](#which-tools-to-give).
@@ -72,7 +72,7 @@ Anyone who has the key can use Offlane as that app can. Keep it as you would a p
 
 Each tool reads files in the app’s folders and saves new ones. None changes or deletes your files unless its line says so.
 
-Most tools start on. These start off, as they do more than save new files, and are yours to allow:
+Most tools start on. These start off, and are yours to allow:
 
 - **Batch Rename**: “Renames your files in its folders, rather than making new ones.”
 - **Sign PDF**: “Fills in forms and places ticks. Never with your saved signatures.”
@@ -84,7 +84,7 @@ Most tools start on. These start off, as they do more than save new files, and a
 
 Each app is listed under **Connected Apps** with when it was last used, such as “Last used 10:42”, or **Not used yet**, then how many tools it has and in which folders. The names of its tools are under that.
 
-**Recent Activity** lists what the apps did lately, newest first, such as “Claude Desktop: Ran Compress Video”, with the files’ names and when. A request Offlane turned down says **Refused**, and one that went wrong says **Failed**.
+**Recent Activity** lists what the apps did lately, newest first, such as the app’s name and “Ran Compress Video”, with the files’ names and when. A request Offlane turned down says **Refused**, and one it couldn’t carry out says **Failed**.
 
 ## Take access away
 
@@ -102,7 +102,7 @@ If the key may have been seen by someone else, click **New Key…**, then **Make
 
 ## Good to know
 
-- The app works with Offlane on your Mac: Offlane runs the tools here, on your files. What it hands the app is the list of tools it may use, your recipes as above, how its runs stand, the names and places of the files they made, and text it asks to read back. What the app does with that is up to the app.
+- The app works with Offlane on your Mac: Offlane runs the tools here, on your files. What it hands the app is the tools it may use, with their options, the kinds of file they take and why one can’t run on this Mac; your recipes as above; how its runs stand, with the name of the file each worked on and any message it ended with; the names, places and sizes of the files they made; and text it asks to read back. What the app does with that is up to the app.
 - Offlane must be running, though its window can be closed. See [Background](/docs/background).
 - Recent Activity is kept for 31 days, and shows the last 50.
 
@@ -120,7 +120,7 @@ The app asked for a file outside its folders. You can’t change an app’s fold
 
 ### Offlane never opens files there.
 
-The file is in your Library, a hidden folder or a folder that holds keys. Offlane never opens these for an AI app.
+The file is in your Library, in one of the hidden folders in your home folder that hold keys and settings (`.ssh`, `.gnupg`, `.aws` and `.config`), in the Mac’s keychains, or in Offlane’s own data. Offlane never opens these for an AI app.
 
 ### Offlane doesn’t open hidden files.
 

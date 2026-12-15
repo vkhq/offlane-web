@@ -18,7 +18,7 @@ Under **Start From** are six recipes to begin with: **Video for Email**, **Pictu
 
 ## Make a recipe
 
-<Shot id="recipe-editor" alt="The recipe editor with Pictures for the Web open at its steps: Resize Images, Compress Images and Remove Metadata, each with its options and Ask each time: choices, and Add a Step… under them." />
+<Shot id="recipe-editor" alt="The steps of the ready-made recipe Pictures for the Web in the editor: Resize Images, Compress Images and Remove Metadata, each with its options and its Ask each time: choices." />
 
 <Steps>
   <Step title="Click New Recipe">
@@ -28,7 +28,7 @@ Under **Start From** are six recipes to begin with: **Video for Email**, **Pictu
     Type it under **Name**, such as “Video for Email”.
   </Step>
   <Step title="Add the steps">
-    Choose a tool in **Add the First Step…**, then the next in **Add a Step…**. The list offers only the tools that can take what the step before makes: after **Video to GIF**, which makes a picture, only tools that take pictures are there. A recipe has up to 12 steps.
+    Choose a tool in **Add the First Step…**, then the next in **Add a Step…**. The list offers only the tools that can take what the step before makes: after **Video to GIF**, which makes a picture, only tools that take pictures, and **Create Archive**, are there. A recipe has up to 12 steps.
   </Step>
   <Step title="Set each step’s options">
     Each step shows its tool’s options, as on the tool’s own page. An option you don’t change keeps the tool’s own starting value.
@@ -43,7 +43,7 @@ Under **Start From** are six recipes to begin with: **Video for Email**, **Pictu
 
 To change the order, drag a step by its name, use the arrows beside it, or press <Keys>⌥↑</Keys> or <Keys>⌥↓</Keys>. The ✕ takes a step out.
 
-Under a step’s options, **Ask each time:** lists options you can leave to each run, such as where a clip starts and ends. Tick one, and it is asked for whenever the recipe runs, instead of being saved.
+Under a step’s options, **Ask each time:** lists options you can leave to each run, such as where a clip starts and ends. Tick one, and it is asked for whenever you run the recipe, instead of being saved. A [folder rule](/docs/folder-rules) doesn’t ask.
 
 Steps that put files together, such as **Merge PDFs**, **Merge Videos**, **Images to PDF** and **Create Archive**, take every file the run has reached them with, and make one.
 
@@ -74,7 +74,7 @@ While it runs, it shows the step and how far it is, such as **Step 2 of 3 · 40%
 ## Run a recipe
 
 - **From the launcher.** Type the recipe’s name, or a tool in it, and press <Keys>↵</Keys>. It runs on the files the launcher holds; with none, on the files selected in Finder, if **Use Finder Selection** is on in Settings › Launcher; otherwise Offlane asks you to choose some. See [Tools from the Launcher](/docs/tools-from-the-launcher).
-- **On files the launcher holds.** The recipes that take all of them are listed first under **Do Now**: the three you use most, and the rest as you type.
+- **On files the launcher holds.** The recipes that take all of them are listed under **Do Now**: the three you use most, and the rest as you type.
 - **From Finder.** See [Finder’s Right-Click Menu](/docs/finder-menu).
 - **From the Shortcuts app.** See [Shortcuts App](/docs/shortcuts-app).
 - **From a folder.** See [Folder Rules](/docs/folder-rules).
@@ -99,7 +99,8 @@ Click **Delete** beside it, or **Delete Recipe** in the editor, then **Delete**.
 
 ## Good to know
 
-- These tools can’t be a step: those whose work is done by hand on their own page, those that need a password, and a few others. They are Add Page Numbers, Add Password, Add Watermark, Batch Rename, Crop PDF, Crop Video, Cut by Words, Delete Pages, Extract Archive, Extract Pages, Make Easier to Follow, Mark Up Image, Organize PDF, Record Audio, Redact PDF, Remove Password and Sign PDF.
+- These tools can’t be a step: those whose work is done by hand on their own page, those that need a password, and a few others. They are Add Page Numbers, Add Password, Add Watermark, Batch Rename, Crop Pages, Crop Video, Cut by Words, Delete Pages, Extract Archive, Extract Pages, Make Easier to Follow, Mark Up Image, Organize PDF, Record Audio, Record Screen, Redact PDF, Remove Password, Replace Audio and Sign PDF.
+- Burn In Subtitles can be a step only with **Subtitles** set to **Transcribe**. **Add a Step…** doesn’t offer it: it comes into a recipe through **Save as Recipe**, after a run that used **Transcribe**.
 - A recipe never keeps a password.
 - One run takes up to 1,000 files. You can keep up to 200 recipes.
 
@@ -113,9 +114,9 @@ A tool in the recipe changed since you saved it, such as **Step 2 uses a tool th
 
 The step can’t work on what the one before makes. Move it, or choose another tool.
 
-### This recipe was made by a newer version of Offlane. Update Offlane to use it.
+### That recipe can’t be used.
 
-The file you imported is from a newer Offlane. See [Updates](/docs/updates).
+Offlane says this when it can’t open a recipe you import. If it goes on “This recipe was made by a newer version of Offlane. Update Offlane to use it.”, the file is from a newer Offlane. See [Updates](/docs/updates).
 
 ### The recipe’s folder isn’t there, or can’t be saved in
 
