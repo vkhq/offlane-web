@@ -4,13 +4,13 @@ description: Check, compare and change a file from the launcher, from its checks
 covers: [card:checksum, card:same-files, card:came-from, card:whats-using, card:file-date, card:file-switches, card:split-join, card:terminal-here, card:uuid]
 ---
 
-File Checks are small commands for a file: check it, compare it, change it, or open Terminal in its folder. Each is a card in the [launcher](/docs/launcher), the search field that opens over any app with <Keys>⌥Space</Keys>.
+File Checks are small commands for a file: check it, compare it, change it, or open Terminal in its folder. Each is a card in the [launcher](/docs/launcher), the search field that opens over any app with <Keys>⌥Space</Keys>, or the hotkey you chose.
 
 ## Open it
 
-Type a phrase in the launcher, such as **checksum**, **compare files**, **where from**, **what’s using this**, **change date**, **lock file**, **split file**, **terminal here** or **uuid**. The card’s rows show at the top, under its name. The footer shows the terminal command each row stands for.
+Type a phrase in the launcher, such as **checksum**, **compare files**, **where from**, **what’s using this**, **change date**, **lock file**, **split file**, **terminal here** or **uuid**. The card’s rows show at the top, under its name. Where a row stands for a terminal command, the footer shows it.
 
-Where a card needs a file, its row opens a window for you to choose one. Nothing is read until you press <Keys>↵</Keys> on a row.
+Where a card needs a file and you aren’t holding one in the launcher, its row opens a window for you to choose one. Nothing in a file is read until you press <Keys>↵</Keys> on a row.
 
 <Feature id="card:checksum">
 
@@ -19,7 +19,7 @@ Where a card needs a file, its row opens a window for you to choose one. Nothing
 Run **Checksum of a File…** to work out a file’s SHA-256.
 
 - Type the hash after the phrase, as in **sha256** followed by the hash, and Offlane says whether the file matches, such as **report.dmg matches the SHA-256 you typed**.
-- With nothing typed, it looks at what you copied. If that holds one SHA-256, the file is compared with it.
+- With nothing typed, it looks at what you copied. If that is short, 400 characters at most, and holds one SHA-256, the file is compared with it.
 - With nothing to compare, the hash is copied: **SHA-256 of report.dmg copied:** and its first and last eight digits.
 
 If they differ, Offlane says so and shows the start and end of the file’s own.
@@ -102,14 +102,14 @@ Each change is asked twice. Press <Keys>↵</Keys> for **Turn On** or **Turn Off
 
 Split cuts a file over 10 MB into parts. Join puts the parts back together.
 
-- **Split**: run **Split or Join a File…** and choose a file over 10 MB. Choose **In Parts of 25 MB**, **100 MB** or **1 GB**. The parts are written beside the file, named `film.mov.part001`, `film.mov.part002` and on. The original file is kept as it is.
-- **Join**: run **Split or Join a File…** and choose the first part, ending `.part001`. Every part is joined, in order, into one file beside them, with the original name. The parts are kept.
-
-Each is asked twice, such as **Press ↵ again to split film.mov into 4 parts**. Nothing is ever written over: a part, or the joined file, that is there already stops it.
-
 <Warning>
   Keep the launcher open while it runs. Closing the launcher stops it, and the parts or file made so far are deleted.
 </Warning>
+
+- **Split**: run **Split or Join a File…** and choose a file over 10 MB. Choose **In Parts of 25 MB**, **In Parts of 100 MB** or **In Parts of 1 GB**. A size the file is no bigger than is dimmed. The parts are written beside the file, named `film.mov.part001`, `film.mov.part002` and on. The original file is kept as it is.
+- **Join**: run **Split or Join a File…** and choose the first part, ending `.part001`. Every part is joined, in order, into one file beside them, with the original name. The parts are kept.
+
+Each is asked twice, such as **Press ↵ again to split film.mov into 4 parts**. Nothing is ever written over: a part, or the joined file, that is there already stops it.
 
 When it has finished, **Split into 4 parts** or **Joined into film.mov** shows, with **Show in Finder**.
 
@@ -119,9 +119,9 @@ When it has finished, **Split into 4 parts** or **Joined into film.mov** shows, 
 
 ## Open Terminal Here
 
-**Open Terminal Here** opens in the folder Finder shows, when **Use Finder Selection** is on in Settings › Launcher and Finder is in front. Otherwise it asks you to choose a folder.
+**Open Terminal Here** opens in the folder Finder shows, or in the one item selected in it (for a file, its folder), when **Use Finder Selection** is on in Settings › Launcher and Finder is in front. Otherwise it asks you to choose a folder.
 
-Type a folder’s name after the phrase, as in **terminal in projects** or **cd projects**, to be offered up to five folders of that name, the most lately changed first.
+Type a folder’s name after the phrase, as in **terminal in projects** or **cd projects**, to be offered up to five folders of that name: a standard folder such as Downloads first, then others, the most lately changed first.
 
 </Feature>
 
@@ -146,7 +146,7 @@ The file you chose is too small, or isn’t a first part. Choose a larger file, 
 
 ### There isn’t room on the disk for the parts
 
-The disk needs room for the whole file again, with some to spare. Free some space first.
+The disk needs room for the whole file again, with some to spare. Free some space first. When joining, the message ends **for the file** instead.
 
 ### Nothing of yours has it open
 
