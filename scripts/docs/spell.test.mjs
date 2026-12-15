@@ -21,6 +21,10 @@ describe('the spelling check', () => {
     ]);
   });
 
+  it('finds the whole word after a character written with two units', () => {
+    expect(wrongIn(page('The 📎 icon, then the 📎 buton.'))).toEqual(['buton']);
+  });
+
   it('finds an American spelling', () => {
     expect(wrongIn(page('Choose a color, then center it. Organize the pages.'))).toEqual(['color', 'center']);
     expect(wrongIn(page('The pages are organized in the gray folder.'))).toEqual(['organized', 'gray']);

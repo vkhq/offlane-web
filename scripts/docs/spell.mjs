@@ -69,9 +69,10 @@ const NAME_MARK = /^\s*\/\*\s*name\s*\*\/\s*$/;
  * @property {string} word
  */
 
-/** A blank copy of a text, with only its line endings kept. */
+/** A blank copy of a text, with only its line endings kept: a space for
+ *  each UTF-16 unit, so that offsets into the text still hold. */
 function blank(/** @type {string} */ source) {
-  return Array.from(source, (char) => (char === '\n' || char === '\r' ? char : ' '));
+  return Array.from({ length: source.length }, (_, i) => (source[i] === '\n' || source[i] === '\r' ? source[i] : ' '));
 }
 
 /** Copies source[start, end) into a blank copy. */
