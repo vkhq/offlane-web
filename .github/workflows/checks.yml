@@ -1,6 +1,6 @@
 # The checks every push must pass, on any branch: lint, types, tests, the
-# docs against the features they describe, a production build, and no secret
-# anywhere in the history.
+# docs against the features they describe, their spelling, a production
+# build, and no secret anywhere in the history.
 # Actions from other repositories are pinned to a commit, since a tag can be
 # moved to point at other code; the tag is in the comment beside each.
 name: Checks
@@ -51,6 +51,10 @@ jobs:
 
       - name: Docs
         run: npm run docs:check -- --strict
+
+      # British spelling, in the manual's pages and the home page's words.
+      - name: Spelling
+        run: npm run docs:spell
 
       - name: Build
         run: npm run build
