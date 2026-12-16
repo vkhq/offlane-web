@@ -1,0 +1,87 @@
+---
+title: Convert to PDF
+description: Make a PDF of a Word, Excel or PowerPoint file, a Markdown or HTML page, a book and more.
+covers: [tool:convert-to-pdf]
+---
+
+Convert to PDF makes a PDF of each document you give it, named after it, such as `Harbour guide.pdf`. Your documents are never changed.
+
+<OpenInOffline id="tool:convert-to-pdf" />
+
+<Shot id="tool:convert-to-pdf" alt="Convert to PDF with Harbour guide.md added, and the options bar showing Paper Size Mac’s Default above the Convert button." />
+
+Open it and add your documents as with [any tool](/docs/using-a-tool).
+
+## What it takes
+
+- **Word** (`.docx`, `.dotx`, `.doc`), **Excel** (`.xlsx`, `.xls`) and **PowerPoint** (`.pptx`, `.ppt`) files, **OpenDocument** files (`.odt`, `.ods`, `.odp`), **RTF**, plain text (`.txt`) and **CSV**. These need the Documents toolkit.
+- **Markdown** (`.md`, `.markdown`) and **HTML** (`.html`, `.htm`) pages.
+- **EPUB**, **MOBI** and **FB2** books, and comics (`.cbz`, `.cbt`).
+
+Markdown, HTML, books and comics need nothing more. A file of any other kind is turned away as you add it, and the page says which tools take it instead.
+
+## Make a PDF
+
+<Steps>
+  <Step title="Add the documents">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Install the Documents toolkit, if it asks">
+    An Office file needs the Documents toolkit: the programs Offlane uses to read and write Office files, downloaded once. If it isn’t installed, the page says **This needs the Documents toolkit.** in place of the button, or, when only some of the files you added need it, which ones, such as **“Lease.docx” needs the Documents toolkit. Take it out to run the rest without it.** Click **Install**, then **Download and Install**. More on [toolkits](/docs/toolkits#the-documents-toolkit).
+  </Step>
+  <Step title="Click Convert">
+    Or press <Keys>⌘↵</Keys>. With several documents, the button says how many, such as **Convert 3 Files**.
+  </Step>
+</Steps>
+
+<Shot id="tool:convert-to-pdf-result" alt="Convert to PDF after it has finished: the card for Harbour guide.pdf, with a picture of its first page." />
+
+## How each kind is made
+
+- **Office files**: for a Word, PowerPoint, RTF or OpenDocument text or slides file, any fonts the converter doesn’t have are swapped for similar ones, so the page count may differ; the card says so. Each sheet of an Excel, OpenDocument or CSV spreadsheet is put on pages as it would print, so a wide one may be split across pages.
+- **Markdown** is laid out in Offlane’s own style, with the pictures it shows from beside the file.
+- **HTML** is printed with the files it uses from beside it. No script on the page runs, and nothing is loaded from the internet: pictures, styles and fonts from the web are left out, and the card says so.
+- **Books** are laid out on the paper chosen. **Comics** keep the size of their pages.
+
+## Options
+
+<Options tool="convert-to-pdf">
+  <Option name="paper">Shown only once a Markdown or HTML page or a book is added: the paper their words are laid out on. **Mac’s Default** uses your Mac’s own, as its print settings or region give it.</Option>
+</Options>
+
+Offlane remembers the **Paper Size** you last used, and starts there next time.
+
+## Good to know
+
+- A PDF made from Markdown, HTML, a book or a comic can be up to 300 MB, and one made from a book or a comic up to 20,000 pages.
+- New files go in your Download Folder, or beside the originals if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- The launcher has a row for each kind of document, offered only for files of that kind, such as **Convert Word to PDF** or **Convert Markdown to PDF**. See [Tools from the launcher](/docs/tools-from-the-launcher).
+
+## If something goes wrong
+
+### This book is copy-protected, so Offlane can’t make it into a PDF.
+
+The book was sold with protection that keeps it from being read elsewhere. Offlane can’t open it.
+
+### This MOBI book is saved in a way Offlane can’t read. Save it as an EPUB first, and try again.
+
+Save it as an EPUB in the app you read it with, then convert the EPUB.
+
+### This file couldn’t be made into a PDF. It may be damaged, empty or protected by a password.
+
+Open the file in the app it was made with. If it has a password, save a copy without one and convert that.
+
+### This would make a PDF over 300 MB, more than Offlane can save in one go.
+
+Split the document into parts, and convert each.
+
+### The Office document converter took too long, so it was stopped.
+
+A very long or complicated file can take too long to convert. Try it again on its own, or split it into parts.
+
+## See also
+
+- [Convert PDF](/docs/convert-pdf), for the other way round.
+- [Merge PDFs](/docs/merge-pdfs)
+- [Compress PDF](/docs/compress-pdf)
+- [Toolkits](/docs/toolkits)

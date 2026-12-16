@@ -39,11 +39,11 @@ offlane://compress-video?file=/path/to/clip.mov&file=/path/to/talk.mov
 
 - Write spaces and other characters a link can’t hold as a link writes them, such as `%20` for a space and `%2B` for `+`.
 - A link takes up to 50 files.
-- Each path must be whole, starting with `/`. A file that isn’t there, or a folder, is left out.
+- Each path must be whole, starting with `/`, with no `.` or `..` in it. A file that isn’t there is left out, and so is a folder, except for Batch Rename and Create Archive, which take a folder as it is.
 - The files are added as if you had dropped them on the tool’s page. The tool doesn’t start: you choose its options and click its button, as you would in [Using a Tool](/docs/using-a-tool).
-- Create Archive and Extract Archive don’t take files this way: a link to them with files opens nothing. Link to them without files, then add the files on their page.
+- If a tab already holds the tool with just these files, the link shows that tab rather than opening another.
 
-A link with files for a tool that takes none, more than 50 files, or a path that doesn’t start with `/`, opens nothing.
+A link with files for a tool that takes none, more than 50 files, or a path that doesn’t start with `/` or has `.` or `..` in it, opens nothing.
 
 ## Run something from the launcher
 

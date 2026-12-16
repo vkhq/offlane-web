@@ -40,6 +40,10 @@ const SAMPLES: Record<string, readonly string[]> = {
   'remove-pdf-metadata': ['Invoice 0142.pdf'],
   'sign-pdf': ['Lease 2026.pdf'],
   'split-pdf': ['Harbour handbook.pdf'],
+  // Documents
+  'convert-pdf': ['Invoice 0142.pdf'],
+  'convert-spreadsheet': ['Ferry timetable.csv'],
+  'convert-to-pdf': ['Harbour guide.md'],
   // Text
   'extract-text': ['Invoice 0142.pdf'],
   summarize: ['Quarterly report.pdf'],
@@ -129,11 +133,14 @@ const NO_RESULT = new Set([
  */
 const BY_HAND = new Set(['summarize', 'translate', 'transcribe']);
 
+/** The toolkits the runner installs, of those a tool may need. */
+const TOOLKITS = new Set(['media', 'documents']);
+
 /** Pages whose small pictures of each file take a while to draw. */
 const SLOW_PAGES = new Set(['images-to-pdf', 'pdf-to-images', 'organize-pdf', 'extract-pages', 'delete-pages', 'split-pdf']);
 
 /** The tools' groups, all of which are taken. */
-const GROUPS = new Set(['video', 'audio', 'images', 'pdf', 'text', 'files']);
+const GROUPS = new Set(['video', 'audio', 'images', 'pdf', 'documents', 'text', 'files']);
 
 /**
  * Waits until every small picture on a PDF tool's board is drawn: a page's
@@ -302,8 +309,9 @@ for (const feature of features.features) {
   const id = feature.id.slice('tool:'.length);
   if (OWN_RECIPE.has(id) || BY_HAND.has(id)) continue;
   const files = SAMPLES[id] ?? [];
-  // The Media toolkit is installed before the first shot that needs it.
-  const needs = 'needs' in feature && feature.needs?.includes('media') ? ['media'] : [];
+  // The Media toolkit is installed before the first shot, and the Documents
+  // toolkit before the first shot that needs it.
+  const needs = 'needs' in feature ? (feature.needs ?? []).filter((toolkit) => TOOLKITS.has(toolkit)) : [];
   // A PDF tool is taken in a wide window, where its panel of settings
   // stands beside the page instead of over it.
   const wide = feature.group === 'pdf';

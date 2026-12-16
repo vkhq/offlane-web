@@ -23,10 +23,12 @@ café
 cd
 Center
 changelog
+Classpath
 codecs
 cpio
 cpu
 crosshair
+CSV
 cycler
 dec
 decrypted
@@ -35,6 +37,7 @@ dns
 ds
 du
 encodings
+EPUB
 Esc
 FaceTime
 facetime
@@ -69,6 +72,7 @@ macOS
 mAh
 Mbps
 MKV
+MOBI
 MOV
 nettop
 Normalize
@@ -110,6 +114,7 @@ todo
 toolkit
 toolkits
 trackpad
+TSV
 TXT
 unmark
 unmute
@@ -124,8 +129,10 @@ upscaling
 uptime
 url
 USD
+UTF
 uuid
 Ventura
+VoiceOver
 vpn
 VPNs
 VTT

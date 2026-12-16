@@ -1,0 +1,83 @@
+---
+title: Convert Spreadsheet
+description: Change a spreadsheet between Excel, OpenDocument, CSV, TSV and JSON.
+covers: [tool:convert-spreadsheet]
+---
+
+Convert Spreadsheet saves a spreadsheet in another format: Excel, Excel 97–2004, OpenDocument, CSV, TSV or JSON. It needs no download. Your spreadsheets are never changed.
+
+<OpenInOffline id="tool:convert-spreadsheet" />
+
+<Shot id="tool:convert-spreadsheet" alt="Convert Spreadsheet with Ferry timetable.csv added, and the options bar showing Format Excel above the Convert button." />
+
+Open it and add your spreadsheets as with [any tool](/docs/using-a-tool). It takes Excel (`.xlsx`, `.xlsm`, `.xls`), OpenDocument (`.ods`), CSV, TSV and JSON files. Another kind of file is turned away as you add it, and the page says which tools take it instead.
+
+## Convert a spreadsheet
+
+<Steps>
+  <Step title="Add the spreadsheets">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose a format">
+    **Format** starts on **Excel**. If every file you added is an Excel workbook (`.xlsx`) already, it starts on **CSV** instead. Beside each format, its list says whether it keeps **Every sheet in one file** or makes **A file for each sheet**.
+  </Step>
+  <Step title="Click Convert">
+    Or press <Keys>⌘↵</Keys>. With several files, the button says how many, such as **Convert 3 Files**.
+  </Step>
+</Steps>
+
+The new file has the original’s name with the new format’s ending, such as `Ferry timetable.xlsx`.
+
+<Shot id="tool:convert-spreadsheet-result" alt="Convert Spreadsheet after it has finished: the card for Ferry timetable.xlsx." />
+
+## Workbooks with several sheets
+
+Excel, Excel 97–2004 and OpenDocument keep every sheet in one file. CSV, TSV and JSON hold one sheet each, so a workbook with several becomes a file for each sheet, named after it, in a folder named after the workbook. Sheets with nothing in them are left out, and the card says so.
+
+## What is kept
+
+- Only the values in the cells are kept. Charts, pictures, styles and how formulas are worked out are left out. The card says so when the file you added is a workbook.
+- A workbook’s macros never run, and are left out of the new file.
+- Dates stay dates in a workbook. In CSV, TSV and JSON they are written as year, month and day, such as `2024-03-01`, with the time after a `T` where there is one, such as `2024-03-01T14:30:00`.
+- CSV and TSV files are written in UTF-8, marked so that spreadsheet apps read accented letters right.
+- In JSON, a sheet whose first row is all names is written as a list of rows named by those columns. Any other sheet is a list of rows of values.
+- JSON you add must be a list of rows, as objects or lists of values, which makes one sheet. Or it can be an object whose every value is such a list, which makes a sheet for each, named by its key.
+
+## Options
+
+<Options tool="convert-spreadsheet" />
+
+## Good to know
+
+- It opens files of up to 50 MB, sheets of up to 2 million cells, and workbooks of up to 1,000 sheets.
+- An Excel 97–2004 file holds up to 65,536 rows and 256 columns in a sheet. A bigger sheet can’t be saved in it.
+- New files go in your Download Folder, or beside the originals if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- The launcher has a row for each format, such as **Convert to CSV** or **Convert to Excel**, to run on spreadsheets it holds. A file isn’t offered its own format. See [Tools from the launcher](/docs/tools-from-the-launcher).
+
+## If something goes wrong
+
+### This spreadsheet has a password. Open it, save it without one, then try again.
+
+Open it in the app it was made with, save a copy with no password, and convert that.
+
+### This spreadsheet is damaged and can’t be read.
+
+The file is cut short or broken. Try a copy saved again from the app it was made with.
+
+### This JSON can’t be made into a sheet. It needs a list of rows, as objects or lists of values.
+
+The JSON is something other than a list of rows, or an object of such lists. Change it to a list, or choose another file.
+
+### A sheet in this file reaches to row 1,000,000 and column Z, too far to convert.
+
+A stray value far from the rest makes the sheet too big to read. The message gives the row and column. Delete the empty rows and columns past the data, then try again.
+
+### This file is too large to convert. Offlane opens spreadsheets of up to 50 MB.
+
+Split the workbook into smaller ones, or save each sheet as a file of its own, and convert those.
+
+## See also
+
+- [Convert to PDF](/docs/convert-to-pdf), to make a PDF of a spreadsheet.
+- [Convert PDF](/docs/convert-pdf), for tables in a PDF.
+- [Using a Tool](/docs/using-a-tool)

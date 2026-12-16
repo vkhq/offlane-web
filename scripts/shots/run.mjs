@@ -150,6 +150,9 @@ if (!firstStartShown) {
   for (const shot of early) fail(shot, 'The first start’s screens did not show.', Date.now());
 }
 
+/** The toolkits the runner can install, by id, with their names in Settings. */
+const TOOLKIT_NAMES = /** @type {Record<string, string>} */ ({ media: 'Media', documents: 'Documents' });
+
 /** @type {Map<string, string | null>} what became of installing each toolkit: null if it went well */
 const toolkits = new Map();
 // The Media toolkit goes in before the first shot, not only before those
@@ -222,16 +225,19 @@ function fail(shot, reason, begun) {
 
 /**
  * Installs a toolkit, once, before the first shot that needs it, after the
- * shots that show it not yet installed: from Settings, as a person would,
- * and if that fails, by laying it out as the app's installer would (see
- * toolkit.mjs) and starting the app again, so it reads it afresh.
+ * shots that show it not yet installed: from Settings, as a person would.
+ * If the Media toolkit fails that way, it is laid out as the app's
+ * installer would (see toolkit.mjs) and the app started again, so it reads
+ * it afresh. The Documents toolkit is tried from Settings alone.
  * @param {string} toolkit its id, such as 'media'
  * @returns {Promise<string | null>} why it couldn't be installed, or null
  */
 async function installToolkit(toolkit) {
-  if (toolkit !== 'media') return null;
-  const fromSettings = await installFromSettings();
+  const name = TOOLKIT_NAMES[toolkit];
+  if (!name) return null;
+  const fromSettings = await installFromSettings(toolkit);
   if (fromSettings === null) return null;
+  if (toolkit !== 'media') return `The ${name} toolkit did not install: ${fromSettings}`;
   console.log(`${fromSettings} It is laid out by hand instead.`);
   try {
     await layOutMediaToolkit((line) => console.log(`  ${line}`));
@@ -264,51 +270,65 @@ async function restartApp() {
 }
 
 /**
- * Installs the Media toolkit from Settings, as a person would, trying once.
+ * Installs a toolkit from Settings, as a person would, trying once. The
+ * Media toolkit goes in first, so the first Install button left in
+ * Settings › Toolkits is that of the one asked for.
+ * @param {string} toolkit its id, such as 'media'
  * @returns {Promise<string | null>} why it couldn't, or null
  */
-async function installFromSettings() {
-  const toolkit = 'media';
+async function installFromSettings(toolkit) {
+  const name = TOOLKIT_NAMES[toolkit];
   const begun = Date.now();
   try {
     // Installed is told by the toolkit's own record, not by a button that
     // may simply not have shown yet.
-    if (await mediaPointer()) {
-      console.log('The Media toolkit is installed already.');
+    if (toolkit === 'media' ? await mediaPointer() : await toolkitInstalled(name)) {
+      console.log(`The ${name} toolkit is installed already.`);
       return null;
     }
     await reset();
     await openLink('offlane://settings/toolkits');
-    await waitForWords(app.main, 'Media');
+    await waitForWords(app.main, name);
     const shown = Date.now() + 15_000;
     while (!(await hasButton(app.main, 'Install'))) {
       if (Date.now() > shown) throw new Error('Settings › Toolkits showed no Install button for it.');
       await sleep(1000);
     }
     await press(app.main, 'Install', { exact: true });
-    await sleep(2000);
+    // A build under a licence of its own asks first.
+    const asked = Date.now() + 10_000;
+    while (Date.now() < asked && !(await hasButton(app.main, 'Download and Install'))) await sleep(500);
     if (await hasButton(app.main, 'Download and Install')) await press(app.main, 'Download and Install', { exact: true });
+    // The row's progress is a <progress> element, labelled but without
+    // words on the page.
+    const busy = () =>
+      app.main.evaluate(
+        () =>
+          [...document.querySelectorAll('progress, [role="progressbar"], .animate-spin')].some((el) => el.getBoundingClientRect().width > 0) ||
+          document.body.innerText.includes('Installing'),
+      );
     // Done once no Install button and no progress is left. It is tried
     // once: a download that fails is laid out by hand instead.
     const deadline = Date.now() + 20 * 60_000;
     for (;;) {
       await sleep(5000);
-      const busy = await app.main.evaluate(
-        () =>
-          [...document.querySelectorAll('[role="progressbar"], .animate-spin')].some((el) => el.getBoundingClientRect().width > 0) ||
-          document.body.innerText.includes('Installing'),
-      );
-      if (!busy && !(await hasButton(app.main, 'Install')) && !(await hasButton(app.main, 'Try Again'))) break;
+      if (
+        !(await busy()) &&
+        !(await hasButton(app.main, 'Install')) &&
+        !(await hasButton(app.main, 'Download and Install')) &&
+        !(await hasButton(app.main, 'Try Again'))
+      )
+        break;
       if (await hasButton(app.main, 'Try Again')) {
         const why = await app.main.evaluate(
           () => document.querySelector('[role="alert"], .text-danger, .text-red-600')?.textContent?.trim() ?? '',
         );
         throw new Error(`Installing it from Settings failed${why ? `: ${why}` : ''}.`);
       }
-      if (Date.now() > deadline) throw new Error('The Media toolkit took more than twenty minutes to install.');
+      if (Date.now() > deadline) throw new Error(`The ${name} toolkit took more than twenty minutes to install.`);
     }
-    if (!(await toolkitInstalled())) throw new Error('Settings still says it isn’t installed.');
-    console.log(`The Media toolkit installed in ${Math.round((Date.now() - begun) / 1000)} seconds.`);
+    if (!(await toolkitInstalled(name))) throw new Error('Settings still says it isn’t installed.');
+    console.log(`The ${name} toolkit installed in ${Math.round((Date.now() - begun) / 1000)} seconds.`);
     await app.main.keyboard.press('Escape');
     return null;
   } catch (error) {
@@ -318,17 +338,19 @@ async function installFromSettings() {
 }
 
 /**
- * Whether Settings lists the Media toolkit as installed, read from the
- * versions it shows. Only read, never taken as a picture.
+ * Whether Settings lists a toolkit as installed, read from the versions it
+ * shows. Only read, never taken as a picture.
+ * @param {string} name its name in Settings, such as 'Media'
  */
-async function toolkitInstalled() {
+async function toolkitInstalled(name) {
+  const row = `${name} Toolkit`;
   await openLink('offlane://settings/updates');
-  await waitForWords(app.main, 'Media Toolkit');
+  await waitForWords(app.main, row);
   const text = await visibleText(app.main);
   // What Updates says of it, version and all, for the run's log.
-  const said = text.slice(text.indexOf('Media Toolkit'), text.indexOf('Media Toolkit') + 160).replace(/\s+/g, ' ');
+  const said = text.slice(text.indexOf(row), text.indexOf(row) + 160).replace(/\s+/g, ' ');
   console.log(`Settings › Updates says: ${said}`);
-  return !/Media Toolkit\s*\n\s*Not installed/.test(text);
+  return !new RegExp(`${row}\\s*\\n\\s*Not installed`).test(text);
 }
 
 /**

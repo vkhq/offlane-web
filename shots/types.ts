@@ -117,7 +117,8 @@ export interface Shot {
   threshold?: number;
   /**
    * Toolkits the shot needs, such as 'media'. The runner installs the Media
-   * toolkit once, before every shot but those of the first start.
+   * toolkit once, before every shot but those of the first start, and the
+   * Documents toolkit once, before the first shot that needs it.
    */
   needs?: readonly string[];
   /** Taken while a first start's screens show, before getting past them. */
