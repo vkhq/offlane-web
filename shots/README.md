@@ -41,7 +41,7 @@ A recipe's default export is a `Shot`, or a list of them made from one recipe: [
 | `threshold` | The share of pixels that may differ from the picture already kept before it is replaced; 0.003 if left out. Two pictures of the same screen always differ by a few pixels. |
 | `allow` | Words that would otherwise mark the picture as showing an error, but belong in it. |
 | `wide` | Taken with the main window 1360 × 800 points, and put back after: for a PDF tool, whose panel of settings then stands beside the page rather than over it. |
-| `needs` | Toolkits the shot needs, such as `['media']`. The runner installs the Media toolkit once, after the first start's pictures and before the rest, since the app draws its small pictures of files with it too (see below). |
+| `needs` | Toolkits the shot needs, such as `['media']`. The runner installs the Media toolkit once, after the first start's pictures and before the rest, since the app draws its small pictures of files with it too (see below), and the Documents toolkit once, from Settings › Toolkits, before the first shot that needs it. |
 | `firstStart` | Taken while the screens of a first start show, before the runner gets past them. |
 | `last` | Taken after all the others, for a picture of what they did, such as History. |
 
@@ -80,7 +80,7 @@ The runner installs it from Settings › Toolkits, as a person would, trying onc
 
 ## Sample files
 
-The files the tools are opened with are in [samples](samples), all made by us and free to publish: drawn pictures (hills at dusk, a harbour, a desk, a mug), a video of the harbour with a tune, two shorter clips, one of them again as a ProRes `.mov`, the tune alone, PDFs of an invoice, a lease, a report with charts and photos, a twelve-page handbook and a bank statement locked with the password `harbour`, subtitles for the harbour video, meeting notes and a zip of photos. Every name, address and number in them is made up.
+The files the tools are opened with are in [samples](samples), all made by us and free to publish: drawn pictures (hills at dusk, a harbour, a desk, a mug), a video of the harbour with a tune, two shorter clips, one of them again as a ProRes `.mov`, the tune alone, PDFs of an invoice, a lease, a report with charts and photos, a twelve-page handbook and a bank statement locked with the password `harbour`, subtitles for the harbour video, meeting notes, a guide to the harbour in Markdown, a ferry timetable as CSV and a zip of photos. Every name, address and number in them is made up.
 
 The photos, videos and report weigh what real ones do, so that compressing, resizing or converting them shows what it would on a person's files: the photos are twelve megapixels with a fine grain, 4 MB or so, the videos full HD at a camera's bitrate, and the report has two of the photos in it. They pass the size kept in git, so they are listed in [samples/.gitignore](samples/.gitignore), and the workflow makes them on Linux before each run and hands them to the Mac. They are made by scripts, which give the same files each time:
 
