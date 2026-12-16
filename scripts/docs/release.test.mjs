@@ -1,6 +1,8 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { check, readInputs, summary } from './check.mjs';
 import {
@@ -240,5 +242,40 @@ describe('finding the release, as the workflow does', () => {
     const env = { GITHUB_REPOSITORY: 'owner/site', GITHUB_OUTPUT: out };
     expect(await main(['find', '--version', ''], { root, env, api })).toBe(0);
     expect(readFileSync(out, 'utf8')).toBe('version=1.12.0\nreuse=false\n');
+  });
+});
+
+describe('finding the release without npm', () => {
+  // The workflow's find job has no npm ci, so release.mjs find must run in a
+  // copy of the repository with no node_modules anywhere above it. GitHub is
+  // played by a fetch put in place before the script starts.
+  it('runs release.mjs find in a copy of the repository with no packages', () => {
+    const repo = fileURLToPath(new URL('../../', import.meta.url));
+    const root = mkdtempSync(join(tmpdir(), 'release-find-'));
+    for (const folder of ['scripts', 'lib']) {
+      cpSync(join(repo, folder), join(root, folder), { recursive: true, filter: (path) => !/[\\/]node_modules([\\/]|$)/.test(path) });
+    }
+    cpSync(join(repo, 'content/features.json'), join(root, 'content/features.json'));
+    expect(existsSync(join(root, 'node_modules'))).toBe(false);
+    const docs = JSON.parse(readFileSync(join(root, 'content/features.json'), 'utf8')).app;
+    writeFileSync(
+      join(root, 'github.mjs'),
+      `globalThis.fetch = async (url) => {
+        const { pathname } = new URL(url);
+        const data = pathname.endsWith('/releases') ? [{ tag_name: 'v${docs}' }] : pathname.endsWith('/pulls') ? [] : null;
+        return new Response(JSON.stringify(data ?? { message: 'Not Found' }), { status: data === null ? 404 : 200 });
+      };\n`,
+    );
+    const out = join(root, 'output');
+    writeFileSync(out, '');
+    const run = spawnSync(process.execPath, ['--import', './github.mjs', 'scripts/docs/release.mjs', 'find', '--version', ''], {
+      cwd: root,
+      encoding: 'utf8',
+      env: { PATH: process.env.PATH, GITHUB_REPOSITORY: 'owner/site', GITHUB_OUTPUT: out },
+    });
+    expect(run.stderr).toBe('');
+    expect(run.status).toBe(0);
+    expect(run.stdout).toContain('no release is newer');
+    expect(readFileSync(out, 'utf8')).toBe('version=\nreuse=false\n');
   });
 });
