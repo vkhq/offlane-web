@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "core": "1.47.0",
-  "app": "1.11.0",
+  "core": "1.51.0",
+  "app": "1.12.0",
   "features": [
     {
       "id": "tool:add-backdrop",
@@ -702,6 +702,89 @@
         }
       ],
       "hash": "01ba514244cb"
+    },
+    {
+      "id": "tool:convert-pdf",
+      "kind": "tool",
+      "group": "documents",
+      "name": "Convert PDF",
+      "description": "Make PDFs into Word, Excel, PowerPoint, CSV, Markdown, HTML, EPUB or PDF/A files.",
+      "needs": [
+        "documents"
+      ],
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "Word",
+          "choices": [
+            "Word",
+            "Excel",
+            "PowerPoint",
+            "PDF/A",
+            "CSV",
+            "Markdown",
+            "HTML",
+            "EPUB",
+            "RTF",
+            "OpenDocument Text",
+            "OpenDocument Spreadsheet",
+            "OpenDocument Presentation"
+          ]
+        },
+        {
+          "key": "password",
+          "label": "Password",
+          "kind": "password"
+        }
+      ],
+      "hash": "3e3c107c5904"
+    },
+    {
+      "id": "tool:convert-spreadsheet",
+      "kind": "tool",
+      "group": "documents",
+      "name": "Convert Spreadsheet",
+      "description": "Change spreadsheets between Excel, OpenDocument, CSV, TSV and JSON.",
+      "options": [
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "Excel",
+          "choices": [
+            "Excel",
+            "Excel 97–2004",
+            "OpenDocument",
+            "CSV",
+            "TSV",
+            "JSON"
+          ]
+        }
+      ],
+      "hash": "8790b5850870"
+    },
+    {
+      "id": "tool:convert-to-pdf",
+      "kind": "tool",
+      "group": "documents",
+      "name": "Convert to PDF",
+      "description": "Make PDFs of Word, Excel, PowerPoint, Markdown, HTML, EPUB and other documents.",
+      "options": [
+        {
+          "key": "paper",
+          "label": "Paper Size",
+          "kind": "select",
+          "value": "Mac’s Default",
+          "choices": [
+            "Mac’s Default",
+            "A4",
+            "Letter"
+          ]
+        }
+      ],
+      "hash": "6da39cf673e3"
     },
     {
       "id": "tool:convert-video",
