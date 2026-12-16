@@ -48,14 +48,15 @@ Every result’s card says, along its foot, what to know about it.
 
 ## Scans
 
-A scan is a PDF whose pages are pictures with no text, so there are no words to convert. As you add PDFs, Before You Convert says **Checking for scans…**, then names any it finds. In a long PDF, only 12 pages, spread through it, are checked.
+A scan is a PDF whose pages are pictures with no text, so there are no words to convert. As you add PDFs, Before You Convert says **Checking for scans…**, then names any it finds. Only the first 20 PDFs you add, and none that is locked, are checked. In a long PDF, only 12 pages, spread through it, are checked.
 
-- If every page checked of a PDF is a picture, it says so, such as **Invoice 0142.pdf looks like a scan: its pages are pictures with no text, so it can’t be converted.** That PDF isn’t counted on the button. If every PDF you added is such a scan, **Convert** is held.
+- If every page of a PDF is a picture, it says so, such as **Invoice 0142.pdf looks like a scan: its pages are pictures with no text, so it can’t be converted.** That PDF isn’t counted on the button. If every PDF you added is such a scan, **Convert** is held.
+- If only some of a long PDF’s pages were checked, and all of them are pictures, it says the PDF looks like a scan and that converting it may keep little of its text. It can still be converted.
 - If only some pages are pictures, they come out as pictures, or, in Markdown, HTML, EPUB and CSV, are left out.
 
 Click **Make Searchable PDF** (**Make Searchable PDFs** for several) to open [Extract Text](/docs/extract-text) set to make searchable PDFs of them, with the PDFs added. Convert what it makes. A PDF/A copy keeps scans as they are, so this isn’t needed for it.
 
-If a converted file may hold little of its PDF’s text, its card warns of it, with **Make Searchable PDF** beside it, and the label above the cards says **Done, with a Warning**.
+If a converted file may hold little of its PDF’s text, its card warns of it, with **Make Searchable PDF** under the warning, and the label above the cards says **Done, with a Warning**.
 
 ## A locked PDF
 
@@ -88,6 +89,10 @@ Only tables with lines drawn around their cells come out as tables. For the PDF�
 
 Type the password in **Password**, and run it again.
 
+### That password didn’t open this PDF. Type it again.
+
+The password in **Password** isn’t the PDF’s. Type it again, and run it again.
+
 ### This PDF doesn’t allow its text to be copied.
 
 The PDF asks apps not to copy its text. If it’s yours, [Remove Password](/docs/remove-password) can take that limit off. Convert the copy it makes.
@@ -95,6 +100,8 @@ The PDF asks apps not to copy its text. If it’s yours, [Remove Password](/docs
 ### This PDF couldn’t be converted. It may be damaged, empty or protected by a password.
 
 Check that the PDF opens on your Mac. If it is locked, type its password in **Password** and try again.
+
+For a PDF/A copy, the message says **This PDF couldn’t be made into a PDF/A copy.** The fix is the same.
 
 ### The Office document converter couldn’t start. Install the Documents toolkit again in Settings › Toolkits.
 

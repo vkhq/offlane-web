@@ -132,6 +132,7 @@ USD
 UTF
 uuid
 Ventura
+VoiceOver
 vpn
 VPNs
 VTT
