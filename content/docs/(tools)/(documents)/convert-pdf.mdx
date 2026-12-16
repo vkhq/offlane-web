@@ -1,0 +1,108 @@
+---
+title: Convert PDF
+description: Make a PDF into a Word, Excel or PowerPoint file, CSV, Markdown, HTML, EPUB, or an archival PDF/A copy.
+covers: [tool:convert-pdf]
+---
+
+Convert PDF makes a PDF into a file you can edit in another format: Word, Excel, PowerPoint, the OpenDocument formats, RTF, CSV, Markdown, HTML or EPUB. It can also make a PDF/A copy, the kind of PDF archives ask for. Your PDF is never changed.
+
+<OpenInOffline id="tool:convert-pdf" />
+
+<Needs toolkit="documents" />
+
+<Shot id="tool:convert-pdf" alt="Convert PDF with Invoice 0142.pdf added, the options bar showing Format Word, and Before You Convert saying Pages may break in other places than in the PDF., above the Convert button." />
+
+Open it and add your PDFs as with [any tool](/docs/using-a-tool).
+
+## Install the Documents toolkit first
+
+Convert PDF needs the Documents toolkit: the programs Offlane uses to read and write Office files, downloaded once for every tool that uses them. If it isn’t installed, the page says **Install First**. Click **Install**, then **Download and Install** once Offlane has shown the licence of what it downloads. More on [toolkits](/docs/toolkits#the-documents-toolkit).
+
+## Convert a PDF
+
+<Steps>
+  <Step title="Add the PDFs">
+    Drag them onto the page, or click **Browse**.
+  </Step>
+  <Step title="Choose a format">
+    **Format** starts on **Word**. **Before You Convert** says what the format you chose may not keep, such as **Each page becomes a slide.** for **PowerPoint**.
+  </Step>
+  <Step title="Click Convert">
+    Or press <Keys>⌘↵</Keys>. With several PDFs, the button says how many, such as **Convert 3 PDFs**.
+  </Step>
+</Steps>
+
+Each PDF is made into a new file, named after it with the new format’s ending, such as `Invoice 0142.docx`. A PDF/A copy has `-pdfa` on the end, such as `Invoice 0142-pdfa.pdf`.
+
+<Shot id="tool:convert-pdf-result" alt="Convert PDF after it has finished: the card for Invoice 0142.docx, with Pages may break in other places than in the PDF. written along its foot." />
+
+## What each format keeps
+
+Every result’s card says, along its foot, what to know about it.
+
+- **Word**, **RTF** and **OpenDocument Text**: the text flows again, so **Pages may break in other places than in the PDF.**
+- **Excel**, **OpenDocument Spreadsheet** and **CSV**: **Only tables with lines drawn around their cells come out as tables.** If the PDF makes more than one sheet, a CSV is made for each, in a folder named after the PDF.
+- **PowerPoint** and **OpenDocument Presentation**: each page becomes a slide.
+- **Markdown**, **HTML** and **EPUB** are made of the PDF’s text alone. Its pictures, and where things sit on its pages, are left out. Only the first 2,000,000 characters are kept.
+- **PDF/A** keeps every page as it is, scans too, at the PDF/A-2b level. Its card says which level it meets, such as **Saved as PDF/A-2b.** If the copy doesn’t say which level it meets, the card asks you to check it before you rely on it.
+
+## Scans
+
+A scan is a PDF whose pages are pictures with no text, so there are no words to convert. As you add PDFs, Before You Convert says **Checking for scans…**, then names any it finds. In a long PDF, only 12 pages, spread through it, are checked.
+
+- If every page checked of a PDF is a picture, it says so, such as **Invoice 0142.pdf looks like a scan: its pages are pictures with no text, so it can’t be converted.** That PDF isn’t counted on the button. If every PDF you added is such a scan, **Convert** is held.
+- If only some pages are pictures, they come out as pictures, or, in Markdown, HTML, EPUB and CSV, are left out.
+
+Click **Make Searchable PDF** (**Make Searchable PDFs** for several) to open [Extract Text](/docs/extract-text) set to make searchable PDFs of them, with the PDFs added. Convert what it makes. A PDF/A copy keeps scans as they are, so this isn’t needed for it.
+
+If a converted file may hold little of its PDF’s text, its card warns of it, with **Make Searchable PDF** beside it, and the label above the cards says **Done, with a Warning**.
+
+## A locked PDF
+
+Type its password in **Password**. The file made has no password. A PDF that asks not to have its text copied is turned away; for a PDF/A copy, typing its owner password lets it through.
+
+## Options
+
+<Options tool="convert-pdf" />
+
+## Good to know
+
+- New files go in your Download Folder, or beside the originals if you chose that in Settings › Launcher › **Save Results**. A file that is already there is never replaced: the new one gets a number. See [Results](/docs/results).
+- The launcher has a row for each format, such as **Convert PDF to Word** or **Convert PDF to Excel**, to run on PDFs it holds. See [Tools from the launcher](/docs/tools-from-the-launcher).
+
+## If something goes wrong
+
+### Invoice 0142.pdf is a scan: its pages are pictures with no text, so converting it would give pictures and no words.
+
+Make a searchable copy with Extract Text’s **Searchable PDF** first, then convert that, as above.
+
+### No text was found in Invoice 0142.pdf.
+
+The PDF has no text and no pictures of any. There is nothing to convert.
+
+### No table was found in Invoice 0142.pdf, so no CSV was made.
+
+Only tables with lines drawn around their cells come out as tables. For the PDF’s words, choose **Word** or **Markdown** instead.
+
+### This PDF is locked. Type its password, then try again.
+
+Type the password in **Password**, and run it again.
+
+### This PDF doesn’t allow its text to be copied.
+
+The PDF asks apps not to copy its text. If it’s yours, [Remove Password](/docs/remove-password) can take that limit off. Convert the copy it makes.
+
+### This PDF couldn’t be converted. It may be damaged, empty or protected by a password.
+
+Check that the PDF opens on your Mac. If it is locked, type its password in **Password** and try again.
+
+### The Office document converter couldn’t start. Install the Documents toolkit again in Settings › Toolkits.
+
+Open Settings › Toolkits, click **Remove** beside the Documents toolkit, then **Install**.
+
+## See also
+
+- [Convert to PDF](/docs/convert-to-pdf)
+- [Extract Text](/docs/extract-text)
+- [Toolkits](/docs/toolkits)
+- [Using a Tool](/docs/using-a-tool)

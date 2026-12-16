@@ -6,12 +6,12 @@ covers: [topic:toolkits, topic:media-toolkit, topic:engines]
 
 Most of Offlane’s tools work as soon as it is installed. Some need more: a toolkit, or an engine. Both are downloaded once, checked against a known fingerprint before they are used, and kept on your Mac for every tool that uses them. Nothing you work on is sent anywhere to download them.
 
-- A **toolkit** is a set of programs that some tools run on, such as the ones for video and audio. Toolkits aren’t part of the app, so it stays small.
+- A **toolkit** is a set of programs that some tools run on, such as the ones for video and audio, or for Office files. Toolkits aren’t part of the app, so it stays small.
 - An **engine** is what does the work behind speech, translation, reading text in pictures, removing backgrounds and summaries. Your Mac has engines of its own for these. Offlane uses them where it can, and offers another you can download where it can’t.
 
 ## The Media toolkit
 
-The Media toolkit converts, compresses, trims and plays video and audio. It is the only toolkit you can install in this version of Offlane. **PDF**, **Text Recognition** and **AI** are listed too, marked **Coming in a future update.**: the tools they name work without them.
+The Media toolkit converts, compresses, trims and plays video and audio. It and the [Documents toolkit](#the-documents-toolkit) are the toolkits you can install in this version of Offlane. **PDF**, **Text Recognition** and **AI** are listed too, marked **Coming in a future update.**: the tools they name work without them.
 
 These tools need the Media toolkit:
 
@@ -43,16 +43,32 @@ Until the Media toolkit is installed, these tools have a small download mark bes
 
 You can carry on while it downloads: leaving the page doesn’t stop it. Click **Cancel** to stop the download. If Offlane quits part way, the install starts again the next time you open it.
 
+## The Documents toolkit
+
+The Documents toolkit turns Office files into PDFs, and PDFs back into Office files: Word, Excel, PowerPoint and OpenDocument. Settings › Toolkits lists it as **Documents Toolkit · Office document converter, Java runtime**, with its download size, about 86.7 MB, and where it comes from.
+
+These tools need it:
+
+- [Convert PDF](/docs/convert-pdf), for every format.
+- [Convert to PDF](/docs/convert-to-pdf), only for Word, Excel, PowerPoint, OpenDocument, RTF, plain text and CSV files. Markdown, HTML, books and comics need nothing.
+
+Until it is installed, Convert PDF’s page says **Install First**, and Convert to PDF says which file needs it once you add one, such as **“Lease.docx” needs the Documents toolkit. Take it out to run the rest without it.**
+
+To install it, click **Install** beside it, on the tool’s page or in Settings › Toolkits. Offlane first says that its build is licensed under the **GNU GPL with the Classpath exception**, which covers the Java runtime that comes with it, and isn’t part of the app. Click **Download and Install**, or **Not Now**. The row then shows how far it has got, as for the Media toolkit. Once it is installed, Settings › Toolkits shows the licence beside its size.
+
 ## The first start
 
-The first time you open Offlane, it shows **Choose Your Toolkits**, a list of the toolkits offered, each with its size; the others are named under it as coming later. A toolkit that is offered for your Mac starts ticked. In this version the Media toolkit is marked **Not offered here yet** there, so there is nothing to tick: click **Continue**, and install it later from a tool or Settings › Toolkits as above.
+The first time you open Offlane, it shows **Choose Your Toolkits**, a list of the toolkits offered, each with its size; the others are named under it as coming later. A toolkit that is offered for your Mac starts ticked. In this version that is the Documents toolkit, at 86.7 MB. The Media toolkit is marked **Not offered here yet**: install it later from a tool or Settings › Toolkits as above.
 
-## Update or remove the Media toolkit
+Click **Install** to download what is ticked, or **Not Now** to leave it; with nothing ticked, the button says **Continue**. The download goes on in the background, and Settings › Toolkits shows how far it has got.
+
+## Update or remove a toolkit
 
 Open Settings › Toolkits.
 
 - **Update** shows beside the toolkit when there is an update to it, with what it adds and its size. An update may bring only a newer camera RAW reader, a download of under 1 MB.
 - **Remove** deletes the toolkit from your Mac. It doesn’t ask first. The tools that need it ask you to install it again the next time you use them.
+- A toolkit whose build has a licence of its own shows it beside its size, such as **Licence: GNU GPL with the Classpath exception**.
 
 The versions you have are also listed in Settings › Updates, under **Versions**.
 
@@ -112,4 +128,5 @@ You tried to update or remove the toolkit while a tool is using it. Wait for the
 - [The Main Window](/docs/main-window)
 - [Permissions](/docs/permissions)
 - [Compress Video](/docs/compress-video), a tool that needs the Media toolkit.
+- [Convert PDF](/docs/convert-pdf), a tool that needs the Documents toolkit.
 - [Storage](/docs/storage-and-privacy), for the space Offlane uses.

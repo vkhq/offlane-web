@@ -10,7 +10,7 @@ Your original files are never changed, except by Batch Rename, which renames the
 
 ## Kinds of file
 
-Offlane sorts files into kinds by the ending of their name. A tool turns away a file of a kind it doesn’t work on, saying which tools take it instead. A file whose kind Offlane doesn’t know is let through, and the tool says if it can’t use it.
+Offlane sorts files into kinds by the ending of their name. A tool turns away a file of a kind it doesn’t work on, saying which tools take it instead. A file whose kind Offlane doesn’t know is let through, and the tool says if it can’t use it. A few tools take only some endings, such as Convert Spreadsheet, and turn away the rest the same way.
 
 | Kind | Endings |
 | --- | --- |
@@ -18,6 +18,7 @@ Offlane sorts files into kinds by the ending of their name. A tool turns away a 
 | Sound | `.mp3` `.m4a` `.aac` `.wav` `.flac` `.ogg` `.opus` `.wma` `.aiff` `.aif` |
 | Picture | `.jpg` `.jpeg` `.png` `.webp` `.gif` `.heic` `.heif` `.tif` `.tiff` `.bmp` `.avif`, and camera RAW |
 | PDF | `.pdf` |
+| Document | `.docx` `.dotx` `.doc` `.odt` `.rtf` `.txt` `.md` `.markdown` `.html` `.htm` `.epub` `.mobi` `.fb2` `.xps` `.oxps` `.cbz` `.cbt` `.pptx` `.ppt` `.odp` `.xlsx` `.xlsm` `.xls` `.ods` `.csv` `.tsv` `.ipynb` `.rst` `.org` `.tex` |
 
 ## Pictures
 
@@ -105,6 +106,16 @@ The PDF tools open PDFs of up to 1.5 GB or 20,000 pages, and Compress PDF takes 
 | Remove PDF Metadata | PDFs | PDF |
 | Sign PDF | One PDF, and a picture of your signature if you use one | PDF |
 | Split PDF | PDFs | Several PDFs, in a new folder |
+
+## Documents
+
+| Tool | Opens | Makes |
+| --- | --- | --- |
+| [Convert PDF](/docs/convert-pdf) | PDFs | Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), PDF/A, CSV, Markdown (`.md`), HTML, EPUB, RTF, or OpenDocument text, spreadsheet or presentation (`.odt`, `.ods`, `.odp`), as you choose |
+| [Convert Spreadsheet](/docs/convert-spreadsheet) | Excel (`.xlsx`, `.xlsm`, `.xls`), OpenDocument (`.ods`), CSV, TSV and JSON, of up to 50 MB | Excel, Excel 97–2004 (`.xls`), OpenDocument, CSV, TSV or JSON, as you choose |
+| [Convert to PDF](/docs/convert-to-pdf) | Word, Excel, PowerPoint and OpenDocument files, RTF, `.txt`, CSV, Markdown, HTML, EPUB, MOBI, FB2 and comics (`.cbz`, `.cbt`) | PDF |
+
+Convert PDF, and Convert to PDF for Office files, RTF, text and CSV, need the [Documents toolkit](/docs/toolkits#the-documents-toolkit).
 
 ## Text
 

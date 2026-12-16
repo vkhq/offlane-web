@@ -34,6 +34,7 @@ export const TOOL_KINDS: readonly Group[] = [
   { id: 'audio', name: 'Audio' },
   { id: 'images', name: 'Images' },
   { id: 'pdf', name: 'PDF' },
+  { id: 'documents', name: 'Documents' },
   { id: 'text', name: 'Text' },
   { id: 'files', name: 'Files' },
 ];
