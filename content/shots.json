@@ -419,6 +419,18 @@
     "height": 680,
     "app": "1.12.0"
   },
+  "tool:convert-pdf": {
+    "file": "tool-convert-pdf.c3a932af52.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.12.0"
+  },
+  "tool:convert-pdf-result": {
+    "file": "tool-convert-pdf-result.12dda2bd61.webp",
+    "width": 1024,
+    "height": 680,
+    "app": "1.12.0"
+  },
   "tool:convert-spreadsheet": {
     "file": "tool-convert-spreadsheet.d660f8f11f.webp",
     "width": 1024,
