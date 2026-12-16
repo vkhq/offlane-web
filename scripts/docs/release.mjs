@@ -2,9 +2,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { check, readInputs, summary } from './check.mjs';
 import { FILES, compareVersions, parseArgs, readJson } from './files.mjs';
-import { main as sync } from './sync.mjs';
 
 // node scripts/docs/release.mjs <find | prepare | shots | pr> [flags]
 //
@@ -23,6 +21,10 @@ import { main as sync } from './sync.mjs';
 // The release notes and everything in the features list are other people's
 // text as far as this is concerned: they are escaped before they go into the
 // report's Markdown, and nothing of theirs is ever run or put into a shell.
+//
+// The workflow's find job runs without npm ci, so nothing here may import a
+// package from npm at the top, or a module that does: check.mjs and sync.mjs
+// are imported only by the commands that need them, once the packages are in.
 
 /** The repository whose releases the docs follow. */
 export const APP_REPO = 'vkhq/offlane-app';
@@ -470,6 +472,7 @@ export async function startShots(/** @type {Api} */ api, /** @type {{ repo: stri
  *  release's features, if it couldn't. Then the features list is made again
  *  from itself with the new app version, so the rest can go on. */
 export async function syncRelease(/** @type {string} */ version, /** @type {string} */ root) {
+  const { main: sync } = await import('./sync.mjs');
   /** @type {string[]} */
   const said = [];
   const error = console.error;
@@ -530,6 +533,7 @@ export async function main(argv, { root = process.cwd(), env = process.env, api 
     if (version === null) throw new Error('--version is no version such as 1.12.0.');
     const before = /** @type {FeaturesFile} */ (JSON.parse(readFileSync(need(flags, 'before'), 'utf8')));
     const syncProblem = await syncRelease(version, root);
+    const { check, readInputs, summary } = await import('./check.mjs');
     const inputs = readInputs(root);
     const findings = check(inputs);
     /** @type {Release[]} */
