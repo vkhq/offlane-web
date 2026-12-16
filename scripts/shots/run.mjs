@@ -295,19 +295,30 @@ async function installFromSettings(toolkit) {
       await sleep(1000);
     }
     await press(app.main, 'Install', { exact: true });
-    await sleep(2000);
+    // A build under a licence of its own asks first.
+    const asked = Date.now() + 10_000;
+    while (Date.now() < asked && !(await hasButton(app.main, 'Download and Install'))) await sleep(500);
     if (await hasButton(app.main, 'Download and Install')) await press(app.main, 'Download and Install', { exact: true });
+    // The row's progress is a <progress> element, labelled but without
+    // words on the page.
+    const busy = () =>
+      app.main.evaluate(
+        () =>
+          [...document.querySelectorAll('progress, [role="progressbar"], .animate-spin')].some((el) => el.getBoundingClientRect().width > 0) ||
+          document.body.innerText.includes('Installing'),
+      );
     // Done once no Install button and no progress is left. It is tried
     // once: a download that fails is laid out by hand instead.
     const deadline = Date.now() + 20 * 60_000;
     for (;;) {
       await sleep(5000);
-      const busy = await app.main.evaluate(
-        () =>
-          [...document.querySelectorAll('[role="progressbar"], .animate-spin')].some((el) => el.getBoundingClientRect().width > 0) ||
-          document.body.innerText.includes('Installing'),
-      );
-      if (!busy && !(await hasButton(app.main, 'Install')) && !(await hasButton(app.main, 'Try Again'))) break;
+      if (
+        !(await busy()) &&
+        !(await hasButton(app.main, 'Install')) &&
+        !(await hasButton(app.main, 'Download and Install')) &&
+        !(await hasButton(app.main, 'Try Again'))
+      )
+        break;
       if (await hasButton(app.main, 'Try Again')) {
         const why = await app.main.evaluate(
           () => document.querySelector('[role="alert"], .text-danger, .text-red-600')?.textContent?.trim() ?? '',
