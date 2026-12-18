@@ -1,15 +1,102 @@
 #!/bin/sh
 # Stops a commit that would add a secret (API key, token, private key…).
 # Git runs this because `npm install` sets core.hooksPath to .githooks (see
-# the "prepare" script in package.json). To skip it once, for a false
-# alarm: git commit --no-verify. Better, mark the line with
-# `gitleaks:allow` or add its fingerprint to .gitleaksignore.
+# the "prepare" script in package.json).
+#
+# It uses gitleaks from PATH when there is one. Otherwise it fetches a
+# pinned release of gitleaks into ~/.cache/gitleaks/<version>/, checks the
+# archive against the SHA-256 written below, and uses that. If gitleaks
+# can't be had and checked, the commit stops: the check always runs.
+#
+# For a false alarm, mark the line with `gitleaks:allow` or add its
+# fingerprint to .gitleaksignore.
 
-if ! command -v gitleaks >/dev/null 2>&1; then
-  echo "pre-commit: gitleaks isn't installed, so this commit wasn't checked for secrets." >&2
-  echo "Install it (macOS: brew install gitleaks; others: https://github.com/gitleaks/gitleaks#installing)," >&2
-  echo "or commit with --no-verify to skip the check." >&2
+set -u
+
+version=8.30.1
+
+fail() {
+  echo "Secrets check couldn't run: don't skip it; report it." >&2
   exit 1
+}
+
+run() {
+  exec "$1" git --pre-commit --staged --redact --no-banner --verbose
+}
+
+if command -v gitleaks >/dev/null 2>&1; then
+  run gitleaks
 fi
 
-exec gitleaks git --pre-commit --staged --redact --no-banner --verbose
+case "$(uname -s)" in
+  Linux) os=linux ;;
+  Darwin) os=darwin ;;
+  *) fail ;;
+esac
+case "$(uname -m)" in
+  x86_64) arch=x64 ;;
+  aarch64 | arm64) arch=arm64 ;;
+  *) fail ;;
+esac
+
+# SHA-256 of each release archive, as published with the release.
+case "${os}_${arch}" in
+  linux_x64) sum=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb ;;
+  linux_arm64) sum=e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080 ;;
+  darwin_arm64) sum=b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5 ;;
+  *) fail ;;
+esac
+
+[ -n "${HOME:-}" ] || fail
+dir="$HOME/.cache/gitleaks/$version"
+bin="$dir/gitleaks"
+# Holds the archive's SHA-256, written only once that archive was checked
+# and gitleaks unpacked from it.
+marker="$dir/checked.sha256"
+
+if [ -x "$bin" ] && [ -f "$marker" ] && [ "$(cat "$marker")" = "$sum" ]; then
+  run "$bin"
+fi
+
+if command -v sha256sum >/dev/null 2>&1; then
+  hash_file() { sha256sum "$1"; }
+elif command -v shasum >/dev/null 2>&1; then
+  hash_file() { shasum -a 256 "$1"; }
+else
+  fail
+fi
+
+archive="gitleaks_${version}_${os}_${arch}.tar.gz"
+url="https://github.com/gitleaks/gitleaks/releases/download/v${version}/${archive}"
+
+# Anything left from an earlier attempt can't be trusted: start afresh.
+rm -rf "$dir"
+mkdir -p "$dir" || fail
+
+# From here on, any failure removes what was fetched.
+give_up() {
+  rm -rf "$dir"
+  rmdir "$HOME/.cache/gitleaks" 2>/dev/null
+  fail
+}
+
+echo "pre-commit: fetching gitleaks $version to check this commit for secrets…" >&2
+if command -v curl >/dev/null 2>&1; then
+  curl -fsSL -o "$dir/$archive" "$url" || give_up
+elif command -v wget >/dev/null 2>&1; then
+  wget -q -O "$dir/$archive" "$url" || give_up
+else
+  give_up
+fi
+
+got=$(hash_file "$dir/$archive") || give_up
+got=${got%% *}
+[ "$got" = "$sum" ] || give_up
+
+tar -xzof "$dir/$archive" -C "$dir" gitleaks || give_up
+rm -f "$dir/$archive"
+chmod 755 "$bin" || give_up
+[ -x "$bin" ] || give_up
+echo "$sum" >"$marker" || give_up
+
+run "$bin"
