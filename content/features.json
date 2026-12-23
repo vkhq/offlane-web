@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "core": "1.67.0",
-  "app": "1.14.0",
+  "core": "1.69.1",
+  "app": "1.15.0",
   "features": [
     {
       "id": "tool:add-backdrop",
