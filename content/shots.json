@@ -3,19 +3,19 @@
     "file": "backups.8373436965.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "calculator": {
-    "file": "calculator.9897783e2d.webp",
+    "file": "calculator.2710175412.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "characters": {
-    "file": "characters.8aaabd0985.webp",
+    "file": "characters.42f0891440.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "choose-your-toolkits": {
     "file": "choose-your-toolkits.b9016878b0.webp",
@@ -24,40 +24,40 @@
     "app": "1.12.0"
   },
   "clipboard-history": {
-    "file": "clipboard-history.715331c682.webp",
+    "file": "clipboard-history.c8cfd3030a.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "colour-schemes": {
-    "file": "colour-schemes.df10343a30.webp",
+    "file": "colour-schemes.130077861b.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "colour-schemes-editor": {
-    "file": "colour-schemes-editor.1f2678ea12.webp",
+    "file": "colour-schemes-editor.284ea8b38e.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "create-quicklink": {
-    "file": "create-quicklink.98841d7b8f.webp",
+    "file": "create-quicklink.a8d74490bd.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "create-snippet": {
     "file": "create-snippet.a820d078ed.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "file-search": {
-    "file": "file-search.a584a7961a.webp",
+    "file": "file-search.1532a63a3b.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "folder-rules": {
     "file": "folder-rules.8f8ce167d4.webp",
@@ -66,10 +66,10 @@
     "app": "1.12.0"
   },
   "hidden-switches": {
-    "file": "hidden-switches.f883be1db4.webp",
+    "file": "hidden-switches.77bdca0c30.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "history": {
     "file": "history.ffd770349c.webp",
@@ -78,70 +78,70 @@
     "app": "1.12.0"
   },
   "launcher": {
-    "file": "launcher.35276a83cd.webp",
+    "file": "launcher.4bfe2d38b6.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "launcher-actions": {
-    "file": "launcher-actions.b651172ca9.webp",
+    "file": "launcher-actions.c993f81b7a.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "launcher-held-file": {
-    "file": "launcher-held-file.fc6d4f6940.webp",
+    "file": "launcher-held-file.d355933cac.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "launcher-search": {
-    "file": "launcher-search.858a657097.webp",
+    "file": "launcher-search.ff82c99e25.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "main-window": {
-    "file": "main-window.e26663de1b.webp",
+    "file": "main-window.47f620ca56.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "menu-search": {
     "file": "menu-search.1943f855fd.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "quicklinks": {
-    "file": "quicklinks.1374d20a7d.webp",
+    "file": "quicklinks.eaebbb3b7a.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "read-aloud": {
-    "file": "read-aloud.a6af6479fe.webp",
+    "file": "read-aloud.164f485b3f.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "recipe-editor": {
-    "file": "recipe-editor.a7e849e8be.webp",
+    "file": "recipe-editor.b34d54dd61.webp",
     "width": 640,
     "height": 466,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "recipes": {
-    "file": "recipes.a5ba1d0379.webp",
+    "file": "recipes.4b9e463614.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "reshape-text": {
-    "file": "reshape-text.1877b2e4c5.webp",
+    "file": "reshape-text.fac03f6d52.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "scripts": {
     "file": "scripts.96afdcebed.webp",
@@ -150,112 +150,112 @@
     "app": "1.12.0"
   },
   "security-check": {
-    "file": "security-check.8f7659700a.webp",
+    "file": "security-check.f01215683c.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings": {
-    "file": "settings.9fcd36af07.webp",
+    "file": "settings.11bc59d1d4.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-background": {
-    "file": "settings-background.77cb071186.webp",
+    "file": "settings-background.593e196710.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-captures": {
-    "file": "settings-captures.d258202e84.webp",
+    "file": "settings-captures.f03aa1af47.webp",
     "width": 660,
     "height": 172,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-connected-apps": {
-    "file": "settings-connected-apps.16fd59342d.webp",
+    "file": "settings-connected-apps.21c6eec05e.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-keys-and-names": {
-    "file": "settings-keys-and-names.dde8c08174.webp",
+    "file": "settings-keys-and-names.fe51ac3c34.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-launcher": {
-    "file": "settings-launcher.fe3779c7f0.webp",
+    "file": "settings-launcher.9369ea8e05.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-privacy": {
-    "file": "settings-privacy.5186cc1aac.webp",
+    "file": "settings-privacy.c309130265.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-storage": {
-    "file": "settings-storage.ee69aff5c8.webp",
+    "file": "settings-storage.045aa16b17.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-support": {
-    "file": "settings-support.843dda114d.webp",
+    "file": "settings-support.8e8ff066e4.webp",
     "width": 660,
     "height": 143,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-tweaks": {
-    "file": "settings-tweaks.37681e9378.webp",
+    "file": "settings-tweaks.6ad1b3a7e4.webp",
     "width": 1024,
     "height": 680,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-tweaks-button-mapper": {
-    "file": "settings-tweaks-button-mapper.2a402f42aa.webp",
+    "file": "settings-tweaks-button-mapper.b821318c06.webp",
     "width": 660,
     "height": 282,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-tweaks-finder": {
-    "file": "settings-tweaks-finder.0c6b31e97e.webp",
+    "file": "settings-tweaks-finder.498695bffa.webp",
     "width": 660,
     "height": 294,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "settings-tweaks-typed-expansions": {
-    "file": "settings-tweaks-typed-expansions.d83355fad6.webp",
+    "file": "settings-tweaks-typed-expansions.f2b62e1056.webp",
     "width": 660,
     "height": 257,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "snippets": {
-    "file": "snippets.68e683e59f.webp",
+    "file": "snippets.1fe4f97663.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "stay-awake": {
-    "file": "stay-awake.2ac6e627a1.webp",
+    "file": "stay-awake.616c232357.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "system-commands": {
-    "file": "system-commands.b6ea15d457.webp",
+    "file": "system-commands.ed6e31e2d3.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "timers": {
-    "file": "timers.e8e6589163.webp",
+    "file": "timers.9437c8afd8.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "tool:add-backdrop": {
     "file": "tool-add-backdrop.98e804163e.webp",
@@ -834,10 +834,10 @@
     "app": "1.12.0"
   },
   "top": {
-    "file": "top.266241e52b.webp",
+    "file": "top.7e866411ba.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "using-a-tool": {
     "file": "using-a-tool.7f07f5471e.webp",
@@ -846,15 +846,15 @@
     "app": "1.12.0"
   },
   "window-management": {
-    "file": "window-management.24e2759e2d.webp",
+    "file": "window-management.2e0d7b305e.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   },
   "work-session-start": {
     "file": "work-session-start.a9462e0050.webp",
     "width": 750,
     "height": 475,
-    "app": "1.12.0"
+    "app": "1.14.0"
   }
 }

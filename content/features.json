@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "core": "1.51.0",
-  "app": "1.12.0",
+  "core": "1.71.3",
+  "app": "1.15.2",
   "features": [
     {
       "id": "tool:add-backdrop",
@@ -670,6 +670,37 @@
       "hash": "ac36a7c488e1"
     },
     {
+      "id": "tool:convert-document",
+      "kind": "tool",
+      "group": "documents",
+      "name": "Convert Document",
+      "description": "Change documents between Word, Markdown, HTML, EPUB, plain text, OpenDocument and RTF.",
+      "options": [
+        {
+          "key": "engine",
+          "label": "Engine",
+          "kind": "engine",
+          "value": ""
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "kind": "select",
+          "value": "Word",
+          "choices": [
+            "Word",
+            "Markdown",
+            "HTML",
+            "EPUB",
+            "Plain Text",
+            "OpenDocument",
+            "RTF"
+          ]
+        }
+      ],
+      "hash": "a3106be21f16"
+    },
+    {
       "id": "tool:convert-images",
       "kind": "tool",
       "group": "images",
@@ -708,7 +739,7 @@
       "kind": "tool",
       "group": "documents",
       "name": "Convert PDF",
-      "description": "Make PDFs into Word, Excel, PowerPoint, CSV, Markdown, HTML, EPUB or PDF/A files.",
+      "description": "Make PDFs into Word, Excel, PowerPoint, OpenDocument, RTF, CSV, Markdown, HTML, EPUB or PDF/A files.",
       "needs": [
         "documents"
       ],
@@ -739,7 +770,7 @@
           "kind": "password"
         }
       ],
-      "hash": "3e3c107c5904"
+      "hash": "4a0d731651da"
     },
     {
       "id": "tool:convert-spreadsheet",
@@ -2414,6 +2445,12 @@
       "hash": "b2c4053b797d"
     },
     {
+      "id": "command:offlane-folder-settings",
+      "kind": "command",
+      "name": "Offlane Folder Settings",
+      "hash": "324c5080d6ed"
+    },
+    {
       "id": "command:open-offlane",
       "kind": "command",
       "name": "Open Offlane",
@@ -2570,6 +2607,12 @@
       "hash": "773c35585832"
     },
     {
+      "id": "command:save-offlane-folder",
+      "kind": "command",
+      "name": "Save to Offlane Folder Now",
+      "hash": "55fb4b6e9fc7"
+    },
+    {
       "id": "command:screenshot-finder",
       "kind": "command",
       "name": "Screenshot Finder",
@@ -2624,6 +2667,12 @@
       "hash": "31c4343de053"
     },
     {
+      "id": "command:show-offlane-folder",
+      "kind": "command",
+      "name": "Show Offlane Folder",
+      "hash": "0705b2a9e788"
+    },
+    {
       "id": "command:show-qr-code",
       "kind": "command",
       "name": "Show as QR Code",
@@ -2632,8 +2681,8 @@
     {
       "id": "command:show-save-folder",
       "kind": "command",
-      "name": "Show Save Folder",
-      "hash": "240956106b49"
+      "name": "Show Download Folder",
+      "hash": "aea60e699532"
     },
     {
       "id": "command:sound-outputs",
